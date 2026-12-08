@@ -1,0 +1,401 @@
+# Plano de ensino modular: versão online (PHP)
+
+## O que tem aqui
+- `index.html`: a ferramenta, com tela de login e salvamento automático no servidor
+- `api.php`: back-end (contas, sessão, armazenamento em SQLite)
+- `.htaccess`: bloqueia o acesso direto ao banco (Apache)
+- `criar_usuarios.php`: cria as cinco contas iniciais e se apaga (contém as senhas iniciais, não o deixe no servidor)
+
+## Requisitos
+PHP 7.4 ou mais novo com a extensão `pdo_sqlite` (vem ativa na maioria das hospedagens) e HTTPS.
+
+## Instalação
+1. Envie os quatro arquivos (`index.html`, `api.php`, `.htaccess` e `criar_usuarios.php`) para uma pasta do seu servidor, por exemplo `https://seusite.com/plano/`.
+2. Dê à pasta permissão de escrita para o PHP, para que ele crie a subpasta `data/` com o banco `plano.sqlite`.
+3. Abra `criar_usuarios.php` uma vez no navegador (ou rode `php criar_usuarios.php`). Ele cria as cinco contas e se apaga ao terminar; se não conseguir se apagar, apague você mesmo.
+4. O cadastro livre já vem fechado (`ALLOW_REGISTER = false` em `api.php`). Para abrir temporariamente, mude para `true`.
+
+## Levar os dados que você já criou
+Na versão antiga: aba **Disciplina**, **Exportar / importar**, **Copiar**. Na versão nova, abra o mesmo botão, cole o texto e clique em **Importar**.
+
+## Cuidados
+- **Nginx:** o `.htaccess` não vale. Adicione `location ~ /data/ { deny all; }` ou, melhor, aponte `DB_FILE` em `api.php` para um caminho fora da pasta pública.
+- **Backup:** copie o arquivo `data/plano.sqlite` de vez em quando.
+- **Senhas:** são guardadas com hash. Não há recuperação por e-mail; para redefinir, apague o usuário no banco ou peça ajuda.
+- **Plano compartilhado:** todas as contas editam o mesmo plano. A página confere o servidor a cada poucos segundos e mostra as mudanças dos colegas. Se duas pessoas editarem ao mesmo tempo, as alterações são mescladas por bloco; se mexerem no mesmo bloco, vale a de quem salvou por último.
+
+## Modo de leitura e modo de edição
+- **Sem login:** a página abre só para ver. Dá para navegar pela rede, dar zoom e ler Disciplina e Resumo, mas não editar. A aba Biblioteca fica escondida.
+- **Com login:** o botão **entrar para editar** libera a edição completa. O botão **sair** volta ao modo de leitura.
+- **O que o público vê:** o mesmo plano compartilhado. Tudo o que está nele fica visível a qualquer pessoa com o endereço.
+
+## Contas iniciais
+`admin`, criada sozinha na primeira abertura, com a senha inicial `admin` (troque logo em "minha conta"). As demais contas são criadas pela administração em "minha conta › gerenciar usuários", ou pelo cadastro na tela de entrada, quando estiver aberto.
+
+## Classificação da disciplina
+
+Na aba Disciplina, o campo **Classificação** (prática, teórica ou teórico-prática) fica ao lado de Tipo de disciplina e aparece na identificação do plano de ensino.
+
+## Plano de ensino (aba)
+A aba **Plano de ensino** monta o documento no formato tradicional (identificação, ementa, objetivos, conteúdo programático, metodologia, cronograma, avaliação e bibliografia) a partir dos dados da aba Disciplina e dos blocos da rede. Funciona também no modo de leitura, e o botão de imprimir permite salvar em PDF.
+
+## Aula expositiva: drops e aula longa
+
+Drops e aula expositiva são um só tipo de bloco, "Aula expositiva". A duração decide a cor: até 30 minutos o bloco aparece como **Drops** (laranja); acima disso, como **Aula longa** (amarelo). As duas cores podem ser trocadas em Cores. Nas estatísticas, nos filtros e nos agrupamentos, tudo conta como Aula expositiva. Blocos Drops antigos são convertidos sozinhos.
+
+## Intervalo fixo nas aulas
+
+Na aba Aulas, escolha o intervalo fixo da disciplina: pelo horário (por exemplo, às 20:40) ou depois de um tempo de aula, com a duração. O intervalo divide o bloco que estiver acontecendo naquela hora (Corte a laser 19:00–20:40, intervalo, continuação 21:00–22:40). Ele conta na duração da aula, mas não nas horas/aula, e não aparece no plano de ensino. Em cada aula dá para mudar o horário e a duração (↺ volta ao padrão) ou tirar o intervalo (×). O botão "+ intervalo" cria intervalos avulsos. Sem horário, o intervalo entra na sequência e pode ser movido com ↑ ↓. Com horário de início, ele fica fixo naquela hora, e a tesoura escolhe se ele corta o bloco em andamento ou espera o bloco terminar.
+
+## Vários planos (disciplinas e semestres)
+- O botão **planos**, no cabeçalho, lista os planos, abre outro, cria um plano vazio ou duplica o atual para o próximo semestre.
+- Duplicar copia blocos, conexões, módulos, referências, textos e cores, mantém as aulas marcadas nos blocos e os dias da semana, e zera o início, o fim, os feriados e os recessos do calendário.
+- Cada plano tem o seu endereço: `index.html?p=1`, `?p=2` etc. Sem login, qualquer plano pode ser lido; com login, todos podem ser editados.
+- Ao atualizar o servidor, o plano compartilhado que já existia vira o plano 1, sem perder nada (tabela `docs` no SQLite; a tabela `shared` antiga fica como cópia).
+- Na aba **Biblioteca**, "Mostrar blocos de" exibe os módulos, blocos e referências de outro plano. "Trazer" faz uma cópia no plano aberto (com as referências e os parâmetros ligados); o plano de origem não muda.
+
+## Base comum de referências
+- Os dados bibliográficos de cada referência ficam numa base única (tabela `refbase`), usada por todos os planos. Corrigir uma referência num plano corrige nos outros na próxima vez que forem abertos.
+- A classificação (básica ou complementar) e as observações continuam sendo de cada plano.
+- Na aba Disciplina, **Buscar na base comum** lista as referências de todos os planos para adicionar ao plano aberto.
+
+## Conta, senha e recuperação
+
+- **Minha conta** (ícone de pessoa no cabeçalho, só para quem está logado): nome, e-mail de recuperação, instituição e função. Esses dados só aparecem para a própria pessoa.
+- **Alterar senha:** pede a senha atual. Depois da troca, as sessões em outros aparelhos são encerradas. O botão "sair dos outros aparelhos" faz isso sem trocar a senha.
+- **Esqueci a senha:** na tela de entrar. Se a conta tiver e-mail de recuperação, chega um link válido por 1 hora e de uso único (`?reset=...`). A resposta na tela é sempre a mesma, para não revelar quais contas existem.
+  - O envio usa a função `mail()` do PHP. Se a hospedagem não enviar e-mails, ajuste `MAIL_FROM` em `api.php` para um endereço do próprio domínio ou peça ao provedor para habilitar o envio.
+- **Sem e-mail cadastrado:** o administrador usa `redefinir_senha.php`. Preencha `$login` e `$nova` no arquivo, envie ao servidor e abra uma vez no navegador. O script troca a senha, encerra as sessões da conta e se apaga.
+- As tabelas e colunas novas (`resets`, `mail`, `inst`, `role`, `pv`) são criadas sozinhas na primeira chamada à API. Nada precisa ser feito no banco.
+
+## Administração de usuários
+
+- Na primeira chamada à API depois desta atualização, se não houver nenhum administrador, é criada a conta **admin** com uma senha provisória (hash em `ADMIN_HASH`, no início do `api.php`). **Troque essa senha** em "minha conta" logo no primeiro acesso.
+- Em "minha conta", quem é administrador vê **gerenciar usuários**. Lá dá para:
+  - criar contas, com usuário, nome e senha inicial;
+  - redefinir a senha de alguém, o que encerra as sessões dessa pessoa;
+  - tornar ou deixar de ser administrador;
+  - excluir contas, com confirmação em dois cliques.
+- **Limites:** sempre fica ao menos uma conta de administração, e ninguém exclui a própria conta pela tela de usuários.
+- **Excluir minha conta:** qualquer pessoa pode excluir a própria conta em "minha conta", confirmando com a senha.
+- Excluir uma conta não apaga nenhum plano, porque os planos são compartilhados. O nome continua só como "última edição por".
+
+## Lixeira e histórico de versões
+
+- **Excluir um plano** (na janela "planos") agora o move para a **lixeira**, e ele some da lista. Só a administração restaura ou apaga de vez: em "minha conta" → "gerenciar usuários" → aba **lixeira**. Lá também há o botão para esvaziar a lixeira.
+- **Histórico:** a cada salvamento, o servidor guarda a versão anterior do plano.
+  - No máximo uma versão a cada 30 minutos de edição.
+  - Depois de 2 dias, fica só uma por dia.
+  - As versões são apagadas após 120 dias.
+- **Restaurar uma versão:** na aba **histórico**, escolha o plano e clique em restaurar. A versão atual também é guardada antes, com a nota "antes da restauração", então a restauração pode ser desfeita. Quem estiver com o plano aberto recebe a atualização sozinho.
+- A tabela `versions` e as colunas `deleted_at` e `deleted_by` em `docs` são criadas sozinhas.
+
+## Vistas da rede
+
+- A barra no alto da aba Rede troca a vista: **blocos** (a rede editável de sempre, vista em que o site sempre abre), **relações**, **grupos**, **linha do tempo**, **linhagem** e **apresentação**.
+- As vistas Relações, Grupos, Linha do tempo e Apresentação mostram os blocos como círculos. Elas nunca alteram as posições salvas da vista Blocos.
+- **Ajustes:**
+  - cor por tipo, módulo, avaliativa, local ou responsável;
+  - tamanho por horas em aula, horas fora, pontos ou ligações;
+  - agrupar por módulo, tipo ou responsável;
+  - foco em 1, 2 ou 3 passos a partir do bloco selecionado;
+  - destacar e filtrar.
+- A vista escolhida e os ajustes ficam guardados no navegador de cada pessoa e funcionam também sem login.
+
+## Objetivos, etiquetas e registro após a aula
+
+- Na aba Disciplina, a seção **objetivos, competências e etiquetas** lista os objetivos (◎) e as etiquetas livres (#). O botão "extrair dos objetivos específicos" transforma cada item do campo Objetivos específicos num objetivo. Dá para renomear, trocar o tipo (objetivo ou etiqueta) e apagar.
+- No formulário do bloco, em **objetivos e etiquetas**, marque um ou mais. Também dá para criar uma etiqueta nova ali mesmo.
+- Os avisos mostram objetivo sem atividade e atividade sem objetivo. O Resumo mostra quantos blocos e quanto tempo em aula cada objetivo e etiqueta recebe. Nas vistas Grupos, Linha do tempo e Apresentação dá para agrupar por etiqueta.
+- **Registro após a aula**: no formulário de um bloco já criado, marque funcionou, ajustar ou substituir, escreva uma nota curta e toque em registrar (depois salve o bloco). O último registro aparece como um sinal no bloco da rede, a lista completa aparece ao abrir o bloco, e o Resumo conta os registros. Visitantes sem login não veem os registros.
+- Quando um bloco é trazido de outro plano (Biblioteca), vêm junto o histórico de registros (com o nome do plano de origem) e as etiquetas. Na biblioteca de outro plano, cada bloco mostra seu registro e com quais atividades ele se combinava.
+
+## Entradas e saídas dos blocos
+
+Cada bloco recebe ligações pela **esquerda ou por cima** (entradas) e manda pela **direita ou por baixo** (saídas). Para ligar, arraste a bolinha tracejada da direita ou de baixo até outro bloco; soltando perto do topo do bloco de destino, o fio entra por cima, e perto da lateral, entra pela esquerda.
+
+## Bloco Sintegração
+
+O tipo **Sintegração** é uma atividade como as outras (aula, duração, módulo, responsáveis, objetivos, conexões, biblioteca e plano de ensino), mas aparece na rede como a vista superior de um icosaedro (hexágono de largura e altura iguais, com as arestas internas bem discretas; não redimensiona) e tem um link para a ferramenta de sintegração (por padrão https://nimbu.com.br/ferramentas/sintegracao/, editável no formulário). O botão "abrir a sintegração ↗" fica no próprio bloco e no roteiro. No hexágono, entradas e saídas se alternam nas faces (saídas nas faces superior direita, inferior direita e esquerda; entradas nas faces superior esquerda, direita e inferior esquerda); cada fio usa a face mais próxima do outro bloco.
+
+## Gerações e linhagem
+
+- Cada bloco de atividade pode ter uma **origem**: de que bloco surge (a mãe, do mesmo tipo), como mudou (ajuste, variação, recombinação, transposição) e a data. Na **recombinação** aparece um segundo campo, "e também de…", que aceita uma segunda mãe de **qualquer tipo**.
+- A **geração** é calculada pela origem (a da mãe mais avançada + 1) e pode ser **corrigida** à mão no formulário ("corrigir" / "usar a calculada"); um aviso aparece quando a digitada não bate com a da origem.
+- **Entre planos**: a mãe pode estar em outro plano da mesma instalação (por exemplo, a disciplina do semestre anterior). O campo "Surge de" lista também os blocos dos outros planos, agrupados por plano. A geração continua a contagem de lá, e a árvore e a vista Linhagem mostram os ancestrais de outros planos (tracejados, com o nome do plano). Trazer um bloco de outro plano pela Biblioteca já o registra como a geração seguinte daquele bloco (transposição).
+- **Editar não muda a geração.** Para evoluir um bloco, use o botão **nova geração** no formulário de edição do bloco: cria um bloco filho no lugar do atual, com as mesmas aulas e ligações, e a mãe vai para a biblioteca como histórico.
+- Duplicar na biblioteca, duplicar variação num composto, trazer de outro plano (transposição, com o nome do plano) e adotar sugestão da caixa preta já registram a origem.
+- O bloco mostra "Nª geração" e de onde surge; tocar abre o roteiro com a **linhagem** (todas as gerações, com tipo de mudança, data, registros, linhas encerradas) e a **aptidão da linha**.
+- A vista **Linhagem** (na barra da rede) mostra as gerações em colunas e as linhas de descendência; o tamanho do círculo segue os registros ✓; a segunda mãe da recombinação aparece tracejada; blocos na biblioteca aparecem esmaecidos.
+
+## Caixa preta
+
+Bloco para quando ainda não se sabe o que propor num ponto do plano. Insira **Caixa preta** como qualquer bloco: marque a aula, a duração reservada e ligue-a a outros blocos (o que entra e o que sai).
+
+- **Fechada**: bloco preto com "? ? ?". Conta como tempo reservado; no plano de ensino aparece como "Atividade a definir", e há um aviso "caixa preta não resolvida" até que uma sugestão seja adotada.
+- **Abrir caixa preta** revela uma sugestão dentro do bloco, com o **motivo** ("por quê"). **↻ outra** gera outra; os pontinhos guardam as sugestões vistas; **fechar** e abrir de novo também gera outra.
+- **✓ adotar**: a sugestão vira um bloco de verdade na rede, ao lado, com a aula, o módulo e a duração da caixa, e herda as ligações dela. A caixa fica como uma pequena indicação preta ligada ao bloco adotado (output da caixa preta).
+- **Parâmetros** (no lápis de edição): princípio de funcionamento (lacunas, vizinhança, memória ou acaso), origem das sugestões (blocos existentes deste e de **outros planos da mesma instalação**, mesmo os ainda não trazidos para a biblioteca, e/ou modelos novos), só blocos com ✓ funcionou, tipos permitidos e objetivos/etiquetas a atender. O formulário mostra o que a caixa enxerga (entradas, saídas, lacunas).
+- Blocos vindos de outro plano só são copiados para cá ao adotar; as etiquetas vêm junto pelo nome.
+- **A caixa aprende (sem IA, por regras e pesos):**
+  - **↻ outra** diminui um pouco o peso do que levou à sugestão recusada; **✕ não serve** pede o motivo (tipo errado, não cabe no tempo, já temos algo parecido, não atende ao que falta) e o transforma em restrição ou ajuste de peso.
+  - O **estado interno** (pesos de cada critério) e o que foi **aprendido com as recusas** aparecem no lápis de edição; dá para desfazer cada restrição ou zerar o estado.
+  - Ao adotar, a caixa guarda o que **previu** (ex.: atender ◎ Argumentar criticamente). Quando o bloco adotado recebe o registro após a aula, a indicação mostra **o que aconteceu** (✓ funcionou, ~ ajustar, ↻ substituir), e esse resultado reforça ou enfraquece os mesmos critérios em todas as caixas do plano.
+
+## Blocos compostos (etapas ou variações)
+
+No formulário de um bloco de atividade, toque em **tornar composto**. O formulário ganha a seção **bloco composto**, com dois modos:
+
+- **Etapas**: blocos que acontecem em sequência, na mesma aula. Cada etapa é um bloco de verdade, de qualquer tipo, numerado 1, 2, 3…; ↑ ↓ mudam a ordem. Acrescente com:
+  - **+ nova etapa ▾**: escolha o tipo e preencha o formulário de um bloco novo;
+  - **+ bloco existente**: busque na rede, na biblioteca e em outros planos; entra uma cópia (o original continua onde está);
+  - **+ caixa preta**: reserva a etapa; **abrir** mostra uma sugestão (↻ outra, ✓ adotar, fechar), e ao adotar ela vira o bloco da etapa.
+  - Cada etapa pode ter **alternativas** (botão ⇄): versões da mesma etapa, das quais uma é escolhida.
+- **Variações**: alternativas para a mesma atividade; toque no círculo para escolher qual vale. Os mesmos três botões acrescentam variações.
+- Em cada bloco interno: ✎ editar (abre no mesmo formulário e volta ao composto), ↗ devolver à rede como bloco solto, × remover.
+- No topo, a barra mostra o tempo de cada etapa e quanto sobra ou passa da duração do bloco.
+- Em **mais opções**: o que o bloco recebe e entrega, as ligações com o plano, a matriz de dependências entre etapas (DSM) e **desfazer composto**.
+- Na rede: o composto de variações assume o visual da variação escolhida; o de etapas mostra "N etapas" e a sequência. No plano de ensino: "Nome: variação escolhida" ou "Etapas: 1. …; 2. …". Etapas ainda em caixa preta aparecem como "atividade a definir".
+- Arrastar um bloco da rede sobre o composto oferece agregá-lo como nova etapa, alternativa de uma etapa ou variação.
+- Compostos antigos continuam funcionando: com várias posições viram etapas; com uma, variações.
+
+## Ligar desenhos aos blocos
+
+Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos blocos e entre si. Selecione o desenho e arraste a bolinha que aparece à direita dele até um bloco, outro desenho ou o interior de uma região. Também dá para arrastar a bolinha tracejada de um bloco até um desenho. A ligação é uma linha tracejada que acompanha os objetos quando eles se movem. Ao selecioná-la, dá para mudar a cor e a espessura, pôr uma seta ou apagá-la. Essas ligações são anotações: não entram nas relações entre atividades, nas horas nem no plano de ensino.
+
+## Mídias na rede
+
+- **Bloco Mídia:** guarda uma imagem (enviada, reduzida no navegador, ou por link), um vídeo (link do YouTube ou Vimeo), um PDF (sempre por link, por exemplo do Google Drive) ou um site (link).
+  - Colar um link com Ctrl+V na rede, na vista Blocos, já cria o bloco e reconhece o tipo.
+- **Anexos:** cada atividade pode ter anexos na seção "anexos" do formulário. Eles aparecem como etiquetas no bloco e no roteiro.
+- **Visualizador:** imagens, vídeos e PDFs abrem numa janela sobre a rede, com setas para passar de uma mídia a outra. Sites abrem numa nova aba.
+- **Quem vê:** cada mídia e cada anexo pode ser marcado como "só quem está logado". O servidor retira esses itens do plano enviado aos visitantes sem login (função `strip_private` no `api.php`).
+
+- **Carrossel**: no formulário do bloco de mídia, em "mais imagens e vídeos", acrescente outros links (imagem, vídeo, PDF ou site) ou envie várias imagens de uma vez; a ordem pode ser mudada com ↑ ↓. Na rede, o bloco mostra uma mídia por vez, com ‹ › para passar e o contador (ex.: 2/4). Tocar na mídia abre o visualizador naquela posição, e ‹ › passam só pelas mídias daquele bloco. O carrossel passa sozinho a cada 4 s (pausa ao passar o mouse; o botão ❚❚ no canto do bloco pausa e ▶ retoma, e o formulário tem a opção "passar sozinho no bloco"). As imagens se ajustam ao espaço sem cortar nem distorcer: mantêm a proporção original, com faixas neutras nas sobras.
+
+## Convenções de linguagem e interface (2.44)
+
+- **Minúsculas** em navegação: abas do topo, abas da disciplina, vistas da rede (blocos, relações, grupos, linha do tempo, linhagem, apresentação), títulos de seção e de janela, alternâncias (horas e minutos / horas/aula, etapas / variações, mês / agenda) e links dentro do texto.
+- **Inicial maiúscula** em todo botão de ação (Salvar bloco, Registrar, Nova geração, + Intervalo, ✓ Adotar…) e nos rótulos de campo.
+- **Três verbos para tirar coisas**, cada um com um sentido só:
+  - **Tirar da tela**: o bloco sai da rede e continua na biblioteca.
+  - **Remover**: sai de uma lista ou de um composto, sem apagar dados.
+  - **Excluir**: apaga de vez (bloco, plano, etiqueta, registro, desenho). Sempre pede um segundo clique ("Confirmar exclusão").
+- **Composto**: fala-se em **etapas** (sequência) ou **variações** (alternativas). Os termos "posição" e "variante" saíram da interface.
+- Metadados dos cartões usam um separador só (" · "), em minúsculas no meio da linha (ex.: "2 h em aula · aulas 9–10 · em grupo (3 pessoas) · avaliativa (20 pts)").
+- Na biblioteca, as ações de cada bloco ficam numa linha (Editar, Duplicar, Tirar da tela/Inserir na rede), e **Excluir** fica discreto, à direita.
+
+## Referência fora do plano de ensino (2.45)
+
+- No formulário de referência (aba Disciplina), a opção **Aparece no plano de ensino** vem marcada. Desmarcada, a referência continua na rede, na biblioteca e na lista da disciplina (com a nota "fora do plano de ensino"), mas não entra na seção 8 (Bibliografia) do documento do plano.
+- A escolha vale só para este plano, como a classificação e as observações. Ela não vai para a base comum de referências.
+
+## Edição de bloco no celular (2.46)
+
+- Em telas estreitas, a janela de edição vira uma coluna só: tempo em aula e tempo fora de aula ficam um sobre o outro, e "origem e geração" empilha Surge de, Como mudou (em grade 2 × 2), Data de origem e Geração. Nada mais sai da largura da janela, e a rolagem horizontal deixa de aparecer.
+
+## Zoom pela roda do mouse (2.47)
+
+- Na rede, girar a roda do mouse aproxima ou afasta, centrado no ponteiro (como na ferramenta Research by design). Pinça no trackpad e Ctrl + roda continuam funcionando.
+- Dentro de menus, painéis, campos de texto e do minimapa a roda continua rolando o conteúdo normalmente. Para mover a tela, arraste o fundo.
+
+## Fim do bloco parâmetro (2.48)
+
+- O bloco parâmetro saiu do menu de inserção, do duplo clique na rede e da lista de tipos.
+- Planos que já tinham parâmetros são convertidos sozinhos ao abrir:
+  - o valor do parâmetro é gravado nos blocos ligados a ele, então tempos, módulos e locais não mudam;
+  - o parâmetro vira um comentário "Parâmetro (antigo)", no mesmo lugar e com as mesmas ligações, contando o valor e onde ele foi aplicado. Pode ser excluído quando quiser.
+
+## Usabilidade: ler fácil, editar completo (2.49)
+
+- **Cabeçalho**: as abas têm nome e ficam em três grupos: montar (disciplina, rede, biblioteca), ver (agenda, aulas, resumo) e entregar (plano de ensino). Em telas médias aparecem só os nomes; em telas pequenas, só os ícones, como antes.
+- **Cartões da rede**:
+  - No computador, os ícones (ver, ampliar, editar, tirar) e os pontos de conexão aparecem ao passar o mouse ou no bloco selecionado. No celular, ficam sempre visíveis, como antes.
+  - Os cartões são **compactos**: tipo, título, tempo, aulas e "avaliativa". Em ajustes da vista, "Cartões: completos" volta a mostrar módulo, formato e responsáveis.
+- **Painel do bloco** (computador):
+  - Um clique num bloco abre, à direita, o título, a síntese e as aulas (editáveis ali mesmo), além de tempo, módulo, objetivos, relações e linhagem.
+  - Os links do painel levam à edição completa, ao roteiro ou ao registro de aplicação.
+  - O painel fecha com Esc, com um clique no fundo ou no ×.
+- **Organizar** (barra de baixo): põe os blocos em colunas pela primeira aula, sem sobreposição. Referências e mídias ficam na primeira coluna, e blocos sem aula na última. Ctrl+Z desfaz.
+- **Edição do bloco em dois níveis**:
+  - No topo ficam tipo, título, síntese e tempo.
+  - As seções viram abas: quando e onde, objetivos, evolução, registro, anexos, pessoas, e também composto ou caixa preta quando for o caso. A aba mostra a geração ou a contagem quando há.
+  - "Tornar composto" e "Nova geração" ficam juntos em **+ recurso**.
+- **Recursos deste plano** (ajustes da vista):
+  - Linhagem, blocos compostos, caixa preta, sintegração e registro após a aula podem ser desligados. Desligados, saem dos menus e da edição.
+  - Um recurso já usado no plano fica sempre ligado.
+  - Planos novos começam só com o registro ligado.
+  - Cada recurso tem um (?) com a explicação e as referências (Ashby, Beer, Baldwin e Clark, Holland).
+- **Plano vazio**: mostra "Comece seu plano" com três passos (dados da disciplina, calendário, primeiro bloco), que se marcam quando feitos, e um atalho para trazer blocos da biblioteca.
+
+## Blocos compostos por justaposição (2.50)
+
+- **Encaixar**: arraste um bloco de atividade até a borda de baixo de outro e espere um instante. Uma barra verde enche embaixo do bloco de destino em 0,8 s; quando ela se completa, a borda acende e, ao soltar, os dois se unem. Soltar antes disso, ou só passar perto, não encaixa (2.52). Dá para encaixar no meio de uma pilha: o bloco entra ali, e os de baixo descem.
+- **Costura**: o zigue-zague é **etapa** (vem depois do bloco de cima); a onda é **variação** (alternativa ao bloco de cima). Um clique na costura alterna entre os dois. A cor de cada bloco vai até o limite da costura.
+- **Variações**: ao lado de cada alternativa aparece "● nome" (a usada) ou "○ nome" (clique para usar). As não usadas ficam esmaecidas e guardadas.
+- **Cabeçalho**: o bloco de cima vira o cabeçalho da atividade. Ele mostra o número de etapas, uma barra com as cores e a proporção de cada etapa, o tempo somado das etapas e variações escolhidas, e as aulas e objetivos reunidos. Ele se atualiza sozinho. As aulas das etapas passam para o cabeçalho.
+- **Mover**: arrastar o cabeçalho leva a pilha inteira. Arrastar um bloco de baixo o solta, junto com os que estão abaixo dele. Se sobrar só o cabeçalho, ele volta a ser um bloco simples, com o tempo que tinha antes.
+- **Desfazer volta ao original** (2.51): cada bloco guarda as aulas que levou para o cabeçalho. Ao sair da pilha, essas aulas voltam para ele e saem do cabeçalho; as aulas marcadas direto no cabeçalho ficam nele. Tempo, título, síntese e objetivos do cabeçalho também voltam ao que eram.
+- **Conexões**: cada etapa continua com conexões próprias para fora do conjunto. A caixa preta encaixa como qualquer bloco.
+- **Plano de ensino**: aparece só o cabeçalho, com "Etapas: 1. …; 2. …" (só as variações escolhidas). As etapas não contam em dobro nas horas nem nas verificações.
+- **Aba Aulas**: o cabeçalho mostra a sequência das etapas, com minutos editáveis, ↑ ↓ para mudar a ordem e ● ○ para escolher variações. A rede acompanha.
+- Os compostos antigos (montados na janela de edição) viram pilhas sozinhos ao abrir o plano, e a seção "composto" saiu da edição.
+- Em ajustes da vista, desligar **Blocos compostos** desliga o encaixe.
+
+## Correção do encaixe depois de desfazer (2.53)
+
+- Em planos criados vazios a partir da 2.49, o recurso "Blocos compostos" começava desligado. Ele só parecia ligado enquanto havia alguma pilha no plano; ao desfazer a última, o encaixe se desligava e não dava para remontar. Agora o encaixe só se desliga se você desmarcar "Blocos compostos" em ajustes, e os planos afetados foram corrigidos ao abrir.
+- A área de encaixe ficou mais tolerante: vale soltar o bloco até cerca de 90 px para o lado e 50 px abaixo da borda do bloco de destino.
+
+## Caixa preta nas pilhas (2.54)
+
+- Caixa preta e sintegração aparecem sempre nos menus de inserção. Com o recurso desligado, ficam só mais discretas, e usar uma delas liga o recurso. Antes, em planos novos, elas sumiam dos menus.
+- Ao adotar a proposta de uma caixa preta que está numa pilha, o bloco adotado ocupa o lugar dela na sequência, com as mesmas etapas acima e abaixo. A caixa resolvida fica ao lado, ligada ao bloco adotado, como antes.
+
+## Sintegração nas pilhas (2.55)
+
+- A sintegração pode entrar numa pilha como etapa ou como variação. Encaixada, perde a forma de icosaedro e vira um cartão retangular, para alinhar com as outras etapas. Continua com o link "abrir a sintegração".
+- Ao sair da pilha, volta à forma de icosaedro, com entradas e saídas alternadas nas faces.
+
+## Etapas com aulas, datas e horários (2.56)
+
+- Cada etapa de uma pilha tem as próprias aulas, e com elas as datas. Uma atividade composta pode se estender por várias aulas.
+- **Etapa sem aula marcada** segue a última aula da etapa anterior. Se a primeira etapa não tiver aula, ela usa a primeira aula que o cabeçalho tinha antes de virar cabeçalho.
+- **Aulas do cabeçalho**: são a soma das aulas das etapas e não se editam direto. O cartão do cabeçalho mostra, para cada aula, a data e o tempo da atividade nela.
+- **Etapa em várias aulas**: o tempo se divide igualmente, e os minutos de cada parte podem ser ajustados na aba Aulas.
+- **Aba "etapas"** (edição do cabeçalho): mostra tempo, aulas, datas e horário de cada etapa, com setas para mudar a ordem e as variações com "usar esta".
+  - "Distribuir pelas aulas" preenche as aulas em sequência, respeitando a duração de cada aula. Uma etapa que não cabe continua na aula seguinte.
+- **Aba Aulas**: em cada aula, o cabeçalho aparece como "(1 de 3 aulas)". Embaixo vêm só as etapas daquela aula, com horário, "parte 1 de 2" quando a etapa se divide e minutos editáveis.
+- **Ao desfazer a pilha**, cada bloco fica com as próprias aulas, e o cabeçalho volta às aulas que tinha antes.
+
+## Oficina (2.57–2.58)
+
+- **Onde fica:** no menu **planos**, em "espaço comum". A linha da Oficina segue o desenho das outras linhas do menu, com um quadrado amarelo e o ícone ⚒ (2.63). Na primeira vez, "Criar a Oficina" cria o espaço. Ele é um só por instalação.
+- **Quem usa:** todas as pessoas logadas podem abrir, criar, editar, testar e excluir blocos na Oficina.
+- **O que ela tem:** só a rede e a biblioteca. O fundo da rede é um quadriculado fino, e não pontos (2.59). Não tem disciplina, calendário nem plano de ensino. Uma faixa amarela indica que você está na Oficina, e "voltar a um plano ↩" abre o menu de planos.
+- **Estado de cada bloco**, escolhido no painel do bloco:
+  - **rascunho**: só existe na Oficina.
+  - **em teste**: aparece na biblioteca das disciplinas marcado "em teste", para quem quiser experimentar.
+  - **na biblioteca**: depois de "Incluir na biblioteca", o bloco integra a biblioteca compartilhada de todas as disciplinas e entra nas propostas da caixa preta. "Recolher da biblioteca" volta o bloco para "em teste".
+- **Testar num plano…:** abre o menu de planos. Na disciplina escolhida, use Biblioteca → "Mostrar blocos de ⚒ Oficina" → "Trazer para este plano".
+  - O bloco trazido é uma cópia que continua a linhagem do bloco da Oficina. A cópia não leva o estado de rascunho, teste ou biblioteca.
+  - Os registros feitos com a cópia ("funcionou", "ajustar", "substituir") aparecem no painel do bloco da Oficina, junto com a lista de planos que o usam.
+- **Versão nova:** quando a Oficina publica uma nova geração de um bloco, os planos que usam a anterior mostram "Há versão nova na Oficina" no painel do bloco.
+- **Na versão sem servidor (artefato):** a Oficina é um plano local especial, só daquele navegador.
+
+## Ajustes nas etapas (2.58)
+
+- **Módulo do cabeçalho:** pode ser definido na aba "etapas" ("Módulo da atividade") e no painel lateral, onde agora qualquer bloco tem seletor de módulo.
+- **Seções da edição (2.60):** viraram etiquetas com borda que quebram linha quando não cabem. Ficam todas visíveis, sem barra de rolagem, e a selecionada fica preenchida.
+- **Edição de uma etapa:** a janela de edição de um bloco que é etapa ficava presa e não deixava trocar de aba. Corrigido; a aba "quando e onde" voltou para as etapas.
+- **Distribuir pelas aulas:** ficou com um campo "a partir da aula".
+  - Cada aula recebe no máximo o tempo livre dela, isto é, a duração menos o que outros blocos já ocupam.
+  - Aulas cheias são puladas, e o que não cabe continua na aula seguinte.
+- **Biblioteca, "Trazer para este plano" com um bloco de outro plano:** o botão não trazia nada. Corrigido.
+
+## Horas do cabeçalho na agenda (2.61)
+
+- Na aba Agenda, o cabeçalho de uma pilha mostra as horas somadas das etapas. Na vista de mês aparece o total, por exemplo "Corte a laser 2 h 30 min".
+- Na vista de lista, cada aula mostra quanto da atividade cai nela, o total e o número de etapas, por exemplo "1 h 45 min de 2 h 30 min · 2 etapas". Os blocos comuns mostram o tempo naquela aula.
+- O cabeçalho tem um contorno interno para ser reconhecido na agenda.
+
+## Seções do plano de ensino (2.62)
+
+- Na aba Disciplina, a seção **"seções do plano de ensino"** tem uma caixa para cada parte do documento: identificação, ementa, objetivos, conteúdo programático, metodologia, cronograma, avaliação e bibliografia.
+- As partes desmarcadas saem do documento, da impressão e da cópia. A numeração se ajusta sozinha, e os subtítulos acompanham (por exemplo, 3.1 e 3.2).
+- A escolha vale para cada plano e é salva junto com ele.
+
+## 2.64
+
+- Saiu o botão **Organizar** da barra da aba de rede (e a função que ele chamava). Os blocos ficam onde foram colocados.
+
+## 2.65
+
+- **Criação de contas pela tela de entrada**: quem é administrador liga e desliga em "minha conta" › administração ("permitir que novas pessoas criem conta na tela de entrada"). A escolha fica no banco (tabela `cfg`), sem mexer em arquivo. `ALLOW_REGISTER` no api.php passa a ser só o valor inicial, até alguém mudar a chave.
+- **Oficina só para quem entrou**: sem login, a Oficina some da lista de planos, e um link direto para ela (`?p=`) abre o primeiro plano comum. Os blocos da Oficina que estão "na biblioteca" também não aparecem para quem não entrou.
+
+## 2.66
+
+- **Conta admin fixa**: ninguém exclui a conta `admin` nem tira dela a administração, nem ela mesma (o servidor recusa com o erro `protected`). Na lista de usuários ela aparece como "(fixa)", sem os botões "tirar admin" e "Excluir", e "excluir minha conta" some do perfil dela. Se a conta tiver sido apagada ou rebaixada antes, ela volta como administradora na próxima vez que o servidor abrir o banco.
+
+## 2.67
+
+- **QR code de cada plano**: no menu "planos", cada plano (menos a Oficina) tem o botão **QR**. Ele abre um popup com o QR, o link completo e os botões *Copiar link*, *Tela cheia* (para projetar em aula), *Baixar cartão (JPG)* e, no celular, *Compartilhar*. O cartão tem 1080×1350 px, com nome do plano, disciplina, período, professores, QR, link e instituição. O link é o endereço da instalação com `?p=<id>`: sem login, estudantes abrem o plano só para leitura. O QR é gerado na própria página, sem serviço externo. Só aparece na versão do servidor.
+
+## 2.68
+
+- **Planos agrupados por semestre** no menu "planos": *semestre atual* (hoje está entre o início e o fim do calendário), *em planejamento* (início no futuro ou plano sem datas) e *semestres anteriores* (fim já passou, do mais recente para o mais antigo). Cada plano mostra suas datas de início e fim (ou "sem datas"). A lista da API (`a=list`) passou a trazer `ini` e `fim` de cada plano.
+
+## 2.69
+
+- **Filiações em "minha conta"**: quantas filiações quiser (até 10), cada uma com instituição, função, site e e-mail. Elas ficam na coluna `affs` (JSON) da tabela `users`. A primeira continua gravada em `inst`/`role`, que é o que a lista de usuários mostra. Contas antigas abrem com a instituição e a função que já tinham. Site sem `https://` ganha o prefixo; site ou e-mail inválido é recusado (`aff_site` / `aff_mail`).
+- **Aba "instruções" em "minha conta"**: guia de uso com esquemas ilustrados. Cobre primeiros passos, as abas e como trabalhar na rede, e explica os conceitos: modularidade, rede e relações, blocos compostos (etapas e variações), caixa preta, sintegração, gerações e linhagem, registro e retroalimentação, Oficina e biblioteca, objetivos, módulos e avaliação. Também explica como compartilhar com estudantes e como funcionam a conta e o acesso.
+
+## 2.70
+
+- **Créditos na aba "instruções"**: cartão no fim do guia com o nome da ferramenta, autoria (Erica Mattos e Diego Fagundes), versão, data de atualização e primeira versão (novembro de 2026). A versão e a data são lidas da dica do logo, então continuam certas a cada atualização sem mexer em mais nada.
+
+## 2.71
+
+- **Busca por ISBN ou DOI na referência**: na janela da referência (livro, texto, artigo e tese) há o campo "Buscar por ISBN ou DOI", que funciona como no Research by design.
+  - **ISBN**: consulta a BrasilAPI (CBL), a Open Library e o Google Books, e preenche autoria, título, local, editora, ano, páginas e ISBN. Se a referência for um *texto* já começado, o livro vai para "Publicado em".
+  - **DOI**: consulta o Crossref e o DataCite (doi.org). Escolhe o tipo (artigo, livro, tese ou texto, este para capítulos e anais) e preenche autoria, título, periódico, volume, número, páginas, ano, DOI e link. Em capítulos, a organização e o livro vão para "Publicado em".
+  - Preenche só os campos vazios e avisa quantos foram preenchidos e quantos foram mantidos.
+  - Os tipos *livro*, *texto* e *tese* ganharam o campo DOI, e *livro* ganhou o campo ISBN.
+  - As consultas saem do navegador direto para essas bases, sem passar pelo servidor.
+
+## 2.72
+
+- **Aba aulas sem login**: no lugar do campo solto "Duração" (que era a do intervalo), quem vê sem login lê um resumo: horário e duração das aulas e o intervalo fixo (duração e horário, ou "depois de X de aula", ou "sem intervalo fixo"). Continuam visíveis "Mostrar" e "Recolher ou expandir todas".
+
+## 2.74
+
+- **Disciplina visível ou não para quem não entrou**: no topo da aba disciplina fica a opção "Visível para quem não entrou na plataforma". Ela vem marcada; desmarcada, grava `info.priv=1` no plano.
+  - Sem login, a disciplina oculta some do menu de planos, e o link ou QR dela abre o primeiro plano visível. A regra é a mesma da Oficina, aplicada no servidor (`is_of`).
+  - Quem entrou vê "só com login" ao lado dela no menu de planos, e o popup do QR avisa que estudantes sem conta não conseguem abrir.
+  - Se nenhuma disciplina estiver visível, o visitante lê "Nenhuma disciplina aberta ao público. Entre com sua conta para ver os planos."
+  - A lista da API (`a=list`) traz `priv`. A opção só aparece na versão do servidor.
+
+## 2.75
+
+- **Visibilidade da disciplina mais discreta**: no lugar da faixa, uma linha "Visibilidade" com dois botões no estilo da ferramenta, *aberta a todos* e *só com login*, mais o "?" com a explicação. O funcionamento é o mesmo da 2.74.
+
+## 2.76
+
+- **Aba "soberania digital" em "minha conta"**, ao lado de instruções: 20 frentes em cinco grupos (infraestrutura, dependências externas, dados e privacidade, continuidade e saída, licença e governança). Cada uma tem resumo, barra de progresso e situação (feito, em parte, a fazer); no topo fica o índice geral. Os números ficam na lista `SOB` do index.html: atualize-os quando uma frente avançar.
+
+## 2.77
+
+- **Soberania digital, bloco rápido**:
+  - **fonte local**: a Archivo (SIL OFL 1.1) vem embutida no index.html, e o Google Fonts saiu;
+  - **ícones de link sem Google**: no lugar do favicon buscado no Google, cada link mostra a inicial do site;
+  - **visão pública enxuta**: quem não entrou não recebe os registros após a aula (`rv`) nem o usuário de quem editou por último (`by`, também em `a=version`);
+  - **aviso de privacidade**: abre pelo logo, pela tela de entrada, pelos créditos e pela aba soberania. Diz o que é guardado, onde, por quanto tempo, quem vê, que serviços de terceiros entram e como exercer os direitos da LGPD. Para mostrar um e-mail de contato, preencha `PRIVACY_CONTACT` em `api.php`;
+  - **licença**: código em AGPL-3.0-or-later (`LICENSE`), guia e esquemas em CC BY-SA 4.0 (`LICENSE-CC-BY-SA-4.0.txt`), fonte em OFL (`FONTE-OFL.txt`) e resumo em português em `LICENCA.md`. Os identificadores SPDX estão no topo do index.html e do api.php.
+  - A aba soberania foi atualizada: índice geral de 35% para 58%.
+
+## 2.78
+
+- Na aba soberania, o item "Independência de plataforma" passou a se chamar "Independência de plataformas de IA", com a descrição: a versão do servidor é soberana; plataformas de IA podem ser usadas para prototipagem ou atualização.
+
+## 2.79
+
+- **Licença de cada plano**: na aba disciplina, logo abaixo de Visibilidade, fica o campo "Licença do plano". As opções são não definida, CC BY 4.0, CC BY-SA 4.0, CC BY-NC 4.0, CC BY-NC-SA 4.0, CC0 1.0 e todos os direitos reservados, gravadas em `info.lic`.
+  - Há um link para o texto da licença no site da Creative Commons, em português.
+  - O rodapé do plano de ensino mostra "© ano autores" e a licença com link, também para quem vê sem login.
+  - Sem licença definida, nada muda.
+
+## 2.80
+
+- **Senha inicial da conta admin: `admin`**. Ela vale para instalações novas, ou para quando a conta admin precisa ser recriada; uma conta admin que já existe mantém a senha atual. Enquanto a senha for `admin`, uma faixa vermelha no topo pede a troca e leva direto ao campo em "minha conta" (o servidor informa `weakAdmin` em `a=me`).
+- **Distinções (#palavra)**, na lógica do Research by design:
+  - escrever `#palavra` no título, na descrição, na síntese, nos registros após a aula, nos anexos ou nos textos da disciplina cria uma distinção;
+  - na rede, cada #palavra aparece sublinhada; um clique destaca os blocos que a usam (inclusive pelos registros e dentro de compostos) e mostra a definição numa barra; `Esc` limpa;
+  - no formulário do bloco, as distinções do plano aparecem como botões para inserir;
+  - o novo bloco **Distinção** (tipo `dist`, verde-petróleo) tem um seletor com as distinções existentes, um campo para criar uma nova e a definição. Ele liga e é ligado a qualquer bloco, exceto parâmetro, e não conta horas.
+  - O guia de instruções ganhou a seção "conceitos: distinções".
+- Na aba soberania, o repositório público passa a prever o GitHub, com espelho.
+
+## 2.80 · limpeza
+
+- Saíram dos arquivos todos os usuários e senhas de teste. O `criar_usuarios.php` traz só a conta admin (senha inicial `admin`), e o README não lista mais contas. Instalações que já existem não mudam: as contas e senhas ficam no banco de dados, não nestes arquivos.

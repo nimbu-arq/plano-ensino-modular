@@ -1,0 +1,662 @@
+<?php
+// api.php: back-end do plano de ensino modular (PHP 7.4+ com pdo_sqlite)
+// SPDX-License-Identifier: AGPL-3.0-or-later · © Erica Mattos e Diego Fagundes da Silva
+declare(strict_types=1);
+
+const ALLOW_REGISTER = false;                   // valor inicial do cadastro livre; depois quem é administrador liga e desliga em "minha conta"
+const DB_FILE = __DIR__ . '/data/plano.sqlite'; // ideal: um caminho fora da pasta pública
+const MAX_BYTES = 4000000;
+const MAIL_FROM = '';                           // remetente dos e-mails de redefinição; vazio = noreply@<domínio>
+const RESET_TTL = 3600;
+const PRIVACY_CONTACT = '';                     // e-mail para pedidos sobre dados pessoais (LGPD), mostrado no aviso de privacidade; vazio = sem contato
+// conta de administração criada sozinha quando não existe; a senha inicial é admin e deve ser trocada no primeiro acesso
+const ADMIN_LOGIN = 'admin';
+const ADMIN_HASH = '$2y$10$mpswQSSFs0n0qJG0jnR4E.3OqFNMn2NtB3yFshmmCZ1t7t9tEleoq';   // senha inicial da conta admin: admin (troque logo depois em "minha conta")
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+
+set_exception_handler(function (Throwable $e) {
+    error_log('plano api: ' . $e->getMessage());
+    http_response_code(500);
+    echo '{"error":"server"}';
+});
+
+$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+session_name('plano_sess');
+session_set_cookie_params(['lifetime' => 2592000, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
+session_start();
+if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
+
+function out(array $d, int $code = 200): void { http_response_code($code); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
+function fail(string $e, int $code): void { out(['error' => $e], $code); }
+
+function db(): PDO {
+    static $pdo = null;
+    if ($pdo) return $pdo;
+    $dir = dirname(DB_FILE);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0750, true);
+        file_put_contents($dir . '/.htaccess', "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
+    }
+    $pdo = new PDO('sqlite:' . DB_FILE, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+    $pdo->exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT, pass TEXT NOT NULL, created_at INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS plans(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, json TEXT NOT NULL, version INTEGER NOT NULL, updated_at INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS attempts(ip TEXT, at INTEGER)');
+    // plano único e compartilhado por todas as contas
+    $pdo->exec('CREATE TABLE IF NOT EXISTS shared(id INTEGER PRIMARY KEY CHECK(id=1), json TEXT NOT NULL, version INTEGER NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)');
+    // aproveita o plano mais recente das versões anteriores (um plano por conta)
+    $pdo->exec("INSERT OR IGNORE INTO shared(id,json,version,updated_at,updated_by) SELECT 1, json, version, updated_at, '' FROM plans ORDER BY updated_at DESC LIMIT 1");
+    // vários planos (uma disciplina num semestre cada); o plano compartilhado antigo vira o plano 1
+    $pdo->exec('CREATE TABLE IF NOT EXISTS docs(id INTEGER PRIMARY KEY AUTOINCREMENT, json TEXT NOT NULL, version INTEGER NOT NULL, label TEXT NOT NULL DEFAULT \'\', updated_at INTEGER NOT NULL, updated_by TEXT)');
+    $pdo->exec("INSERT INTO docs(id,json,version,label,updated_at,updated_by) SELECT 1, json, version, '', updated_at, updated_by FROM shared WHERE id=1 AND NOT EXISTS(SELECT 1 FROM docs)");
+    // base comum de referências: dados bibliográficos únicos para todos os planos
+    $pdo->exec('CREATE TABLE IF NOT EXISTS refbase(id TEXT PRIMARY KEY, json TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)');
+    // conta: dados básicos, versão da senha (encerra sessões antigas) e links de redefinição
+    $cols = array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(), 'name');
+    foreach (['mail' => 'TEXT', 'inst' => 'TEXT', 'role' => 'TEXT', 'affs' => 'TEXT', 'pv' => 'INTEGER NOT NULL DEFAULT 0', 'adm' => 'INTEGER NOT NULL DEFAULT 0'] as $c => $t)
+        if (!in_array($c, $cols, true)) $pdo->exec("ALTER TABLE users ADD COLUMN $c $t");
+    $pdo->exec('CREATE TABLE IF NOT EXISTS resets(h TEXT PRIMARY KEY, uid INTEGER NOT NULL, exp INTEGER NOT NULL)');
+    // lixeira de planos e histórico de versões
+    $dc = array_column($pdo->query('PRAGMA table_info(docs)')->fetchAll(), 'name');
+    if (!in_array('deleted_at', $dc, true)) { $pdo->exec('ALTER TABLE docs ADD COLUMN deleted_at INTEGER'); $pdo->exec('ALTER TABLE docs ADD COLUMN deleted_by TEXT'); }
+    $pdo->exec('CREATE TABLE IF NOT EXISTS versions(id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id INTEGER NOT NULL, json TEXT NOT NULL, version INTEGER NOT NULL, saved_at INTEGER NOT NULL, saved_by TEXT, note TEXT)');
+    $pdo->exec('CREATE INDEX IF NOT EXISTS versions_doc ON versions(doc_id, saved_at)');
+    // ajustes do site, alterados pela administração sem mexer nos arquivos
+    $pdo->exec('CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    // a conta admin é fixa: sempre existe e sempre é administradora
+    $s = $pdo->prepare('SELECT id FROM users WHERE email=?');
+    $s->execute([ADMIN_LOGIN]);
+    if ($s->fetchColumn()) $pdo->prepare('UPDATE users SET adm=1 WHERE email=? AND adm<>1')->execute([ADMIN_LOGIN]);
+    else $pdo->prepare('INSERT INTO users(email,name,pass,created_at,adm) VALUES(?,?,?,?,1)')->execute([ADMIN_LOGIN, 'Administração', ADMIN_HASH, time()]);
+    return $pdo;
+}
+
+function need_post(): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('method', 405);
+    if (!hash_equals($_SESSION['csrf'], (string)($_SERVER['HTTP_X_CSRF'] ?? ''))) fail('csrf', 403);
+}
+function body(): array {
+    if (stripos((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json') !== 0) fail('bad_request', 400);
+    $raw = file_get_contents('php://input', false, null, 0, MAX_BYTES + 1);
+    if ($raw === false || strlen($raw) > MAX_BYTES) fail('too_large', 413);
+    $j = json_decode($raw, true);
+    if (!is_array($j)) fail('bad_json', 400);
+    return $j;
+}
+function uid(): int {
+    $u = (int)($_SESSION['uid'] ?? 0);
+    if (!$u) fail('unauthorized', 401);
+    return $u;
+}
+function me(PDO $p): ?array {
+    if (empty($_SESSION['uid'])) return null;
+    $s = $p->prepare('SELECT email, name, pv, adm FROM users WHERE id=?');
+    $s->execute([$_SESSION['uid']]);
+    $u = $s->fetch();
+    // senha trocada em outro lugar: esta sessão deixa de valer
+    if (!$u || (int)$u['pv'] !== (int)($_SESSION['pv'] ?? 0)) { unset($_SESSION['uid'], $_SESSION['pv']); return null; }
+    return ['email' => $u['email'], 'name' => $u['name'], 'adm' => (int)$u['adm'] === 1];
+}
+function login_as(PDO $p, int $id): void {
+    session_regenerate_id(true);
+    $s = $p->prepare('SELECT pv FROM users WHERE id=?');
+    $s->execute([$id]);
+    $_SESSION['uid'] = $id;
+    $_SESSION['pv'] = (int)$s->fetchColumn();
+    out(['user' => me($p), 'csrf' => $_SESSION['csrf']]);
+}
+function admin(PDO $p): int {
+    $u = uid();
+    $m = me($p);
+    if (!$m) fail('unauthorized', 401);
+    if (!$m['adm']) fail('forbidden', 403);
+    return $u;
+}
+function reg_open(PDO $p): bool {
+    $s = $p->prepare('SELECT v FROM cfg WHERE k=?');
+    $s->execute(['register']);
+    $v = $s->fetchColumn();
+    return $v === false ? ALLOW_REGISTER : $v === '1';
+}
+function is_root(PDO $p, int $id): bool {
+    $s = $p->prepare('SELECT email FROM users WHERE id=?');
+    $s->execute([$id]);
+    return $s->fetchColumn() === ADMIN_LOGIN;
+}
+function admins(PDO $p): int { return (int)$p->query('SELECT COUNT(*) FROM users WHERE adm=1')->fetchColumn(); }
+function lc(string $v): string { $v = trim($v); return function_exists('mb_strtolower') ? mb_strtolower($v, 'UTF-8') : strtolower($v); }
+function cut(string $v, int $n): string { return (string)preg_replace('/^(.{0,' . $n . '}).*$/us', '$1', trim($v)); }
+function throttle(PDO $p, int $max): string {
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $p->exec('DELETE FROM attempts WHERE at < ' . (time() - 900));
+    $s = $p->prepare('SELECT COUNT(*) FROM attempts WHERE ip=?');
+    $s->execute([$ip]);
+    if ((int)$s->fetchColumn() >= $max) fail('too_many', 429);
+    return $ip;
+}
+function new_pass(string $pw): string {
+    if (strlen($pw) < 8) fail('password_short', 422);
+    if (strlen($pw) > 200) fail('password_long', 422);
+    return password_hash($pw, PASSWORD_DEFAULT);
+}
+function send_reset(string $to, string $login, string $link): bool {
+    $host = preg_replace('/[^a-z0-9.-]/i', '', (string)($_SERVER['HTTP_HOST'] ?? 'localhost'));
+    $from = MAIL_FROM !== '' ? MAIL_FROM : 'noreply@' . preg_replace('/:\d+$/', '', $host);
+    $subj = '=?UTF-8?B?' . base64_encode('Plano de ensino modular: redefinir senha') . '?=';
+    $txt = "Olá,\n\nRecebemos um pedido para redefinir a senha do usuário \"$login\" no Plano de ensino modular.\n\n"
+         . "Para criar uma senha nova, abra o link abaixo (vale por " . (int)(RESET_TTL / 60) . " minutos e só pode ser usado uma vez):\n\n$link\n\n"
+         . "Se você não pediu, ignore este e-mail: sua senha continua a mesma.\n";
+    $log = getenv('PLANO_MAIL_LOG');
+    if ($log) { file_put_contents($log, "To: $to\n$txt\n----\n", FILE_APPEND); return true; }
+    return @mail($to, $subj, $txt, "From: $from\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit");
+}
+
+if (defined('PLANO_SEED')) return; // usado por criar_usuarios.php
+
+// nome do plano mostrado na lista: apelido ou nome da disciplina, e o período
+function plabel(?array $d): string {
+    $i = is_array($d['info'] ?? null) ? $d['info'] : [];
+    $n = trim((string)($i['apel'] ?? '')) ?: trim((string)($i['nome'] ?? '')) ?: 'Sem nome';
+    $per = trim((string)($i['per'] ?? ''));
+    return (string)preg_replace('/^(.{0,120}).*$/us', '$1', $n . ($per !== '' ? ' · ' . $per : ''));
+}
+// plano pedido em ?p=; se não existir, o primeiro plano
+function pid(PDO $p, bool $anon = false): int {
+    $id = (int)($_GET['p'] ?? 0);
+    if ($id > 0) {
+        $s = $p->prepare('SELECT json FROM docs WHERE id=? AND deleted_at IS NULL');
+        $s->execute([$id]);
+        $j = $s->fetchColumn();
+        if ($j !== false && !($anon && is_of((string)$j))) return $id;
+    }
+    // sem login, a Oficina fica de fora: vai para o primeiro plano que não seja ela
+    foreach ($p->query('SELECT id, json FROM docs WHERE deleted_at IS NULL ORDER BY id')->fetchAll() as $r)
+        if (!$anon || !is_of((string)$r['json'])) return (int)$r['id'];
+    return 0;
+}
+// fica fora para quem não entrou: a Oficina (espaço comum de blocos) e as disciplinas marcadas como ocultas (info.priv)
+function is_of(string $json): bool {
+    $d = json_decode($json, true);
+    return !empty($d['info']['oficina']) || !empty($d['info']['priv']);
+}
+// guarda a versão anterior de um plano: no máximo uma a cada 30 min; depois de 2 dias, uma por dia; some após 120 dias
+function snap(PDO $p, int $id, string $json, int $ver, string $by, string $note = '', bool $force = false, int $at = 0): void {
+    $s = $p->prepare('SELECT MAX(saved_at) FROM versions WHERE doc_id=?');
+    $s->execute([$id]);
+    $last = (int)$s->fetchColumn();
+    if (!$force && $last > time() - 1800) return;
+    $p->prepare('INSERT INTO versions(doc_id,json,version,saved_at,saved_by,note) VALUES(?,?,?,?,?,?)')->execute([$id, $json, $ver, $at ?: time(), $by, $note]);
+    $p->prepare("DELETE FROM versions WHERE doc_id=? AND saved_at < ? AND id NOT IN (SELECT MAX(id) FROM versions WHERE doc_id=? GROUP BY date(saved_at,'unixepoch','localtime'))")->execute([$id, time() - 172800, $id]);
+    $p->prepare('DELETE FROM versions WHERE saved_at < ?')->execute([time() - 120 * 86400]);
+}
+function vinfo(string $json): array {
+    $d = json_decode($json, true);
+    $n = is_array($d['nodes'] ?? null) ? count(array_filter($d['nodes'], fn($x) => is_array($x) && ($x['on'] ?? true) !== false)) : 0;
+    return ['label' => plabel(is_array($d) ? $d : null), 'blocks' => $n, 'refs' => is_array($d['refs'] ?? null) ? count($d['refs']) : 0];
+}
+function valid_state(): string {
+    $b = body();
+    $st = $b['state'] ?? null;
+    if (!is_string($st) || strlen($st) > MAX_BYTES) fail('bad_state', 422);
+    $d = json_decode($st, true);
+    if (!is_array($d) || !isset($d['nodes'], $d['edges']) || !is_array($d['nodes']) || !is_array($d['edges'])) fail('bad_state', 422);
+    $GLOBALS['BODY'] = $b;
+    $GLOBALS['STATE'] = $d;
+    return $st;
+}
+// visitantes sem login não recebem mídias e anexos marcados como "só quem está logado"
+function strip_private(string $json): string {
+    $d = json_decode($json);
+    if (!is_object($d) || !isset($d->nodes) || !is_array($d->nodes)) return $json;
+    $gone = [];
+    $d->nodes = array_values(array_filter($d->nodes, function ($n) use (&$gone) {
+        if (is_object($n) && ($n->type ?? '') === 'midia' && ($n->pub ?? true) === false) { $gone[$n->id ?? ''] = 1; return false; }
+        return true;
+    }));
+    // registros após a aula são da equipe: não saem para quem não entrou
+    foreach ($d->nodes as $n) if (is_object($n) && isset($n->rv)) unset($n->rv);
+    foreach ($d->nodes as $n) if (is_object($n) && isset($n->anx) && is_array($n->anx)) $n->anx = array_values(array_filter($n->anx, fn($a) => !(is_object($a) && !empty($a->priv))));
+    if (isset($d->edges) && is_array($d->edges)) $d->edges = array_values(array_filter($d->edges, fn($e) => !(is_object($e) && (isset($gone[$e->from ?? '']) || isset($gone[$e->to ?? ''])))));
+    return json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}
+function shared_out(PDO $p, bool $pub = false): void {
+    $id = pid($p, $pub);
+    $s = $p->prepare('SELECT json, version, updated_by FROM docs WHERE id=?');
+    $s->execute([$id]);
+    $r = $s->fetch();
+    http_response_code(200);
+    // o JSON salvo é devolvido sem recodificar, para preservar objetos vazios {}
+    echo '{"state":' . ($r ? ($pub ? strip_private((string)$r['json']) : $r['json']) : 'null') . ',"version":' . ($r ? (int)$r['version'] : 'null')
+       . ',"id":' . ($r ? $id : 'null') . ',"by":' . ($pub ? 'null' : json_encode($r['updated_by'] ?? null, JSON_UNESCAPED_UNICODE)) . '}';
+    exit;
+}
+
+$p = db();
+switch ($_GET['a'] ?? '') {
+    case 'me':
+        $u = me($p); $weak = false;
+        if ($u) { $s = $p->prepare('SELECT email, pass FROM users WHERE id=?'); $s->execute([uid()]); $r = $s->fetch(); $weak = $r && $r['email'] === ADMIN_LOGIN && password_verify('admin', (string)$r['pass']); }
+        out(['user' => $u, 'csrf' => $_SESSION['csrf'], 'allowRegister' => reg_open($p), 'privacy' => PRIVACY_CONTACT, 'weakAdmin' => $weak]);
+
+    case 'register':
+        need_post();
+        if (!reg_open($p)) fail('closed', 403);
+        $b = body();
+        $email = strtolower(trim((string)($b['email'] ?? '')));
+        $name = preg_replace('/^(.{0,80}).*$/us', '$1', trim((string)($b['name'] ?? '')));
+        $pass = (string)($b['pass'] ?? '');
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) fail('email_invalid', 422);
+        if (strlen($pass) < 8) fail('password_short', 422);
+        try {
+            $p->prepare('INSERT INTO users(email,name,pass,created_at) VALUES(?,?,?,?)')
+              ->execute([$email, $name, password_hash($pass, PASSWORD_DEFAULT), time()]);
+        } catch (PDOException $e) { fail('email_taken', 409); }
+        login_as($p, (int)$p->lastInsertId());
+
+    case 'login':
+        need_post();
+        $b = body();
+        $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+        $p->exec('DELETE FROM attempts WHERE at < ' . (time() - 900));
+        $s = $p->prepare('SELECT COUNT(*) FROM attempts WHERE ip=?');
+        $s->execute([$ip]);
+        if ((int)$s->fetchColumn() >= 10) fail('too_many', 429);
+        $s = $p->prepare('SELECT id, pass FROM users WHERE email=?');
+        $s->execute([lc((string)($b['email'] ?? ''))]);
+        $u = $s->fetch();
+        if (!$u || !password_verify((string)($b['pass'] ?? ''), $u['pass'])) {
+            $p->prepare('INSERT INTO attempts(ip,at) VALUES(?,?)')->execute([$ip, time()]);
+            fail('bad_login', 401);
+        }
+        $p->prepare('DELETE FROM attempts WHERE ip=?')->execute([$ip]);
+        login_as($p, (int)$u['id']);
+
+    case 'profile': // dados da própria conta
+        $u = uid();
+        if (!me($p)) fail('unauthorized', 401);
+        $s = $p->prepare('SELECT email AS login, name, mail, inst, role, adm, affs FROM users WHERE id=?');
+        $s->execute([$u]);
+        $f = $s->fetch();
+        // filiações: lista de {inst, role, site, mail}; contas antigas partem da instituição e função
+        $af = json_decode((string)($f['affs'] ?? ''), true);
+        if (!is_array($af)) $af = [];
+        if (!$af && (trim((string)$f['inst']) !== '' || trim((string)$f['role']) !== '')) $af = [['inst' => (string)$f['inst'], 'role' => (string)$f['role'], 'site' => '', 'mail' => '']];
+        $f['affs'] = $af;
+        if ((int)$f['adm'] === 1) $f['allowRegister'] = reg_open($p);
+        $f['root'] = $f['login'] === ADMIN_LOGIN;
+        out(['profile' => $f]);
+
+    case 'profile_save':
+        need_post();
+        $u = uid();
+        if (!me($p)) fail('unauthorized', 401);
+        $b = body();
+        $mail = strtolower(trim((string)($b['mail'] ?? '')));
+        if ($mail !== '' && (!filter_var($mail, FILTER_VALIDATE_EMAIL) || strlen($mail) > 200)) fail('email_invalid', 422);
+        $affs = [];
+        if (isset($b['affs']) && is_array($b['affs'])) {
+            foreach (array_slice($b['affs'], 0, 10) as $k => $a) {
+                if (!is_array($a)) continue;
+                $r = ['inst' => cut((string)($a['inst'] ?? ''), 120), 'role' => cut((string)($a['role'] ?? ''), 80), 'site' => cut((string)($a['site'] ?? ''), 300), 'mail' => lc(cut((string)($a['mail'] ?? ''), 200))];
+                if ($r['site'] !== '' && !preg_match('~^https?://[^\s/$.?#][^\s]*$~i', $r['site'])) out(['error' => 'aff_site', 'i' => $k], 422);
+                if ($r['mail'] !== '' && !filter_var($r['mail'], FILTER_VALIDATE_EMAIL)) out(['error' => 'aff_mail', 'i' => $k], 422);
+                if (implode('', $r) !== '') $affs[] = $r;
+            }
+            $inst = $affs[0]['inst'] ?? ''; $role = $affs[0]['role'] ?? '';
+        } else { $inst = cut((string)($b['inst'] ?? ''), 120); $role = cut((string)($b['role'] ?? ''), 80); }
+        $p->prepare('UPDATE users SET name=?, mail=?, inst=?, role=?, affs=? WHERE id=?')
+          ->execute([cut((string)($b['name'] ?? ''), 80), $mail, $inst, $role, json_encode($affs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $u]);
+        out(['ok' => true, 'user' => me($p)]);
+
+    case 'passwd': // trocar a senha sabendo a atual
+        need_post();
+        $u = uid();
+        if (!me($p)) fail('unauthorized', 401);
+        $ip = throttle($p, 10);
+        $b = body();
+        $s = $p->prepare('SELECT pass FROM users WHERE id=?');
+        $s->execute([$u]);
+        if (!password_verify((string)($b['cur'] ?? ''), (string)$s->fetchColumn())) {
+            $p->prepare('INSERT INTO attempts(ip,at) VALUES(?,?)')->execute([$ip, time()]);
+            fail('bad_current', 401);
+        }
+        $h = new_pass((string)($b['pass'] ?? ''));
+        $p->prepare('UPDATE users SET pass=?, pv=pv+1 WHERE id=?')->execute([$h, $u]);
+        $p->prepare('DELETE FROM resets WHERE uid=?')->execute([$u]);
+        login_as($p, $u); // continua conectado aqui; as outras sessões saem
+
+    case 'delete_me': // a própria pessoa exclui a conta, confirmando a senha
+        need_post();
+        $u = uid();
+        if (!me($p)) fail('unauthorized', 401);
+        $ip = throttle($p, 10);
+        $b = body();
+        $s = $p->prepare('SELECT pass, adm FROM users WHERE id=?');
+        $s->execute([$u]);
+        $r = $s->fetch();
+        if (!$r || !password_verify((string)($b['pass'] ?? ''), (string)$r['pass'])) {
+            $p->prepare('INSERT INTO attempts(ip,at) VALUES(?,?)')->execute([$ip, time()]);
+            fail('bad_current', 401);
+        }
+        if (is_root($p, $u)) fail('protected', 409);
+        if ((int)$r['adm'] === 1 && admins($p) <= 1) fail('last_admin', 409);
+        $p->prepare('DELETE FROM resets WHERE uid=?')->execute([$u]);
+        $p->prepare('DELETE FROM users WHERE id=?')->execute([$u]);
+        $_SESSION = [];
+        session_destroy();
+        out(['ok' => true]);
+
+    case 'users': // administração: lista de contas
+        admin($p);
+        $rows = $p->query('SELECT id, email AS login, name, mail, inst, role, adm, created_at FROM users ORDER BY email')->fetchAll();
+        foreach ($rows as &$r) { $r['root'] = $r['login'] === ADMIN_LOGIN; $r['id'] = (int)$r['id']; $r['adm'] = (int)$r['adm'] === 1; $r['created_at'] = (int)$r['created_at']; }
+        unset($r);
+        out(['users' => $rows, 'me' => (int)$_SESSION['uid']]);
+
+    case 'user_create':
+        need_post();
+        admin($p);
+        $b = body();
+        // usuário livre (com ou sem e-mail): minúsculas, letras com acento, números, ponto, hífen, sublinhado e @; espaços viram ponto
+        $login = lc((string)preg_replace('/\s+/u', '.', trim((string)($b['login'] ?? ''))));
+        if (!preg_match('/^[\p{L}\p{N}._@-]{3,60}$/u', $login)) fail('login_invalid', 422);
+        $h = new_pass((string)($b['pass'] ?? ''));
+        try {
+            $mail = (!empty($b['same']) && filter_var($login, FILTER_VALIDATE_EMAIL)) ? $login : '';
+            $p->prepare('INSERT INTO users(email,name,pass,created_at,mail) VALUES(?,?,?,?,?)')->execute([$login, cut((string)($b['name'] ?? ''), 80) ?: $login, $h, time(), $mail]);
+        } catch (PDOException $e) { fail('login_taken', 409); }
+        out(['ok' => true, 'login' => $login, 'mail' => $mail]);
+
+    case 'user_pass': // administração: define senha nova e encerra as sessões da conta
+        need_post();
+        admin($p);
+        $b = body();
+        $h = new_pass((string)($b['pass'] ?? ''));
+        $id = (int)($b['id'] ?? 0);
+        $p->prepare('UPDATE users SET pass=?, pv=pv+1 WHERE id=?')->execute([$h, $id]);
+        $p->prepare('DELETE FROM resets WHERE uid=?')->execute([$id]);
+        if ($id === (int)$_SESSION['uid']) login_as($p, $id);
+        out(['ok' => true]);
+
+    case 'cfg_register': // administração: abre ou fecha a criação de contas pela tela de entrada
+        need_post();
+        admin($p);
+        $b = body();
+        $on = !empty($b['on']);
+        $p->prepare('INSERT INTO cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v')->execute(['register', $on ? '1' : '0']);
+        out(['ok' => true, 'allowRegister' => $on]);
+
+    case 'user_adm':
+        need_post();
+        $me = admin($p);
+        $b = body();
+        $id = (int)($b['id'] ?? 0);
+        $on = !empty($b['adm']);
+        if (!$on && is_root($p, $id)) fail('protected', 409);
+        if (!$on && admins($p) <= 1) {
+            $s = $p->prepare('SELECT adm FROM users WHERE id=?');
+            $s->execute([$id]);
+            if ((int)$s->fetchColumn() === 1) fail('last_admin', 409);
+        }
+        $p->prepare('UPDATE users SET adm=? WHERE id=?')->execute([$on ? 1 : 0, $id]);
+        out(['ok' => true]);
+
+    case 'user_del':
+        need_post();
+        $me = admin($p);
+        $b = body();
+        $id = (int)($b['id'] ?? 0);
+        if ($id === $me) fail('self', 409);
+        if (is_root($p, $id)) fail('protected', 409);
+        $p->prepare('DELETE FROM resets WHERE uid=?')->execute([$id]);
+        $p->prepare('DELETE FROM users WHERE id=?')->execute([$id]);
+        out(['ok' => true]);
+
+    case 'logout_all': // encerra as sessões em outros aparelhos
+        need_post();
+        $u = uid();
+        if (!me($p)) fail('unauthorized', 401);
+        $p->prepare('UPDATE users SET pv=pv+1 WHERE id=?')->execute([$u]);
+        login_as($p, $u);
+
+    case 'forgot': // pede o link de redefinição; a resposta é sempre a mesma
+        need_post();
+        $ip = throttle($p, 6);
+        $p->prepare('INSERT INTO attempts(ip,at) VALUES(?,?)')->execute([$ip, time()]);
+        $b = body();
+        $who = lc((string)($b['who'] ?? ''));
+        if ($who !== '') {
+            $s = $p->prepare("SELECT id, email, mail FROM users WHERE email=? OR (mail<>'' AND mail=?)");
+            $s->execute([$who, $who]);
+            $https2 = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+            $dir = rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/'))), '/');
+            $p->exec('DELETE FROM resets WHERE exp < ' . time());
+            foreach ($s->fetchAll() as $u) {
+                if (!filter_var((string)$u['mail'], FILTER_VALIDATE_EMAIL)) continue;
+                $tok = bin2hex(random_bytes(32));
+                $p->prepare('INSERT INTO resets(h,uid,exp) VALUES(?,?,?)')->execute([hash('sha256', $tok), (int)$u['id'], time() + RESET_TTL]);
+                $link = ($https2 ? 'https' : 'http') . '://' . preg_replace('/[^a-z0-9.:-]/i', '', (string)($_SERVER['HTTP_HOST'] ?? '')) . $dir . '/?reset=' . $tok;
+                if (!send_reset((string)$u['mail'], (string)$u['email'], $link)) error_log('plano api: falha ao enviar e-mail de redefinição');
+            }
+        }
+        out(['ok' => true]);
+
+    case 'reset_check':
+        $s = $p->prepare('SELECT 1 FROM resets WHERE h=? AND exp>=?');
+        $s->execute([hash('sha256', (string)($_GET['t'] ?? '')), time()]);
+        out(['valid' => (bool)$s->fetchColumn()]);
+
+    case 'reset': // define a senha nova a partir do link
+        need_post();
+        $ip = throttle($p, 10);
+        $b = body();
+        $hsh = hash('sha256', (string)($b['token'] ?? ''));
+        $s = $p->prepare('SELECT uid FROM resets WHERE h=? AND exp>=?');
+        $s->execute([$hsh, time()]);
+        $u = (int)$s->fetchColumn();
+        if (!$u) { $p->prepare('INSERT INTO attempts(ip,at) VALUES(?,?)')->execute([$ip, time()]); fail('bad_token', 410); }
+        $h = new_pass((string)($b['pass'] ?? ''));
+        $p->prepare('UPDATE users SET pass=?, pv=pv+1 WHERE id=?')->execute([$h, $u]);
+        $p->prepare('DELETE FROM resets WHERE uid=?')->execute([$u]);
+        login_as($p, $u);
+
+    case 'logout':
+        need_post();
+        $_SESSION = [];
+        session_destroy();
+        out(['ok' => true]);
+
+    case 'load':
+        uid();
+        shared_out($p);
+
+    case 'public': // leitura sem login
+        shared_out($p, !me($p));
+
+    case 'version': // consulta leve, usada para saber se alguém alterou o plano
+        $s = $p->prepare('SELECT version, updated_by FROM docs WHERE id=?');
+        $anon = !me($p);
+        $s->execute([pid($p, $anon)]);
+        $r = $s->fetch();
+        out(['version' => $r ? (int)$r['version'] : null, 'by' => $anon ? null : ($r['updated_by'] ?? null)]);
+
+    case 'list': // lista de planos (pública, como a leitura)
+        $rows = $p->query('SELECT id, label, updated_at, json FROM docs WHERE deleted_at IS NULL ORDER BY updated_at DESC')->fetchAll();
+        if (!me($p)) $rows = array_values(array_filter($rows, function ($r) { return !is_of((string)$r['json']); }));
+        foreach ($rows as &$row) {
+            $d = json_decode((string)$row['json'], true);
+            $cal = is_array($d['info']['cal'] ?? null) ? $d['info']['cal'] : [];
+            $row['ini'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($cal['ini'] ?? '')) ? $cal['ini'] : '';
+            $row['priv'] = !empty($d['info']['priv']);
+            $row['fim'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($cal['fim'] ?? '')) ? $cal['fim'] : '';
+            unset($row['json']);
+            if ($row['label'] === '') {
+                $s = $p->prepare('SELECT json FROM docs WHERE id=?');
+                $s->execute([$row['id']]);
+                $row['label'] = plabel(json_decode((string)$s->fetchColumn(), true));
+                $p->prepare('UPDATE docs SET label=? WHERE id=?')->execute([$row['label'], $row['id']]);
+            }
+            $row['id'] = (int)$row['id'];
+            $row['updated_at'] = (int)$row['updated_at'];
+        }
+        unset($row);
+        out(['plans' => $rows]);
+
+    case 'refs': // base comum (pública, como a leitura); na primeira vez é montada a partir dos planos
+        if ((int)$p->query('SELECT COUNT(*) FROM refbase')->fetchColumn() === 0) {
+            $ins = $p->prepare('INSERT OR IGNORE INTO refbase(id,json,updated_at,updated_by) VALUES(?,?,?,?)');
+            foreach ($p->query('SELECT json FROM docs ORDER BY updated_at DESC')->fetchAll() as $row) {
+                $d = json_decode((string)$row['json'], true);
+                foreach ((is_array($d['refs'] ?? null) ? $d['refs'] : []) as $r) {
+                    if (!is_array($r) || !is_string($r['id'] ?? null) || $r['id'] === '' || strlen($r['id']) > 80) continue;
+                    unset($r['classe'], $r['nota'], $r['fp']);
+                    $ins->execute([$r['id'], json_encode($r, JSON_UNESCAPED_UNICODE), time(), '']);
+                }
+            }
+        }
+        $js = $p->query('SELECT json FROM refbase')->fetchAll(PDO::FETCH_COLUMN);
+        http_response_code(200);
+        echo '{"refs":[' . implode(',', $js) . ']}';
+        exit;
+
+    case 'refsave':
+        need_post();
+        uid();
+        $b = body();
+        $rs = $b['refs'] ?? null;
+        if (!is_array($rs) || count($rs) > 1000) fail('bad_refs', 422);
+        $who = (string)(me($p)['email'] ?? '');
+        $up = $p->prepare('INSERT OR REPLACE INTO refbase(id,json,updated_at,updated_by) VALUES(?,?,?,?)');
+        $n = 0;
+        $p->exec('BEGIN IMMEDIATE');
+        foreach ($rs as $r) {
+            if (!is_array($r) || !is_string($r['id'] ?? null) || $r['id'] === '' || strlen($r['id']) > 80) continue;
+            unset($r['classe'], $r['nota'], $r['fp']);
+            $clean = [];
+            foreach ($r as $k => $v) if (is_string($k) && (is_string($v) || is_numeric($v))) $clean[$k] = (string)$v;
+            $up->execute([$r['id'], json_encode($clean, JSON_UNESCAPED_UNICODE), time(), $who]);
+            $n++;
+        }
+        $p->exec('COMMIT');
+        out(['ok' => true, 'n' => $n]);
+
+    case 'refdel':
+        need_post();
+        uid();
+        $b = body();
+        $p->prepare('DELETE FROM refbase WHERE id=?')->execute([(string)($b['id'] ?? '')]);
+        out(['ok' => true]);
+
+    case 'create':
+        need_post();
+        uid();
+        $st = valid_state();
+        $p->prepare('INSERT INTO docs(json,version,label,updated_at,updated_by) VALUES(?,?,?,?,?)')
+          ->execute([$st, 1, plabel($GLOBALS['STATE']), time(), (string)(me($p)['email'] ?? '')]);
+        out(['ok' => true, 'id' => (int)$p->lastInsertId(), 'version' => 1]);
+
+    case 'delete':
+        need_post();
+        uid();
+        $b = body();
+        $id = (int)($b['p'] ?? 0);
+        if ((int)$p->query('SELECT COUNT(*) FROM docs WHERE deleted_at IS NULL')->fetchColumn() <= 1) fail('last', 409);
+        // vai para a lixeira; só a administração apaga de vez
+        $p->prepare('UPDATE docs SET deleted_at=?, deleted_by=? WHERE id=? AND deleted_at IS NULL')->execute([time(), (string)(me($p)['email'] ?? ''), $id]);
+        out(['ok' => true, 'trash' => true]);
+
+    case 'trash': // administração: planos na lixeira
+        admin($p);
+        $rows = $p->query('SELECT id, json, deleted_at, deleted_by FROM docs WHERE deleted_at IS NOT NULL ORDER BY deleted_at DESC')->fetchAll();
+        out(['trash' => array_map(fn($r) => ['id' => (int)$r['id'], 'deleted_at' => (int)$r['deleted_at'], 'deleted_by' => $r['deleted_by']] + vinfo((string)$r['json']), $rows)]);
+
+    case 'trash_restore':
+        need_post();
+        admin($p);
+        $b = body();
+        $p->prepare('UPDATE docs SET deleted_at=NULL, deleted_by=NULL WHERE id=?')->execute([(int)($b['id'] ?? 0)]);
+        out(['ok' => true]);
+
+    case 'trash_purge': // apaga de vez um plano da lixeira (ou todos), com o histórico
+        need_post();
+        admin($p);
+        $b = body();
+        $ids = !empty($b['all']) ? $p->query('SELECT id FROM docs WHERE deleted_at IS NOT NULL')->fetchAll(PDO::FETCH_COLUMN) : [(int)($b['id'] ?? 0)];
+        $p->exec('BEGIN IMMEDIATE');
+        foreach ($ids as $i) {
+            $p->prepare('DELETE FROM versions WHERE doc_id=?')->execute([(int)$i]);
+            $p->prepare('DELETE FROM docs WHERE id=? AND deleted_at IS NOT NULL')->execute([(int)$i]);
+        }
+        $p->exec('COMMIT');
+        out(['ok' => true, 'n' => count($ids)]);
+
+    case 'hist': // administração: versões guardadas de um plano
+        admin($p);
+        $id = (int)($_GET['d'] ?? 0);
+        $s = $p->prepare('SELECT id, json, version, saved_at, saved_by, note FROM versions WHERE doc_id=? ORDER BY saved_at DESC, id DESC');
+        $s->execute([$id]);
+        out(['versions' => array_map(fn($r) => ['id' => (int)$r['id'], 'version' => (int)$r['version'], 'saved_at' => (int)$r['saved_at'], 'saved_by' => $r['saved_by'], 'note' => $r['note']] + vinfo((string)$r['json']), $s->fetchAll())]);
+
+    case 'hist_restore': // administração: volta o plano a uma versão guardada (a atual também fica guardada)
+        need_post();
+        admin($p);
+        $b = body();
+        $who = (string)(me($p)['email'] ?? '');
+        $s = $p->prepare('SELECT doc_id, json, saved_at FROM versions WHERE id=?');
+        $s->execute([(int)($b['vid'] ?? 0)]);
+        $v = $s->fetch();
+        if (!$v) fail('not_found', 404);
+        $id = (int)$v['doc_id'];
+        $p->exec('BEGIN IMMEDIATE');
+        $s = $p->prepare('SELECT json, version, updated_at, updated_by FROM docs WHERE id=?');
+        $s->execute([$id]);
+        $cur = $s->fetch();
+        if (!$cur) { $p->exec('ROLLBACK'); fail('not_found', 404); }
+        snap($p, $id, (string)$cur['json'], (int)$cur['version'], (string)$cur['updated_by'], 'antes da restauração', true, (int)$cur['updated_at']);
+        $nv = (int)$cur['version'] + 1;
+        $p->prepare('UPDATE docs SET json=?, version=?, label=?, updated_at=?, updated_by=?, deleted_at=NULL, deleted_by=NULL WHERE id=?')
+          ->execute([$v['json'], $nv, vinfo((string)$v['json'])['label'], time(), $who . ' (restaurou a versão de ' . date('d/m H:i', (int)$v['saved_at']) . ')', $id]);
+        $p->exec('COMMIT');
+        out(['ok' => true, 'version' => $nv]);
+
+    case 'save':
+        need_post();
+        uid();
+        $st = valid_state();
+        $base = (int)($GLOBALS['BODY']['base'] ?? 0);
+        $who = (string)(me($p)['email'] ?? '');
+        $label = plabel($GLOBALS['STATE']);
+        $id = (int)($_GET['p'] ?? 0);
+        $p->exec('BEGIN IMMEDIATE');
+        try {
+            $s = $p->prepare('SELECT json, version, updated_at, updated_by FROM docs WHERE id=?');
+            $s->execute([$id]);
+            $r = $s->fetch();
+            if ($r && (int)$r['version'] !== $base) {
+                $p->exec('ROLLBACK');
+                http_response_code(409);
+                echo '{"error":"conflict","version":' . (int)$r['version'] . ',"state":' . $r['json'] . '}';
+                exit;
+            }
+            if ($r) {
+                snap($p, $id, (string)$r['json'], (int)$r['version'], (string)$r['updated_by'], '', false, (int)$r['updated_at']);
+                $v = (int)$r['version'] + 1;
+                $p->prepare('UPDATE docs SET json=?, version=?, label=?, updated_at=?, updated_by=? WHERE id=?')->execute([$st, $v, $label, time(), $who, $id]);
+            } else { // plano ainda não existe (banco vazio ou plano excluído): cria
+                $v = 1;
+                $p->prepare('INSERT INTO docs(json,version,label,updated_at,updated_by) VALUES(?,?,?,?,?)')->execute([$st, $v, $label, time(), $who]);
+                $id = (int)$p->lastInsertId();
+            }
+            $p->exec('COMMIT');
+        } catch (Throwable $e) {
+            if ($p->inTransaction()) $p->exec('ROLLBACK');
+            throw $e;
+        }
+        out(['ok' => true, 'version' => $v, 'id' => $id]);
+
+    default:
+        fail('not_found', 404);
+}

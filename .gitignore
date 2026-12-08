@@ -1,0 +1,7 @@
+# banco de dados e dados de uso: nunca vão para o repositório
+data/
+*.sqlite
+*.sqlite-*
+# contas reais de cada instalação
+criar_usuarios.php
+.DS_Store

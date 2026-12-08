@@ -1,0 +1,8 @@
+# Bloqueia o acesso direto ao banco SQLite e à pasta data/
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|db)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_alias.c>
+  RedirectMatch 403 (^|/)data/
+</IfModule>
+Options -Indexes
