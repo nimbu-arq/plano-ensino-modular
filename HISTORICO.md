@@ -399,3 +399,16 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 2.80 · limpeza
 
 - Saíram dos arquivos todos os usuários e senhas de teste. O `criar_usuarios.php` traz só a conta admin (senha inicial `admin`), e o README não lista mais contas. Instalações que já existem não mudam: as contas e senhas ficam no banco de dados, não nestes arquivos.
+
+## 2.81
+
+- **Intercâmbio entre instalações (federação, níveis 1 e 2)**:
+  - **Bloco no intercâmbio**: no formulário do bloco (atividades e distinções), a opção "Disponível na biblioteca de intercâmbio" grava `fx=1`. Os blocos da Oficina "na biblioteca" também entram. Cada bloco sai com a licença do seu plano; para planos sem licença, vale a padrão da instalação. Planos com "todos os direitos reservados" não compartilham nada.
+  - **O que sai** (`api.php?a=feed`, público, só leitura): os blocos, suas etapas e as referências ligadas a eles, sem registros, responsáveis, convidados, aulas marcadas, anexos privados nem ids internos de origem. Os ids recebem o prefixo `d<plano>:`.
+  - **Administração** ("minha conta › administração › intercâmbio"): ligar e desligar o compartilhamento, nome da instalação, licença padrão, endereço para dar às parceiras e lista de **instalações parceiras** (seguir e deixar de seguir). Tudo fica na tabela `cfg`.
+  - **Biblioteca**: em "Mostrar blocos de", entram as parceiras (⇄) e "📦 abrir pacote de blocos". Quem busca os blocos da parceira é o servidor (`a=fed_pull`), então o navegador de quem usa não fala com o outro servidor. Cada bloco mostra plano de origem e licença, e avisa "já trazido" ou "há versão nova".
+  - **Trazer**: o bloco vira uma cópia com `fed={n,u,id,lic,pl,h,d,k}` e ganha uma etiqueta "⇄ origem" no cartão. O plano de ensino cita as "atividades adaptadas de outras instalações" com a licença.
+  - **Pacotes**: na barra de seleção da rede, "Exportar pacote" baixa um `.json` (`fmt: pem-pacote`) com os blocos, as etapas e as referências, sem dados de pessoas e com a licença de cada bloco. Quem recebe abre o arquivo pela Biblioteca; funciona também na versão sem servidor.
+  - Requisito no servidor: o PHP precisa poder abrir endereços externos (`allow_url_fopen=On`, o padrão).
+- O aviso de senha inicial do admin passou para o rodapé da tela, para não cobrir o menu.
+- Novo item no guia: "intercâmbio entre instalações". Na aba soberania, a federação subiu para 60%.

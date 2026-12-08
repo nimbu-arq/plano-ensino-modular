@@ -208,6 +208,78 @@ function valid_state(): string {
     return $st;
 }
 // visitantes sem login não recebem mídias e anexos marcados como "só quem está logado"
+// ===== federação: troca de blocos entre instalações =====
+function cfg_get(PDO $p, string $k, string $def = ''): string {
+    $s = $p->prepare('SELECT v FROM cfg WHERE k=?'); $s->execute([$k]); $v = $s->fetchColumn();
+    return $v === false ? $def : (string)$v;
+}
+function cfg_set(PDO $p, string $k, string $v): void {
+    $p->prepare('INSERT INTO cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v')->execute([$k, $v]);
+}
+function self_base(): string {
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+    return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $dir . '/';
+}
+const FED_LICS = ['by', 'by-sa', 'by-nc', 'by-nc-sa', 'cc0'];
+function fed_partners(PDO $p): array { $l = json_decode(cfg_get($p, 'fed_partners', '[]'), true); return is_array($l) ? $l : []; }
+function fed_url(string $u): string {
+    $u = trim($u);
+    if (!preg_match('~^https?://~i', $u)) $u = 'https://' . $u;
+    if (stripos($u, 'api.php') === false) $u = rtrim(preg_replace('~[?#].*$~', '', $u), '/') . '/api.php';
+    $u = preg_replace('~\?.*$~', '', $u);
+    return $u . '?a=feed';
+}
+function fed_fetch(string $url): ?array {
+    if (!preg_match('~^https?://~i', $url)) return null;
+    $ctx = stream_context_create(['http' => ['timeout' => 8, 'header' => "Accept: application/json\r\nUser-Agent: plano-ensino-modular\r\n", 'ignore_errors' => true], 'ssl' => ['verify_peer' => true]]);
+    $raw = @file_get_contents($url, false, $ctx, 0, 6000000);
+    if ($raw === false) return null;
+    $d = json_decode($raw, true);
+    return is_array($d) && ($d['fmt'] ?? '') === 'pem-feed' ? $d : null;
+}
+// blocos que esta instalação oferece: os marcados para o intercâmbio em qualquer plano e os da Oficina "na biblioteca",
+// com suas etapas e referências, sem dados de pessoas; a licença de cada bloco é a do seu plano (ou a padrão da instalação)
+function fed_feed(PDO $p): array {
+    $name = cfg_get($p, 'fed_name', $_SERVER['HTTP_HOST'] ?? 'instalação');
+    $lic = cfg_get($p, 'fed_lic', 'by-sa');
+    $base = ['fmt' => 'pem-feed', 'v' => 2, 'inst' => ['name' => $name, 'url' => self_base(), 'lic' => $lic], 'at' => time()];
+    $empty = ['nodes' => [], 'edges' => [], 'refs' => [], 'mods' => [], 'tags' => []];
+    if (cfg_get($p, 'fed_on', '0') !== '1' || !in_array($lic, FED_LICS, true)) return $base + ['on' => false] + $empty;
+    $nodes = []; $edges = []; $refs = []; $mods = []; $tags = [];
+    foreach ($p->query('SELECT id, json FROM docs WHERE deleted_at IS NULL ORDER BY id')->fetchAll() as $row) {
+        $d = json_decode((string)$row['json'], true);
+        if (!is_array($d)) continue;
+        $of = !empty($d['info']['oficina']);
+        $pl = (string)($d['info']['lic'] ?? '');
+        if ($pl === 'res') continue;                              // todos os direitos reservados: nada sai
+        $bl = in_array($pl, FED_LICS, true) ? $pl : $lic;
+        $plan = trim((string)($d['info']['apel'] ?? $d['info']['nome'] ?? '')) . (!empty($d['info']['per']) ? ' · ' . $d['info']['per'] : '');
+        $pre = 'd' . $row['id'] . ':';
+        $all = []; foreach (($d['nodes'] ?? []) as $n) if (is_array($n) && isset($n['id'])) $all[$n['id']] = $n;
+        $keep = [];
+        foreach ($all as $id => $n) if (empty($n['su']) && ((int)($n['fx'] ?? 0) === 1 || ($of && ($n['ofs'] ?? '') === 'p'))) $keep[$id] = 1;
+        if (!$keep) continue;
+        do { $more = false; foreach ($all as $id => $n) if (!isset($keep[$id]) && !empty($n['su']) && isset($keep[$n['su']])) { $keep[$id] = 1; $more = true; } } while ($more);
+        foreach (($d['edges'] ?? []) as $e) { $f = $e['from'] ?? ''; $t = $e['to'] ?? ''; if (isset($keep[$t]) && isset($all[$f]) && ($all[$f]['type'] ?? '') === 'ref') $keep[$f] = 1; }
+        foreach ($keep as $id => $_) {
+            $n = $all[$id];
+            if (($n['type'] ?? '') === 'midia' && ($n['pub'] ?? true) === false) continue;
+            foreach (['rv', 'resp', 'conv', 'or', 'gx', 'gm', 'x0', 'y0', 'aulas', 'ofs', 'fx'] as $k) unset($n[$k]);
+            if (isset($n['anx']) && is_array($n['anx'])) $n['anx'] = array_values(array_filter($n['anx'], fn($a) => is_array($a) && empty($a['priv'])));
+            $n['id'] = $pre . $id;
+            if (!empty($n['su'])) $n['su'] = $pre . $n['su'];
+            if (!empty($n['refId'])) { foreach (($d['refs'] ?? []) as $r) if (($r['id'] ?? '') === $n['refId']) { $r['id'] = $pre . $r['id']; $refs[] = $r; } $n['refId'] = $pre . $n['refId']; }
+            $n['lic'] = $bl; $n['src'] = $of ? 'Oficina' : $plan;
+            $nodes[] = $n;
+            if (!empty($n['mod'])) $mods[$n['mod']] = 1;
+        }
+        foreach (($d['edges'] ?? []) as $e) if (isset($keep[$e['from'] ?? '']) && isset($keep[$e['to'] ?? ''])) $edges[] = ['from' => $pre . $e['from'], 'to' => $pre . $e['to']];
+        foreach (($d['info']['tags'] ?? []) as $t) if (is_array($t)) $tags[$t['id'] ?? ''] = $t;
+    }
+    return $base + ['on' => true, 'nodes' => $nodes, 'edges' => $edges, 'refs' => $refs, 'mods' => array_keys($mods), 'tags' => array_values($tags)];
+}
+
 function strip_private(string $json): string {
     $d = json_decode($json);
     if (!is_object($d) || !isset($d->nodes) || !is_array($d->nodes)) return $json;
@@ -380,6 +452,48 @@ switch ($_GET['a'] ?? '') {
         $p->prepare('DELETE FROM resets WHERE uid=?')->execute([$id]);
         if ($id === (int)$_SESSION['uid']) login_as($p, $id);
         out(['ok' => true]);
+
+    case 'feed': // público: o que esta instalação compartilha com as parceiras
+        header('Access-Control-Allow-Origin: *');
+        header('Cache-Control: public, max-age=300');
+        out(fed_feed($p));
+
+    case 'fed_cfg': // administração: ajustes da federação
+        admin($p);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            need_post();
+            $b = body();
+            if (isset($b['on'])) cfg_set($p, 'fed_on', !empty($b['on']) ? '1' : '0');
+            if (isset($b['name'])) cfg_set($p, 'fed_name', cut((string)$b['name'], 80));
+            if (isset($b['lic']) && in_array($b['lic'], FED_LICS, true)) cfg_set($p, 'fed_lic', $b['lic']);
+            if (isset($b['add'])) {
+                $u = fed_url((string)$b['add']);
+                $f = fed_fetch($u);
+                if (!$f) fail('fed_unreachable', 422);
+                if (rtrim((string)($f['inst']['url'] ?? ''), '/') === rtrim(self_base(), '/')) fail('fed_self', 422);
+                $l = array_values(array_filter(fed_partners($p), fn($x) => ($x['u'] ?? '') !== $u));
+                $l[] = ['u' => $u, 'n' => cut((string)($f['inst']['name'] ?? $u), 80)];
+                cfg_set($p, 'fed_partners', json_encode(array_slice($l, 0, 30), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+            }
+            if (isset($b['del'])) {
+                $l = array_values(array_filter(fed_partners($p), fn($x) => ($x['u'] ?? '') !== (string)$b['del']));
+                cfg_set($p, 'fed_partners', json_encode($l, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+            }
+        }
+        out(['on' => cfg_get($p, 'fed_on', '0') === '1', 'name' => cfg_get($p, 'fed_name', $_SERVER['HTTP_HOST'] ?? ''), 'lic' => cfg_get($p, 'fed_lic', 'by-sa'),
+             'feed' => self_base() . 'api.php?a=feed', 'partners' => fed_partners($p)]);
+
+    case 'fed_list': // quem entrou: lista de parceiras (sem os blocos)
+        if (!me($p)) fail('unauthorized', 401);
+        out(['partners' => array_map(fn($x, $i) => ['i' => $i, 'n' => $x['n'] ?? $x['u']], fed_partners($p), array_keys(fed_partners($p)))]);
+
+    case 'fed_pull': // quem entrou: o servidor busca os blocos de uma parceira (o navegador não fala com o outro servidor)
+        if (!me($p)) fail('unauthorized', 401);
+        $l = fed_partners($p); $i = (int)($_GET['i'] ?? -1);
+        if (!isset($l[$i])) fail('not_found', 404);
+        $f = fed_fetch($l[$i]['u']);
+        if (!$f) fail('fed_unreachable', 502);
+        out(['feed' => $f]);
 
     case 'cfg_register': // administração: abre ou fecha a criação de contas pela tela de entrada
         need_post();
