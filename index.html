@@ -1066,8 +1066,8 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 .bcard .sn{font-size:14px;margin:0 0 6px}
 .bst{font-size:12.5px;margin:0 0 8px;color:var(--mute)}.bst.nv{color:var(--red);font-weight:700}.bst.ok{color:var(--green)}
 .bact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bact button{min-height:32px;font-size:14px}
-.blin{grid-column:1/-1}.tl{position:relative;margin:10px 0 2px;border-top:1px solid var(--bd);padding-top:8px}
-.tl:before{content:"";position:absolute;left:12px;top:26px;bottom:18px;width:2px;background:var(--ink)}
+.blin{grid-column:1/-1}.btl{position:relative;margin:10px 0 2px;border-top:1px solid var(--bd);padding-top:8px}
+.btl:before{content:"";position:absolute;left:12px;top:26px;bottom:18px;width:2px;background:var(--ink)}
 .tlr{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:start;padding:6px 0;font-size:13.5px}
 .tlr .dot{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:#fff;margin:3px 0 0 6px;position:relative;z-index:1}.tlr .dot.cur{background:var(--ink)}
 .tlr small{color:var(--mute);display:block}.tlr>div:last-child{text-align:right}.tlr .how{font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
@@ -1096,7 +1096,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button><br>versão 2.83 · atualizada em 08/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button><br>versão 2.84 · atualizada em 08/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -3222,7 +3222,7 @@ function bCardLin(g){const E=esc,top=g[0],n=top.n,key=top.lin||"",open=BF.open.h
   const lab=(x,i)=>{const o=x.n.or||{};return i===g.length-1&&!(o.m&&!o.mp)?"mãe":HOWL[o.how]||(x.k.startsWith("fed:")?"compartilhada":"versão")};
   const rows=g.map((x,i)=>'<div class="tlr"><span class="dot'+(i===0?' cur':'')+'"></span><div><span class="how">'+lab(x,i)+'</span> <b>'+E(x.n.title)+'</b>'+(x.n.cp?' <small style="display:inline">· composto</small>':'')+'<small>'+x.mk+' '+E(x.org)+'</small></div><div><small>'+E((x.k.startsWith("fed:")?"":((bPlanMeta[x.k]||{}).label||"").split(" · ").slice(1).join(" · ")))+'</small>'+(i?'<button class="bsm" data-bb="'+E(x.k)+'|'+E(x.n.id)+'">Trazer esta</button>':'')+'</div></div>').join("");
   return '<section class="bcard blin" style="--c:'+col(n.type)+'"><h3><span>'+E(n.title)+'</span><span class="ty">'+E(T[n.type].n)+'</span></h3><p class="borg"><span class="mk">'+top.mk+'</span>linhagem com <b>'+g.length+' versões</b> · '+(plans.size?plans.size+' plano'+(plans.size>1?'s':''):'')+(plans.size&&insts.size?' e ':'')+(insts.size?insts.size+' instalaç'+(insts.size>1?'ões':'ão')+' parceira'+(insts.size>1?'s':''):'')+(dts?' · '+dts:'')+'</p>'
-   +(plain(n.sint||n.desc)?'<p class="sn">'+E(plain(n.sint||n.desc).slice(0,220))+'</p>':'')+st+'<div class="bact"><button class="pri" data-bb="'+E(top.k)+'|'+E(n.id)+'">Trazer a mais recente</button><button data-blo="'+E(key)+'" aria-expanded="'+open+'">ver versões '+(open?'▴':'▾')+'</button></div>'+(open?'<div class="tl">'+rows+'</div>':'')+'</section>'}
+   +(plain(n.sint||n.desc)?'<p class="sn">'+E(plain(n.sint||n.desc).slice(0,220))+'</p>':'')+st+'<div class="bact"><button class="pri" data-bb="'+E(top.k)+'|'+E(n.id)+'">Trazer a mais recente</button><button data-blo="'+E(key)+'" aria-expanded="'+open+'">ver versões '+(open?'▴':'▾')+'</button></div>'+(open?'<div class="btl">'+rows+'</div>':'')+'</section>'}
 let bLast=[];
 let bLoadedAt=0;
 function bUnhide(){const W=$("#bagg");if(W)W.hidden=true;["#mods","#blk","#brefs","#lt","#blk-tx"].forEach(q=>{const e=$(q);if(e)e.hidden=false});document.querySelectorAll("#p-mods .flt,#p-mods h2").forEach(e=>e.hidden=false)}

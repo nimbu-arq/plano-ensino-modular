@@ -431,3 +431,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
   - *a Biblioteca em três níveis*;
   - *para quem administra*: os quatro passos.
 - Esquemas gerados por `guia_fed.py` (mesmo estilo de `guia_fig.py`).
+
+## 2.84 · 08/12/2026
+
+- Corrigida a linha cinza que aparecia sobre os botões do menu superior. A linha do tempo das linhagens, na Biblioteca, usava o mesmo nome de classe dos rótulos do menu e agora usa `.btl`.
