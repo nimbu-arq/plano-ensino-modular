@@ -466,7 +466,7 @@ body.ro #au-def>label:not(#au-fl),body.ro #au-fxw{display:none!important}#au-ro{
 .node.cm.sel,.node.cm.drag{transform:none}
 .node.gh:hover,.node.gh.drag{opacity:.65}
 #links .vis.gh{opacity:.3}
-.ib.gt[aria-pressed="true"]{background:rgba(0,0,0,.3)}
+.ib.gt[aria-pressed="true"]{background:rgba(0,0,0,.18)}
 body.ro .node [data-act=ghost]{display:none!important}
 .node{width:268px;min-width:260px}
 .node.p{min-width:280px}
@@ -1076,6 +1076,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 .bfb{display:none}
 @media (max-width:760px){.blay{grid-template-columns:1fr}.bgrid{grid-template-columns:1fr}.bfil{display:none;position:static}.bfil.open{display:block}.bfb{display:inline-flex}.bsc button{padding:0 12px;font-size:14px}}
 
+.fdself{font-size:14px;margin:6px 0 10px;padding:6px 10px;border-left:4px solid #0e8f86;background:var(--node)}.fdself.no{border-left-color:var(--danger)}.fdst{font-style:normal;font-size:12.5px;margin-left:8px;color:#0e8f86;font-weight:700}.fdst.no{color:var(--danger)}.bpst{list-style:none;margin:0 0 12px;padding:8px 12px;border:1.5px dashed var(--ink);background:var(--node);font-size:14px}.bpst li+li{margin-top:4px}
 .fedbx{border:1.5px solid var(--ink);background:var(--node);padding:10px 12px;margin:0 0 14px;display:flex;flex-direction:column;gap:3px;font-size:14px}.fedbx span{color:var(--mute);font-size:13px}.fedbx a{color:inherit}
 .fxw{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:14px}.fxw input{margin-top:3px}.node .fedo.fxo{right:auto;left:8px;background:var(--ink);color:#fff}
 .node .fedo{position:absolute;right:8px;bottom:-11px;font:700 10px Arial,sans-serif;padding:1px 6px;border:1.5px solid #111;background:#fff;color:#111;z-index:3;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
@@ -1096,7 +1097,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button><br>versão 2.84 · atualizada em 08/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button><br>versão 2.85 · atualizada em 08/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1203,7 +1204,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <p id="u-pmsg" class="mute" role="status"></p>
   <div class="acts"><button type="button" id="u-all">Sair dos outros aparelhos</button><button type="button" class="pri" id="u-pass">Alterar senha</button></div>
   <div id="u-admw" hidden><h3 class="u-h">administração</h3><p class="tot">Criar, excluir e redefinir a senha de outras contas.</p><label class="chk"><input type="checkbox" id="u-reg"><span>permitir que novas pessoas criem conta na tela de entrada</span></label><p id="u-rmsg" class="mute" role="status"></p><div class="fedadm" id="u-fed"><h3 class="u-h">rede de instalações</h3>
-<label class="chk"><input type="checkbox" id="fd-on"><span>compartilhar com outras instalações os blocos marcados como “compartilhado na rede” e os publicados na Oficina</span></label>
+<label class="chk"><input type="checkbox" id="fd-on"><span>compartilhar com outras instalações os blocos marcados como “compartilhado na rede” e os publicados na Oficina</span></label> <p id="fd-self" class="fdself"></p>
 <div class="row"><label>Nome desta instalação<input id="fd-name" maxlength="80" placeholder="ex.: Escola de Arquitetura UFMG"></label><label>Licença padrão dos blocos<select id="fd-lic"><option value="by">CC BY 4.0</option><option value="by-sa">CC BY-SA 4.0</option><option value="by-nc">CC BY-NC 4.0</option><option value="by-nc-sa">CC BY-NC-SA 4.0</option><option value="cc0">CC0 1.0</option></select></label></div>
 <p class="tot">Cada bloco sai com a licença do seu plano; a padrão vale para planos sem licença. Planos com "todos os direitos reservados" não compartilham nada. Endereço para dar às parceiras: <code id="fd-feed"></code> <button type="button" class="lnk" id="fd-cp">copiar</button></p>
 <h3 class="u-h">parceiras</h3><ul id="fd-list" class="fdl"></ul>
@@ -1589,7 +1590,7 @@ async function fedOpen(k){if(k==="pkg"){const inp=document.createElement("input"
   const i=k.slice(4);libC[k]=null;pages();try{const j=await window.__api("fed_pull&i="+encodeURIComponent(i));libC[k]=j.feed?fedSrc(j.feed,"fed"):"erro";if(j.feed&&j.feed.on===false)libC[k].info.fedOff=1}catch(e){libC[k]="erro"}if(libO===k)pages()}
 function pkgExport(list){const ids=new Set(list.map(n=>n.id));
   S.nodes.forEach(n=>{if(n.su&&ids.has(n.su))ids.add(n.id)});let grow=true;while(grow){grow=false;S.nodes.forEach(n=>{if(n.su&&ids.has(n.su)&&!ids.has(n.id)){ids.add(n.id);grow=true}})}
-  S.edges.forEach(e=>{if(ids.has(e.to)){const f=byId(e.from);if(f&&f.type==="ref")ids.add(f.id)}});
+  S.edges.forEach(e=>{if(ids.has(e.to)){const f=byId(e.from);if(f&&f.type==="ref")ids.add(f.id)}else if(ids.has(e.from)){const t=byId(e.to);if(t&&t.type==="ref")ids.add(t.id)}});
   const nodes=S.nodes.filter(n=>ids.has(n.id)).map(n=>{const c=JSON.parse(JSON.stringify(n));["rv","resp","conv","or","gx","gm","aulas","ofs","x0","y0","fx"].forEach(k=>delete c[k]);if(Array.isArray(c.anx))c.anx=c.anx.filter(a=>!a.priv);const pl=S.info.lic&&LICN[S.info.lic]?S.info.lic:"";c.lic=(c.fed&&c.fed.lic)||pl;c.src=c.fed?((c.fed.pl||"")+(c.fed.n?" · "+c.fed.n:"")):planLbl(S);return c});
   const refs=S.refs.filter(r=>nodes.some(n=>n.refId===r.id)),lic=S.info.lic&&LICN[S.info.lic]?S.info.lic:"";
   const pk={fmt:"pem-pacote",v:1,at:Math.floor(Date.now()/1000),inst:{name:planLbl(S)+(S.info.inst?" · "+S.info.inst:""),url:location.href.split("#")[0],lic},lic,autoria:S.info.prof||"",
@@ -1655,9 +1656,9 @@ const IC={
  pen:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 2.7l2.5 2.5L5.2 13.3l-3.2.7.7-3.2z"/></svg>',
  x:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>',
  max:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2V2.5h3.7M9.8 2.5h3.7v3.7M13.5 9.8v3.7H9.8M6.2 13.5H2.5V9.8"/></svg>',
- eyeOff:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/><path d="M2.3 13.7L13.7 2.3"/></svg>',
+ bulbOn:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.1 10.3C5 9.6 4.6 8.5 4.6 7.4a3.4 3.4 0 0 1 6.8 0c0 1.1-.4 2.2-1.5 2.9v1.2H6.1z" fill="#f6d92b"/><path d="M6.3 13.2h3.4M6.9 14.9h2.2M8 .9v1.4M2.7 2.6l1 1M13.3 2.6l-1 1M1.2 7.4h1.4M13.4 7.4h1.4"/></svg>',bulbOff:'<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" opacity=".75"><path d="M6.1 10.3C5 9.6 4.6 8.5 4.6 7.4a3.4 3.4 0 0 1 6.8 0c0 1.1-.4 2.2-1.5 2.9v1.2H6.1z"/><path d="M6.3 13.2h3.4M6.9 14.9h2.2"/></svg>',eyeOff:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/><path d="M2.3 13.7L13.7 2.3"/></svg>',
  eye:'<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>'};
-function nbtn(n){const p=n.type==="param",g=!!n.gh;if(n.type==="cxok")return '<span class="nb"><button class="ib" data-act="hide" title="Tirar da tela" aria-label="Tirar da tela">'+IC.x+'</button></span>';if(n.type==="comentario")return '<span class="nb"><button class="ib" data-act="edit" title="Editar ou transformar em outro bloco" aria-label="Editar comentário">'+IC.pen+'</button><button class="ib" data-act="hide" title="Tirar da tela (continua na biblioteca)" aria-label="Tirar da tela">'+IC.x+'</button></span>';return '<span class="nb"><button class="ib gt" data-act="ghost" aria-pressed="'+g+'" title="'+(g?'Fantasma: não entra nas contas nem manda informações. Clique para tornar vivo':'Vivo: clique para tornar fantasma')+'" aria-label="'+(g?'Bloco fantasma; tornar vivo':'Bloco vivo; tornar fantasma')+'">'+(g?IC.eyeOff:IC.eye)+'</button>'+(p?'':'<button class="ib" data-act="view" title="Abrir o roteiro" aria-label="Abrir o roteiro do bloco">'+IC.max+'</button>')+'<button class="ib" data-act="edit" title="Editar" aria-label="Editar bloco">'+IC.pen+'</button><button class="ib" data-act="hide" title="'+(p?'Excluir parâmetro':'Tirar da tela (continua na biblioteca)')+'" aria-label="'+(p?'Excluir parâmetro':'Tirar da tela')+'">'+IC.x+'</button></span>'}
+function nbtn(n){const p=n.type==="param",g=!!n.gh;if(n.type==="cxok")return '<span class="nb"><button class="ib" data-act="hide" title="Tirar da tela" aria-label="Tirar da tela">'+IC.x+'</button></span>';if(n.type==="comentario")return '<span class="nb"><button class="ib" data-act="edit" title="Editar ou transformar em outro bloco" aria-label="Editar comentário">'+IC.pen+'</button><button class="ib" data-act="hide" title="Tirar da tela (continua na biblioteca)" aria-label="Tirar da tela">'+IC.x+'</button></span>';return '<span class="nb"><button class="ib gt" data-act="ghost" aria-pressed="'+g+'" title="'+(g?'Lâmpada apagada: bloco fantasma, não entra nas contas nem manda informações. Clique para acender':'Lâmpada acesa: bloco vivo. Clique para apagar (tornar fantasma)')+'" aria-label="'+(g?'Bloco fantasma; tornar vivo':'Bloco vivo; tornar fantasma')+'">'+(g?IC.bulbOff:IC.bulbOn)+'</button>'+(p?'':'<button class="ib" data-act="view" title="Abrir o roteiro" aria-label="Abrir o roteiro do bloco">'+IC.max+'</button>')+'<button class="ib" data-act="edit" title="Editar" aria-label="Editar bloco">'+IC.pen+'</button><button class="ib" data-act="hide" title="'+(p?'Excluir parâmetro':'Tirar da tela (continua na biblioteca)')+'" aria-label="'+(p?'Excluir parâmetro':'Tirar da tela')+'">'+IC.x+'</button></span>'}
 function ctrl(n){
   if(n.pf==="dur")return '<div class="prow"><button class="st" data-st="-1" aria-label="Diminuir">−</button><input type="range" data-p min="'+n.pmin+'" max="'+n.pmax+'" step="'+n.pstep+'" value="'+n.pval+'"><button class="st" data-st="1" aria-label="Aumentar">+</button><span class="pbig"><span class="pv">'+fmtH(n.pval)+'</span></span></div>';
   const o=n.pf==="mod"?S.info.mods.map(m=>[m,m]):[["em",LOC.em],["fora",LOC.fora]];
@@ -1755,7 +1756,7 @@ document.addEventListener("click",e=>{const t=e.target;if(t.id==="rel-add"){cons
 const RELDEF=[{k:"prep",n:"prepara para",p:"é preparado por",c:"#555555",s:"",d:">"},{k:"aprof",n:"aprofunda",p:"é aprofundado por",c:"#3a56b0",s:"",d:">"},{k:"apl",n:"aplica",p:"é aplicado por",c:"#e63b27",s:"",d:">"},{k:"ret",n:"retoma",p:"é retomado por",c:"#8b62b5",s:"10 6",d:">"},{k:"contra",n:"contrapõe",p:"é contraposto por",c:"#d07a00",s:"3 5",d:"<>"},{k:"comp",n:"complementa",p:"complementa",c:"#2faa63",s:"",d:"-"},{k:"fund",n:"fundamenta",p:"é fundamentado por",c:"#7f9a8c",s:"6 4",d:">"},{k:"aval",n:"avalia",p:"é avaliado por",c:"#b58b2e",s:"",d:">"}];
 const RQUIET=["prep","fund"];
 function RELS(){return Array.isArray(S.info.rels)&&S.info.rels.length?S.info.rels:RELDEF}
-function relOf(e){const R=RELS(),a=byId(e.from);let k=e.rt||(a&&(a.type==="ref"||a.type==="midia")?"fund":"prep");return R.find(r=>r.k===k)||R[0]}
+function relOf(e){const R=RELS(),a=byId(e.from);const b=byId(e.to);let k=e.rt||(a&&(a.type==="ref"||a.type==="midia")?"fund":b&&(b.type==="ref"||b.type==="midia")?"comp":"prep");return R.find(r=>r.k===k)||R[0]}
 function relDir(e){return e.dir||relOf(e).d||">"}
 function relQual(e){const a=byId(e.from),b=byId(e.to);return!!(a&&b&&a.type!=="param"&&a.type!=="comentario"&&b.type!=="comentario")}
 function edges(){
@@ -1766,7 +1767,7 @@ function edges(){
     const EA=epOut(a,e,ctrN(b)),EB=epIn(b,e,ctrN(a)),p1=EA.p,p2=EB.p,d=bez2(p1,EA.d,p2,EB.d);
     const h=document.createElementNS(NS,"path");h.setAttribute("d",d);h.setAttribute("class","hit");h.dataset.i=i;
     const t=document.createElementNS(NS,"title");t.textContent=relQual(e)?relOf(e).n+(e.lb?" · "+e.lb:"")+" (clique para qualificar)":"Clique para desfazer a conexão";h.appendChild(t);
-    const v=document.createElementNS(NS,"path");v.setAttribute("d",d);v.dataset.e=i;const wk=a.type==="comentario"||b.type==="comentario"?"cm":a.type==="param"?"par":a.type==="ref"||a.type==="midia"||a.type==="dist"||b.type==="dist"?"ref":"seq";v.setAttribute("class","vis "+wk+(a.gh||b.gh?" gh":""));v.setAttribute("marker-end","url(#ar-"+wk+")");
+    const v=document.createElementNS(NS,"path");v.setAttribute("d",d);v.dataset.e=i;const wk=a.type==="comentario"||b.type==="comentario"?"cm":a.type==="param"?"par":a.type==="ref"||a.type==="midia"||b.type==="ref"||b.type==="midia"||a.type==="dist"||b.type==="dist"?"ref":"seq";v.setAttribute("class","vis "+wk+(a.gh||b.gh?" gh":""));v.setAttribute("marker-end","url(#ar-"+wk+")");
     let lbt=e.lb||"";
     if(wk==="seq"||wk==="ref"){const r=relOf(e),dr=relDir(e);v.classList.add("rel");v.style.stroke=r.c;v.style.strokeWidth=[0,1.4,2.2,3.6][+e.st||2];if(r.s)v.style.strokeDasharray=r.s;
       if(dr==="-")v.removeAttribute("marker-end");else v.setAttribute("marker-end","url(#ar-r-"+r.k+")");if(dr==="<>")v.setAttribute("marker-start","url(#as-r-"+r.k+")");
@@ -1845,7 +1846,7 @@ window.addEventListener("pointerup",ev=>{
     const t=document.elementFromPoint(ev.clientX,ev.clientY),tn=t&&t.closest&&t.closest(".node");
     if(tn&&tn.dataset.id!==link.n.id){
       const b=byId(tn.dataset.id);
-      if(isAct(b)||(b.type==="comentario"&&link.n.type!=="param")||(link.n.type==="comentario"&&b.type!=="param")||(b.type==="dist"&&link.n.type!=="param")||(link.n.type==="dist"&&b.type!=="param")){
+      if(isAct(b)||((b.type==="ref"||b.type==="midia")&&link.n.type!=="param")||(b.type==="comentario"&&link.n.type!=="param")||(link.n.type==="comentario"&&b.type!=="param")||(b.type==="dist"&&link.n.type!=="param")||(link.n.type==="dist"&&b.type!=="param")){
         let tp=0;
         
         if(!S.edges.some(e=>e.from===link.n.id&&e.to===b.id)){const ne={from:link.n.id,to:b.id};if(link.fs==="b"&&!hxOn(link.n))ne.fs="b";if(!hxOn(b)){const r=tn.getBoundingClientRect();if((ev.clientY-r.top)/r.height<(ev.clientX-r.left)/r.width)ne.ts="t"}S.edges.push(ne);save()}}}
@@ -2819,7 +2820,7 @@ function pages(){try{pubSync()}catch(e){}
   [...names,""].forEach(m=>{const l=acts.filter(a=>(a.mod||"")===m);if(!l.length)return;
     h+='<section class="card"><h3><span>'+(m?(names.indexOf(m)+1)+'. ':'')+esc(m||"Sem módulo")+'</span><span>'+hTxt(l)+'</span></h3><ul>'+l.map(a=>{
       const nx=S.edges.filter(e=>e.from===a.id).map(e=>byId(e.to)).filter(x=>live(x)&&isAct(x)).map(x=>x.title),
-        rf=S.edges.filter(e=>e.to===a.id).map(e=>byId(e.from)).filter(x=>live(x)&&x.type==="ref").map(x=>x.title);
+        rf=[...new Set(S.edges.filter(e=>e.to===a.id||e.from===a.id).map(e=>byId(e.to===a.id?e.from:e.to)).filter(x=>live(x)&&x.type==="ref"))].map(x=>x.title);
       return '<li><b>'+esc(a.title)+'</b> <small>'+T[a.type].n+(a.lug==="ext"?' ('+esc(ondeT(a))+')':'')+', '+hTag(a)+(a.aulas.length?', '+fmtA(a.aulas):'')+(fmtTag(a)?'; '+esc(fmtTag(a)):'')+(respTxt(a)?'; resp.: '+esc(respTxt(a)):'')+'</small>'+(a.desc?'<div class="mdx">'+md(a.desc)+'</div>':'')+(rf.length?'<br><small>Referências: '+rf.map(esc).join("; ")+'</small>':'')+(nx.length?'<br><small>Segue para: '+nx.map(esc).join(", ")+'</small>':'')+'</li>'}).join("")+'</ul></section>'});
   if(S.refs.length)h+='<h2>bibliografia</h2>'+S.refs.slice().sort(cmp).map(r=>'<p class="bibi">'+cite(r)+'</p>').join("");
   $("#res").innerHTML=h;
@@ -3245,8 +3246,10 @@ function bPaint(){const W=$("#bagg"),E=esc,it=bLast,f=bFilter(it),G=bGroups(f).f
   F+='<h4>situação</h4><label><input type="checkbox" data-bhide'+(BF.hide?' checked':'')+'><span>esconder o que já está neste plano</span></label><label><input type="checkbox" data-bnv'+(BF.nv?' checked':'')+'><span>só com versão nova</span></label>'+(nf?'<p><button class="lnk" data-bclr>limpar filtros</button></p>':'')+'</aside>';
   const cards=G.map(g=>g.length>1?bCardLin(g):bCardOne(g[0])).join("");
   const err=sc==="rede"?fedParts.filter(p=>libC["fed:"+p.i]==="erro").map(p=>p.n):[];
+  const pst=sc==="rede"?fedParts.map(p=>{const c=libC["fed:"+p.i];if(!c||c==="erro")return"";const n=c.nodes.filter(x=>bTypeOk(x)&&!x.su).length;
+    return c.info.fedOff?'<li><b>'+E(p.n)+'</b> está com o compartilhamento desligado. Quem administra lá precisa ligar em <i>minha conta › administração › rede de instalações</i>.</li>':n?'':'<li><b>'+E(p.n)+'</b> ainda não marcou nenhum bloco como <i>Compartilhado na rede</i>.</li>'}).join(""):"";
   W.innerHTML=(libMsg?'<p class="okm" role="status">'+E(libMsg)+'</p>':'')+'<p class="bwhere">Você está vendo: <b>'+where+'</b> · '+f.length+' bloco'+(f.length===1?'':'s')+(BF.dt?' com <b>#'+E(BF.dt)+'</b>':'')+(sc==="rede"?' · <button class="lnk" data-bref>atualizar agora</button>':'')+(sc==="pk"?' · <button class="lnk" id="b-pkopen">abrir outro pacote</button>':'')+'</p>'
-   +(err.length?'<p class="bst nv">Sem resposta de: '+E(err.join(", "))+'. Os blocos dessas parceiras não aparecem agora.</p>':'')
+   +(pst?'<ul class="bpst">'+pst+'</ul>':'')+(err.length?'<p class="bst nv">Sem resposta de: '+E(err.join(", "))+'. Os blocos dessas parceiras não aparecem agora.</p>':'')
    +(sc==="rede"&&!fedParts.length?'<p class="tot">Esta instalação ainda não segue nenhuma outra. Quem administra adiciona parceiras em <i>minha conta › administração › rede</i>.</p>':'')
    +'<div class="bq"><input type="search" id="bq" placeholder="Buscar por título, descrição, módulo ou #distinção" value="'+E(BF.q)+'" aria-label="Buscar"><button class="bfb" data-bfil aria-expanded="'+BF.fil+'">filtros'+(nf?' ('+nf+')':'')+'</button><label class="ckl bka"><input type="checkbox" id="b-aulas"'+($("#lo-aulas")&&$("#lo-aulas").checked?' checked':'')+'> trazer com as aulas marcadas</label></div>'
    +'<div class="blay">'+F+'<div class="bgrid">'+(cards||'<p class="tot">Nenhum bloco com esses filtros.</p>')+'</div></div>';
@@ -4379,7 +4382,9 @@ $("#uf").addEventListener("submit",async e=>{e.preventDefault();const affs=affGe
 async function fedAdm(){const j=await api("fed_cfg");if(j.error)return;fedPaint(j)}
 function fedPaint(j){$("#fd-on").checked=!!j.on;$("#fd-name").value=j.name||"";$("#fd-lic").value=j.lic||"by-sa";$("#fd-feed").textContent=j.feed||"";
   const E=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-  $("#fd-list").innerHTML=(j.partners||[]).map(p=>'<li><b>'+E(p.n)+'</b><small>'+E(p.u.replace(/\?a=feed$/,""))+'</small><button type="button" class="lnk" data-fdx="'+E(p.u)+'">deixar de seguir</button></li>').join("")||'<li class="mute">Nenhuma ainda. Os blocos delas aparecem na Biblioteca, em “na rede”.</li>'}
+  const ST=p=>p.st==="off"?'<em class="fdst no">compartilhamento desligado lá</em>':p.st==="0"?'<em class="fdst no">nenhum bloco marcado lá ainda</em>':p.st?'<em class="fdst">'+p.st+' bloco'+(p.st==="1"?'':'s')+'</em>':'';
+  $("#fd-self").innerHTML=j.on?(j.count?'Esta instalação compartilha agora <b>'+j.count+' bloco'+(j.count===1?'':'s')+'</b>.':'Ligado, mas nenhum bloco está marcado como <i>Compartilhado na rede</i> (nem publicado na Oficina). As parceiras ainda não veem nada daqui.'):'<b>Desligado</b>: as parceiras que seguem esta instalação não veem nenhum bloco daqui.';$("#fd-self").className="fdself"+(j.on&&j.count?"":" no");
+  $("#fd-list").innerHTML=(j.partners||[]).map(p=>'<li><b>'+E(p.n)+'</b>'+ST(p)+'<small>'+E(p.u.replace(/\?a=feed$/,""))+'</small><button type="button" class="lnk" data-fdx="'+E(p.u)+'">deixar de seguir</button></li>').join("")||'<li class="mute">Nenhuma ainda. Os blocos delas aparecem na Biblioteca, em “na rede”.</li>'}
 async function fedSave(b,ok){const j=await api("fed_cfg",b);if(j.error){um($("#fd-msg"),{fed_unreachable:"Não encontrei a ferramenta nesse endereço (ou ela não respondeu). Confira o endereço e se a outra instalação está na versão 2.81 ou mais nova.",fed_self:"Esse é o endereço desta própria instalação."}[j.error]||MSG[j.error]||"Erro: "+j.error,false);return}fedPaint(j);if(ok)um($("#fd-msg"),ok,true)}
 $("#fd-on").onchange=e=>fedSave({on:e.target.checked},e.target.checked?"Compartilhando.":"Não está mais compartilhando.");
 $("#fd-name").onchange=e=>fedSave({name:e.target.value},"Nome salvo.");

@@ -222,6 +222,9 @@ function self_base(): string {
     return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $dir . '/';
 }
 const FED_LICS = ['by', 'by-sa', 'by-nc', 'by-nc-sa', 'cc0'];
+function fed_count($f): int { $n = 0; foreach ((is_array($f) ? ($f['nodes'] ?? []) : []) as $x) if (empty($x['su']) && ($x['type'] ?? '') !== 'ref') $n++; return $n; }
+// parceira com blocos: cópia vale 10 minutos; desligada ou vazia: só 1 minuto, para aparecer logo quando ela ligar
+function fed_ttl($f): int { return is_array($f) && ($f['on'] ?? true) !== false && fed_count($f) > 0 ? 600 : 60; }
 function fed_partners(PDO $p): array { $l = json_decode(cfg_get($p, 'fed_partners', '[]'), true); return is_array($l) ? $l : []; }
 function fed_url(string $u): string {
     $u = trim($u);
@@ -261,7 +264,7 @@ function fed_feed(PDO $p): array {
         foreach ($all as $id => $n) if (empty($n['su']) && ((int)($n['fx'] ?? 0) === 1 || ($of && ($n['ofs'] ?? '') === 'p'))) $keep[$id] = 1;
         if (!$keep) continue;
         do { $more = false; foreach ($all as $id => $n) if (!isset($keep[$id]) && !empty($n['su']) && isset($keep[$n['su']])) { $keep[$id] = 1; $more = true; } } while ($more);
-        foreach (($d['edges'] ?? []) as $e) { $f = $e['from'] ?? ''; $t = $e['to'] ?? ''; if (isset($keep[$t]) && isset($all[$f]) && ($all[$f]['type'] ?? '') === 'ref') $keep[$f] = 1; }
+        $seed = $keep; foreach (($d['edges'] ?? []) as $e) { $f = $e['from'] ?? ''; $t = $e['to'] ?? ''; if (isset($seed[$t]) && isset($all[$f]) && ($all[$f]['type'] ?? '') === 'ref') $keep[$f] = 1; if (isset($seed[$f]) && isset($all[$t]) && ($all[$t]['type'] ?? '') === 'ref') $keep[$t] = 1; }
         foreach ($keep as $id => $_) {
             $n = $all[$id];
             if (($n['type'] ?? '') === 'midia' && ($n['pub'] ?? true) === false) continue;
@@ -473,6 +476,7 @@ switch ($_GET['a'] ?? '') {
                 if (rtrim((string)($f['inst']['url'] ?? ''), '/') === rtrim(self_base(), '/')) fail('fed_self', 422);
                 $l = array_values(array_filter(fed_partners($p), fn($x) => ($x['u'] ?? '') !== $u));
                 $l[] = ['u' => $u, 'n' => cut((string)($f['inst']['name'] ?? $u), 80)];
+                cfg_set($p, 'fedc:' . md5($u), json_encode(['at' => time(), 'feed' => $f], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
                 cfg_set($p, 'fed_partners', json_encode(array_slice($l, 0, 30), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
             }
             if (isset($b['del'])) {
@@ -481,7 +485,9 @@ switch ($_GET['a'] ?? '') {
             }
         }
         out(['on' => cfg_get($p, 'fed_on', '0') === '1', 'name' => cfg_get($p, 'fed_name', $_SERVER['HTTP_HOST'] ?? ''), 'lic' => cfg_get($p, 'fed_lic', 'by-sa'),
-             'feed' => self_base() . 'api.php?a=feed', 'partners' => fed_partners($p)]);
+             'feed' => self_base() . 'api.php?a=feed', 'count' => fed_count(fed_feed($p)),
+             'partners' => array_map(function ($x) use ($p) { $c = json_decode(cfg_get($p, 'fedc:' . md5($x['u'] ?? ''), ''), true); $f = is_array($c) ? ($c['feed'] ?? null) : null;
+                 return $x + ['st' => !$f ? '' : (($f['on'] ?? true) === false ? 'off' : (string)fed_count($f)), 'at' => is_array($c) ? (int)($c['at'] ?? 0) : 0]; }, fed_partners($p))]);
 
     case 'fed_list': // quem entrou: lista de parceiras (sem os blocos)
         if (!me($p)) fail('unauthorized', 401);
@@ -494,7 +500,7 @@ switch ($_GET['a'] ?? '') {
         // cópia local por 10 minutos: a Biblioteca abre rápido e funciona com a parceira fora do ar
         $ck = 'fedc:' . md5($l[$i]['u']);
         $c = json_decode(cfg_get($p, $ck, ''), true);
-        if (empty($_GET['f']) && is_array($c) && time() - (int)($c['at'] ?? 0) < 600) out(['feed' => $c['feed'], 'at' => (int)$c['at'], 'cached' => true]);
+        if (empty($_GET['f']) && is_array($c) && time() - (int)($c['at'] ?? 0) < fed_ttl($c['feed'] ?? null)) out(['feed' => $c['feed'], 'at' => (int)$c['at'], 'cached' => true]);
         $f = fed_fetch($l[$i]['u']);
         if (!$f) { if (is_array($c) && isset($c['feed'])) out(['feed' => $c['feed'], 'at' => (int)$c['at'], 'cached' => true, 'stale' => true]); fail('fed_unreachable', 502); }
         cfg_set($p, $ck, json_encode(['at' => time(), 'feed' => $f], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));

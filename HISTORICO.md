@@ -435,3 +435,13 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 2.84 · 08/12/2026
 
 - Corrigida a linha cinza que aparecia sobre os botões do menu superior. A linha do tempo das linhagens, na Biblioteca, usava o mesmo nome de classe dos rótulos do menu e agora usa `.btl`.
+
+## 2.85 · 08/12/2026
+
+- **Diagnóstico da rede.**
+  - Na *Biblioteca › na rede*, cada parceira que não mostra blocos ganha um aviso: "compartilhamento desligado" ou "nenhum bloco marcado como Compartilhado na rede".
+  - Em *administração › rede de instalações*, uma linha diz quantos blocos esta instalação compartilha agora (ou que está desligada). Cada parceira mostra quantos blocos oferece.
+  - Uma parceira desligada ou vazia fica guardada só 1 minuto (antes eram 10), para os blocos aparecerem logo quando ela ligar.
+  - Ao seguir uma parceira, a primeira busca já fica guardada.
+- **Referências e mídias recebem ligações.** Atividades, referências e mídias podem se ligar a elas. A relação padrão de uma atividade para uma referência ou mídia é *complementa*; dá para trocar no menu da ligação. O resumo, os pacotes e a rede de instalações levam as referências ligadas nos dois sentidos.
+- **Vivo e fantasma viraram uma lâmpada:** acesa para bloco vivo, apagada para fantasma.
