@@ -412,3 +412,13 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
   - Requisito no servidor: o PHP precisa poder abrir endereços externos (`allow_url_fopen=On`, o padrão).
 - O aviso de senha inicial do admin passou para o rodapé da tela, para não cobrir o menu.
 - Novo item no guia: "intercâmbio entre instalações". Na aba soberania, a federação subiu para 60%.
+
+## 2.82 · 08/12/2026 — Biblioteca em três níveis
+
+- A aba Biblioteca ganhou uma barra **onde procurar**: *este plano* · *nesta instalação* · *na rede* · *📦 pacote*. Na versão sem servidor, *nesta instalação* vira *neste navegador* e *na rede* não aparece.
+- **Filtros comuns** a todos os níveis: tipo, #distinções, origem (planos ou parceiras), semestre (atual e em planejamento / anteriores), licença (na rede) e situação (esconder o que já está neste plano / só com versão nova). A busca aceita texto ou `#distinção`.
+- **Cartões de linhagem**: versões do mesmo bloco em planos diferentes aparecem num único cartão, com a mais recente em cima e a linha do tempo (mãe, ajuste, variação, recombinação, cópia). Dá para trazer qualquer versão.
+- **Marcas de origem unificadas**: ◆ desta instalação, ⇄ da rede, 📦 de pacote. Cada cartão diz se o bloco já está neste plano ou se há versão nova.
+- **Atualizar no lugar**: um bloco que veio da rede e mudou na origem pode ser atualizado sem perder posição, aulas e ligações deste plano.
+- A lista das parceiras fica guardada por 10 minutos no servidor (`fed_pull`). Se uma parceira estiver fora do ar, a última cópia é usada. Há um link "atualizar agora".
+- **Nomes novos**: Oficina › *publicado*; bloco › *Compartilhado na rede*; administração › *rede de instalações* / *parceiras*.

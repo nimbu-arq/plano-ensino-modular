@@ -1043,6 +1043,39 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 #qdlg.qfull .qtip,#qdlg.qfull #qd-cp,#qdlg.qfull #qd-dl,#qdlg.qfull #qd-sh{display:none}
 @media (max-width:600px){#qd-q svg{width:220px;height:220px}#qd-fs{display:none}}
 #pl-list .pldt{font-size:12px}#pl-list .plpv{font-weight:700;color:var(--ink)}#p-disc .pubv{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}#p-disc .pubv[hidden]{display:none}#p-disc .pubv .pvl{font-size:13px;color:var(--mute);margin-right:4px}#p-disc .pubv .ck span{padding:3px 10px}
+.bsc{display:flex;border:1.5px solid var(--ink);width:max-content;max-width:100%;margin:0 0 10px;background:var(--panel);flex-wrap:wrap}
+.bsc button{border:0;border-right:1.5px solid var(--ink);border-radius:0;min-height:38px;padding:0 16px;font-size:15px;font-weight:700;background:transparent;color:var(--ink)}
+.bsc button:last-child{border-right:0}.bsc button.on{background:var(--ink);color:#fff}.bsc small{font-weight:400;opacity:.75;margin-left:6px}
+.bwhere{font-size:14px;color:var(--mute);margin:0 0 12px}.bwhere b{color:var(--ink)}.bwhere .lnk{font-size:14px}
+.blay{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
+.bfil{border:1.5px solid var(--ink);background:var(--panel);padding:10px 12px;font-size:13.5px;position:sticky;top:8px}
+.bfil h4{font:700 10.5px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:12px 0 6px}.bfil h4:first-child{margin-top:2px}
+.bfil .fc{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);background:#fff;padding:2px 8px;margin:0 4px 5px 0;font-size:12.5px;min-height:0;border-radius:0;color:var(--ink)}
+.bfil .fc.on{background:var(--ink);color:#fff;border-color:var(--ink)}.bfil .fc i{width:9px;height:9px;display:inline-block}
+.bfil label{display:grid!important;grid-template-columns:18px 1fr auto;gap:6px;align-items:start;margin:4px 0;font-size:13px;text-align:left;width:100%;min-height:0;line-height:1.35;color:var(--ink)}
+.bfil label input{width:16px!important;height:16px;margin:1px 0 0!important;min-height:0;padding:0}.bfil label small{white-space:nowrap}
+.bfil button.dtg{margin:0 4px 5px 0}.bfil button.dtg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bq{display:flex;gap:10px;margin:0 0 12px;align-items:center;flex-wrap:wrap}.bq input[type=search]{flex:1;min-width:200px}.bka{font-size:13.5px;white-space:nowrap}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.bcard{border:1.5px solid var(--ink);border-left:10px solid var(--c);background:var(--panel);padding:10px 12px}
+.bcard h3{margin:0 0 4px;font-size:16.5px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.bcard h3 .ty{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
+.borg{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mute);margin:0 0 6px;flex-wrap:wrap}
+.borg .mk{font:700 11px Arial,sans-serif;border:1.5px solid var(--ink);padding:0 5px;background:#fff;color:var(--ink)}.borg .mk.rd{background:var(--ink);color:#fff}
+.borg .dtg{font-size:12px}.bmeta{margin:0 0 6px;font-size:13px}
+.bcard .sn{font-size:14px;margin:0 0 6px}
+.bst{font-size:12.5px;margin:0 0 8px;color:var(--mute)}.bst.nv{color:var(--red);font-weight:700}.bst.ok{color:var(--green)}
+.bact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bact button{min-height:32px;font-size:14px}
+.blin{grid-column:1/-1}.tl{position:relative;margin:10px 0 2px;border-top:1px solid var(--bd);padding-top:8px}
+.tl:before{content:"";position:absolute;left:12px;top:26px;bottom:18px;width:2px;background:var(--ink)}
+.tlr{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:start;padding:6px 0;font-size:13.5px}
+.tlr .dot{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:#fff;margin:3px 0 0 6px;position:relative;z-index:1}.tlr .dot.cur{background:var(--ink)}
+.tlr small{color:var(--mute);display:block}.tlr>div:last-child{text-align:right}.tlr .how{font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.bsm{min-height:28px!important;font-size:13px!important;margin-top:3px}
+.bempty{border:1.5px solid var(--ink);background:var(--panel);padding:16px}.bempty p{margin:0 0 10px}
+.bfb{display:none}
+@media (max-width:760px){.blay{grid-template-columns:1fr}.bgrid{grid-template-columns:1fr}.bfil{display:none;position:static}.bfil.open{display:block}.bfb{display:inline-flex}.bsc button{padding:0 12px;font-size:14px}}
+
 .fedbx{border:1.5px solid var(--ink);background:var(--node);padding:10px 12px;margin:0 0 14px;display:flex;flex-direction:column;gap:3px;font-size:14px}.fedbx span{color:var(--mute);font-size:13px}.fedbx a{color:inherit}
 .fxw{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:14px}.fxw input{margin-top:3px}.node .fedo.fxo{right:auto;left:8px;background:var(--ink);color:#fff}
 .node .fedo{position:absolute;right:8px;bottom:-11px;font:700 10px Arial,sans-serif;padding:1px 6px;border:1.5px solid #111;background:#fff;color:#111;z-index:3;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
@@ -1063,7 +1096,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button><br>versão 2.81 · atualizada em 08/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button><br>versão 2.82 · atualizada em 08/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1133,7 +1166,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <button id="b-dados">Exportar / importar</button>
 </div></div>
 
-<div class="pg pad" id="p-mods" hidden><div class="wrap"><div class="orig" id="lo-w" hidden><label>Mostrar blocos de<select id="lo"></select></label><label class="ckl"><input type="checkbox" id="lo-aulas"> trazer com as aulas marcadas</label></div><div id="mods"></div>
+<div class="pg pad" id="p-mods" hidden><div class="wrap"><div class="bsc" id="bscope" role="tablist" aria-label="Onde procurar"></div><div id="lo-w" hidden><select id="lo" aria-hidden="true"></select><input type="checkbox" id="lo-aulas" aria-hidden="true"></div><div id="bagg" hidden></div><div id="mods"></div>
   <h2>blocos</h2><p class="tot" id="blk-tx">Todos os blocos criados. Tirar da tela não apaga o bloco; ele continua aqui e pode voltar à rede.</p>
   <div class="flt"><input id="lq" type="search" placeholder="Buscar por título, descrição ou módulo" aria-label="Buscar blocos"><select id="ls" aria-label="Situação"><option value="all">Todos</option><option value="on">Na rede</option><option value="off">Fora da rede</option></select></div>
   <div id="lt" role="group" aria-label="Categorias"></div><div id="blk"></div><div id="brefs"></div></div></div>
@@ -1169,11 +1202,11 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <div class="row"><label>Senha nova<input id="u-new" type="password" minlength="8" autocomplete="new-password"></label><label>Repita a senha nova<input id="u-new2" type="password" minlength="8" autocomplete="new-password"></label></div>
   <p id="u-pmsg" class="mute" role="status"></p>
   <div class="acts"><button type="button" id="u-all">Sair dos outros aparelhos</button><button type="button" class="pri" id="u-pass">Alterar senha</button></div>
-  <div id="u-admw" hidden><h3 class="u-h">administração</h3><p class="tot">Criar, excluir e redefinir a senha de outras contas.</p><label class="chk"><input type="checkbox" id="u-reg"><span>permitir que novas pessoas criem conta na tela de entrada</span></label><p id="u-rmsg" class="mute" role="status"></p><div class="fedadm" id="u-fed"><h3 class="u-h">intercâmbio entre instalações</h3>
-<label class="chk"><input type="checkbox" id="fd-on"><span>compartilhar os blocos marcados para intercâmbio (e os da Oficina que estão na biblioteca) com outras instalações</span></label>
+  <div id="u-admw" hidden><h3 class="u-h">administração</h3><p class="tot">Criar, excluir e redefinir a senha de outras contas.</p><label class="chk"><input type="checkbox" id="u-reg"><span>permitir que novas pessoas criem conta na tela de entrada</span></label><p id="u-rmsg" class="mute" role="status"></p><div class="fedadm" id="u-fed"><h3 class="u-h">rede de instalações</h3>
+<label class="chk"><input type="checkbox" id="fd-on"><span>compartilhar com outras instalações os blocos marcados como “compartilhado na rede” e os publicados na Oficina</span></label>
 <div class="row"><label>Nome desta instalação<input id="fd-name" maxlength="80" placeholder="ex.: Escola de Arquitetura UFMG"></label><label>Licença padrão dos blocos<select id="fd-lic"><option value="by">CC BY 4.0</option><option value="by-sa">CC BY-SA 4.0</option><option value="by-nc">CC BY-NC 4.0</option><option value="by-nc-sa">CC BY-NC-SA 4.0</option><option value="cc0">CC0 1.0</option></select></label></div>
 <p class="tot">Cada bloco sai com a licença do seu plano; a padrão vale para planos sem licença. Planos com "todos os direitos reservados" não compartilham nada. Endereço para dar às parceiras: <code id="fd-feed"></code> <button type="button" class="lnk" id="fd-cp">copiar</button></p>
-<h3 class="u-h">instalações parceiras</h3><ul id="fd-list" class="fdl"></ul>
+<h3 class="u-h">parceiras</h3><ul id="fd-list" class="fdl"></ul>
 <div class="rbr"><input id="fd-add" placeholder="endereço da outra instalação, ex.: https://outra.org/plano/" inputmode="url" autocomplete="off"><button type="button" id="fd-addb">seguir</button></div>
 <p id="fd-msg" class="mute" role="status"></p></div>
 <div class="acts"><button type="button" class="pri" id="u-adm">Gerenciar usuários</button></div></div>
@@ -1267,8 +1300,8 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </details>
 
 <details><summary>conceitos: Oficina e biblioteca</summary>
-<figure class="gfig"><svg class="gsv" viewBox="0 0 424 136" role="img" aria-label="Situações de um bloco na Oficina: rascunho, em teste, na biblioteca" font-family="Archivo,Arial,sans-serif"><defs><marker id="ga10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#161616"/></marker></defs><rect x="12" y="20" width="110" height="40" fill="#faf8f2" stroke="#161616" stroke-width="1.6" stroke-dasharray="5 4"/><text x="67.0" y="38.0" font-size="12" fill="#161616" text-anchor="middle" font-weight="700">rascunho</text><text x="67.0" y="52.0" font-size="10" fill="#161616" text-anchor="middle" font-weight="400">só na Oficina</text><path d="M122 40 L152 40" fill="none" stroke="#161616" stroke-width="1.6" marker-end="url(#ga10)"/><rect x="154" y="20" width="110" height="40" fill="#f6d92b" stroke="#161616" stroke-width="1.6"/><text x="209.0" y="38.0" font-size="12" fill="#161616" text-anchor="middle" font-weight="700">em teste</text><text x="209.0" y="52.0" font-size="10" fill="#161616" text-anchor="middle" font-weight="400">visível nas bibliotecas</text><path d="M264 40 L294 40" fill="none" stroke="#161616" stroke-width="1.6" marker-end="url(#ga10)"/><rect x="296" y="20" width="116" height="40" fill="#2faa63" stroke="#161616" stroke-width="1.6"/><text x="354.0" y="38.0" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">na biblioteca</text><text x="354.0" y="52.0" font-size="10" fill="#fff" text-anchor="middle" font-weight="400">incluído de vez</text><rect x="216" y="96" width="44" height="28" fill="#faf8f2" stroke="#161616" stroke-width="1.3"/><text x="238" y="114" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="400">plano</text><path d="M354 62 L238 94" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ga10)"/><rect x="266" y="96" width="44" height="28" fill="#faf8f2" stroke="#161616" stroke-width="1.3"/><text x="288" y="114" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="400">plano</text><path d="M354 62 L288 94" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ga10)"/><rect x="316" y="96" width="44" height="28" fill="#faf8f2" stroke="#161616" stroke-width="1.3"/><text x="338" y="114" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="400">plano</text><path d="M354 62 L338 94" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ga10)"/><rect x="366" y="96" width="44" height="28" fill="#faf8f2" stroke="#161616" stroke-width="1.3"/><text x="388" y="114" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="400">plano</text><path d="M354 62 L388 94" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ga10)"/><text x="110" y="108" font-size="10.5" fill="#5f5e58" text-anchor="middle" font-weight="400">blocos que servem</text><text x="110" y="122" font-size="10.5" fill="#5f5e58" text-anchor="middle" font-weight="400">a várias disciplinas</text></svg></figure>
-<p>A <b>Oficina</b> é o espaço comum da instalação para criar e testar blocos que servem a várias disciplinas. Cada bloco passa por três situações: <i>rascunho</i> (só na Oficina), <i>em teste</i> (aparece nas bibliotecas para quem quiser experimentar) e <i>na biblioteca</i> (incluído de vez). Quando um bloco ganha versão nova na Oficina, os planos que usam a anterior recebem o aviso <i>Há versão nova</i>. A Oficina só aparece para quem entrou com sua conta.</p>
+<figure class="gfig"><svg class="gsv" viewBox="0 0 424 136" role="img" aria-label="Situações de um bloco na Oficina: rascunho, em teste, publicado" font-family="Archivo,Arial,sans-serif"><defs><marker id="ga10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#161616"/></marker></defs><rect x="12" y="20" width="110" height="40" fill="#faf8f2" stroke="#161616" stroke-width="1.6" stroke-dasharray="5 4"/><text x="67.0" y="38.0" font-size="12" fill="#161616" text-anchor="middle" font-weight="700">rascunho</text><text x="67.0" y="52.0" font-size="10" fill="#161616" text-anchor="middle" font-weight="400">só na Oficina</text><path d="M122 40 L152 40" fill="none" stroke="#161616" stroke-width="1.6" marker-end="url(#ga10)"/><rect x="154" y="20" width="110" height="40" fill="#f6d92b" stroke="#161616" stroke-width="1.6"/><text x="209.0" y="38.0" font-size="12" fill="#161616" text-anchor="middle" font-weight="700">em teste</text><text x="209.0" y="52.0" font-size="10" fill="#161616" text-anchor="middle" font-weight="400">visível nas bibliotecas</text><path d="M264 40 L294 40" fill="none" stroke="#161616" stroke-width="1.6" marker-end="url(#ga10)"/><rect x="296" y="20" width="116" height="40" fill="#2faa63" stroke="#161616" stroke-width="1.6"/><text x="354.0" y="38.0" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">publicado</text><text x="354.0" y="52.0" font-size="10" fill="#fff" text-anchor="middle" font-weight="400">incluído de vez</text><rect x="216" y="96" width="44" height="28" fill="#faf8f2" stroke="#161616" stroke-width="1.3"/><text x="238" y="114" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="400">plano</text><path d="M354 62 L238 94" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ga10)"/><rect x="266" y="96" width="44" height="28" fill="#faf8f2" stroke="#161616" stroke-width="1.3"/><text x="288" y="114" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="400">plano</text><path d="M354 62 L288 94" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ga10)"/><rect x="316" y="96" width="44" height="28" fill="#faf8f2" stroke="#161616" stroke-width="1.3"/><text x="338" y="114" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="400">plano</text><path d="M354 62 L338 94" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ga10)"/><rect x="366" y="96" width="44" height="28" fill="#faf8f2" stroke="#161616" stroke-width="1.3"/><text x="388" y="114" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="400">plano</text><path d="M354 62 L388 94" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ga10)"/><text x="110" y="108" font-size="10.5" fill="#5f5e58" text-anchor="middle" font-weight="400">blocos que servem</text><text x="110" y="122" font-size="10.5" fill="#5f5e58" text-anchor="middle" font-weight="400">a várias disciplinas</text></svg></figure>
+<p>A <b>Oficina</b> é o espaço comum da instalação para criar e testar blocos que servem a várias disciplinas. Cada bloco passa por três situações: <i>rascunho</i> (só na Oficina), <i>em teste</i> (aparece nas bibliotecas para quem quiser experimentar) e <i>publicado</i> (incluído de vez na Biblioteca de todas as disciplinas). Quando um bloco ganha versão nova na Oficina, os planos que usam a anterior recebem o aviso <i>Há versão nova</i>. A Oficina só aparece para quem entrou com sua conta.</p>
 </details>
 
 <details><summary>conceitos: distinções</summary>
@@ -1278,11 +1311,11 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <li>Ao editar um bloco, as distinções do plano aparecem como botões para inserir com um clique.</li></ul>
 </details>
 
-<details><summary>intercâmbio entre instalações</summary>
+<details><summary>rede de instalações</summary>
 <p>Blocos podem circular entre instalações da ferramenta, em outras escolas ou universidades, sem que os servidores se misturem.</p>
-<ul><li><b>Compartilhar</b>: no formulário do bloco, marque <i>Disponível na biblioteca de intercâmbio</i>. Ele sai com a licença do plano e sem dados de pessoas (registros, responsáveis, aulas marcadas e anexos privados ficam).</li>
-<li><b>Seguir outra instalação</b>: em <i>minha conta › administração › instalações parceiras</i>, cole o endereço dela. Os blocos que ela compartilha aparecem na <i>Biblioteca</i>, em “Mostrar blocos de”.</li>
-<li><b>Pacotes</b>: selecione blocos na rede e use <i>Exportar pacote</i>; quem recebe o arquivo abre em <i>Biblioteca › abrir pacote de blocos</i>. Funciona até entre instalações que não se seguem.</li>
+<ul><li><b>Compartilhar</b>: no formulário do bloco, marque <i>Compartilhado na rede</i>. Ele sai com a licença do plano e sem dados de pessoas (registros, responsáveis, aulas marcadas e anexos privados ficam).</li>
+<li><b>Seguir outra instalação</b>: em <i>minha conta › administração › rede › parceiras</i>, cole o endereço dela. Os blocos que ela compartilha aparecem na <i>Biblioteca</i>, em “na rede”.</li>
+<li><b>Pacotes</b>: selecione blocos na rede e use <i>Exportar pacote</i>; quem recebe o arquivo abre em <i>Biblioteca › 📦 pacote</i>. Funciona até entre instalações que não se seguem.</li>
 <li>O que você traz vira uma cópia com a origem e a licença guardadas; o plano de ensino cita as atividades adaptadas de outras instalações. Nada volta para a origem.</li></ul>
 </details>
 
@@ -1415,7 +1448,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   </div>
   <div id="g-dt" class="row" hidden><label>Distinção <button type="button" class="hlp" data-h="Uma distinção nasce quando se escreve #palavra num título, descrição, registro ou texto da disciplina. Aqui você escolhe uma delas (ou cria uma nova) e escreve a definição; o bloco pode ser ligado a outros." aria-label="Ajuda: distinção">?</button><select id="f-dts"></select></label><label>ou crie uma nova<input id="f-dtn" maxlength="41" placeholder="palavra, sem #" autocomplete="off"></label></div>
   <label id="l-desc">Descrição da atividade<textarea id="f-desc"></textarea></label><div id="f-dch" class="dch"></div>
-  <label class="ckl fxw" id="f-fxw" hidden><input type="checkbox" id="f-fx"><span><b>Disponível na biblioteca de intercâmbio</b> <small class="mute">outras instalações parceiras podem trazer uma cópia, com a licença deste plano</small></span></label>
+  <label class="ckl fxw" id="f-fxw" hidden><input type="checkbox" id="f-fx"><span><b>Compartilhado na rede</b> <small class="mute">instalações parceiras podem trazer uma cópia, com a licença deste plano</small></span></label>
   
   <div class="acts"><button type="button" class="del" id="b-del" hidden title="Apaga o bloco da biblioteca">Excluir</button><button type="button" id="b-ng" hidden title="Cria um bloco filho deste (a próxima geração); este fica na biblioteca como histórico">Nova geração</button><button type="button" id="b-cp" hidden title="Bloco composto: etapas em sequência ou variações à escolha (lógica DSM)">Tornar composto</button><button type="button" id="b-can">Cancelar</button><button type="submit" class="pri">Salvar bloco</button></div>
 </form></dialog>
@@ -1524,7 +1557,7 @@ const fedIs=k=>/^(fed:|pkg)/.test(String(k||""));
 function fedMine(src,n){const u=src.info.fedUrl,L=S.nodes.filter(x=>x.fed&&x.fed.id===n.id&&(x.fed.u||"")===u);if(!L.length)return"";return L.some(x=>x.fed.h!==fedHash(n))?'<b>há versão nova</b> deste bloco na origem':'já trazido para este plano'}
 async function fedLoadList(){fedParts=[];if(!window.__api)return;try{const j=await window.__api("fed_list");fedParts=j.partners||[]}catch(e){}}
 async function fedOpen(k){if(k==="pkg"){const inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";
-    inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.fmt!=="pem-pacote")throw 0;libC.pkg=fedSrc(d,"pkg")}catch(e){libC.pkg="erro"}libO="pkg";pages()};inp.click();return}
+    inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.fmt!=="pem-pacote")throw 0;libC.pkg=fedSrc(d,"pkg")}catch(e){libC.pkg="erro"}libScope="pk";libO="";pages();if(libC.pkg==="erro"){$("#bagg").innerHTML='<p class="bst nv">Esse arquivo não é um pacote de blocos válido.</p>'}};inp.click();return}
   const i=k.slice(4);libC[k]=null;pages();try{const j=await window.__api("fed_pull&i="+encodeURIComponent(i));libC[k]=j.feed?fedSrc(j.feed,"fed"):"erro";if(j.feed&&j.feed.on===false)libC[k].info.fedOff=1}catch(e){libC[k]="erro"}if(libO===k)pages()}
 function pkgExport(list){const ids=new Set(list.map(n=>n.id));
   S.nodes.forEach(n=>{if(n.su&&ids.has(n.su))ids.add(n.id)});let grow=true;while(grow){grow=false;S.nodes.forEach(n=>{if(n.su&&ids.has(n.su)&&!ids.has(n.id)){ids.add(n.id);grow=true}})}
@@ -1660,7 +1693,7 @@ function dtFill(cur){const L=distincoes();const opts=L.map(o=>o.w);if(cur&&!opts
   $("#f-dts").innerHTML='<option value="">— escolha —</option>'+opts.map(w=>{const o=L.find(x=>x.w===w);return'<option value="'+esc(w)+'">#'+esc(w)+(o&&o.n?' ('+o.n+'×)':'')+'</option>'}).join("");$("#f-dts").value=cur||"";$("#f-dtn").value=""}
 function render(){parMig();stSync();
   fitWorld();L=lay();$$(".node").forEach(e=>e.remove());
-  S.nodes.forEach(n=>{if(n.on===false||((n.gh||n.type==="comentario"||(n.type==="midia"&&n.pub===false))&&isRO()))return;const d=document.createElement("div");d.className="node";d.dataset.id=n.id;d.style.left=n.x+"px";d.style.top=n.y+"px";fill(d,n);d.querySelectorAll(".nt,.nd").forEach(hashText);if(+n.fx===1&&window.__api&&!isRO()){const x=document.createElement("div");x.className="fedo fxo";x.title="Disponível na biblioteca de intercâmbio";x.textContent="⇄ intercâmbio";d.appendChild(x)}if(n.fed){const x=document.createElement("div");x.className="fedo";x.title="Origem: "+(n.fed.n||"")+(n.fed.lic&&LICN[n.fed.lic]?" · "+LICN[n.fed.lic]:"");x.textContent=(n.fed.k==="pkg"?"📦 ":"⇄ ")+(n.fed.n||"de fora");d.appendChild(x)}world.appendChild(d)});try{distMark()}catch(e){}
+  S.nodes.forEach(n=>{if(n.on===false||((n.gh||n.type==="comentario"||(n.type==="midia"&&n.pub===false))&&isRO()))return;const d=document.createElement("div");d.className="node";d.dataset.id=n.id;d.style.left=n.x+"px";d.style.top=n.y+"px";fill(d,n);d.querySelectorAll(".nt,.nd").forEach(hashText);if(+n.fx===1&&window.__api&&!isRO()){const x=document.createElement("div");x.className="fedo fxo";x.title="Compartilhado na rede de instalações";x.textContent="⇄ na rede";d.appendChild(x)}if(n.fed){const x=document.createElement("div");x.className="fedo";x.title="Origem: "+(n.fed.n||"")+(n.fed.lic&&LICN[n.fed.lic]?" · "+LICN[n.fed.lic]:"");x.textContent=(n.fed.k==="pkg"?"📦 ":"⇄ ")+(n.fed.n||"de fora");d.appendChild(x)}world.appendChild(d)});try{distMark()}catch(e){}
   $("#vazio").hidden=S.nodes.some(n=>n.on!==false&&!((n.gh||n.type==="comentario")&&isRO()));stLayout();rxApply();ofApply();ofPaint();try{psDraw()}catch(e){}startDraw();insSync(); edges(); pages();selPaint();mmQ();try{dRender()}catch(e){}try{kLens();if(KV.v!=="livre"&&!kv.hidden)kDraw(false)}catch(e){}
 }
 const HXF={f1:[.75,.125,[.6,-.8]],f2:[1,.5,[1,0]],f3:[.75,.875,[.6,.8]],f4:[.25,.875,[-.6,.8]],f5:[0,.5,[-1,0]],f6:[.25,.125,[-.6,-.8]]},HXO=["f1","f3","f5"],HXI=["f6","f2","f4"];
@@ -2747,7 +2780,7 @@ function statsHTML(acts,names){
 function pages(){try{pubSync()}catch(e){}
   hdr();refsList();planoDoc();agenda();aulasTab();vUpd();
   const acts=S.nodes.filter(n=>isAct(n)&&live(n)).map(eff).sort((a,b)=>a.x-b.x||a.y-b.y);
-  if(libO)libOther();else{$("#ls").hidden=false;$("#blk-tx").hidden=false;
+  bScopeBar();if(libScope!=="plano")libAgg();else{bUnhide();$("#ls").hidden=false;$("#blk-tx").hidden=false;
   $("#mods").innerHTML=(S.info.mods.length?'':'<p class="tot">Nenhum módulo ainda. Crie os módulos na aba Disciplina.</p>')+
     S.info.mods.map((m,i)=>{const l=acts.filter(a=>a.mod===m),al=S.nodes.filter(n=>isAct(n)&&n.mod===m),h=hTxt(l);
       return '<details class="card mdc" data-mk="t:'+esc(m)+'"'+(openMods.has("t:"+m)?' open':'')+'><summary><h3><span>'+(i+1)+'. '+esc(m)+'</span><span>'+al.length+' bloco'+(al.length===1?'':'s')+(l.length?' · '+h:'')+'</span></h3></summary><ul>'+(al.map(a=>'<li'+(a.on===false?' class="mute"':'')+'>'+esc(a.title)+' <small>'+esc(T[a.type].s)+(a.on===false?' · fora da rede':'')+'</small></li>').join("")||'<li class="mute">Sem blocos</li>')+'</ul><button class="pri" data-ins="'+i+'">Inserir bloco na rede</button></details>'}).join("");$("#brefs").innerHTML='<h2>referências</h2>'+(S.refs.slice().sort(cmp).map(r=>{const nd=S.nodes.find(n=>n.refId===r.id),sh=refShort(r);return '<section class="card"><h3><span>'+esc(r.titulo)+'</span><span class="mute">'+RT[r.tipo].n+'</span></h3><p class="mute" style="margin:0 0 8px">'+esc(sh)+(sh?', ':'')+(nd?(nd.on!==false?'na rede':'fora da rede'):'sem bloco')+'</p>'+(nd&&nd.on!==false?'':'<button class="pri" data-insr="'+r.id+'">Inserir bloco na rede</button> ')+'<button data-edr="'+r.id+'">Editar</button></section>'}).join("")||'<p class="tot">Nenhuma referência. Adicione na aba Disciplina.</p>');$("#blk").innerHTML=blocksList();}
@@ -3085,8 +3118,7 @@ async function libSrc(){
   const sel=v=>String(v)===libO?' selected':'';
   $("#lo").innerHTML='<option value="">Este plano</option>'+(o.length?'<optgroup label="planos desta instalação">'+o.map(p=>'<option value="'+esc(p.id)+'"'+sel(p.id)+'>'+esc(p.label)+'</option>').join("")+'</optgroup>':'')
     +(fedParts.length?'<optgroup label="instalações parceiras">'+fedParts.map(p=>'<option value="fed:'+p.i+'"'+sel("fed:"+p.i)+'>⇄ '+esc(p.n)+'</option>').join("")+'</optgroup>':'')
-    +'<optgroup label="de fora"><option value="pkg"'+sel("pkg")+'>📦 abrir pacote de blocos…</option></optgroup>';
-  $("#lo-w").hidden=false}
+    +'<optgroup label="de fora"><option value="pkg"'+sel("pkg")+'>📦 abrir pacote de blocos…</option></optgroup>'}
 $("#lo").onchange=e=>{libO=e.target.value;libSel.clear();libMsg="";
   if(fedIs(libO)){fedOpen(libO);return}
   if(libO&&!libC[libO]){const id=libO;Promise.resolve().then(()=>PLX.get(id)).then(st=>{libC[id]=srcNorm(st)||"erro"}).catch(()=>{libC[id]="erro"}).then(()=>{if(libO===id)pages()})}
@@ -3117,6 +3149,105 @@ function importNodes(ids,mode){
     S.nodes.push(c)});
   src.edges.forEach(e=>{const a=map[e.from],b=map[e.to];if(a&&b&&!S.edges.some(x=>x.from===a&&x.to===b))S.edges.push({from:a,to:b})});
   save();render();return list.length}
+/* Biblioteca em três níveis: este plano · nesta instalação · na rede · pacote */
+let libScope="plano";const BF={q:"",ty:"",dt:"",org:new Set(),sem:"all",lic:new Set(),hide:true,nv:false,open:new Set(),fil:false};let bInstAt=0,bRedeAt=0,bRedeTs=0;
+const HOWL={aju:"ajuste",var:"variação",rec:"recombinação",tra:"cópia"};
+const bTypeOk=n=>n&&T[n.type]&&!["param","ref","comentario","drops","cxok"].includes(n.type);
+async function bLoadInst(){let L=[];try{L=(await PLX.list()).filter(p=>String(p.id)!==String(PLX.cur))}catch(e){}
+  await Promise.all(L.map(async p=>{if(!libC[p.id]){try{libC[p.id]=srcNorm(await PLX.get(p.id))||"erro"}catch(e){libC[p.id]="erro"}}}));
+  bInstAt=Date.now();return L.filter(p=>libC[p.id]&&libC[p.id]!=="erro")}
+async function bLoadRede(force){await fedLoadList();const out=[];let ts=0;
+  await Promise.all(fedParts.map(async p=>{const k="fed:"+p.i;if(force||!libC[k]||libC[k]==="erro"){try{const j=await window.__api("fed_pull&i="+encodeURIComponent(p.i)+(force?"&f=1":""));libC[k]=j.feed?fedSrc(j.feed,"fed"):"erro";if(j.feed&&j.feed.on===false&&libC[k]!=="erro")libC[k].info.fedOff=1;if(j.at)ts=Math.max(ts,+j.at)}catch(e){libC[k]="erro"}}
+    out.push({k,p})}));if(ts)bRedeTs=ts;bRedeAt=Date.now();return out}
+function bSemOf(ini,fim){const d=new Date(),h=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return!ini&&!fim?"pl":ini&&ini>h?"pl":fim&&fim<h?"an":"at"}
+let bPlanMeta={};
+async function bItems(){const it=[];
+  if(libScope==="inst"){const L=await bLoadInst();bPlanMeta={};L.forEach(p=>{bPlanMeta[p.id]=p;const src=libC[p.id],of=isOf(src);
+      src.nodes.forEach(n=>{if(!bTypeOk(n)||n.su)return;if(of&&!(n.ofs==="p"||n.ofs==="t"))return;if(!of&&n.on===false&&!n.gh)return;
+        it.push({k:String(p.id),src,n,mk:of?"⚒":"◆",org:of?"Oficina · "+(n.ofs==="p"?"publicado":"em teste"):p.label,ok:String(p.id),sem:of?"":bSemOf(p.ini,p.fim),d:p.ini||"",lin:linKeyIn(src.nodes,n)})})})}
+  else if(libScope==="rede"){const L=await bLoadRede(false);L.forEach(({k,p})=>{const src=libC[k];if(!src||src==="erro")return;
+      src.nodes.forEach(n=>{if(!bTypeOk(n)||n.su)return;it.push({k,src,n,mk:"⇄",org:(src.info.fedName||p.n)+(n.src?" · "+n.src:""),ok:k,oname:src.info.fedName||p.n,sem:"",d:"",lic:n.lic||src.info.fedLic,lin:n.lin||("fed:"+(src.info.fedUrl||"")+":"+n.id)})})})}
+  else if(libScope==="pk"){const src=libC.pkg;if(src&&src!=="erro")src.nodes.forEach(n=>{if(!bTypeOk(n)||n.su)return;it.push({k:"pkg",src,n,mk:"📦",org:n.src||src.info.fedName||"pacote",ok:"pkg",sem:"",d:"",lic:n.lic||src.info.fedLic,lin:n.lin||("pkg:"+n.id)})})}
+  it.forEach(x=>{x.txt=[x.n.title,x.n.desc,x.n.sint,x.n.mod].join(" ");x.dts=[...new Set([...x.txt.matchAll(DRE)].map(m=>m[2].toLowerCase()).concat(x.n.type==="dist"&&x.n.dt?[x.n.dt.toLowerCase()]:[]))]});
+  return it}
+/* o que já existe neste plano para um item */
+function bHere(x){if(x.k.startsWith("fed:")||x.k==="pkg"){const u=x.src.info.fedUrl||"",L=S.nodes.filter(y=>y.fed&&y.fed.id===x.n.id&&(y.fed.u||"")===u);if(!L.length)return null;return{L,nv:L.some(y=>y.fed.h!==fedHash(x.n))}}
+  const L=S.nodes.filter(y=>isAct(y)&&((y.or&&y.or.m===x.n.id&&String(y.or.mp)===x.k)||(x.lin&&linKey(y)===x.lin)));return L.length?{L}:null}
+const LICG=l=>l==="cc0"?"cc0":/nc/.test(l||"")?"nc":l?"adapt":"";
+function bFilter(it){const q=BF.q.trim().toLowerCase();return it.filter(x=>{
+  if(BF.ty&&tyS(x.n.type)!==BF.ty)return false;if(BF.dt&&!x.dts.includes(BF.dt))return false;if(BF.org.has(x.ok))return false;
+  if(BF.sem!=="all"&&x.sem&&(BF.sem==="atpl"?x.sem==="an":x.sem!=="an"))return false;
+  if(libScope==="rede"&&BF.lic.size&&BF.lic.has(LICG(x.lic)))return false;
+  if(q){if(q[0]==="#"){if(!x.dts.some(d=>d.startsWith(q.slice(1))))return false}else if(!x.txt.toLowerCase().includes(q))return false}
+  const h=bHere(x);x.here=h;if(BF.hide&&h&&!h.nv&&!(x.lin&&!x.k.startsWith("fed:")&&x.k!=="pkg"))return false;if(BF.nv&&!(h&&h.nv))return false;return true})}
+function bGroups(it){const G=new Map();it.forEach(x=>{const k=x.lin||x.k+":"+x.n.id;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+  return[...G.values()].map(v=>v.sort((a,b)=>(b.d||"").localeCompare(a.d||"")||genIn(b.src.nodes,b.n)-genIn(a.src.nodes,a.n)))}
+function bCardOne(x){const E=esc,n=x.n,h=x.here,lic=x.lic&&LICN[x.lic]?' · '+LICN[x.lic]:'',meta=(n.mod?E(n.mod)+' · ':'')+(isAct(n)?E(hTag(n)):E(T[n.type].n))+lic;
+  const st=h?(h.nv?'<p class="bst nv">há versão nova na origem</p>':'<p class="bst ok">já está neste plano</p>'):'<p class="bst">ainda não está neste plano</p>';
+  const ds=plain(n.type==="dist"?n.desc:(n.sint||n.desc)||"");
+  return '<section class="bcard" style="--c:'+col(n.type)+'"><h3><span>'+E(n.title)+'</span><span class="ty">'+E(T[n.type].n)+(x.src.nodes.some(m=>m.su===n.id)?' · composto':'')+'</span></h3><p class="borg"><span class="mk'+(x.mk==="⇄"?' rd':'')+'">'+x.mk+'</span>'+E(x.org)+'</p><p class="mute bmeta">'+meta+'</p>'+(ds?'<p class="sn">'+E(ds.slice(0,220))+(ds.length>220?'…':'')+'</p>':'')+st
+   +'<div class="bact">'+(h&&h.nv&&(x.k.startsWith("fed:")||x.k==="pkg")?'<button class="pri" data-bup="'+E(x.k)+'|'+E(n.id)+'">Atualizar com a versão nova</button><button data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer como cópia</button>':h?'<button data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer outra cópia</button>':'<button class="pri" data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer</button>')+'</div></section>'}
+function bCardLin(g){const E=esc,top=g[0],n=top.n,key=top.lin||"",open=BF.open.has(key),plans=new Set(g.filter(x=>!x.k.startsWith("fed:")).map(x=>x.k)),insts=new Set(g.filter(x=>x.k.startsWith("fed:")).map(x=>x.ok));
+  const here=S.nodes.filter(y=>isAct(y)&&key&&linKey(y)===key),upToDate=here.some(y=>y.or&&y.or.m===n.id&&String(y.or.mp)===top.k);
+  const dts=[...new Set(g.flatMap(x=>x.dts))].slice(0,4).map(d=>'<span class="dtg">#'+E(d)+'</span>').join(" ");
+  const st=here.length?(upToDate?'<p class="bst ok">a versão mais recente já está neste plano</p>':'<p class="bst nv">há versão mais recente que a deste plano</p>'):'<p class="bst">nenhuma versão neste plano</p>';
+  const lab=(x,i)=>{const o=x.n.or||{};return i===g.length-1&&!(o.m&&!o.mp)?"mãe":HOWL[o.how]||(x.k.startsWith("fed:")?"compartilhada":"versão")};
+  const rows=g.map((x,i)=>'<div class="tlr"><span class="dot'+(i===0?' cur':'')+'"></span><div><span class="how">'+lab(x,i)+'</span> <b>'+E(x.n.title)+'</b>'+(x.n.cp?' <small style="display:inline">· composto</small>':'')+'<small>'+x.mk+' '+E(x.org)+'</small></div><div><small>'+E((x.k.startsWith("fed:")?"":((bPlanMeta[x.k]||{}).label||"").split(" · ").slice(1).join(" · ")))+'</small>'+(i?'<button class="bsm" data-bb="'+E(x.k)+'|'+E(x.n.id)+'">Trazer esta</button>':'')+'</div></div>').join("");
+  return '<section class="bcard blin" style="--c:'+col(n.type)+'"><h3><span>'+E(n.title)+'</span><span class="ty">'+E(T[n.type].n)+'</span></h3><p class="borg"><span class="mk">'+top.mk+'</span>linhagem com <b>'+g.length+' versões</b> · '+(plans.size?plans.size+' plano'+(plans.size>1?'s':''):'')+(plans.size&&insts.size?' e ':'')+(insts.size?insts.size+' instalaç'+(insts.size>1?'ões':'ão')+' parceira'+(insts.size>1?'s':''):'')+(dts?' · '+dts:'')+'</p>'
+   +(plain(n.sint||n.desc)?'<p class="sn">'+E(plain(n.sint||n.desc).slice(0,220))+'</p>':'')+st+'<div class="bact"><button class="pri" data-bb="'+E(top.k)+'|'+E(n.id)+'">Trazer a mais recente</button><button data-blo="'+E(key)+'" aria-expanded="'+open+'">ver versões '+(open?'▴':'▾')+'</button></div>'+(open?'<div class="tl">'+rows+'</div>':'')+'</section>'}
+let bLast=[];
+let bLoadedAt=0;
+function bUnhide(){const W=$("#bagg");if(W)W.hidden=true;["#mods","#blk","#brefs","#lt","#blk-tx"].forEach(q=>{const e=$(q);if(e)e.hidden=false});document.querySelectorAll("#p-mods .flt,#p-mods h2").forEach(e=>e.hidden=false)}
+async function libAgg(){const W=$("#bagg");W.hidden=false;["#mods","#blk","#brefs","#lt","#blk-tx"].forEach(q=>{const e=$(q);if(e)e.hidden=true});document.querySelectorAll("#p-mods .flt,#p-mods h2").forEach(e=>e.hidden=true);
+  if(libScope==="pk"&&!libC.pkg){W.innerHTML='<div class="bempty"><p>Abra um <b>pacote de blocos</b> (arquivo .json exportado da rede de uma disciplina, de qualquer instalação).</p><button class="pri" id="b-pkopen">Abrir pacote…</button></div>';$("#b-pkopen").onclick=()=>fedOpen("pkg");return}
+  if(libScope==="rede"&&!window.__api){W.innerHTML='<p class="tot">A rede de instalações só funciona na versão instalada num servidor.</p>';return}
+  if(W.dataset.ready&&W.dataset.sc===libScope&&libScope!=="pk"&&Date.now()-bLoadedAt<60000){bPaint();return}
+  if(!W.dataset.ready||W.dataset.sc!==libScope)W.innerHTML='<p class="tot">'+(libScope==="rede"?"Buscando os blocos das parceiras…":"Reunindo os blocos…")+'</p>';W.dataset.sc=libScope;
+  const it=await bItems();if(W.dataset.sc!==libScope)return;bLast=it;bLoadedAt=Date.now();W.dataset.ready=1;bPaint()}
+function bPaint(){const W=$("#bagg"),E=esc,it=bLast,f=bFilter(it),G=bGroups(f).filter(g=>!(BF.hide&&g[0].lin&&g[0].here&&g[0].here.L.some(y=>y.or&&y.or.m===g[0].n.id&&String(y.or.mp)===g[0].k))),sc=libScope;
+  const tys=[...new Set(it.map(x=>tyS(x.n.type)))],dtc={};it.forEach(x=>x.dts.forEach(d=>dtc[d]=(dtc[d]||0)+1));const dts=Object.entries(dtc).sort((a,b)=>b[1]-a[1]).slice(0,14);
+  const orgs=new Map();it.forEach(x=>{const o=orgs.get(x.ok)||{n:sc==="rede"?x.oname:x.org.replace(/ · (publicado|em teste)$/,""),c:0,mk:x.mk};o.c++;orgs.set(x.ok,o)});
+  const nf=(BF.ty?1:0)+(BF.dt?1:0)+BF.org.size+(BF.sem!=="all"?1:0)+BF.lic.size+(BF.nv?1:0);
+  const where=sc==="inst"?(window.__api?'todos os planos desta instalação e a Oficina':'todos os planos salvos neste navegador'):sc==="rede"?'blocos compartilhados por '+fedParts.length+' instalaç'+(fedParts.length===1?'ão parceira':'ões parceiras')+(bRedeTs?' · atualizado '+bAgo(bRedeTs):''):'o pacote <b>'+E((libC.pkg&&libC.pkg.info.fedName)||"")+'</b>';
+  let F='<aside class="bfil'+(BF.fil?' open':'')+'" aria-label="Filtros"><h4>tipo</h4><button class="fc'+(BF.ty?'':' on')+'" data-bty="">todos</button>'+tys.map(t=>{const k=Object.keys(T).find(k=>tyS(k)===t)||t;return'<button class="fc'+(BF.ty===t?' on':'')+'" data-bty="'+E(t)+'"><i style="background:'+col(k)+'"></i>'+E(T[k]?T[k].g||T[k].s:t)+'</button>'}).join("");
+  if(dts.length)F+='<h4>distinções</h4>'+dts.map(([d,c])=>'<button class="dtg'+(BF.dt===d?' on':'')+'" data-bdt="'+E(d)+'" title="'+c+' bloco'+(c>1?'s':'')+'">#'+E(d)+'</button>').join("");
+  if(orgs.size>1)F+='<h4>'+(sc==="rede"?'instalações':'origem')+'</h4>'+[...orgs].map(([k,o])=>'<label><input type="checkbox" data-borg="'+E(k)+'"'+(BF.org.has(k)?'':' checked')+'><span>'+(sc==="inst"&&o.mk==="⚒"?'⚒ ':'')+E(o.n)+'</span><small class="mute">('+o.c+')</small></label>').join("");
+  if(sc==="rede")F+='<h4>licença</h4>'+[["adapt","permite adaptar (BY, BY-SA)"],["nc","só não comercial (NC)"],["cc0","domínio público (CC0)"]].map(([k,l])=>'<label><input type="checkbox" data-blic="'+k+'"'+(BF.lic.has(k)?'':' checked')+'><span>'+l+'</span></label>').join("");
+  if(sc==="inst")F+='<h4>semestre</h4>'+[["all","todos"],["atpl","atual e em planejamento"],["an","anteriores"]].map(([k,l])=>'<label><input type="radio" name="bsem" data-bsem="'+k+'"'+(BF.sem===k?' checked':'')+'><span>'+l+'</span></label>').join("");
+  F+='<h4>situação</h4><label><input type="checkbox" data-bhide'+(BF.hide?' checked':'')+'><span>esconder o que já está neste plano</span></label><label><input type="checkbox" data-bnv'+(BF.nv?' checked':'')+'><span>só com versão nova</span></label>'+(nf?'<p><button class="lnk" data-bclr>limpar filtros</button></p>':'')+'</aside>';
+  const cards=G.map(g=>g.length>1?bCardLin(g):bCardOne(g[0])).join("");
+  const err=sc==="rede"?fedParts.filter(p=>libC["fed:"+p.i]==="erro").map(p=>p.n):[];
+  W.innerHTML=(libMsg?'<p class="okm" role="status">'+E(libMsg)+'</p>':'')+'<p class="bwhere">Você está vendo: <b>'+where+'</b> · '+f.length+' bloco'+(f.length===1?'':'s')+(BF.dt?' com <b>#'+E(BF.dt)+'</b>':'')+(sc==="rede"?' · <button class="lnk" data-bref>atualizar agora</button>':'')+(sc==="pk"?' · <button class="lnk" id="b-pkopen">abrir outro pacote</button>':'')+'</p>'
+   +(err.length?'<p class="bst nv">Sem resposta de: '+E(err.join(", "))+'. Os blocos dessas parceiras não aparecem agora.</p>':'')
+   +(sc==="rede"&&!fedParts.length?'<p class="tot">Esta instalação ainda não segue nenhuma outra. Quem administra adiciona parceiras em <i>minha conta › administração › rede</i>.</p>':'')
+   +'<div class="bq"><input type="search" id="bq" placeholder="Buscar por título, descrição, módulo ou #distinção" value="'+E(BF.q)+'" aria-label="Buscar"><button class="bfb" data-bfil aria-expanded="'+BF.fil+'">filtros'+(nf?' ('+nf+')':'')+'</button><label class="ckl bka"><input type="checkbox" id="b-aulas"'+($("#lo-aulas")&&$("#lo-aulas").checked?' checked':'')+'> trazer com as aulas marcadas</label></div>'
+   +'<div class="blay">'+F+'<div class="bgrid">'+(cards||'<p class="tot">Nenhum bloco com esses filtros.</p>')+'</div></div>';
+  const bq=$("#bq");bq.oninput=e=>{BF.q=e.target.value;clearTimeout(bq._t);bq._t=setTimeout(()=>{const p=bq.selectionStart;bPaint();const n=$("#bq");n.focus();n.selectionStart=n.selectionEnd=p},180)};
+  const pk=$("#b-pkopen");if(pk)pk.onclick=()=>fedOpen("pkg")}
+const bAgo=ts=>{const m=Math.max(0,Math.round((Date.now()/1000-ts)/60));return m<1?"agora":m<60?"há "+m+" min":"há "+Math.round(m/60)+" h"};
+function bFind(v){const[k,...r]=v.split("|"),id=r.join("|");return{k,id,src:libC[k]}}
+document.addEventListener("click",e=>{const W=e.target.closest("#bagg");if(!W)return;const t=e.target;
+  const sc=t.closest("[data-bb],[data-bup],[data-blo],[data-bty],[data-bdt],[data-bclr],[data-bref],[data-bfil]");if(!sc)return;
+  if(sc.dataset.bb!=null){const{k,id,src}=bFind(sc.dataset.bb);if(!src||src==="erro")return;libO=k;const a=$("#b-aulas"),lo=$("#lo-aulas");if(a&&lo)lo.checked=a.checked;askBring([id],"");return}
+  if(sc.dataset.bup!=null){const{k,id,src}=bFind(sc.dataset.bup);const n=src&&src!=="erro"&&src.nodes.find(x=>x.id===id);if(!n)return;const u=src.info.fedUrl||"";let c=0;
+    S.nodes.filter(y=>y.fed&&y.fed.id===id&&(y.fed.u||"")===u).forEach(y=>{["title","desc","sint","dur","dfo","um","local","lug","lugt","type","mod","av","pts","fmt","gsz","dt"].forEach(f=>{if(n[f]!==undefined)y[f]=n[f]});y.fed.h=fedHash(n);y.fed.d=ymNow();y.fed.lic=n.lic||y.fed.lic;c++});
+    save();render();libMsg=c+" bloco"+(c===1?" atualizado":"s atualizados")+" com a versão nova da origem (posição, aulas e ligações deste plano foram mantidas).";bPaint();return}
+  if(sc.dataset.blo!=null){const k=sc.dataset.blo;if(BF.open.has(k))BF.open.delete(k);else BF.open.add(k);bPaint();return}
+  if(sc.dataset.bty!=null){BF.ty=BF.ty===sc.dataset.bty?"":sc.dataset.bty;bPaint();return}
+  if(sc.dataset.bdt!=null){BF.dt=BF.dt===sc.dataset.bdt?"":sc.dataset.bdt;bPaint();return}
+  if(sc.dataset.bclr!=null){BF.ty="";BF.dt="";BF.org.clear();BF.sem="all";BF.lic.clear();BF.nv=false;bPaint();return}
+  if(sc.dataset.bfil!=null){BF.fil=!BF.fil;bPaint();return}
+  if(sc.dataset.bref!=null){$("#bagg").innerHTML='<p class="tot">Atualizando…</p>';bLoadRede(true).then(()=>{bLoadedAt=0;libAgg()});return}});
+document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#bagg"))return;
+  if(t.dataset.borg!=null){if(t.checked)BF.org.delete(t.dataset.borg);else BF.org.add(t.dataset.borg)}
+  else if(t.dataset.blic!=null){if(t.checked)BF.lic.delete(t.dataset.blic);else BF.lic.add(t.dataset.blic)}
+  else if(t.dataset.bsem!=null)BF.sem=t.dataset.bsem;else if(t.hasAttribute("data-bhide"))BF.hide=t.checked;else if(t.hasAttribute("data-bnv"))BF.nv=t.checked;else return;bPaint()});
+function bScopeBar(){const el=$("#bscope");if(!el)return;const cnt=k=>k==="plano"?S.nodes.filter(n=>bTypeOk(n)&&!n.su).length:"";
+  const B=[["plano","este plano"],["inst",window.__api?"nesta instalação":"neste navegador"]].concat(window.__api?[["rede","na rede"]]:[]).concat([["pk","📦 pacote"]]);
+  el.innerHTML=B.map(([k,l])=>'<button type="button" role="tab" data-bsc="'+k+'" aria-selected="'+(libScope===k)+'" class="'+(libScope===k?'on':'')+'">'+l+(cnt(k)!==""?'<small>'+cnt(k)+'</small>':'')+'</button>').join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("#bscope [data-bsc]");if(!b)return;libScope=b.dataset.bsc;libO="";libSel.clear();libMsg="";BF.org.clear();
+  if(libScope==="pk"&&!libC.pkg){bScopeBar();libAgg();return}pages()});
+
 function libOther(){
   const src=libC[libO],E=esc;$("#ls").hidden=true;$("#blk-tx").hidden=true;
   if(!src||src==="erro"){$("#mods").innerHTML='<p class="tot">'+(src?(fedIs(libO)?(libO==="pkg"?"Esse arquivo não é um pacote de blocos válido.":"Não foi possível falar com essa instalação agora. Confira o endereço em minha conta › administração."):"Não foi possível abrir esse plano."):(fedIs(libO)?"Buscando os blocos…":"Carregando o plano…"))+'</p>';$("#blk").innerHTML="";$("#brefs").innerHTML="";return}
@@ -3127,12 +3258,12 @@ function libOther(){
   const l=src.nodes.filter(n=>n.type!=="param"&&T[n.type]&&(!isOf(src)||(isAct(n)&&!n.su&&(n.ofs==="p"||n.ofs==="t")))&&(!libT||tyS(n.type)===libT)&&(!q||[n.title,n.sint,n.desc,n.mod,n.lugt,T[n.type].n].join(" ").toLowerCase().includes(q))).sort((a,b)=>(a.type==="ref")-(b.type==="ref")||mo(a.mod)-mo(b.mod)||(a.title||"").localeCompare(b.title||"","pt"));
   $("#blk").innerHTML='<div class="impbar"><span class="tot" style="margin:0">'+l.length+' bloco'+(l.length===1?'':'s')+' em '+E(nm)+'.</span><button class="pri" id="imp-sel"'+(libSel.size?'':' disabled')+'>Trazer selecionados ('+libSel.size+')</button></div>'
     +(l.map(n=>{const r=n.type==="ref"?src.refs.find(x=>x.id===n.refId):null,ds=n.type==="ref"?(r?refShort(r):""):plain(n.sint||n.desc);
-      return '<section class="card" style="--c:'+col(n.type)+'"><h3><label class="sel"><input type="checkbox" data-is="'+E(n.id)+'"'+(libSel.has(n.id)?' checked':'')+' aria-label="Selecionar '+E(n.title)+'"><span>'+E(n.title)+'</span></label><span class="mute">'+E(T[n.type].n)+'</span></h3><p class="mute" style="margin:0 0 6px">'+(n.mod?E(n.mod)+' · ':'')+(n.type==="ref"?"referência":E(hTag(n)))+(mine.has(n.type+"|"+(n.title||"").trim().toLowerCase())?' · <b>já há um bloco igual aqui</b>':'')+'</p>'+(ds?'<p class="sn">'+E(ds)+'</p>':'')+(rvSum(n.rv)?'<p class="mute" style="margin:0 0 4px;font-size:13px">Registro: '+E(rvSum(n.rv))+'</p>':'')+(()=>{const o=src.edges.filter(e=>e.from===n.id||e.to===n.id).map(e=>src.nodes.find(x=>x.id===(e.from===n.id?e.to:e.from))).filter(x=>x&&isAct(x));return o.length?'<p class="mute" style="margin:0 0 6px;font-size:13px">Combina com: '+E(o.slice(0,4).map(x=>x.title).join(", "))+(o.length>4?'…':'')+'</p>':''})()+(isOf(src)?'<p class="mute" style="margin:0 0 6px;font-size:12.5px">'+(n.ofs==="p"?'<b>na biblioteca</b>':'<b>em teste</b> na Oficina')+'</p>':'')+(fx?'<p class="mute" style="margin:0 0 6px;font-size:12.5px">'+(n.src?'de <b>'+E(n.src)+'</b> · ':'')+((n.lic||FI.fedLic)&&LICN[n.lic||FI.fedLic]?LICN[n.lic||FI.fedLic]:'sem licença')+(fedMine(src,n)?' · '+fedMine(src,n):'')+'</p>':'')+'<button data-ib="'+E(n.id)+'">Trazer para este plano</button></section>'}).join("")||'<p class="tot">Nenhum bloco encontrado.</p>');
+      return '<section class="card" style="--c:'+col(n.type)+'"><h3><label class="sel"><input type="checkbox" data-is="'+E(n.id)+'"'+(libSel.has(n.id)?' checked':'')+' aria-label="Selecionar '+E(n.title)+'"><span>'+E(n.title)+'</span></label><span class="mute">'+E(T[n.type].n)+'</span></h3><p class="mute" style="margin:0 0 6px">'+(n.mod?E(n.mod)+' · ':'')+(n.type==="ref"?"referência":E(hTag(n)))+(mine.has(n.type+"|"+(n.title||"").trim().toLowerCase())?' · <b>já há um bloco igual aqui</b>':'')+'</p>'+(ds?'<p class="sn">'+E(ds)+'</p>':'')+(rvSum(n.rv)?'<p class="mute" style="margin:0 0 4px;font-size:13px">Registro: '+E(rvSum(n.rv))+'</p>':'')+(()=>{const o=src.edges.filter(e=>e.from===n.id||e.to===n.id).map(e=>src.nodes.find(x=>x.id===(e.from===n.id?e.to:e.from))).filter(x=>x&&isAct(x));return o.length?'<p class="mute" style="margin:0 0 6px;font-size:13px">Combina com: '+E(o.slice(0,4).map(x=>x.title).join(", "))+(o.length>4?'…':'')+'</p>':''})()+(isOf(src)?'<p class="mute" style="margin:0 0 6px;font-size:12.5px">'+(n.ofs==="p"?'<b>publicado</b> na Oficina':'<b>em teste</b> na Oficina')+'</p>':'')+(fx?'<p class="mute" style="margin:0 0 6px;font-size:12.5px">'+(n.src?'de <b>'+E(n.src)+'</b> · ':'')+((n.lic||FI.fedLic)&&LICN[n.lic||FI.fedLic]?LICN[n.lic||FI.fedLic]:'sem licença')+(fedMine(src,n)?' · '+fedMine(src,n):'')+'</p>':'')+'<button data-ib="'+E(n.id)+'">Trazer para este plano</button></section>'}).join("")||'<p class="tot">Nenhum bloco encontrado.</p>');
   $("#brefs").innerHTML='<h2>referências de '+E(nm)+'</h2>'+(src.refs.slice().sort(cmp).map(r=>{const has=S.refs.some(x=>x.id===r.id||rkey(x)===rkey(r));
     return '<section class="card"><h3><span>'+E(r.titulo)+'</span><span class="mute">'+E(RT[r.tipo]?RT[r.tipo].n:"")+'</span></h3><p class="mute" style="margin:0 0 8px">'+E(refShort(r))+'</p>'+(has?'<small class="mute">já está neste plano</small>':'<button data-ir="'+E(r.id)+'">Trazer referência</button>')+'</section>'}).join("")||'<p class="tot">Esse plano não tem referências.</p>')}
 function compOf(src,ids){const s=new Set(ids),q=[...ids];while(q.length){const x=q.pop();src.edges.forEach(e=>{const o=e.from===x?e.to:e.to===x?e.from:null;if(o&&!s.has(o)&&src.nodes.some(n=>n.id===o&&T[n.type])){s.add(o);q.push(o)}})}return s}
 const tdlg=$("#tdlg");let tdIds=[];
-function bringDone(n){libSel.clear();libMsg=n+" bloco"+(n===1?" trazido":"s trazidos")+" para a rede.";pages()}
+function bringDone(n){libSel.clear();libO="";libMsg=n+" bloco"+(n===1?" trazido":"s trazidos")+" para este plano.";pages()}
 function askBring(ids,label){
   const src=libC[libO],extra=[...compOf(src,ids)].filter(id=>!ids.includes(id)).map(id=>src.nodes.find(n=>n.id===id)).filter(Boolean);
   if(!extra.length){bringDone(importNodes(ids,"only"));return}
@@ -3143,7 +3274,7 @@ function askBring(ids,label){
   tdIds=ids;tdlg.showModal()}
 $("#td-all").onclick=()=>{tdlg.close();bringDone(importNodes(tdIds,"set"))};
 $("#td-1").onclick=()=>{tdlg.close();bringDone(importNodes(tdIds,"only"))};
-$("#td-x").onclick=()=>tdlg.close();
+$("#td-x").onclick=()=>{tdlg.close();libO=""};
 function libImp(e){
   if(!libO)return;const src=libC[libO];if(!src||src==="erro")return;
   const im=e.target.closest("[data-im]"),ib=e.target.closest("[data-ib]"),ir=e.target.closest("[data-ir]"),is=e.target.closest("#imp-sel");let n=0,t="";
@@ -3995,7 +4126,7 @@ DT.addEventListener("click",e=>{const b=e.target.closest("[data-dt]");if(!b)retu
 $("#p-rede").appendChild($("#vazio"));
 function startDraw(){const v=$("#vazio");if(v.hidden)return;if(isRO()){v.innerHTML='<p class="vz0">'+(window.__semPub?'Nenhuma disciplina aberta ao público. Entre com sua conta para ver os planos.':'Nenhum bloco publicado ainda.')+'</p>';return}
   const d1=!!(S.info.nome||"").trim(),d2=!!(S.info.cal&&S.info.cal.ini),st=(ok,n,t,s,a)=>'<button type="button" class="vst'+(ok?' ok':'')+'" data-sg="'+a+'"><span class="vn">'+(ok?'✓':n)+'</span><span><b>'+t+'</b><small>'+s+'</small></span></button>';
-  if(isOf(S)){v.innerHTML='<div class="vbx"><h3>Oficina</h3><p>Espaço comum para criar e testar blocos. Eles nascem como rascunho; quando estiverem prontos, use “Incluir na biblioteca” para que apareçam em todas as disciplinas.</p>'+st(false,1,"Primeiro bloco","ou dê dois cliques no fundo","blk")+'</div>';return}
+  if(isOf(S)){v.innerHTML='<div class="vbx"><h3>Oficina</h3><p>Espaço comum para criar e testar blocos. Eles nascem como rascunho; quando estiverem prontos, use “Publicar” para que apareçam em todas as disciplinas.</p>'+st(false,1,"Primeiro bloco","ou dê dois cliques no fundo","blk")+'</div>';return}
   v.innerHTML='<div class="vbx"><h3>Comece seu plano</h3><p>Três passos montam uma disciplina utilizável. Dá para pular qualquer um.</p>'+st(d1,1,"Dados da disciplina","nome, carga horária, professores","disc")+st(d2,2,"Calendário das aulas","datas, horários e intervalos; define quantas aulas existem","cal")+st(false,3,"Primeiro bloco","ou dê dois cliques no fundo da rede","blk")+'<p class="vex">Já tem blocos em outro plano? <button type="button" class="lnk" data-sg="lib">Trazer da biblioteca</button></p></div>'}
 $("#vazio").addEventListener("click",e=>{const b=e.target.closest("[data-sg]");if(!b)return;const g=b.dataset.sg;
   if(g==="blk"){pend=null;openDlg(null);return}const t=g==="lib"?"mods":"disc";$('nav [data-tab="'+t+'"]').click();
@@ -4115,7 +4246,7 @@ FET.addEventListener("click",e=>{const b=e.target.closest("[data-sdist]");if(!b|
 
 /* ===== 2.57 Oficina: espaço comum para criar e testar blocos ===== */
 const OFL="⚒ Oficina",isOf=st=>!!(st&&st.info&&st.info.oficina),isOfL=l=>String(l||"").startsWith(OFL);
-const OFS={r:"rascunho",t:"em teste",p:"na biblioteca"};
+const OFS={r:"rascunho",t:"em teste",p:"publicado"};
 function ofApply(){const on=isOf(S);document.body.classList.toggle("ofi",on);let b=$("#ofban");
   if(on&&!b){b=document.createElement("div");b.id="ofban";b.innerHTML='<span><b>⚒ Oficina</b> · espaço comum da instalação para criar e testar blocos. Blocos incluídos na biblioteca aparecem em todas as disciplinas.</span><button type="button" class="lnk" data-ofx>voltar a um plano ↩</button>';document.body.appendChild(b);b.querySelector("[data-ofx]").onclick=()=>$("#planos").click()}
   if(b)b.hidden=!on||$("#p-rede").hidden&&$("#p-mods").hidden;if(on&&$("#p-rede").hidden&&$("#p-mods").hidden)setTimeout(()=>{try{tab("rede")}catch(e){}},0)}
@@ -4124,15 +4255,15 @@ function ofUses(n){const out=[];(plAll||[]).forEach(p=>p.st.nodes.forEach(x=>{if
 function ofSet(id,v){const n=byId(id);if(!n)return;n.ofs=v;save();render();insDraw()}
 function ofIns(n){if(!isOf(S)||!isAct(n)||n.su)return"";const E=esc,st=n.ofs||"r",U=ofUses(n);if(!plAll)plLoad().then(()=>{if(insId===n.id)insDraw();ofPaint()});
   let h='<div class="ofbx"><div class="ofsteps">'+["r","t","p"].map(k=>'<button type="button" data-ofs="'+k+'"'+(k===st?' class="on"':'')+'>'+OFS[k]+'</button>').join("")+'</div>';
-  h+=st==="p"?'<p class="mute">Aparece na biblioteca de todas as disciplinas desta instalação e nas propostas da caixa preta.</p><button type="button" data-ofs="t">Recolher da biblioteca</button>'
-    :'<p class="mute">'+(st==="r"?'Só existe na Oficina. ':'Visível na biblioteca das disciplinas como “em teste”, para quem quiser experimentar. ')+'Para integrar a biblioteca compartilhada, inclua-o.</p><button type="button" class="pri" data-ofs="p">Incluir na biblioteca</button>';
+  h+=st==="p"?'<p class="mute">Publicado: aparece na Biblioteca de todas as disciplinas desta instalação e nas propostas da caixa preta.</p><button type="button" data-ofs="t">Despublicar</button>'
+    :'<p class="mute">'+(st==="r"?'Só existe na Oficina. ':'Visível na biblioteca das disciplinas como “em teste”, para quem quiser experimentar. ')+'Para que apareça de vez em todas as disciplinas, publique-o.</p><button type="button" class="pri" data-ofs="p">Publicar</button>';
   h+=' <button type="button" data-oft>Testar num plano…</button>';
   const R=[].concat((n.rv||[]).map(r=>({r,lb:"Oficina"})),...U.map(u=>(u.x.rv||[]).map(r=>({r,lb:u.p.label}))));
   if(U.length)h+='<p class="mute" style="margin-top:8px">Usado em: '+E([...new Set(U.map(u=>u.p.label))].join(", "))+'</p>';
   if(R.length)h+='<div class="ofrv">'+R.slice(-6).reverse().map(o=>'<div><b>'+({ok:"✓ funcionou",aj:"~ ajustar",sub:"↻ substituir"}[o.r.s]||"registro")+'</b> · '+E(o.lb)+(o.r.t?' · “'+E(o.r.t)+'”':'')+'</div>').join("")+'</div>';
   return h+'</div>'}
 function ofNew(n){if(isOf(S)||!n||!n.or||!n.or.mp)return"";const p=(plAll||[]).find(q=>String(q.id)===String(n.or.mp));if(!p){if(!plAll)plLoad().then(()=>{if(insId===n.id)insDraw()});return""}
-  if(!isOf(p.st))return"";const nv=p.st.nodes.filter(x=>x.or&&x.or.m===n.or.m&&x.ofs==="p");return nv.length?'<p class="ofnew">Há versão nova na Oficina: <b>'+esc(nv[nv.length-1].title)+'</b>. Traga pela Biblioteca, em “⚒ Oficina”.</p>':""}
+  if(!isOf(p.st))return"";const nv=p.st.nodes.filter(x=>x.or&&x.or.m===n.or.m&&x.ofs==="p");return nv.length?'<p class="ofnew">Há versão nova na Oficina: <b>'+esc(nv[nv.length-1].title)+'</b>. Traga pela Biblioteca, em “nesta instalação”.</p>':""}
 document.addEventListener("click",e=>{const b=e.target.closest("#ins [data-ofs],#ins [data-oft]");if(!b||isRO())return;
   if(b.dataset.ofs)ofSet(insId,b.dataset.ofs);else{const n=byId(insId);if(n&&n.ofs==="r")ofSet(insId,"t");$("#planos").click();setTimeout(()=>{$("#pl-msg").textContent="Abra a disciplina onde quer testar e, na Biblioteca, escolha “Mostrar blocos de ⚒ Oficina”."},50)}});
 async function ofCreate(){$("#pl-msg").textContent="Criando a Oficina…";try{if(window.__flush)await window.__flush()}catch(x){}
@@ -4220,7 +4351,7 @@ $("#uf").addEventListener("submit",async e=>{e.preventDefault();const affs=affGe
 async function fedAdm(){const j=await api("fed_cfg");if(j.error)return;fedPaint(j)}
 function fedPaint(j){$("#fd-on").checked=!!j.on;$("#fd-name").value=j.name||"";$("#fd-lic").value=j.lic||"by-sa";$("#fd-feed").textContent=j.feed||"";
   const E=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-  $("#fd-list").innerHTML=(j.partners||[]).map(p=>'<li><b>'+E(p.n)+'</b><small>'+E(p.u.replace(/\?a=feed$/,""))+'</small><button type="button" class="lnk" data-fdx="'+E(p.u)+'">deixar de seguir</button></li>').join("")||'<li class="mute">Nenhuma ainda. Os blocos delas aparecem na Biblioteca, em “Mostrar blocos de”.</li>'}
+  $("#fd-list").innerHTML=(j.partners||[]).map(p=>'<li><b>'+E(p.n)+'</b><small>'+E(p.u.replace(/\?a=feed$/,""))+'</small><button type="button" class="lnk" data-fdx="'+E(p.u)+'">deixar de seguir</button></li>').join("")||'<li class="mute">Nenhuma ainda. Os blocos delas aparecem na Biblioteca, em “na rede”.</li>'}
 async function fedSave(b,ok){const j=await api("fed_cfg",b);if(j.error){um($("#fd-msg"),{fed_unreachable:"Não encontrei a ferramenta nesse endereço (ou ela não respondeu). Confira o endereço e se a outra instalação está na versão 2.81 ou mais nova.",fed_self:"Esse é o endereço desta própria instalação."}[j.error]||MSG[j.error]||"Erro: "+j.error,false);return}fedPaint(j);if(ok)um($("#fd-msg"),ok,true)}
 $("#fd-on").onchange=e=>fedSave({on:e.target.checked},e.target.checked?"Compartilhando.":"Não está mais compartilhando.");
 $("#fd-name").onchange=e=>fedSave({name:e.target.value},"Nome salvo.");

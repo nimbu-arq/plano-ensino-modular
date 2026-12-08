@@ -491,9 +491,14 @@ switch ($_GET['a'] ?? '') {
         if (!me($p)) fail('unauthorized', 401);
         $l = fed_partners($p); $i = (int)($_GET['i'] ?? -1);
         if (!isset($l[$i])) fail('not_found', 404);
+        // cópia local por 10 minutos: a Biblioteca abre rápido e funciona com a parceira fora do ar
+        $ck = 'fedc:' . md5($l[$i]['u']);
+        $c = json_decode(cfg_get($p, $ck, ''), true);
+        if (empty($_GET['f']) && is_array($c) && time() - (int)($c['at'] ?? 0) < 600) out(['feed' => $c['feed'], 'at' => (int)$c['at'], 'cached' => true]);
         $f = fed_fetch($l[$i]['u']);
-        if (!$f) fail('fed_unreachable', 502);
-        out(['feed' => $f]);
+        if (!$f) { if (is_array($c) && isset($c['feed'])) out(['feed' => $c['feed'], 'at' => (int)$c['at'], 'cached' => true, 'stale' => true]); fail('fed_unreachable', 502); }
+        cfg_set($p, $ck, json_encode(['at' => time(), 'feed' => $f], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        out(['feed' => $f, 'at' => time()]);
 
     case 'cfg_register': // administração: abre ou fecha a criação de contas pela tela de entrada
         need_post();
