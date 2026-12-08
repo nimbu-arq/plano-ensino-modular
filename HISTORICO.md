@@ -422,3 +422,12 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Atualizar no lugar**: um bloco que veio da rede e mudou na origem pode ser atualizado sem perder posição, aulas e ligações deste plano.
 - A lista das parceiras fica guardada por 10 minutos no servidor (`fed_pull`). Se uma parceira estiver fora do ar, a última cópia é usada. Há um link "atualizar agora".
 - **Nomes novos**: Oficina › *publicado*; bloco › *Compartilhado na rede*; administração › *rede de instalações* / *parceiras*.
+
+## 2.83 · 08/12/2026 — Guia da rede de instalações
+
+- O tema "rede de instalações" das instruções virou quatro temas, com cinco esquemas:
+  - *como funciona*: instalações que se seguem, de mão única;
+  - *compartilhar e trazer blocos*: o caminho de um bloco e o que viaja ou fica;
+  - *a Biblioteca em três níveis*;
+  - *para quem administra*: os quatro passos.
+- Esquemas gerados por `guia_fed.py` (mesmo estilo de `guia_fig.py`).
