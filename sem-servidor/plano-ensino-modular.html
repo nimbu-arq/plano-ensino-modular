@@ -1054,7 +1054,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-estudio/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.88 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-estudio/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.89 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1239,7 +1239,98 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <script>
 (function(){
 const KEY="planoEnsinoModular";
-const T={expositiva:{n:"Aula expositiva",cn:"Aula expositiva longa",g:"Expositiva",c:"#f6d92b",d:2,l:"em",s:"Aula longa"},drops:{n:"Aula expositiva",cn:"Aula expositiva curta (drops)",g:"Expositiva",c:"#ee6a3c",d:0.5,l:"em",s:"Drops"},leitura:{n:"Leitura",c:"#27a0da",d:1,l:"fora",s:"Leitura"},pratica:{n:"Atividade prática",c:"#e63b27",d:2,l:"em",s:"Prática"},orientacao:{n:"Orientação",c:"#c8609a",d:1,l:"em",s:"Orientação"},visita:{n:"Visita externa",c:"#2faa63",d:4,l:"fora",s:"Visita"},discussao:{n:"Discussão",c:"#3a56b0",d:2,l:"em",s:"Discussão"},evento:{n:"Evento",c:"#7d5a44",d:2,l:"em",s:"Evento"},sintegracao:{n:"Sintegração",c:"#7a52c7",d:3,l:"em",s:"Sintegração"},caixa:{n:"Caixa preta",c:"#111111",d:2,l:"em",s:"Caixa preta"},cxok:{n:"Caixa preta (resolvida)",c:"#111111",s:"Caixa preta"},ref:{n:"Referência",c:"#aebdb4",s:"Referência"},param:{n:"Parâmetro",c:"#1c1c1c",s:"Parâmetro"},comentario:{n:"Comentário",c:"#fff3a3",s:"Comentário"},dist:{n:"Distinção",c:"#0e8f86",s:"Distinção"},midia:{n:"Mídia (imagem, vídeo, PDF, site)",c:"#ece8df",s:"Mídia"}};
+/* ==========================================================================
+   PAINEL DE CONFIGURAÇÃO
+   --------------------------------------------------------------------------
+   O que dá para ajustar sem saber programar: nomes, cores e durações dos
+   tipos de bloco, relações entre blocos, licenças, estados da Oficina.
+
+   Como editar com segurança:
+   - mude só o que está entre aspas ("...") ou os números;
+   - mantenha vírgulas, dois-pontos, chaves { } e colchetes [ ];
+   - cores no formato "#rrggbb" (ex.: "#e63b27");
+   - salve, recarregue a página e confira. Se a tela ficar em branco,
+     desfaça a última mudança: provavelmente faltou uma vírgula ou aspa.
+
+   Na versão do servidor, prefira o arquivo config.js (copie de
+   config.exemplo.js): ele vale por cima destes valores e não é apagado
+   quando você sobe uma versão nova. Passo a passo em
+   docs/EDITAR-SEM-PROGRAMAR.md.
+   ========================================================================== */
+
+/* Tipos de bloco. A chave à esquerda (ex.: pratica) é o nome interno: NÃO mude.
+   n  = nome que aparece na tela        cn = nome completo (opcional)
+   g  = grupo no menu (opcional)        c  = cor do bloco
+   d  = duração padrão, em horas        l  = lugar padrão: "em" aula ou "fora" de aula
+   s  = nome curto, usado em resumos */
+const T={
+  expositiva:{n:"Aula expositiva",cn:"Aula expositiva longa",g:"Expositiva",c:"#f6d92b",d:2,l:"em",s:"Aula longa"},
+  drops:{n:"Aula expositiva",cn:"Aula expositiva curta (drops)",g:"Expositiva",c:"#ee6a3c",d:0.5,l:"em",s:"Drops"},
+  leitura:{n:"Leitura",c:"#27a0da",d:1,l:"fora",s:"Leitura"},
+  pratica:{n:"Atividade prática",c:"#e63b27",d:2,l:"em",s:"Prática"},
+  orientacao:{n:"Orientação",c:"#c8609a",d:1,l:"em",s:"Orientação"},
+  visita:{n:"Visita externa",c:"#2faa63",d:4,l:"fora",s:"Visita"},
+  discussao:{n:"Discussão",c:"#3a56b0",d:2,l:"em",s:"Discussão"},
+  evento:{n:"Evento",c:"#7d5a44",d:2,l:"em",s:"Evento"},
+  sintegracao:{n:"Sintegração",c:"#7a52c7",d:3,l:"em",s:"Sintegração"},
+  caixa:{n:"Caixa preta",c:"#111111",d:2,l:"em",s:"Caixa preta"},
+  cxok:{n:"Caixa preta (resolvida)",c:"#111111",s:"Caixa preta"},
+  ref:{n:"Referência",c:"#aebdb4",s:"Referência"},
+  param:{n:"Parâmetro",c:"#1c1c1c",s:"Parâmetro"},
+  comentario:{n:"Comentário",c:"#fff3a3",s:"Comentário"},
+  dist:{n:"Distinção",c:"#0e8f86",s:"Distinção"},
+  midia:{n:"Mídia (imagem, vídeo, PDF, site)",c:"#ece8df",s:"Mídia"}
+};
+
+/* Relações entre blocos (o rótulo das ligações). Cada plano pode ter as suas;
+   estas são as que um plano novo recebe.
+   k = nome interno (não mude nos que já existem)   n = como se lê no sentido da seta
+   p = como se lê no sentido contrário              c = cor da linha
+   s = tracejado: "" contínua, "6 4" tracejada      d = seta: ">" um sentido, "<>" dois, "-" sem seta */
+const RELDEF=[
+  {k:"prep",n:"prepara para",p:"é preparado por",c:"#555555",s:"",d:">"},
+  {k:"aprof",n:"aprofunda",p:"é aprofundado por",c:"#3a56b0",s:"",d:">"},
+  {k:"apl",n:"aplica",p:"é aplicado por",c:"#e63b27",s:"",d:">"},
+  {k:"ret",n:"retoma",p:"é retomado por",c:"#8b62b5",s:"10 6",d:">"},
+  {k:"contra",n:"contrapõe",p:"é contraposto por",c:"#d07a00",s:"3 5",d:"<>"},
+  {k:"comp",n:"complementa",p:"complementa",c:"#2faa63",s:"",d:"-"},
+  {k:"fund",n:"fundamenta",p:"é fundamentado por",c:"#7f9a8c",s:"6 4",d:">"},
+  {k:"aval",n:"avalia",p:"é avaliado por",c:"#b58b2e",s:"",d:">"}
+];
+
+/* Licenças que um plano pode escolher: [nome curto, nome por extenso, endereço do texto da licença]. */
+const LICS={
+  by:["CC BY 4.0","Atribuição","https://creativecommons.org/licenses/by/4.0/deed.pt-br"],
+  "by-sa":["CC BY-SA 4.0","Atribuição-CompartilhaIgual","https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br"],
+  "by-nc":["CC BY-NC 4.0","Atribuição-NãoComercial","https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br"],
+  "by-nc-sa":["CC BY-NC-SA 4.0","Atribuição-NãoComercial-CompartilhaIgual","https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br"],
+  cc0:["CC0 1.0","Dedicação ao domínio público","https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br"],
+  res:["Todos os direitos reservados","",""]
+};
+/* Nome curto de cada licença, usado nos cartões da Biblioteca. */
+const LICN={by:"CC BY 4.0","by-sa":"CC BY-SA 4.0","by-nc":"CC BY-NC 4.0","by-nc-sa":"CC BY-NC-SA 4.0",cc0:"CC0 1.0"};
+
+/* Estados de um bloco na Oficina. */
+const OFS={r:"rascunho",t:"em teste",p:"publicado"};
+
+/* Tipos de mídia: nome e símbolo. */
+const MK={img:{n:"imagem",i:"◩"},video:{n:"vídeo",i:"▶"},pdf:{n:"PDF",i:"▤"},link:{n:"link",i:"↗"}};
+
+/* Como uma versão nasce de outra, na linhagem. */
+const HOWL={aju:"ajuste",var:"variação",rec:"recombinação",tra:"cópia"};
+
+/* Valores do config.js, se houver, valem por cima dos de cima. Não precisa mexer aqui. */
+(function(){const C=window.PEM_CONFIG;if(!C||typeof C!=="object")return;
+  const pick=(o,ks)=>{const r={};ks.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});return r};
+  try{
+    if(C.tipos)Object.keys(C.tipos).forEach(k=>{if(T[k])Object.assign(T[k],pick(C.tipos[k],["n","cn","g","c","d","l","s"]))});
+    if(Array.isArray(C.relacoes))C.relacoes.forEach(r=>{if(!r||!r.k)return;const e=RELDEF.find(x=>x.k===r.k);if(e)Object.assign(e,pick(r,["n","p","c","s","d"]));else if(r.n)RELDEF.push(Object.assign({p:r.n,c:"#555555",s:"",d:">"},pick(r,["k","n","p","c","s","d"])))});
+    if(C.licencas)Object.keys(C.licencas).forEach(k=>{const v=C.licencas[k];if(Array.isArray(v)){LICS[k]=v;LICN[k]=v[0]}});
+    if(C.estadosOficina)Object.assign(OFS,pick(C.estadosOficina,["r","t","p"]));
+  }catch(e){console.warn("config.js: um valor não pôde ser usado",e)}})();
+/* ======================== fim do painel de configuração ======================== */
+
+
 const PF={dur:"Horas em aula (slider)",mod:"Módulo (lista)",local:"Local (lista)"}, LOC={em:"Em aula",fora:"Fora de aula"};
 const NS="http://www.w3.org/2000/svg";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1293,14 +1384,14 @@ const tyS=t=>t==="drops"?"expositiva":t;
 function expoSync(){const L=[];try{cpWalk(n=>L.push(n))}catch(e){L.push(...(S.nodes||[]))}L.forEach(n=>{if(n.type==="expositiva"||n.type==="drops"){const t=(+n.dur||0)+(+n.dfo||0);n.type=t<=0.5?"drops":"expositiva"}})}
 const save=()=>{try{expoSync()}catch(e){}uMark();save0()};
 function uBtns(){const a=document.getElementById("zu"),b=document.getElementById("zr");if(a)a.disabled=!UND.length;if(b)b.disabled=!RED.length}
-const LICS={by:["CC BY 4.0","Atribuição","https://creativecommons.org/licenses/by/4.0/deed.pt-br"],"by-sa":["CC BY-SA 4.0","Atribuição-CompartilhaIgual","https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br"],"by-nc":["CC BY-NC 4.0","Atribuição-NãoComercial","https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br"],"by-nc-sa":["CC BY-NC-SA 4.0","Atribuição-NãoComercial-CompartilhaIgual","https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br"],cc0:["CC0 1.0","Dedicação ao domínio público","https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br"],res:["Todos os direitos reservados","",""]};
+
 function licSync(){const v=(S.info&&S.info.lic)||"",L=LICS[v],a=$("#i-licl");let ro;try{ro=isRO()}catch(e){ro=document.body.classList.contains("ro")}
   $("#i-lic").value=LICS[v]?v:"";$("#i-lic").disabled=ro;a.hidden=!(L&&L[2]);if(L&&L[2])a.href=L[2]}
 $("#i-lic").onchange=e=>{const v=e.target.value;if(v)S.info.lic=v;else delete S.info.lic;save();licSync()};
 function fedDoc(){const m=new Map();S.nodes.filter(n=>n.fed&&n.on!==false&&(isAct(n)||n.type==="dist")).forEach(n=>{const k=(n.fed.n||"")+"|"+(n.fed.lic||"");if(!m.has(k))m.set(k,{n:n.fed.n,u:n.fed.u,lic:n.fed.lic,t:[]});m.get(k).t.push(n.title)});
   if(!m.size)return"";return'<p class="dh plicd">Atividades adaptadas de outras instalações: '+[...m.values()].map(o=>esc(o.t.join(", "))+' ('+esc(o.n||"origem não informada")+(o.lic&&LICN[o.lic]?', '+LICN[o.lic]:'')+')').join("; ")+'.</p>'}
 /* federação: pacotes de blocos e bibliotecas de instalações parceiras */
-const LICN={by:"CC BY 4.0","by-sa":"CC BY-SA 4.0","by-nc":"CC BY-NC 4.0","by-nc-sa":"CC BY-NC-SA 4.0",cc0:"CC0 1.0"};
+
 let fedParts=[];
 function fedHash(n){const o={t:n.title,d:n.desc,s:n.sint,du:n.dur,ty:n.type,m:n.mod};let h=0;const j=JSON.stringify(o);for(let i=0;i<j.length;i++)h=(h*31+j.charCodeAt(i))|0;return(h>>>0).toString(36)}
 function fedSrc(f,kind){const nodes=(f.nodes||[]).map(n=>Object.assign({},n,{ofs:undefined}));
@@ -1475,7 +1566,7 @@ document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closes
 document.addEventListener("click",e=>{const t=e.target;if(t.id==="rel-add"){const R=relsW();R.push({k:"r"+Date.now().toString(36),n:"nova relação",p:"",c:"#666666",s:"",d:">"});save();relsEd();return}
   if(t.id==="rel-rst"){delete S.info.rels;save();edges();relsEd();return}
   const d=t.closest&&t.closest("#rels [data-rdel]");if(d&&!d.disabled){const R=relsW();R.splice(+d.closest("[data-ri]").dataset.ri,1);save();edges();relsEd()}});
-const RELDEF=[{k:"prep",n:"prepara para",p:"é preparado por",c:"#555555",s:"",d:">"},{k:"aprof",n:"aprofunda",p:"é aprofundado por",c:"#3a56b0",s:"",d:">"},{k:"apl",n:"aplica",p:"é aplicado por",c:"#e63b27",s:"",d:">"},{k:"ret",n:"retoma",p:"é retomado por",c:"#8b62b5",s:"10 6",d:">"},{k:"contra",n:"contrapõe",p:"é contraposto por",c:"#d07a00",s:"3 5",d:"<>"},{k:"comp",n:"complementa",p:"complementa",c:"#2faa63",s:"",d:"-"},{k:"fund",n:"fundamenta",p:"é fundamentado por",c:"#7f9a8c",s:"6 4",d:">"},{k:"aval",n:"avalia",p:"é avaliado por",c:"#b58b2e",s:"",d:">"}];
+
 const RQUIET=["prep","fund"];
 function RELS(){return Array.isArray(S.info.rels)&&S.info.rels.length?S.info.rels:RELDEF}
 function relOf(e){const R=RELS(),a=byId(e.from);const b=byId(e.to);let k=e.rt||(a&&(a.type==="ref"||a.type==="midia")?"fund":b&&(b.type==="ref"||b.type==="midia")?"comp":"prep");return R.find(r=>r.k===k)||R[0]}
@@ -2958,7 +3049,7 @@ function dfPaint(){const c=dfCur,d=$("#dfdlg");if(!c||!d)return;const N=c.src.no
    +'<div class="dff"><button type="button" data-df="keep">Manter a minha</button><button type="button" data-df="cp">Trazer como cópia ao lado</button><button type="button" class="pri" data-df="up">Atualizar com a versão nova</button></div>'}
 /* Biblioteca em três níveis: este plano · nesta instalação · na rede · pacote */
 let libScope="plano";const BF={q:"",ty:"",dt:"",org:new Set(),sem:"all",lic:new Set(),hide:true,nv:false,open:new Set(),fil:false};let bInstAt=0,bRedeAt=0,bRedeTs=0;
-const HOWL={aju:"ajuste",var:"variação",rec:"recombinação",tra:"cópia"};
+
 const bTypeOk=n=>n&&T[n.type]&&!["param","ref","comentario","drops","cxok"].includes(n.type);
 async function bLoadInst(){let L=[];try{L=(await PLX.list()).filter(p=>String(p.id)!==String(PLX.cur))}catch(e){}
   await Promise.all(L.map(async p=>{if(!libC[p.id]){try{libC[p.id]=srcNorm(await PLX.get(p.id))||"erro"}catch(e){libC[p.id]="erro"}}}));
@@ -3529,7 +3620,7 @@ window.addEventListener("resize",()=>{palPos();flyClose();dBar()});
 palette();
 
 /* mídias: bloco Mídia, anexos e visualizador */
-const MK={img:{n:"imagem",i:"◩"},video:{n:"vídeo",i:"▶"},pdf:{n:"PDF",i:"▤"},link:{n:"link",i:"↗"}};
+
 const okUrl=u=>/^https?:\/\/[^\s"'<>]+$/i.test(String(u||"").trim());
 const ytId=u=>{const m=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(u||"");return m?m[1]:null};
 const vmId=u=>{const m=/vimeo\.com\/(?:video\/)?(\d+)/i.exec(u||"");return m?m[1]:null};
@@ -4048,7 +4139,7 @@ FET.addEventListener("click",e=>{const b=e.target.closest("[data-sdist]");if(!b|
 
 /* ===== 2.57 Oficina: espaço comum para criar e testar blocos ===== */
 const OFL="⚒ Oficina",isOf=st=>!!(st&&st.info&&st.info.oficina),isOfL=l=>String(l||"").startsWith(OFL);
-const OFS={r:"rascunho",t:"em teste",p:"publicado"};
+
 function ofApply(){const on=isOf(S);document.body.classList.toggle("ofi",on);let b=$("#ofban");
   if(on&&!b){b=document.createElement("div");b.id="ofban";b.innerHTML='<span><b>⚒ Oficina</b> · espaço comum da instalação para criar e testar blocos. Blocos incluídos na biblioteca aparecem em todas as disciplinas.</span><button type="button" class="lnk" data-ofx>voltar a um plano ↩</button>';document.body.appendChild(b);b.querySelector("[data-ofx]").onclick=()=>$("#planos").click()}
   if(b)b.hidden=!on||$("#p-rede").hidden&&$("#p-mods").hidden;if(on&&$("#p-rede").hidden&&$("#p-mods").hidden)setTimeout(()=>{try{tab("rede")}catch(e){}},0)}

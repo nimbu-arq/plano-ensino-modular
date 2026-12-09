@@ -1,0 +1,114 @@
+# Glossário: nomes no código e o que significam
+
+O código usa nomes curtos. Esta tabela traduz cada um para o conceito da ferramenta. Serve para quem abre o `index.html`, o `api.php` ou um plano exportado em JSON e quer entender o que está vendo.
+
+## O plano
+
+O plano é guardado como um objeto JSON. No código ele se chama **`S`** (de *state*, estado).
+
+| Nome | Significado |
+|---|---|
+| `S.info` | dados da disciplina: nome, período, professores, módulos, calendário, licença |
+| `S.nodes` | a lista de **blocos** |
+| `S.edges` | a lista de **ligações** entre blocos |
+| `S.refs` | as **referências** bibliográficas do plano |
+| `S.draw` | desenhos livres na rede (linhas, retângulos, textos, regiões) |
+| `S.cores` | cores próprias deste plano para os tipos de bloco |
+
+### `S.info`, a disciplina
+
+| Nome | Significado |
+|---|---|
+| `nome` / `apel` | nome completo / apelido curto mostrado no topo |
+| `per`, `ini`, `fim` | período letivo, data de início e de fim |
+| `prof`, `inst`, `curso`, `cod` | professores, instituição, curso, código da disciplina |
+| `ementa`, `objg`, `obje`, `met`, `aval` | ementa, objetivo geral, objetivos específicos, metodologia, avaliação |
+| `mods` | lista de **módulos** (grandes etapas da disciplina) |
+| `total`, `sem`, `hamin` | total de aulas, aulas por semana, minutos de uma hora-aula |
+| `cal` | calendário: dias de aula, horário, datas marcadas |
+| `aulas` | ajustes de cada aula (ordem dos blocos, horários) |
+| `lic` | licença do plano |
+| `priv` | plano visível só para quem entrou na ferramenta |
+| `rels` | relações próprias deste plano (se não houver, valem as do painel de configuração) |
+| `tags` | marcadores do plano, como objetivos e temas |
+
+## Os blocos (`S.nodes`)
+
+| Nome | Significado |
+|---|---|
+| `id` | identificador único do bloco |
+| `type` | tipo do bloco: `pratica`, `leitura`, `visita`, `caixa`, `dist`, `ref`, `midia`… (lista no painel de configuração) |
+| `title`, `desc`, `sint` | título, descrição, síntese |
+| `dur`, `dfo` | horas em aula, horas fora de aula |
+| `um` | unidade: horas ou horas-aula (`ha`) |
+| `local`, `lug`, `lugt` | em aula ou fora; em sala ou externo; nome do lugar externo |
+| `mod` | módulo a que o bloco pertence |
+| `aulas` | aulas em que o bloco acontece |
+| `x`, `y`, `w`, `h` | posição e tamanho do bloco na rede |
+| `on` | `false` quando o bloco foi tirado da tela, mas continua guardado |
+| `gh` | **fantasma** (lâmpada apagada): não entra nas contas |
+| `av`, `pts` | avaliativo (`"sim"`/`"nao"`) e quantos pontos vale |
+| `fmt`, `gsz` | individual ou em grupo; pessoas por grupo |
+| `dt` | no bloco Distinção, a palavra da distinção (sem o `#`) |
+| `refId` | no bloco Referência, qual referência de `S.refs` ele mostra |
+| `rv` | **registros** após a aula (não saem para quem não entrou nem para a rede) |
+| `resp`, `conv` | responsáveis e professor convidado |
+| `tg` | marcadores ligados ao bloco |
+
+### Blocos compostos (etapas e variações)
+
+Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corrente de blocos.
+
+| Nome | Significado |
+|---|---|
+| `su` | o bloco de cima na pilha (quem é a "mãe" desta etapa) |
+| `sj` | junção com o de cima: `"z"` nova etapa (zigue-zague), `"w"` variação da mesma etapa (onda) |
+| `vs` | qual variação está escolhida naquela etapa |
+| `cp` | visão calculada da pilha, usada pela tela (não é guardada) |
+
+### Origem, linhagem e rede
+
+| Nome | Significado |
+|---|---|
+| `or` | de onde o bloco veio quando foi trazido de outro plano: plano, bloco, data e como (`how`: ajuste, variação, recombinação, cópia) |
+| `lin` | chave da **linhagem**: blocos com a mesma chave são versões uns dos outros |
+| `fx` | **compartilhado na rede**: o bloco aparece para as instalações parceiras |
+| `ofs` | estado na Oficina: `r` rascunho, `t` em teste, `p` publicado |
+| `fed` | o bloco veio de outra instalação: nome (`n`), endereço (`u`), id na origem (`id`), licença (`lic`), plano de origem (`pl`), data (`d`), retrato da versão trazida (`o`, `h`, `h2`) e versão que você decidiu manter (`sk`) |
+
+## As ligações (`S.edges`)
+
+| Nome | Significado |
+|---|---|
+| `from`, `to` | bloco de onde a ligação sai e para onde vai |
+| `rt` | tipo de relação (`prep`, `aprof`, `fund`…) |
+| `dir` | sentido da seta, quando difere do padrão da relação |
+| `lb` | rótulo escrito à mão |
+| `st` | espessura da linha |
+| `fs`, `ts` | lado do bloco de onde sai e onde chega |
+
+## No código do `index.html`
+
+| Nome | Significado |
+|---|---|
+| `T` | tipos de bloco (painel de configuração) |
+| `RELDEF` | relações padrão (painel de configuração) |
+| `LICS`, `LICN` | licenças e nomes curtos (painel de configuração) |
+| `save()` | grava o plano (no navegador ou no servidor) |
+| `render()` | redesenha a tela a partir de `S` |
+| `byId(id)` | acha um bloco pelo `id` |
+| `isAct(n)` | diz se o bloco é uma atividade (conta horas) |
+| `isRO()` | a tela está em modo só leitura (quem não entrou) |
+| `esc(t)` | protege um texto antes de pôr na tela |
+| `PEM_CONFIG` | os valores do `config.js` |
+| `window.__api(ação, dados)` | conversa com o `api.php` (versão com servidor) |
+
+## No `api.php`
+
+| Nome | Significado |
+|---|---|
+| `docs` | tabela dos planos no banco |
+| `cfg` | tabela de ajustes guardados pelo próprio sistema (cadastro livre, rede de instalações) |
+| `a=…` | a ação pedida, por exemplo `a=load`, `a=save`, `a=feed` |
+| `feed` | o endereço público com os blocos compartilhados na rede |
+| `fed_*` | funções da **rede de instalações** (federação) |

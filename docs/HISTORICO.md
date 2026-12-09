@@ -466,3 +466,11 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - O repositório saiu do Codeberg: os novos termos de uso de lá proíbem projetos feitos principalmente com ferramentas de IA generativa. O link *código-fonte* agora aponta para o GitHub (github.com/nimbu-estudio/plano-ensino-modular), onde o projeto será publicado quando a conta for liberada.
 - Soberania digital: *Repositório público* voltou para 40% (repositório preparado, publicação aguardando).
+
+## 2.89 · 09/12/2026 — Código preparado para outras mãos (etapa 1)
+
+- **Painel de configuração** no começo do código (`index.html` e versão sem servidor): tipos de bloco, relações, licenças, estados da Oficina, mídias e linhagem, cada item com um comentário em português sobre o que dá para mudar.
+- **`config.js` opcional** na versão do servidor: copie `config.exemplo.js` para `config.js` e ajuste nomes, cores e durações dos blocos, relações, licenças e o avanço da soberania digital da sua instalação. As atualizações não mexem nesse arquivo. Um valor inválido gera só um aviso no console, sem quebrar a página.
+- **`api.php`**: o bloco *AJUSTES DA INSTALAÇÃO* no topo, com cada valor comentado.
+- Guia: novo tema *ajustar a ferramenta (para quem administra)*.
+- Repositório: `docs/EDITAR-SEM-PROGRAMAR.md` (receitas) e `docs/GLOSSARIO.md` (nomes do código e dos dados).

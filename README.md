@@ -37,7 +37,8 @@ Requisitos: PHP 7.4 ou mais novo, com `pdo_sqlite`. Sem banco externo, sem compi
 1. Copie o conteúdo de `servidor/` (incluindo o `.htaccess`) para uma pasta do servidor.
 2. Garanta que o PHP possa criar a pasta `data/` ao lado, ou ajuste `DB_FILE` em `api.php` para um caminho fora da pasta pública.
 3. Abra o endereço no navegador. A conta **admin** é criada com a senha **admin**: entre e troque a senha em *minha conta* logo em seguida. Enquanto não trocar, uma barra avisa.
-4. Opcional: copie `criar_usuarios.exemplo.php` para `criar_usuarios.php`, defina as contas, suba e abra uma vez. Ele cria as contas e se apaga.
+4. Opcional: copie `config.exemplo.js` para `config.js` para ajustar nomes, cores e relações sem mexer no código (as atualizações não apagam esse arquivo).
+5. Opcional: copie `criar_usuarios.exemplo.php` para `criar_usuarios.php`, defina as contas, suba e abra uma vez. Ele cria as contas e se apaga.
 
 Ajustes no início do `api.php`: `MAIL_FROM` (remetente dos e-mails de senha), `PRIVACY_CONTACT` (contato para a LGPD) e `ALLOW_REGISTER` (valor inicial do cadastro livre, que depois se muda em *minha conta*).
 
@@ -46,6 +47,14 @@ Para ligar a rede de instalações, veja o guia em *minha conta › instruções
 ## Soberania digital
 
 Roda inteira no seu servidor. Não usa CDN, fontes externas, métricas nem IA. Os planos são JSON aberto e podem ser exportados. A aba *soberania digital*, em *minha conta*, mostra o estado de cada item.
+
+## Documentação
+
+| Para quem | Documento |
+|---|---|
+| quer ajustar a ferramenta sem programar | [`docs/EDITAR-SEM-PROGRAMAR.md`](docs/EDITAR-SEM-PROGRAMAR.md) |
+| quer entender os nomes do código e dos dados | [`docs/GLOSSARIO.md`](docs/GLOSSARIO.md) |
+| quer contribuir | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
 ## Histórico
 

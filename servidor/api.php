@@ -3,15 +3,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later · © Erica Mattos e Diego Fagundes da Silva
 declare(strict_types=1);
 
+/* ==========================================================================
+   AJUSTES DA INSTALAÇÃO
+   Pode mudar os valores entre aspas e os números abaixo. Ao subir uma versão
+   nova, copie de volta os valores que você mudou aqui. Passo a passo em
+   docs/EDITAR-SEM-PROGRAMAR.md.
+   ========================================================================== */
 const ALLOW_REGISTER = false;                   // valor inicial do cadastro livre; depois quem é administrador liga e desliga em "minha conta"
 const DB_FILE = __DIR__ . '/data/plano.sqlite'; // ideal: um caminho fora da pasta pública
-const MAX_BYTES = 4000000;
+const MAX_BYTES = 4000000;                      // tamanho máximo de um plano salvo, em bytes (4 MB)
 const MAIL_FROM = '';                           // remetente dos e-mails de redefinição; vazio = noreply@<domínio>
-const RESET_TTL = 3600;
+const RESET_TTL = 3600;                         // validade do link de redefinição de senha, em segundos (1 hora)
 const PRIVACY_CONTACT = '';                     // e-mail para pedidos sobre dados pessoais (LGPD), mostrado no aviso de privacidade; vazio = sem contato
 // conta de administração criada sozinha quando não existe; a senha inicial é admin e deve ser trocada no primeiro acesso
 const ADMIN_LOGIN = 'admin';
 const ADMIN_HASH = '$2y$10$mpswQSSFs0n0qJG0jnR4E.3OqFNMn2NtB3yFshmmCZ1t7t9tEleoq';   // senha inicial da conta admin: admin (troque logo depois em "minha conta")
+/* ======================== fim dos ajustes ======================== */
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
