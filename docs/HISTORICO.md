@@ -514,3 +514,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Janela de edição do bloco:** novo campo *Coleções*, com fichas que se marcam na hora e *+ nova*.
 - **Coleções na rede:** em *editar*, a opção *Compartilhar na rede* envia a coleção às parceiras, só com os blocos já compartilhados. As coleções das parceiras aparecem em *na rede* com o nome da instalação, sem edição.
 - `api.php`: coluna `shared` em `cols` (criada sozinha) e `cols` no feed da rede.
+
+## 2.93 · 09/12/2026
+
+- O código está publicado em **github.com/nimbu-arq/plano-ensino-modular**. O link *código-fonte* (créditos e instruções) aponta para lá.
+- Soberania digital: *Repositório público* passou para 80%. Falta um espelho fora de uma empresa comercial, como na universidade.
