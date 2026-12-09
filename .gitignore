@@ -1,5 +1,6 @@
 # banco de dados e dados de uso: nunca vão para o repositório
 data/
+**/data/
 *.sqlite
 *.sqlite-*
 # contas reais de cada instalação

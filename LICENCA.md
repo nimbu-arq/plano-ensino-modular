@@ -4,9 +4,9 @@
 
 | O quê | Licença | Arquivo |
 |---|---|---|
-| Código (index.html, api.php e demais .php) | GNU Affero General Public License, versão 3 ou posterior (AGPL-3.0-or-later) | `LICENSE` |
+| Código (`servidor/`, `sem-servidor/`: os arquivos .html e .php) | GNU Affero General Public License, versão 3 ou posterior (AGPL-3.0-or-later) | `LICENSE` |
 | Textos do guia de instruções, esquemas ilustrados e aviso de privacidade | Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0) | `LICENSE-CC-BY-SA-4.0.txt` |
-| Fonte Archivo (embutida em index.html) | SIL Open Font License 1.1, dos autores do Archivo Project | `FONTE-OFL.txt` |
+| Fonte Archivo (embutida nos arquivos .html) | SIL Open Font License 1.1, dos autores do Archivo Project | `FONTE-OFL.txt` |
 
 Em resumo:
 
