@@ -461,3 +461,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - O código agora está no Codeberg: codeberg.org/nimbu-estudio/plano-ensino-modular. O link *código-fonte* aparece nos créditos (logo) e no cartão de créditos das instruções, como pede a AGPL.
 - Soberania digital: *Repositório público* passou para 90% (Codeberg, sem fins lucrativos, com histórico, guias e link na ferramenta) e *Documentação técnica* para 50%.
+
+## 2.88 · 09/12/2026
+
+- O repositório saiu do Codeberg: os novos termos de uso de lá proíbem projetos feitos principalmente com ferramentas de IA generativa. O link *código-fonte* agora aponta para o GitHub (github.com/nimbu-estudio/plano-ensino-modular), onde o projeto será publicado quando a conta for liberada.
+- Soberania digital: *Repositório público* voltou para 40% (repositório preparado, publicação aguardando).
