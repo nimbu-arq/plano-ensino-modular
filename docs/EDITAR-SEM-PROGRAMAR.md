@@ -109,12 +109,29 @@ Essa mudança **se perde na próxima atualização**, porque o `index.html` é s
 
 ## 8. Atualizar para uma versão nova sem perder nada
 
-1. Faça uma cópia da pasta inteira da ferramenta no servidor.
+1. Em *minha conta › administração › Cópias*, clique em **Baixar cópia completa agora** e guarde o arquivo. Se preferir, faça também uma cópia da pasta inteira da ferramenta no servidor.
 2. Suba os arquivos novos por cima, **menos** a pasta `data/` e o `config.js`. Eles não vêm no pacote, então não são substituídos.
 3. Se você tinha mudado algo no bloco de ajustes do `api.php`, copie esses valores de volta.
 4. Abra a ferramenta e confira a versão em *minha conta › instruções*, no cartão de créditos.
 
-## 9. Na versão sem servidor
+## 9. Cópias de segurança e restauração
+
+Em *minha conta › administração › Cópias*:
+
+- **Baixar cópia completa agora**: um arquivo `.sqlite` com tudo (planos, contas, histórico, lixeira, referências, ajustes da rede). Guarde fora do servidor.
+- **Guardadas no servidor**: o servidor faz uma cópia por dia e guarda as dos últimos 7 dias (`data/copias/`). Também guarda as três últimas cópias "antes da restauração".
+- **Restaurar**: troca tudo pelo conteúdo da cópia. Antes, guarda o estado atual, para dar para voltar atrás.
+
+**Restaurar pelo FTP**, quando o arquivo é grande demais para a página ou a ferramenta não abre:
+
+1. Na pasta `data/`, renomeie `plano.sqlite` para `plano-antigo.sqlite`.
+2. Apague, se existirem, `plano.sqlite-wal` e `plano.sqlite-shm`.
+3. Envie a cópia para `data/` com o nome `plano.sqlite`.
+4. Abra a ferramenta e entre com uma conta que exista na cópia.
+
+Para **mudar de servidor**, instale a ferramenta no servidor novo e restaure a cópia ali. O fuso horário usado nos nomes das cópias fica em `FUSO`, no bloco de ajustes do `api.php`.
+
+## 10. Na versão sem servidor
 
 Abra o `plano-ensino-modular.html` num editor de texto e procure **PAINEL DE CONFIGURAÇÃO**. Os ajustes são os mesmos das receitas 2 a 4, só que feitos direto ali, com os mesmos nomes de campo. Guarde uma cópia do arquivo antes de mexer.
 

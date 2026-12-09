@@ -474,3 +474,17 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **`api.php`**: o bloco *AJUSTES DA INSTALAÇÃO* no topo, com cada valor comentado.
 - Guia: novo tema *ajustar a ferramenta (para quem administra)*.
 - Repositório: `docs/EDITAR-SEM-PROGRAMAR.md` (receitas) e `docs/GLOSSARIO.md` (nomes do código e dos dados).
+
+## 2.90 · 09/12/2026 — Cópias de segurança
+
+- Nova aba **Cópias** em *administração*:
+  - **baixar cópia completa agora**: um arquivo `.sqlite` com planos, contas, histórico, lixeira, referências e ajustes da rede;
+  - lista das cópias guardadas no servidor, para baixar ou restaurar;
+  - **restaurar de um arquivo**.
+- **Cópia diária automática**: na primeira visita do dia, o servidor grava uma cópia em `data/copias/` e guarda as dos últimos 7 dias.
+- **Restauração segura**: o arquivo é conferido (precisa ser um banco desta ferramenta, íntegro) e, antes de trocar, o estado atual vira uma cópia "antes da restauração" (são guardadas as 3 últimas). Depois, todos entram de novo.
+- Restauração pelo FTP, para arquivos grandes, explicada no guia e em `docs/EDITAR-SEM-PROGRAMAR.md`.
+- `api.php`: novo ajuste `FUSO` (fuso horário dos nomes das cópias).
+- Soberania digital: *Backup e restauração* passou de 10% para 80%.
+- O pacote do servidor agora traz a pasta `docs/`, com `EDITAR-SEM-PROGRAMAR.md` (receitas) e `GLOSSARIO.md` (nomes do código e dos dados). O guia aponta para ela.
+- Licenças confirmadas pelos dois autores (código AGPL-3.0-or-later; guia e esquemas CC BY-SA 4.0); registrado em `LICENCA.md`.

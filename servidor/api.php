@@ -15,10 +15,12 @@ const MAX_BYTES = 4000000;                      // tamanho máximo de um plano s
 const MAIL_FROM = '';                           // remetente dos e-mails de redefinição; vazio = noreply@<domínio>
 const RESET_TTL = 3600;                         // validade do link de redefinição de senha, em segundos (1 hora)
 const PRIVACY_CONTACT = '';                     // e-mail para pedidos sobre dados pessoais (LGPD), mostrado no aviso de privacidade; vazio = sem contato
+const FUSO = 'America/Sao_Paulo';                // fuso horário dos nomes das cópias de segurança e das datas do servidor
 // conta de administração criada sozinha quando não existe; a senha inicial é admin e deve ser trocada no primeiro acesso
 const ADMIN_LOGIN = 'admin';
 const ADMIN_HASH = '$2y$10$mpswQSSFs0n0qJG0jnR4E.3OqFNMn2NtB3yFshmmCZ1t7t9tEleoq';   // senha inicial da conta admin: admin (troque logo depois em "minha conta")
 /* ======================== fim dos ajustes ======================== */
+@date_default_timezone_set(FUSO);
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -304,6 +306,75 @@ function strip_private(string $json): string {
     if (isset($d->edges) && is_array($d->edges)) $d->edges = array_values(array_filter($d->edges, fn($e) => !(is_object($e) && (isset($gone[$e->from ?? '']) || isset($gone[$e->to ?? ''])))));
     return json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
+// ===== cópias de segurança =====
+// Uma cópia é o próprio banco SQLite: planos, contas, histórico, lixeira, referências e ajustes da rede.
+const BAK_KEEP = 7;          // cópias diárias automáticas guardadas no servidor
+const BAK_KEEP_BEFORE = 3;   // cópias "antes da restauração" guardadas
+const BAK_NAME = '/^(diaria-\d{4}-\d{2}-\d{2}|antes-da-restauracao-\d{4}-\d{2}-\d{2}-\d{6})\.sqlite$/';
+function bak_dir(): string {
+    $d = dirname(DB_FILE) . '/copias';
+    if (!is_dir($d)) @mkdir($d, 0750, true);
+    return $d;
+}
+// grava uma cópia consistente do banco em $file (VACUUM INTO; se o SQLite for antigo, copia o arquivo)
+function bak_snap(PDO $p, string $file): bool {
+    $tmp = $file . '.tmp' . bin2hex(random_bytes(3));
+    try { $p->exec('VACUUM INTO ' . $p->quote($tmp)); } catch (Throwable $e) {
+        try { $p->exec('PRAGMA wal_checkpoint(FULL)'); } catch (Throwable $e2) {}
+        if (!@copy(DB_FILE, $tmp)) return false;
+    }
+    if (!is_file($tmp)) return false;
+    return @rename($tmp, $file) || (@copy($tmp, $file) && @unlink($tmp));
+}
+function bak_prune(string $glob, int $keep): void {
+    $l = glob(bak_dir() . '/' . $glob) ?: [];
+    rsort($l);
+    foreach (array_slice($l, $keep) as $old) @unlink($old);
+}
+// uma cópia por dia, feita na primeira visita do dia
+function bak_auto(PDO $p): void {
+    $f = bak_dir() . '/diaria-' . date('Y-m-d') . '.sqlite';
+    if (is_file($f)) return;
+    if (bak_snap($p, $f)) bak_prune('diaria-*.sqlite', BAK_KEEP);
+}
+function bak_list(): array {
+    $l = [];
+    foreach (glob(bak_dir() . '/*.sqlite') ?: [] as $f) {
+        $b = basename($f);
+        if (!preg_match(BAK_NAME, $b)) continue;
+        $l[] = ['f' => $b, 'size' => (int)filesize($f), 'at' => (int)filemtime($f), 'kind' => strpos($b, 'antes') === 0 ? 'antes' : 'diaria'];
+    }
+    usort($l, fn($x, $y) => $y['at'] <=> $x['at']);
+    return $l;
+}
+// confere se um arquivo é um banco desta ferramenta, íntegro
+function bak_valid(string $file): bool {
+    if (@file_get_contents($file, false, null, 0, 16) !== "SQLite format 3\0") return false;
+    try {
+        $q = new PDO('sqlite:' . $file, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $t = $q->query("SELECT name FROM sqlite_master WHERE type='table'")->fetchAll(PDO::FETCH_COLUMN);
+        $ok = in_array('users', $t, true) && in_array('docs', $t, true) && $q->query('PRAGMA integrity_check')->fetchColumn() === 'ok';
+        $q = null;
+        return $ok;
+    } catch (Throwable $e) { return false; }
+}
+function bak_clean(string $file): void { foreach (['', '-wal', '-shm', '-journal'] as $x) @unlink($file . $x); }
+// troca o banco atual por $src, guardando antes uma cópia do estado atual
+function bak_restore(PDO $p, string $src): void {
+    $safe = bak_dir() . '/antes-da-restauracao-' . date('Y-m-d-His') . '.sqlite';
+    if (!bak_snap($p, $safe)) fail('backup_failed', 500);
+    bak_prune('antes-da-restauracao-*.sqlite', BAK_KEEP_BEFORE);
+    $tmp = dirname(DB_FILE) . '/restaurar-' . bin2hex(random_bytes(4)) . '.sqlite';
+    if (!@copy($src, $tmp)) fail('backup_failed', 500);
+    try { $p->exec('PRAGMA wal_checkpoint(TRUNCATE)'); } catch (Throwable $e) {}
+    if (!@rename($tmp, DB_FILE)) { $ok = @copy($tmp, DB_FILE); bak_clean($tmp); if (!$ok) fail('backup_failed', 500); }
+    @unlink(DB_FILE . '-wal'); @unlink(DB_FILE . '-shm');
+}
+function ini_bytes(string $k): int {
+    $v = trim((string)ini_get($k)); $n = (float)$v; $u = strtolower(substr($v, -1));
+    return (int)($n * ($u === 'g' ? 1073741824 : ($u === 'm' ? 1048576 : ($u === 'k' ? 1024 : 1))));
+}
+
 function shared_out(PDO $p, bool $pub = false): void {
     $id = pid($p, $pub);
     $s = $p->prepare('SELECT json, version, updated_by FROM docs WHERE id=?');
@@ -317,6 +388,7 @@ function shared_out(PDO $p, bool $pub = false): void {
 }
 
 $p = db();
+try { bak_auto($p); } catch (Throwable $e) {}   // cópia diária automática
 switch ($_GET['a'] ?? '') {
     case 'me':
         $u = me($p); $weak = false;
@@ -724,6 +796,52 @@ switch ($_GET['a'] ?? '') {
         }
         $p->exec('COMMIT');
         out(['ok' => true, 'n' => count($ids)]);
+
+    case 'backup': // administração: baixa uma cópia completa agora, ou uma cópia guardada (&f=)
+        admin($p);
+        $f = (string)($_GET['f'] ?? '');
+        if ($f !== '') {
+            if (!preg_match(BAK_NAME, $f) || !is_file(bak_dir() . '/' . $f)) fail('not_found', 404);
+            $file = bak_dir() . '/' . $f; $name = 'plano-de-ensino-' . $f; $temp = false;
+        } else {
+            $file = dirname(DB_FILE) . '/baixar-' . bin2hex(random_bytes(4)) . '.sqlite';
+            if (!bak_snap($p, $file)) fail('backup_failed', 500);
+            $name = 'plano-de-ensino-copia-' . date('Y-m-d-Hi') . '.sqlite'; $temp = true;
+        }
+        header('Content-Type: application/vnd.sqlite3');
+        header('Content-Disposition: attachment; filename="' . $name . '"');
+        header('Content-Length: ' . filesize($file));
+        header('Cache-Control: no-store');
+        readfile($file);
+        if ($temp) bak_clean($file);
+        exit;
+
+    case 'backup_list': // administração: cópias guardadas no servidor
+        admin($p);
+        out(['copies' => bak_list(), 'size' => (int)@filesize(DB_FILE), 'max' => min(array_filter([ini_bytes('post_max_size'), 1 << 30])), 'keep' => BAK_KEEP]);
+
+    case 'restore': // administração: troca tudo pelo conteúdo de uma cópia (guardada no servidor ou enviada)
+        need_post();
+        admin($p);
+        if (stripos((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json') === 0) {
+            $f = (string)(body()['f'] ?? '');
+            if (!preg_match(BAK_NAME, $f) || !is_file(bak_dir() . '/' . $f)) fail('not_found', 404);
+            if (!bak_valid(bak_dir() . '/' . $f)) fail('backup_invalid', 422);
+            bak_restore($p, bak_dir() . '/' . $f);
+        } else {
+            $tmp = dirname(DB_FILE) . '/enviado-' . bin2hex(random_bytes(4)) . '.sqlite';
+            $in = fopen('php://input', 'rb'); $o = fopen($tmp, 'wb');
+            $n = ($in && $o) ? stream_copy_to_stream($in, $o) : 0;
+            if ($in) fclose($in); if ($o) fclose($o);
+            if (!$n) { bak_clean($tmp); fail('backup_empty', 422); }
+            if (!bak_valid($tmp)) { bak_clean($tmp); fail('backup_invalid', 422); }
+            bak_restore($p, $tmp);
+            bak_clean($tmp);
+        }
+        // as contas podem ter mudado: todos entram de novo
+        $_SESSION = [];
+        session_destroy();
+        out(['ok' => true]);
 
     case 'hist': // administração: versões guardadas de um plano
         admin($p);

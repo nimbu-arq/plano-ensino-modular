@@ -1091,6 +1091,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 .bfb{display:none}
 @media (max-width:760px){.blay{grid-template-columns:1fr}.bgrid{grid-template-columns:1fr}.bfil{display:none;position:static}.bfil.open{display:block}.bfb{display:inline-flex}.bsc button{padding:0 12px;font-size:14px}}
 
+.bkd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}.bkbtn{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1.5px solid var(--ink);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:var(--node)}.bkbtn.pri{background:var(--ink);color:var(--panel)}.bkh{font-size:14px;text-transform:lowercase;margin:16px 0 6px;border-top:1px solid var(--bd);padding-top:12px}.bkn{font-size:13px}.bkup{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bkup input{width:auto;flex:1;min-width:200px}#ad-b .ra{display:flex;gap:6px;align-items:center}#ad-b .ra .bkbtn,#ad-b .ra button{min-height:30px;font-size:13px;padding:0 10px}
 .fdself{font-size:14px;margin:6px 0 10px;padding:6px 10px;border-left:4px solid #0e8f86;background:var(--node)}.fdself.no{border-left-color:var(--danger)}.fdst{font-style:normal;font-size:12.5px;margin-left:8px;color:#0e8f86;font-weight:700}.fdst.no{color:var(--danger)}.bpst{list-style:none;margin:0 0 12px;padding:8px 12px;border:1.5px dashed var(--ink);background:var(--node);font-size:14px}.bpst li+li{margin-top:4px}
 .fedbx{border:1.5px solid var(--ink);background:var(--node);padding:10px 12px;margin:0 0 14px;display:flex;flex-direction:column;gap:3px;font-size:14px}.fedbx span{color:var(--mute);font-size:13px}.fedbx a{color:inherit}
 .fxw{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:14px}.fxw input{margin-top:3px}.node .fedo.fxo{right:auto;left:8px;background:var(--ink);color:#fff}
@@ -1112,7 +1113,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-estudio/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.89 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-estudio/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.90 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1362,12 +1363,24 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <li>Em <i>parceiras</i>, cole o endereço de outra instalação e toque em <i>seguir</i>. Cada parceira da lista tem o link <i>deixar de seguir</i>.</li></ol>
 <p>Desligar o compartilhamento tira os blocos desta instalação da rede; as parceiras deixam de vê-los em até 10 minutos. As cópias que outras instalações já trouxeram continuam com elas.</p>
 </details>
+<details><summary>cópias de segurança (para quem administra)</summary>
+<p>Em <i>minha conta › administração › Cópias</i>:</p>
+<ul><li><b>Baixar cópia completa agora</b> gera um arquivo <code>.sqlite</code> com <b>tudo</b>: planos, contas, histórico, lixeira, referências e ajustes da rede. Guarde fora do servidor, de preferência em dois lugares.</li>
+<li>O servidor faz sozinho <b>uma cópia por dia</b>, na primeira visita do dia, e guarda as dos últimos 7 dias. Elas aparecem na lista e podem ser baixadas.</li>
+<li><b>Restaurar</b>, de uma cópia da lista ou de um arquivo, troca tudo pelo conteúdo da cópia. Antes, o servidor guarda o estado atual como “antes da restauração”, que também aparece na lista: dá para voltar atrás. Depois, todos entram de novo.</li></ul>
+<p><b>Restaurar pelo FTP</b> (se o arquivo for grande demais para enviar pela página, ou se a ferramenta não abrir):</p>
+<ol><li>Na pasta <code>data/</code> do servidor, renomeie <code>plano.sqlite</code> para <code>plano-antigo.sqlite</code>.</li>
+<li>Apague, se existirem, <code>plano.sqlite-wal</code> e <code>plano.sqlite-shm</code>.</li>
+<li>Envie o arquivo da cópia para a pasta <code>data/</code> com o nome <code>plano.sqlite</code>.</li>
+<li>Abra a ferramenta e entre com uma conta que exista na cópia.</li></ol>
+<p>Para mudar de servidor: instale a ferramenta no servidor novo e restaure a cópia ali, pela página ou pelo FTP.</p>
+</details>
 <details><summary>ajustar a ferramenta (para quem administra)</summary>
 <p>Dá para mudar nomes, cores e durações dos tipos de bloco, criar relações, acrescentar licenças e registrar o avanço da soberania digital <b>sem programar</b>.</p>
 <ol><li>Na pasta da ferramenta no servidor, copie <code>config.exemplo.js</code> com o nome <code>config.js</code>.</li>
 <li>Abra o <code>config.js</code> num editor de texto simples (nunca no Word), tire as duas barras <code>//</code> da frente da linha que quer usar e mude os valores entre aspas.</li>
 <li>Salve e recarregue a página.</li></ol>
-<p>O <code>config.js</code> não é apagado quando você sobe uma versão nova. E-mails, contato de privacidade e cadastro livre ficam no começo do <code>api.php</code>, no bloco <i>AJUSTES DA INSTALAÇÃO</i>. Receitas com exemplos no repositório do projeto, em <code>docs/EDITAR-SEM-PROGRAMAR.md</code>.</p>
+<p>O <code>config.js</code> não é apagado quando você sobe uma versão nova. E-mails, contato de privacidade e cadastro livre ficam no começo do <code>api.php</code>, no bloco <i>AJUSTES DA INSTALAÇÃO</i>. Receitas com exemplos na pasta <code>docs/</code>, que vem junto dos arquivos da ferramenta: <code>EDITAR-SEM-PROGRAMAR.md</code> (o que dá para mudar e como) e <code>GLOSSARIO.md</code> (o que significa cada nome do código).</p>
 </details>
 
 <details><summary>conceitos: objetivos, módulos e avaliação</summary>
@@ -1390,7 +1403,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </section>
 </form></dialog>
 <dialog id="admdlg">
-  <div class="cc-h"><div class="adt" role="tablist"><button type="button" data-at="u" aria-selected="true">Usuários</button><button type="button" data-at="t" aria-selected="false">Lixeira</button><button type="button" data-at="h" aria-selected="false">Histórico</button></div><button type="button" class="ib" id="ad-x" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+  <div class="cc-h"><div class="adt" role="tablist"><button type="button" data-at="u" aria-selected="true">Usuários</button><button type="button" data-at="t" aria-selected="false">Lixeira</button><button type="button" data-at="h" aria-selected="false">Histórico</button><button type="button" data-at="b" aria-selected="false">Cópias</button></div><button type="button" class="ib" id="ad-x" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
   <section id="ad-u">
   <form id="ad-new" class="ad-new"><label>Usuário ou e-mail<input id="ad-login" required minlength="3" maxlength="60" autocapitalize="none" spellcheck="false" placeholder="ex.: professor03"></label><label>Nome<input id="ad-name" maxlength="80"></label><label>Senha inicial<input id="ad-pass" required minlength="8" autocomplete="new-password"></label><button class="pri" type="submit">Criar</button><label class="chk ad-same" id="ad-same-l" hidden><input type="checkbox" id="ad-same" checked><span>usar este e-mail também para recuperar a senha</span></label></form>
   <p id="ad-msg" class="mute" role="status"></p>
@@ -1399,6 +1412,16 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <section id="ad-t" hidden><p class="tot">Planos excluídos ficam aqui até a administração restaurar ou apagar de vez.</p><p id="ad-tmsg" class="mute" role="status"></p><div id="ad-tl"></div></section>
   <section id="ad-h" hidden><p class="tot">O servidor guarda versões anteriores de cada plano: até uma a cada 30 minutos de edição; depois de 2 dias, uma por dia; por 120 dias. Restaurar guarda também a versão atual, então dá para voltar atrás.</p>
     <label>Plano<select id="ad-hp"></select></label><p id="ad-hmsg" class="mute" role="status"></p><div id="ad-hl"></div></section>
+  <section id="ad-b" hidden>
+    <p class="tot">Uma cópia de segurança guarda <b>tudo</b> desta instalação num único arquivo: planos, contas, histórico, lixeira, referências e ajustes da rede. O servidor também faz sozinho uma cópia por dia e guarda as dos últimos 7 dias.</p>
+    <div class="bkd"><a class="pri bkbtn" id="ad-bdl" href="api.php?a=backup" download>Baixar cópia completa agora</a><small class="mute" id="ad-bsz"></small></div>
+    <p class="mute bkn">Guarde o arquivo <b>fora do servidor</b>: no computador, num disco externo ou na nuvem da instituição. Uma cópia que fica só no servidor some junto com ele.</p>
+    <h3 class="bkh">guardadas no servidor</h3><div id="ad-bl"></div>
+    <h3 class="bkh">restaurar de um arquivo</h3>
+    <p class="tot">Restaurar <b>troca tudo</b> o que existe agora pelo conteúdo da cópia. Antes, o servidor guarda o estado atual como “antes da restauração”, para dar para voltar atrás. Depois, todos precisam entrar de novo.</p>
+    <div class="bkup"><input type="file" id="ad-bf" accept=".sqlite,application/vnd.sqlite3,application/octet-stream" aria-label="Arquivo de cópia (.sqlite)"><button type="button" id="ad-bup">Restaurar deste arquivo</button></div>
+    <p id="ad-bmsg" class="mute" role="status"></p>
+  </section>
 </dialog>
 <dialog id="ddlg"><h2>Exportar e importar</h2><p class="tot">Copie o texto abaixo para guardar seus dados. Para importar, cole aqui dados exportados e clique em Importar (isso substitui tudo o que existe agora).</p><textarea id="dd-t" spellcheck="false"></textarea><p class="mute" id="dd-m"></p><div class="acts"><button id="dd-x">Fechar</button><button id="dd-copy">Copiar</button><button id="dd-dl">Baixar arquivo</button><button class="pri" id="dd-imp">Importar</button></div></dialog>
 <div id="proc"></div>
@@ -4511,7 +4534,7 @@ window.__PL={get cur(){return window.__pid},
   get:async id=>{const r=await fetch("api.php?a=public&p="+encodeURIComponent(id),{credentials:"same-origin"});const j=await r.json();if(+j.id!==+id)throw new Error("plano não encontrado");return j.state},
   create:async st=>{const j=await api("create",{state:JSON.stringify(st)});if(!j.id)throw new Error(j.error==="unauthorized"?"entre para criar planos":(j.error||"erro"));location.href="?p="+j.id},
   remove:async id=>{const j=await api("delete",{p:+id});if(j.error)throw new Error(j.error==="last"?"é o único plano":j.error==="current"?"o plano aberto não pode ser excluído":j.error)}};
-const MSG={protected:"A conta admin é fixa: não pode ser excluída nem perder a administração.",last_admin:"É preciso ficar ao menos uma conta de administração.",login_invalid:"Usuário inválido: use de 3 a 60 caracteres entre letras, números, ponto, hífen, sublinhado ou @.",login_taken:"Este usuário já existe.",forbidden:"Só a administração pode fazer isso.",self:"Você não pode excluir a própria conta por aqui.",bad_current:"A senha atual não confere.",bad_token:"Este link expirou ou já foi usado. Peça um novo em “esqueci a senha”.",password_long:"Senha longa demais.",email_invalid:"E-mail inválido.",password_short:"A senha precisa ter ao menos 8 caracteres.",email_taken:"Este e-mail já tem conta.",bad_login:"Usuário ou senha incorretos.",too_many:"Muitas tentativas. Aguarde alguns minutos.",closed:"O cadastro está fechado neste servidor."};
+const MSG={network:"Sem resposta do servidor. Confira a conexão e tente de novo.",backup_invalid:"Esse arquivo não é uma cópia de segurança válida desta ferramenta (ou está danificado). Nada foi alterado.",backup_failed:"O servidor não conseguiu gravar a cópia. Confira se a pasta data/ permite gravação.",backup_empty:"A cópia chegou vazia. Ela pode ser maior do que o servidor aceita; restaure pelo FTP (veja o guia, em instruções › cópias de segurança). Nada foi alterado.",protected:"A conta admin é fixa: não pode ser excluída nem perder a administração.",last_admin:"É preciso ficar ao menos uma conta de administração.",login_invalid:"Usuário inválido: use de 3 a 60 caracteres entre letras, números, ponto, hífen, sublinhado ou @.",login_taken:"Este usuário já existe.",forbidden:"Só a administração pode fazer isso.",self:"Você não pode excluir a própria conta por aqui.",bad_current:"A senha atual não confere.",bad_token:"Este link expirou ou já foi usado. Peça um novo em “esqueci a senha”.",password_long:"Senha longa demais.",email_invalid:"E-mail inválido.",password_short:"A senha precisa ter ao menos 8 caracteres.",email_taken:"Este e-mail já tem conta.",bad_login:"Usuário ou senha incorretos.",too_many:"Muitas tentativas. Aguarde alguns minutos.",closed:"O cadastro está fechado neste servidor."};
 const RT=new URLSearchParams(location.search).get("reset")||"";if(RT)mode="reset";
 function view(){const reg=mode==="register",fg=mode==="forgot",rs=mode==="reset";
   $("#a-mail").parentElement.hidden=rs;$("#a-mail").required=!rs;$("#a-pass").parentElement.hidden=fg;$("#a-pass").required=!fg;
@@ -4598,7 +4621,7 @@ const SOB=[
   ["Aviso de privacidade","Explica o que é guardado, onde, por quanto tempo, quem vê e como exercer os direitos da LGPD; abre pelo logo, pela tela de entrada e aqui.",100],
   ["Levar os próprios dados","Cada plano exporta em JSON; falta baixar perfil e planos de uma vez.",20]]],
  ["continuidade e saída",[
-  ["Backup e restauração","Lixeira e histórico existem; falta cópia completa da instalação e instruções de restauração.",10],
+  ["Backup e restauração","Cópia completa para baixar, cópias diárias automáticas dos últimos 7 dias e restauração pela administração, que guarda antes o estado atual. Falta enviar as cópias sozinhas para fora do servidor.",80],
   ["Formatos de outros sistemas","Plano em PDF pela impressão; faltam ODT, referências em BibTeX/RIS e cronograma em .ics.",30],
   ["Funcionamento offline","Instalar como aplicativo e ler os planos sem internet.",0],
   ["Documentação técnica","README com instalação, histórico de cada versão e guia de contribuição no repositório; falta descrever dados e API.",50]]],
@@ -4632,8 +4655,8 @@ async function adList(){const j=await api("users");if(j.error){um($("#ad-msg"),M
   const pi=$("#ad-list [data-pin]");if(pi)pi.focus()}
 $("#u-adm").onclick=()=>{ud.close();adArm=adPw=null;um($("#ad-msg"),"");ad.showModal();adTab("u")};
 const dt=t=>new Date(t*1000).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});let tArm=null,hArm=null;
-function adTab(k){document.querySelectorAll(".adt [data-at]").forEach(b=>b.setAttribute("aria-selected",b.dataset.at===k));["u","t","h"].forEach(x=>{$("#ad-"+x).hidden=x!==k});
-  if(k==="u")adList();if(k==="t"){tArm=null;um($("#ad-tmsg"),"");tList()}if(k==="h"){hArm=null;um($("#ad-hmsg"),"");hPlans()}}
+function adTab(k){document.querySelectorAll(".adt [data-at]").forEach(b=>b.setAttribute("aria-selected",b.dataset.at===k));["u","t","h","b"].forEach(x=>{$("#ad-"+x).hidden=x!==k});
+  if(k==="u")adList();if(k==="t"){tArm=null;um($("#ad-tmsg"),"");tList()}if(k==="h"){hArm=null;um($("#ad-hmsg"),"");hPlans()}if(k==="b"){bArm=null;um($("#ad-bmsg"),"");bList()}}
 document.querySelector(".adt").onclick=e=>{const b=e.target.closest("[data-at]");if(b)adTab(b.dataset.at)};
 async function tList(){const j=await api("trash");if(j.error){um($("#ad-tmsg"),MSG[j.error]||"Erro: "+j.error,false);return}
   $("#ad-tl").innerHTML=j.trash.length?j.trash.map(t=>'<div class="adv"><div><b>'+E(t.label)+'</b><br><small>excluído em '+dt(t.deleted_at)+(t.deleted_by?' por '+E(t.deleted_by):'')+' · '+t.blocks+' blocos</small></div><div class="ra"><button class="pri" data-tr="'+t.id+'">Restaurar</button><button class="dang" data-tp="'+t.id+'">'+(tArm===t.id?'confirmar: apagar de vez':'apagar de vez')+'</button></div></div>').join("")
@@ -4650,6 +4673,19 @@ async function hList(){const id=$("#ad-hp").value;if(!id){$("#ad-hl").innerHTML=
 $("#ad-hl").onclick=async e=>{const b=e.target.closest("[data-hr]");if(!b)return;const id=+b.dataset.hr;if(hArm!==id){hArm=id;hList();return}hArm=null;
   const j=await api("hist_restore",{vid:id});if(j.error){um($("#ad-hmsg"),MSG[j.error]||"Erro: "+j.error,false);return}
   um($("#ad-hmsg"),"Versão restaurada. Quem estiver com o plano aberto recebe a atualização em instantes.",true);hList()};
+/* cópias de segurança */
+let bArm=null,bMax=0;const kb=n=>n>=1048576?(n/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(n/1024))+" KB";
+async function bList(){const j=await api("backup_list");if(j.error){um($("#ad-bmsg"),MSG[j.error]||"Erro: "+j.error,false);return}bMax=j.max||0;$("#ad-bsz").textContent="tamanho atual: "+kb(j.size);
+  $("#ad-bl").innerHTML=j.copies.length?j.copies.map(c=>'<div class="adv"><div><b>'+dt(c.at)+'</b> <small>· '+(c.kind==="antes"?"antes da restauração":"cópia diária")+' · '+kb(c.size)+'</small></div><div class="ra"><a class="bkbtn" href="api.php?a=backup&f='+encodeURIComponent(c.f)+'" download>baixar</a><button data-br="'+E(c.f)+'"'+(bArm===c.f?' class="dng"':'')+'>'+(bArm===c.f?"confirmar: substituir tudo":"restaurar")+'</button></div></div>').join(""):'<p class="mute">A primeira cópia diária é feita na próxima visita à ferramenta.</p>'}
+function bDone(){um($("#ad-bmsg"),"Cópia restaurada. A página vai recarregar; entre de novo com uma conta que exista na cópia.",true);setTimeout(()=>location.reload(),2500)}
+$("#ad-bl").onclick=async e=>{const b=e.target.closest("[data-br]");if(!b)return;const f=b.dataset.br;if(bArm!==f){bArm=f;bList();return}bArm=null;
+  um($("#ad-bmsg"),"Restaurando…");const j=await api("restore",{f});if(j.error){um($("#ad-bmsg"),MSG[j.error]||"Erro: "+j.error,false);bList();return}bDone()};
+$("#ad-bf").onchange=()=>{bArm=null;$("#ad-bup").textContent="Restaurar deste arquivo";$("#ad-bup").className="";um($("#ad-bmsg"),"")};
+$("#ad-bup").onclick=async()=>{const f=$("#ad-bf").files[0];if(!f){um($("#ad-bmsg"),"Escolha antes o arquivo da cópia (.sqlite).",false);return}
+  if(bMax&&f.size>bMax){um($("#ad-bmsg"),"Este arquivo ("+kb(f.size)+") é maior do que o servidor aceita por aqui ("+kb(bMax)+"). Restaure pelo FTP: veja o guia, em instruções › cópias de segurança.",false);return}
+  if(bArm!=="arquivo"){bArm="arquivo";$("#ad-bup").textContent="confirmar: substituir tudo";$("#ad-bup").className="dng";return}bArm=null;
+  um($("#ad-bmsg"),"Enviando e conferindo a cópia…");let j={};try{const r=await fetch("api.php?a=restore",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/octet-stream","X-CSRF":csrf},body:f});j=await r.json().catch(()=>({error:"backup_empty"}))}catch(e){j={error:"network"}}
+  $("#ad-bup").textContent="Restaurar deste arquivo";$("#ad-bup").className="";if(j.error){um($("#ad-bmsg"),MSG[j.error]||"Erro: "+j.error,false);return}bDone()};
 $("#ad-x").onclick=()=>ad.close();ad.addEventListener("click",e=>{if(e.target===ad)ad.close()});
 $("#ad-login").addEventListener("input",()=>{$("#ad-same-l").hidden=!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#ad-login").value.trim())});
 $("#ad-new").addEventListener("submit",async e=>{e.preventDefault();const j=await api("user_create",{login:$("#ad-login").value,name:$("#ad-name").value,pass:$("#ad-pass").value,same:!$("#ad-same-l").hidden&&$("#ad-same").checked});

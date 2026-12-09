@@ -1,6 +1,6 @@
 # Licença
 
-**Plano de ensino modular** — © 2026 Erica Mattos e Diego Fagundes da Silva.
+**Plano de ensino modular** — © 2026 Erica Mattos e Diego Fagundes da Silva. As licenças abaixo foram escolhidas de comum acordo pelos dois autores.
 
 | O quê | Licença | Arquivo |
 |---|---|---|
