@@ -456,3 +456,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Blocos compostos vêm inteiros.** *Trazer* agora traz as etapas e variações de um bloco composto. Antes vinha só o bloco principal. Vale para blocos da rede, de pacotes e de outros planos.
 - Ao trazer, cada bloco guarda um retrato da versão de origem (`fed.o`, `fed.h2`). Blocos antigos continuam funcionando, sem o aviso dos seus ajustes.
 - Guia: o tema *compartilhar e trazer blocos* explica a comparação.
+
+## 2.87 · 09/12/2026
+
+- O código agora está no Codeberg: codeberg.org/nimbu-estudio/plano-ensino-modular. O link *código-fonte* aparece nos créditos (logo) e no cartão de créditos das instruções, como pede a AGPL.
+- Soberania digital: *Repositório público* passou para 90% (Codeberg, sem fins lucrativos, com histórico, guias e link na ferramenta) e *Documentação técnica* para 50%.

@@ -4,6 +4,8 @@ Ferramenta web para planejar disciplinas como uma **rede de blocos**: atividades
 
 Desenvolvida por **Erica Mattos** e **Diego Fagundes da Silva**.
 
+Repositório principal: [codeberg.org/nimbu-estudio/plano-ensino-modular](https://codeberg.org/nimbu-estudio/plano-ensino-modular)
+
 ![A rede de blocos de uma disciplina](docs/capturas/01-rede.png)
 
 ## O que tem
