@@ -63,7 +63,7 @@ function db(): PDO {
     $pdo->exec("INSERT INTO docs(id,json,version,label,updated_at,updated_by) SELECT 1, json, version, '', updated_at, updated_by FROM shared WHERE id=1 AND NOT EXISTS(SELECT 1 FROM docs)");
     // base comum de referências: dados bibliográficos únicos para todos os planos
     // coleções de blocos da instalação: itens são {d: id do plano, n: id do bloco}
-    $pdo->exec('CREATE TABLE IF NOT EXISTS cols(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, descr TEXT NOT NULL DEFAULT \'\', color TEXT NOT NULL DEFAULT \'#e63b27\', items TEXT NOT NULL DEFAULT \'[]\', by_id INTEGER, by_name TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS cols(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, descr TEXT NOT NULL DEFAULT \'\', color TEXT NOT NULL DEFAULT \'#e63b27\', items TEXT NOT NULL DEFAULT \'[]\', by_id INTEGER, by_name TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, shared INTEGER NOT NULL DEFAULT 0)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS refbase(id TEXT PRIMARY KEY, json TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)');
     // conta: dados básicos, versão da senha (encerra sessões antigas) e links de redefinição
     $cols = array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(), 'name');
@@ -71,6 +71,8 @@ function db(): PDO {
         if (!in_array($c, $cols, true)) $pdo->exec("ALTER TABLE users ADD COLUMN $c $t");
     $pdo->exec('CREATE TABLE IF NOT EXISTS resets(h TEXT PRIMARY KEY, uid INTEGER NOT NULL, exp INTEGER NOT NULL)');
     // lixeira de planos e histórico de versões
+    $cc = array_column($pdo->query('PRAGMA table_info(cols)')->fetchAll(), 'name');
+    if ($cc && !in_array('shared', $cc, true)) $pdo->exec('ALTER TABLE cols ADD COLUMN shared INTEGER NOT NULL DEFAULT 0');
     $dc = array_column($pdo->query('PRAGMA table_info(docs)')->fetchAll(), 'name');
     if (!in_array('deleted_at', $dc, true)) { $pdo->exec('ALTER TABLE docs ADD COLUMN deleted_at INTEGER'); $pdo->exec('ALTER TABLE docs ADD COLUMN deleted_by TEXT'); }
     $pdo->exec('CREATE TABLE IF NOT EXISTS versions(id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id INTEGER NOT NULL, json TEXT NOT NULL, version INTEGER NOT NULL, saved_at INTEGER NOT NULL, saved_by TEXT, note TEXT)');
@@ -260,7 +262,7 @@ function fed_feed(PDO $p): array {
     $base = ['fmt' => 'pem-feed', 'v' => 2, 'inst' => ['name' => $name, 'url' => self_base(), 'lic' => $lic], 'at' => time()];
     $empty = ['nodes' => [], 'edges' => [], 'refs' => [], 'mods' => [], 'tags' => []];
     if (cfg_get($p, 'fed_on', '0') !== '1' || !in_array($lic, FED_LICS, true)) return $base + ['on' => false] + $empty;
-    $nodes = []; $edges = []; $refs = []; $mods = []; $tags = [];
+    $nodes = []; $edges = []; $refs = []; $mods = []; $tags = []; $top = [];
     foreach ($p->query('SELECT id, json FROM docs WHERE deleted_at IS NULL ORDER BY id')->fetchAll() as $row) {
         $d = json_decode((string)$row['json'], true);
         if (!is_array($d)) continue;
@@ -286,12 +288,20 @@ function fed_feed(PDO $p): array {
             if (!empty($n['refId'])) { foreach (($d['refs'] ?? []) as $r) if (($r['id'] ?? '') === $n['refId']) { $r['id'] = $pre . $r['id']; $refs[] = $r; } $n['refId'] = $pre . $n['refId']; }
             $n['lic'] = $bl; $n['src'] = $of ? 'Oficina' : $plan;
             $nodes[] = $n;
+            if (empty($n['su'])) $top[$n['id']] = 1;
             if (!empty($n['mod'])) $mods[$n['mod']] = 1;
         }
         foreach (($d['edges'] ?? []) as $e) if (isset($keep[$e['from'] ?? '']) && isset($keep[$e['to'] ?? ''])) $edges[] = ['from' => $pre . $e['from'], 'to' => $pre . $e['to']];
         foreach (($d['info']['tags'] ?? []) as $t) if (is_array($t)) $tags[$t['id'] ?? ''] = $t;
     }
-    return $base + ['on' => true, 'nodes' => $nodes, 'edges' => $edges, 'refs' => $refs, 'mods' => array_keys($mods), 'tags' => array_values($tags)];
+    // coleções marcadas como compartilhadas, só com os blocos que já saem na rede
+    $cols = [];
+    if ($top) foreach ($p->query('SELECT id, name, descr, color, items FROM cols WHERE shared=1 ORDER BY name COLLATE NOCASE')->fetchAll() as $c) {
+        $it = [];
+        foreach ((json_decode((string)$c['items'], true) ?: []) as $x) { $k = 'd' . ($x['d'] ?? '') . ':' . ($x['n'] ?? ''); if (isset($top[$k])) $it[] = $k; }
+        if ($it) $cols[] = ['id' => (int)$c['id'], 'name' => $c['name'], 'descr' => $c['descr'], 'color' => $c['color'], 'items' => $it];
+    }
+    return $base + ['on' => true, 'nodes' => $nodes, 'edges' => $edges, 'refs' => $refs, 'mods' => array_keys($mods), 'tags' => array_values($tags), 'cols' => $cols];
 }
 
 function strip_private(string $json): string {
@@ -381,10 +391,10 @@ function ini_bytes(string $k): int {
 const COL_MAX_ITEMS = 500;
 function cols_out(PDO $p): void {
     $u = me($p);
-    $rows = $p->query('SELECT id, name, descr, color, items, by_id, by_name, updated_at FROM cols ORDER BY name COLLATE NOCASE')->fetchAll();
+    $rows = $p->query('SELECT id, name, descr, color, items, by_id, by_name, updated_at, shared FROM cols ORDER BY name COLLATE NOCASE')->fetchAll();
     out(['cols' => array_map(fn($r) => [
         'id' => (int)$r['id'], 'name' => $r['name'], 'descr' => $r['descr'], 'color' => $r['color'],
-        'items' => json_decode((string)$r['items'], true) ?: [], 'by' => (string)$r['by_name'], 'at' => (int)$r['updated_at'],
+        'items' => json_decode((string)$r['items'], true) ?: [], 'by' => (string)$r['by_name'], 'at' => (int)$r['updated_at'], 'shared' => (int)$r['shared'] === 1,
         'can' => ((int)$r['by_id'] === uid()) || !empty($u['adm']),
     ], $rows)]);
 }
@@ -879,15 +889,15 @@ switch ($_GET['a'] ?? '') {
         $u = me($p); if (!$u) fail('unauthorized', 401);
         $b = body();
         $name = trim(cut((string)($b['name'] ?? ''), 80)); if ($name === '') fail('name_empty', 422);
-        $descr = cut((string)($b['descr'] ?? ''), 400); $color = col_color($b['color'] ?? '');
+        $descr = cut((string)($b['descr'] ?? ''), 400); $color = col_color($b['color'] ?? ''); $shared = !empty($b['shared']) ? 1 : 0;
         $id = (int)($b['id'] ?? 0);
         if ($id) {
             col_get($p, $id, true);
-            $p->prepare('UPDATE cols SET name=?, descr=?, color=?, updated_at=? WHERE id=?')->execute([$name, $descr, $color, time(), $id]);
+            $p->prepare('UPDATE cols SET name=?, descr=?, color=?, shared=?, updated_at=? WHERE id=?')->execute([$name, $descr, $color, $shared, time(), $id]);
         } else {
             $items = array_values(array_filter(array_map('col_item', is_array($b['items'] ?? null) ? $b['items'] : [])));
-            $p->prepare('INSERT INTO cols(name, descr, color, items, by_id, by_name, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?)')
-              ->execute([$name, $descr, $color, json_encode(array_slice($items, 0, COL_MAX_ITEMS), JSON_UNESCAPED_UNICODE), uid(), (string)($u['name'] ?: $u['email']), time(), time()]);
+            $p->prepare('INSERT INTO cols(name, descr, color, items, by_id, by_name, created_at, updated_at, shared) VALUES(?,?,?,?,?,?,?,?,?)')
+              ->execute([$name, $descr, $color, json_encode(array_slice($items, 0, COL_MAX_ITEMS), JSON_UNESCAPED_UNICODE), uid(), (string)($u['name'] ?: $u['email']), time(), time(), $shared]);
         }
         cols_out($p);
 

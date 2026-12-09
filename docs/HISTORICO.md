@@ -502,3 +502,15 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Permissões:** qualquer pessoa que entrou põe e tira blocos; só quem criou a coleção (ou a administração) muda nome e cor ou exclui.
 - `api.php`: tabela `cols` e ações `cols`, `col_save`, `col_del`, `col_items`.
 - Guia: novo tema *coleções de blocos*.
+
+## 2.92 · 09/12/2026 — Coleções em todos os níveis
+
+- **Blocos do plano aberto aparecem nas coleções.** Antes, em *nesta instalação*, os blocos do próprio plano ficavam de fora, e uma coleção feita na aba Rede parecia vazia. Agora eles aparecem com a marca *deste plano* e o botão *ver na rede*.
+- **Por coleção em todos os níveis:** *este plano*, *nesta instalação* e *na rede*. Em *este plano*, o alternador é *por módulo* (a vista de antes) ou *por coleção*.
+- **Visual mais simples:**
+  - coleções como fichas no painel (uma clicada mostra só aquela coleção);
+  - seções com uma linha fina, a cor e os links *trazer os N* e *editar*;
+  - no cartão, as marcas de coleção e um **+** discreto para pôr ou tirar.
+- **Janela de edição do bloco:** novo campo *Coleções*, com fichas que se marcam na hora e *+ nova*.
+- **Coleções na rede:** em *editar*, a opção *Compartilhar na rede* envia a coleção às parceiras, só com os blocos já compartilhados. As coleções das parceiras aparecem em *na rede* com o nome da instalação, sem edição.
+- `api.php`: coluna `shared` em `cols` (criada sozinha) e `cols` no feed da rede.

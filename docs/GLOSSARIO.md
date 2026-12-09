@@ -110,7 +110,7 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 |---|---|
 | `docs` | tabela dos planos no banco |
 | `cfg` | tabela de ajustes guardados pelo próprio sistema (cadastro livre, rede de instalações) |
-| `cols` | tabela das **coleções** de blocos: nome, descrição, cor, quem criou e `items`, a lista de blocos `{d: id do plano, n: id do bloco}` |
+| `cols` | tabela das **coleções** de blocos: nome, descrição, cor, quem criou, `shared` (compartilhada na rede) e `items`, a lista de blocos `{d: id do plano, n: id do bloco}`; as compartilhadas vão no `feed` só com os blocos que já saem na rede |
 | `a=…` | a ação pedida, por exemplo `a=load`, `a=save`, `a=feed` |
 | `feed` | o endereço público com os blocos compartilhados na rede |
 | `fed_*` | funções da **rede de instalações** (federação) |
