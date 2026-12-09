@@ -445,3 +445,14 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
   - Ao seguir uma parceira, a primeira busca já fica guardada.
 - **Referências e mídias recebem ligações.** Atividades, referências e mídias podem se ligar a elas. A relação padrão de uma atividade para uma referência ou mídia é *complementa*; dá para trocar no menu da ligação. O resumo, os pacotes e a rede de instalações levam as referências ligadas nos dois sentidos.
 - **Vivo e fantasma viraram uma lâmpada:** acesa para bloco vivo, apagada para fantasma.
+
+## 2.86 · 09/12/2026 — Ver o que mudou
+
+- **Ver o que mudou.** Quando um bloco trazido da rede (ou de um pacote) muda na origem, o cartão da Biblioteca diz quais campos mudaram e oferece *Ver o que mudou*.
+  - A janela mostra sua cópia e a versão da origem lado a lado: riscado em vermelho o que sai, sublinhado em verde o que entra. No celular, tudo numa coluna.
+  - Campos comparados: título, tipo, módulo, síntese, descrição, duração, lugar, formato, avaliação, #distinções e etapas.
+  - Se você ajustou a sua cópia depois de trazer, um aviso diz o quê (vale para blocos trazidos a partir desta versão).
+  - Três saídas: *Atualizar com a versão nova*, *Trazer como cópia ao lado* e *Manter a minha*, que para de avisar sobre esta versão até a origem mudar de novo.
+- **Blocos compostos vêm inteiros.** *Trazer* agora traz as etapas e variações de um bloco composto. Antes vinha só o bloco principal. Vale para blocos da rede, de pacotes e de outros planos.
+- Ao trazer, cada bloco guarda um retrato da versão de origem (`fed.o`, `fed.h2`). Blocos antigos continuam funcionando, sem o aviso dos seus ajustes.
+- Guia: o tema *compartilhar e trazer blocos* explica a comparação.

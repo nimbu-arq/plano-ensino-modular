@@ -1057,6 +1057,21 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 .bfil button.dtg{margin:0 4px 5px 0}.bfil button.dtg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .bq{display:flex;gap:10px;margin:0 0 12px;align-items:center;flex-wrap:wrap}.bq input[type=search]{flex:1;min-width:200px}.bka{font-size:13.5px;white-space:nowrap}
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#dfdlg{width:min(900px,calc(100vw - 16px));padding:0;border:2px solid var(--ink);border-radius:0;max-height:92vh}
+#dfdlg[open]{display:flex;flex-direction:column}#dfdlg .cc-h,#dfdlg .cc-h h2{text-transform:none;flex:none}#dfdlg .dfb{padding:12px 16px 4px;overflow:auto;flex:1;min-height:0}#dfdlg .dff{flex:none}
+.dfw{margin:6px 0 10px;padding:8px 12px;border-left:5px solid var(--danger);background:var(--node);font-size:14px}
+.dftg{display:inline-flex;border:1.5px solid var(--ink);margin:4px 0 10px}.dftg button{border:0!important;border-radius:0!important;min-height:28px;padding:0 10px;font-size:13px;background:none}.dftg [aria-pressed=true]{background:var(--ink)!important;color:var(--panel)!important}
+.dfg{display:grid;grid-template-columns:120px 1fr 1fr;border:1.5px solid var(--ink)}
+.dfg>div{padding:8px 10px;border-top:1px solid var(--bd);font-size:14px;overflow-wrap:anywhere}
+.dfg .dfh{border-top:0;background:var(--ink);color:var(--panel);font-weight:700;font-size:13px}
+.dfk{font-weight:700;font-size:13px!important;color:var(--mute)}.dfk.ch{box-shadow:inset 4px 0 0 #0e8f86}.dfk small{display:block;font-weight:500;color:var(--danger)}.dfk small.inf{color:var(--mute)}
+.dfm{display:none}
+#dfdlg del{background:#f8d3cd;color:#8f1d12;text-decoration:line-through;text-decoration-thickness:1.5px}
+#dfdlg ins{background:#c6ece8;color:#064c47;text-decoration:none;border-bottom:2px solid #0e8f86}
+.dfl{display:grid;grid-template-columns:20px 1fr;gap:6px;margin:1px 0}.dfl.rm{background:#f8d3cd;color:#8f1d12;text-decoration:line-through}.dfl.ad{background:#c6ece8;color:#064c47;box-shadow:inset 0 -2px 0 #0e8f86}
+.dfeq{font-size:13px;color:var(--mute);margin:8px 0}.dfeq .lk{border:0!important;background:none!important;text-decoration:underline;padding:0;min-height:0;font-size:13px;color:var(--ink)}
+.dff{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 16px;border-top:2px solid var(--ink);margin-top:0}
+@media (max-width:640px){.dfg{grid-template-columns:1fr}.dfg .dfh,.dfo,.dfn{display:none}.dfm{display:block}.dfk{background:var(--node);border-top:1.5px solid var(--ink)!important}.dff{flex-direction:column-reverse;align-items:stretch}}
 .bcard{border:1.5px solid var(--ink);border-left:10px solid var(--c);background:var(--panel);padding:10px 12px}
 .bcard h3{margin:0 0 4px;font-size:16.5px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .bcard h3 .ty{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
@@ -1097,7 +1112,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button><br>versão 2.85 · atualizada em 08/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button><br>versão 2.86 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1324,7 +1339,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <figure class="gfig"><svg class="gsv" viewBox="0 0 424 234" role="img" aria-label="Caminho de um bloco: compartilhar na origem, trazer pela Biblioteca, atualizar quando muda" font-family="Archivo,Arial,sans-serif"><defs><marker id="gf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#161616"/></marker></defs><text x="12" y="18" font-size="9.5" fill="#5f5e58" text-anchor="start" font-weight="700">NA ORIGEM</text><text x="12" y="186" font-size="9.5" fill="#5f5e58" text-anchor="start" font-weight="700">NA SUA INSTALAÇÃO</text><line x1="10" y1="96" x2="414" y2="96" stroke="#161616" stroke-width="1" stroke-dasharray="2 4"/><rect x="12" y="28" width="118" height="44" fill="#e63b27" stroke="#161616" stroke-width="1.6"/><text x="71.0" y="48.0" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">bloco</text><text x="71.0" y="62.0" font-size="10" fill="#fff" text-anchor="middle" font-weight="400">✓ compartilhado na rede</text><path d="M130 50 L166 50" fill="none" stroke="#161616" stroke-width="1.6" marker-end="url(#gf2)"/><rect x="168" y="28" width="118" height="44" fill="#faf8f2" stroke="#161616" stroke-width="1.6"/><text x="227.0" y="48.0" font-size="12" fill="#161616" text-anchor="middle" font-weight="700">endereço público</text><text x="227.0" y="62.0" font-size="10" fill="#161616" text-anchor="middle" font-weight="400">sem dados de pessoas</text><path d="M286 50 L322 50" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#gf2)"/><rect x="324" y="28" width="90" height="44" fill="#f6d92b" stroke="#161616" stroke-width="1.6" stroke-dasharray="5 4"/><text x="369.0" y="48.0" font-size="12" fill="#161616" text-anchor="middle" font-weight="700">muda</text><text x="369.0" y="62.0" font-size="10" fill="#161616" text-anchor="middle" font-weight="400">versão nova</text><path d="M227 72 C149.0 72 149.0 124 71 124" fill="none" stroke="#161616" stroke-width="1.6" marker-end="url(#gf2)"/><rect x="12" y="126" width="118" height="44" fill="#faf8f2" stroke="#161616" stroke-width="1.6"/><text x="71.0" y="146.0" font-size="12" fill="#161616" text-anchor="middle" font-weight="700">Biblioteca</text><text x="71.0" y="160.0" font-size="10" fill="#161616" text-anchor="middle" font-weight="400">› na rede</text><path d="M130 148 L166 148" fill="none" stroke="#161616" stroke-width="1.6" marker-end="url(#gf2)"/><text x="148" y="142" font-size="9.5" fill="#161616" text-anchor="middle" font-weight="700">Trazer</text><rect x="168" y="126" width="118" height="44" fill="#e63b27" stroke="#161616" stroke-width="1.6"/><text x="227.0" y="146.0" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">cópia ⇄</text><text x="227.0" y="160.0" font-size="10" fill="#fff" text-anchor="middle" font-weight="400">origem e licença</text><path d="M369 72 L369 124" fill="none" stroke="#161616" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#gf2)"/><rect x="324" y="126" width="90" height="44" fill="#0e8f86" stroke="#161616" stroke-width="1.6"/><text x="369.0" y="146.0" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">Atualizar</text><text x="369.0" y="160.0" font-size="10" fill="#fff" text-anchor="middle" font-weight="400">no lugar</text><path d="M324 148 L288 148" fill="none" stroke="#161616" stroke-width="1.6" marker-end="url(#gf2)"/><text x="212" y="210" font-size="10.5" fill="#5f5e58" text-anchor="middle" font-weight="400">A cópia é sua: pode ajustar à vontade. Nada volta para a origem.</text><text x="212" y="224" font-size="10.5" fill="#5f5e58" text-anchor="middle" font-weight="400">Atualizar troca o conteúdo e mantém posição, aulas e ligações.</text></svg></figure>
 <p><b>Para compartilhar</b>: abra o bloco e marque <i>Compartilhado na rede</i>. Blocos <i>publicados</i> na Oficina também saem. O bloco aparece nos cartões com a marca <b>⇄ na rede</b>.</p>
 <p><b>Para trazer</b>: na <i>Biblioteca</i>, escolha <i>na rede</i>, encontre o bloco e toque em <i>Trazer</i>. Ele chega como uma cópia que guarda a instalação, o plano de origem e a licença. O plano de ensino cita as atividades adaptadas de outras instalações.</p>
-<p><b>Quando a origem muda</b>: o cartão mostra <i>há versão nova</i>. <i>Atualizar com a versão nova</i> troca o conteúdo e mantém a posição, as aulas e as ligações deste plano. <i>Trazer como cópia</i> traz a versão nova ao lado da antiga.</p>
+<p><b>Quando a origem muda</b>: o cartão mostra <i>há versão nova</i> e diz quais campos mudaram. <i>Ver o que mudou</i> abre as duas versões lado a lado: riscado em vermelho o que sai, sublinhado em verde o que entra. Se você também ajustou a sua cópia, um aviso diz o quê. Três saídas: <i>Atualizar com a versão nova</i> (troca o conteúdo e mantém posição, aulas e ligações; as etapas de um bloco composto ficam como estão), <i>Trazer como cópia ao lado</i> (a versão nova chega inteira, com as etapas, e a sua fica) ou <i>Manter a minha</i> (deixa de avisar sobre esta versão).</p>
 <figure class="gfig"><svg class="gsv" viewBox="0 0 424 176" role="img" aria-label="O que viaja entre instalações e o que fica guardado na sua" font-family="Archivo,Arial,sans-serif"><defs><marker id="gf3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#161616"/></marker></defs><text x="106" y="18" font-size="10" fill="#161616" text-anchor="middle" font-weight="700">VIAJA</text><text x="318" y="18" font-size="10" fill="#161616" text-anchor="middle" font-weight="700">FICA NA INSTALAÇÃO</text><line x1="212" y1="8" x2="212" y2="168" stroke="#161616" stroke-width="2.4"/><circle cx="212" cy="16" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><circle cx="212" cy="34" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><circle cx="212" cy="52" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><circle cx="212" cy="70" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><circle cx="212" cy="88" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><circle cx="212" cy="106" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><circle cx="212" cy="124" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><circle cx="212" cy="142" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><circle cx="212" cy="160" r="3" fill="#faf8f2" stroke="#161616" stroke-width="1.4"/><rect x="20" y="30" width="172" height="18" fill="#faf8f2" stroke="#161616" stroke-width="1.2"/><text x="28" y="43" font-size="10.5" fill="#161616" text-anchor="start" font-weight="400">título e descrição</text><rect x="20" y="52" width="172" height="18" fill="#faf8f2" stroke="#161616" stroke-width="1.2"/><text x="28" y="65" font-size="10.5" fill="#161616" text-anchor="start" font-weight="400">tipo, módulo, duração</text><rect x="20" y="74" width="172" height="18" fill="#faf8f2" stroke="#161616" stroke-width="1.2"/><text x="28" y="87" font-size="10.5" fill="#161616" text-anchor="start" font-weight="400">#distinções</text><rect x="20" y="96" width="172" height="18" fill="#faf8f2" stroke="#161616" stroke-width="1.2"/><text x="28" y="109" font-size="10.5" fill="#161616" text-anchor="start" font-weight="400">etapas e variações</text><rect x="20" y="118" width="172" height="18" fill="#faf8f2" stroke="#161616" stroke-width="1.2"/><text x="28" y="131" font-size="10.5" fill="#161616" text-anchor="start" font-weight="400">licença do plano</text><rect x="20" y="140" width="172" height="18" fill="#faf8f2" stroke="#161616" stroke-width="1.2"/><text x="28" y="153" font-size="10.5" fill="#161616" text-anchor="start" font-weight="400">instalação e plano de origem</text><rect x="232" y="30" width="172" height="18" fill="#e9e6dc" stroke="#161616" stroke-width="1.2" stroke-dasharray="4 3"/><text x="240" y="43" font-size="10.5" fill="#5f5e58" text-anchor="start" font-weight="400">registros após a aula</text><rect x="232" y="52" width="172" height="18" fill="#e9e6dc" stroke="#161616" stroke-width="1.2" stroke-dasharray="4 3"/><text x="240" y="65" font-size="10.5" fill="#5f5e58" text-anchor="start" font-weight="400">responsáveis e convidados</text><rect x="232" y="74" width="172" height="18" fill="#e9e6dc" stroke="#161616" stroke-width="1.2" stroke-dasharray="4 3"/><text x="240" y="87" font-size="10.5" fill="#5f5e58" text-anchor="start" font-weight="400">aulas marcadas</text><rect x="232" y="96" width="172" height="18" fill="#e9e6dc" stroke="#161616" stroke-width="1.2" stroke-dasharray="4 3"/><text x="240" y="109" font-size="10.5" fill="#5f5e58" text-anchor="start" font-weight="400">mídias e anexos privados</text><rect x="232" y="118" width="172" height="18" fill="#e9e6dc" stroke="#161616" stroke-width="1.2" stroke-dasharray="4 3"/><text x="240" y="131" font-size="10.5" fill="#5f5e58" text-anchor="start" font-weight="400">posição na rede do plano</text><rect x="232" y="140" width="172" height="18" fill="#e9e6dc" stroke="#161616" stroke-width="1.2" stroke-dasharray="4 3"/><text x="240" y="153" font-size="10.5" fill="#5f5e58" text-anchor="start" font-weight="400">planos com direitos reservados</text></svg></figure>
 <p>Só o conteúdo do bloco viaja. Registros após a aula, responsáveis, aulas marcadas e anexos privados ficam na sua instalação. Planos com <i>todos os direitos reservados</i> não compartilham nada.</p>
 </details>
@@ -1583,7 +1598,7 @@ function fedSrc(f,kind){const nodes=(f.nodes||[]).map(n=>Object.assign({},n,{ofs
   return srcNorm({info:{apel:(kind==="pkg"?"📦 ":"⇄ ")+((f.inst&&f.inst.name)||"pacote"),mods:f.mods||[...new Set(nodes.map(n=>n.mod).filter(Boolean))],tags:f.tags||[],
     fedName:(f.inst&&f.inst.name)||"",fedUrl:(f.inst&&f.inst.url)||"",fedLic:(f.inst&&f.inst.lic)||f.lic||"",fedKind:kind},nodes,edges:f.edges||[],refs:f.refs||[]})}
 const fedIs=k=>/^(fed:|pkg)/.test(String(k||""));
-function fedMine(src,n){const u=src.info.fedUrl,L=S.nodes.filter(x=>x.fed&&x.fed.id===n.id&&(x.fed.u||"")===u);if(!L.length)return"";return L.some(x=>x.fed.h!==fedHash(n))?'<b>há versão nova</b> deste bloco na origem':'já trazido para este plano'}
+function fedMine(src,n){const u=src.info.fedUrl,L=S.nodes.filter(x=>x.fed&&x.fed.id===n.id&&(x.fed.u||"")===u);if(!L.length)return"";return L.some(x=>fedNv(x,n,src.nodes))?'<b>há versão nova</b> deste bloco na origem':'já trazido para este plano'}
 async function fedLoadList(){fedParts=[];if(!window.__api)return;try{const j=await window.__api("fed_list");fedParts=j.partners||[]}catch(e){}}
 async function fedOpen(k){if(k==="pkg"){const inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";
     inp.onchange=async()=>{const f=inp.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.fmt!=="pem-pacote")throw 0;libC.pkg=fedSrc(d,"pkg")}catch(e){libC.pkg="erro"}libScope="pk";libO="";pages();if(libC.pkg==="erro"){$("#bagg").innerHTML='<p class="bst nv">Esse arquivo não é um pacote de blocos válido.</p>'}};inp.click();return}
@@ -3159,7 +3174,8 @@ function importNodes(ids,mode){
   const keepA=$("#lo-aulas").checked,set=new Set(ids);
   if(mode==="set")compOf(src,ids).forEach(x=>set.add(x));
   else if(mode!=="only")src.edges.forEach(e=>{if(set.has(e.to)){const f=src.nodes.find(n=>n.id===e.from);if(f&&(f.type==="ref"||f.type==="param"))set.add(f.id)}});
-  const list=src.nodes.filter(n=>set.has(n.id)&&T[n.type]);if(!list.length)return 0;
+  {let more=true;while(more){more=false;src.nodes.forEach(n=>{if(n.su&&set.has(n.su)&&!set.has(n.id)){set.add(n.id);more=true}})}} // etapas e variações de um bloco composto vêm junto
+  const list=src.nodes.filter(n=>set.has(n.id)&&T[n.type]);if(!list.length)return 0;const kid=n=>!!(n.su&&set.has(n.su));
   const on=S.nodes.filter(n=>n.on!==false),sc=$("#p-rede");
   const bx=on.length?Math.max(...on.map(n=>n.x+(n.w||250)))+120:Math.round((sc.scrollLeft+80)/Z),by=on.length?Math.min(...on.map(n=>n.y)):Math.round((sc.scrollTop+80)/Z);
   const mx=Math.min(...list.map(n=>+n.x||0)),my=Math.min(...list.map(n=>+n.y||0)),map={};let k=0;
@@ -3171,13 +3187,71 @@ function importNodes(ids,mode){
     map[n.id]=id;c.id=id;c.on=true;c.x=px;c.y=py;if(!keepA)c.aulas=[];
     if(c.type==="ref"){const r=src.refs.find(x=>x.id===n.refId);if(r)c.refId=refInto(r)}
     if(c.mod&&!S.info.mods.includes(c.mod))S.info.mods.push(c.mod);
-    cpReid(c);delete c.ofs;delete c.su;delete c.sj;delete c.vs;
-    if(fedIs(libO)){const I=src.info;c.fed={n:I.fedName,u:I.fedUrl,id:n.id,lic:n.lic||I.fedLic,pl:n.src||"",h:fedHash(n),d:ymNow(),k:I.fedKind};delete c.lic;delete c.src;delete c.fx;delete c.or;delete c.gx;delete c.gm;delete c.rv;if(isAct(c))c.lin=n.lin||("fed:"+(I.fedUrl||I.fedName)+":"+n.id)}
+    cpReid(c);delete c.ofs;if(!kid(n)){delete c.su;delete c.sj;delete c.vs}
+    if(fedIs(libO)){const I=src.info;c.fed={n:I.fedName,u:I.fedUrl,id:n.id,lic:n.lic||I.fedLic,pl:n.src||"",h:fedHash(n),h2:fedHash2(n,src.nodes),o:dfSnap(n,src.nodes),d:ymNow(),k:I.fedKind};delete c.lic;delete c.src;delete c.fx;delete c.or;delete c.gx;delete c.gm;delete c.rv;if(isAct(c))c.lin=n.lin||("fed:"+(I.fedUrl||I.fedName)+":"+n.id)}
     else if(isAct(c)){c.or={m:n.id,mp:String(libO),mt:n.title,mg:genIn(src.nodes,n),fr:planLbl(src),how:"tra",d:ymNow()};delete c.gx;delete c.gm;c.lin=n.lin||linKeyIn(src.nodes,n)}
     if(c.tg){c.tg=c.tg.map(id=>{const st=((src.info||{}).tags||[]).find(t=>t.id===id);return st?tagInto(st):null}).filter(Boolean);if(!c.tg.length)delete c.tg}
     S.nodes.push(c)});
+  list.forEach(n=>{if(!kid(n))return;const c=S.nodes.find(y=>y.id===map[n.id]);if(!c)return;c.su=map[n.su];if(c.vs)c.vs=map[c.vs]||c.id;if(c.fed)delete c.fed});
   src.edges.forEach(e=>{const a=map[e.from],b=map[e.to];if(a&&b&&!S.edges.some(x=>x.from===a&&x.to===b))S.edges.push({from:a,to:b})});
-  save();render();return list.length}
+  save();render();return list.filter(n=>!kid(n)).length}
+/* ver o que mudou: compara a cópia trazida da rede com a versão nova na origem */
+function dfDts(n){const t=[n.title,n.desc,n.sint].join(" ");return[...new Set([...t.matchAll(DRE)].map(m=>"#"+m[2].toLowerCase()).concat(n.dt?["#"+String(n.dt).toLowerCase()]:[]))]}
+function dfSteps(n,N){N=N||S.nodes;const ch=[],seen=new Set([n.id]);let c=N.find(x=>x.su===n.id&&x.on!==false);while(c&&!seen.has(c.id)){ch.push(c);seen.add(c.id);c=N.find(x=>x.su===c.id&&x.on!==false)}
+  const sl=[];ch.forEach((m,i)=>{if(i===0||m.sj!=="w")sl.push([m]);else sl[sl.length-1].push(m)});
+  return sl.map(g=>{const v=g.find(x=>x.id===g[0].vs)||g[0];return(v.title||"")+(g.length>1?" (+"+(g.length-1)+" variaç"+(g.length>2?"ões":"ão")+")":"")})}
+function dfVals(n,N){const L=[["title","título",n.title||""],["type","tipo",(T[n.type]||{}).n||String(n.type||"")],["mod","módulo",n.mod||"—"]];
+  if(n.type!=="ref"&&n.type!=="dist")L.push(["sint","síntese",plain(n.sint||"")]);
+  L.push(["desc",n.type==="dist"?"definição":"descrição",plain(n.desc||"")]);
+  if(isAct(n))L.push(["dur","duração",hTag(n)],["lug","lugar",ondeT(n)],["fmt","formato",n.fmt==="grupo"?"em grupo"+(n.gsz?" de "+n.gsz:""):"individual"],["av","avaliação",n.av==="sim"?"avaliativa"+(n.pts!=null&&n.pts!==""?" · "+n.pts+" ponto"+(+n.pts===1?"":"s"):""):"não avaliativa"]);
+  if(n.type==="dist")L.push(["dt","distinção",n.dt?"#"+n.dt:""]);
+  L.push(["dts","#distinções",dfDts(n)],["cp","etapas",dfSteps(n,N)]);return L}
+function dfSnap(n,N){const o={};dfVals(n,N).forEach(([k,,v])=>o[k]=v);return o}
+function fedHash2(n,N){const j=JSON.stringify(dfSnap(n,N));let h=0;for(let i=0;i<j.length;i++)h=(h*31+j.charCodeAt(i))|0;return(h>>>0).toString(36)}
+function fedNv(y,n,N){const h2=fedHash2(n,N);if(y.fed.sk&&y.fed.sk===h2)return false;return y.fed.h2?y.fed.h2!==h2:y.fed.h!==fedHash(n)}
+const dfEq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function dfChanged(y,n,N){const a=y.fed.o||dfLocal(y,n,N),b=dfSnap(n,N);return dfVals(n,N).filter(([k])=>!dfEq(a[k],b[k])).map(([,l])=>l)}
+/* a cópia local: sem etapas próprias, valem as etapas como foram trazidas (ou as da origem, em blocos antigos) */
+function dfLocal(y,n,N){const a=dfSnap(y);if(!a.cp.length)a.cp=y.fed.o?y.fed.o.cp:dfSnap(n,N).cp;return a}
+function dfMine(y){if(!y.fed.o)return null;const a=dfLocal(y);return dfVals(y).filter(([k])=>!dfEq(a[k],y.fed.o[k])).map(([k,l])=>({k,l}))}
+function dfOps(a,b){const n=a.length,m=b.length;if(n*m>300000)return a.map(x=>[-1,x]).concat(b.map(x=>[1,x]));
+  const d=Array.from({length:n+1},()=>new Uint32Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const r=[];let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){r.push([0,a[i]]);i++;j++}else if(d[i+1][j]>=d[i][j+1])r.push([-1,a[i++]]);else r.push([1,b[j++]])}
+  while(i<n)r.push([-1,a[i++]]);while(j<m)r.push([1,b[j++]]);return dfGroup(r)}
+/* junta trocas vizinhas: espaço entre duas trocas entra na troca; em cada trecho, primeiro o que sai, depois o que entra */
+function dfGroup(r){const x=r.map((o,i)=>o[0]===0&&/^\s+$/.test(o[1])&&i>0&&i<r.length-1&&r[i-1][0]!==0&&r[i+1][0]!==0?[[-1,o[1]],[1,o[1]]]:[o]).flat(),out=[];let blk=[];
+  const fl=()=>{out.push(...blk.filter(o=>o[0]===-1),...blk.filter(o=>o[0]===1));blk=[]};x.forEach(o=>{if(o[0]===0){fl();out.push(o)}else blk.push(o)});fl();return out}
+const dfTok=t=>String(t||"").split(/(\s+)/).filter(x=>x!=="");
+function dfTxt(ops,side){let h="",cur=null,buf="";const fl=()=>{if(buf)h+=cur===-1?"<del>"+esc(buf)+"</del>":cur===1?"<ins>"+esc(buf)+"</ins>":esc(buf);buf=""};
+  ops.forEach(([t,s])=>{if(side==="o"&&t===1||side==="n"&&t===-1)return;const tt=/^\s+$/.test(s)&&t!==0&&cur!==null&&cur!==0?cur:t;if(tt!==cur){fl();cur=tt}buf+=s});fl();return h||'<span class="mute">—</span>'}
+function dfList(ops,side){const r=ops.filter(([t])=>!(side==="o"&&t===1||side==="n"&&t===-1));if(!r.length)return'<span class="mute">—</span>';
+  return r.map(([t,s],i)=>'<div class="dfl'+(t===-1?' rm':t===1?' ad':'')+'"><b>'+(i+1)+'</b><span>'+esc(s)+'</span></div>').join("")}
+function dfCell(a,b,side){if(Array.isArray(a)||Array.isArray(b)){const ops=dfOps(a||[],b||[]);
+    if(side==="m")return dfList(ops,"m");return dfList(ops,side)}
+  const ops=dfOps(dfTok(a),dfTok(b));return dfTxt(ops,side)}
+const dfYM=d=>{const m=/^(\d{4})-(\d{2})/.exec(d||"");return m?["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+m[2]-1]+" "+m[1]:""};
+let dfCur=null,dfAll=false;
+function dfOpen(key){const{k,id,src}=bFind(key);const n=src&&src!=="erro"&&src.nodes.find(x=>x.id===id);if(!n)return;const u=src.info.fedUrl||"";
+  const L=S.nodes.filter(y=>y.fed&&y.fed.id===id&&(y.fed.u||"")===u);if(!L.length)return;dfCur={key,k,n,src,L};dfAll=false;
+  let d=$("#dfdlg");if(!d){d=document.createElement("dialog");d.id="dfdlg";d.setAttribute("aria-labelledby","df-t");document.body.appendChild(d);
+    d.addEventListener("click",e=>{const b=e.target.closest("[data-df]");if(e.target===d){d.close();return}if(!b)return;const a=b.dataset.df,c=dfCur;if(!c)return;
+      if(a==="x"){d.close();return}if(a==="all"||a==="chg"){dfAll=a==="all";dfPaint();return}
+      if(a==="keep"){const h2=fedHash2(c.n,c.src.nodes);c.L.forEach(y=>y.fed.sk=h2);save();d.close();libMsg="Mantida a sua versão. Avisaremos de novo quando a origem mudar outra vez.";bPaint();return}
+      d.close();const t=document.createElement("button");t.hidden=true;t.dataset[a==="up"?"bup":"bb"]=c.key;$("#bagg").appendChild(t);t.click();t.remove()})}
+  dfPaint();d.showModal()}
+function dfPaint(){const c=dfCur,d=$("#dfdlg");if(!c||!d)return;const N=c.src.nodes,y=c.L[0],n=c.n,E=esc,a=dfLocal(y,n,N),b=dfSnap(n,N),V=dfVals(n,N),mine=dfMine(y)||[],mk=new Set(mine.map(x=>x.k));
+  const rows=V.filter(([k])=>dfAll||!dfEq(a[k],b[k])),same=V.filter(([k])=>dfEq(a[k],b[k])).map(([,l])=>l);
+  const lic=y.fed.lic&&LICN[y.fed.lic]?' · <b>'+E(LICN[y.fed.lic])+'</b>':'';
+  d.innerHTML='<div class="cc-h" style="--c:var(--ink);--t:var(--panel)"><h2 id="df-t" style="margin:0">o que mudou em “'+E(n.title||"")+'”</h2><button type="button" class="ib" data-df="x" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>'
+   +'<div class="dfb"><p class="borg"><span class="mk rd">⇄</span>'+E(c.src.info.fedName||"")+(n.src?' · '+E(n.src):'')+lic+(y.fed.d?' · você trouxe em '+dfYM(y.fed.d):'')+(c.L.length>1?' · '+c.L.length+' cópias neste plano':'')+'</p>'
+   +(mine.length?'<p class="dfw"><b>Você também mudou a sua cópia</b> depois de trazer ('+E(mine.map(x=>x.l).join(", "))+'). Atualizar substitui '+(mine.length>1?'esses ajustes':'esse ajuste')+'. Para não perder, use <i>Trazer como cópia ao lado</i>.</p>':'')
+   +'<div class="dftg" role="group" aria-label="Mostrar"><button type="button" data-df="chg" aria-pressed="'+!dfAll+'">só o que mudou</button><button type="button" data-df="all" aria-pressed="'+dfAll+'">tudo</button></div>'
+   +(rows.length?'<div class="dfg"><div class="dfh">campo</div><div class="dfh">sua cópia · neste plano</div><div class="dfh">versão nova · na origem</div>'
+     +rows.map(([k,l])=>{const ch=!dfEq(a[k],b[k]);return'<div class="dfk'+(ch?' ch':'')+'">'+E(l)+(mk.has(k)?' <small>ajuste seu</small>':'')+(k==="cp"&&ch?' <small class="inf">atualizar não muda as etapas; para ter as novas, traga como cópia ao lado</small>':'')+'</div><div class="dfo">'+dfCell(a[k],b[k],"o")+'</div><div class="dfn">'+dfCell(a[k],b[k],"n")+'</div><div class="dfm">'+dfCell(a[k],b[k],"m")+'</div>'}).join("")+'</div>'
+     :'<p class="tot">Nenhum campo visível mudou.</p>')
+   +(!dfAll&&same.length?'<p class="dfeq">'+same.length+' campo'+(same.length>1?'s iguais':' igual')+' ('+E(same.join(", "))+') · <button type="button" class="lk" data-df="all">mostrar tudo</button></p>':'')
+   +'<p class="dfeq">Riscado em vermelho: sai. Sublinhado em verde: entra. Atualizar mantém a posição, as aulas e as ligações deste plano.</p></div>'
+   +'<div class="dff"><button type="button" data-df="keep">Manter a minha</button><button type="button" data-df="cp">Trazer como cópia ao lado</button><button type="button" class="pri" data-df="up">Atualizar com a versão nova</button></div>'}
 /* Biblioteca em três níveis: este plano · nesta instalação · na rede · pacote */
 let libScope="plano";const BF={q:"",ty:"",dt:"",org:new Set(),sem:"all",lic:new Set(),hide:true,nv:false,open:new Set(),fil:false};let bInstAt=0,bRedeAt=0,bRedeTs=0;
 const HOWL={aju:"ajuste",var:"variação",rec:"recombinação",tra:"cópia"};
@@ -3200,7 +3274,7 @@ async function bItems(){const it=[];
   it.forEach(x=>{x.txt=[x.n.title,x.n.desc,x.n.sint,x.n.mod].join(" ");x.dts=[...new Set([...x.txt.matchAll(DRE)].map(m=>m[2].toLowerCase()).concat(x.n.type==="dist"&&x.n.dt?[x.n.dt.toLowerCase()]:[]))]});
   return it}
 /* o que já existe neste plano para um item */
-function bHere(x){if(x.k.startsWith("fed:")||x.k==="pkg"){const u=x.src.info.fedUrl||"",L=S.nodes.filter(y=>y.fed&&y.fed.id===x.n.id&&(y.fed.u||"")===u);if(!L.length)return null;return{L,nv:L.some(y=>y.fed.h!==fedHash(x.n))}}
+function bHere(x){if(x.k.startsWith("fed:")||x.k==="pkg"){const u=x.src.info.fedUrl||"",L=S.nodes.filter(y=>y.fed&&y.fed.id===x.n.id&&(y.fed.u||"")===u);if(!L.length)return null;return{L,nv:L.some(y=>fedNv(y,x.n,x.src.nodes))}}
   const L=S.nodes.filter(y=>isAct(y)&&((y.or&&y.or.m===x.n.id&&String(y.or.mp)===x.k)||(x.lin&&linKey(y)===x.lin)));return L.length?{L}:null}
 const LICG=l=>l==="cc0"?"cc0":/nc/.test(l||"")?"nc":l?"adapt":"";
 function bFilter(it){const q=BF.q.trim().toLowerCase();return it.filter(x=>{
@@ -3212,10 +3286,10 @@ function bFilter(it){const q=BF.q.trim().toLowerCase();return it.filter(x=>{
 function bGroups(it){const G=new Map();it.forEach(x=>{const k=x.lin||x.k+":"+x.n.id;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
   return[...G.values()].map(v=>v.sort((a,b)=>(b.d||"").localeCompare(a.d||"")||genIn(b.src.nodes,b.n)-genIn(a.src.nodes,a.n)))}
 function bCardOne(x){const E=esc,n=x.n,h=x.here,lic=x.lic&&LICN[x.lic]?' · '+LICN[x.lic]:'',meta=(n.mod?E(n.mod)+' · ':'')+(isAct(n)?E(hTag(n)):E(T[n.type].n))+lic;
-  const st=h?(h.nv?'<p class="bst nv">há versão nova na origem</p>':'<p class="bst ok">já está neste plano</p>'):'<p class="bst">ainda não está neste plano</p>';
+  const st=h?(h.nv?'<p class="bst nv">● há versão nova'+(()=>{const y=h.L.find(y=>fedNv(y,n,x.src.nodes));const l=y?dfChanged(y,n,x.src.nodes):[];return l.length?' · '+E(l.join(", "))+(l.length>1?' mudaram':' mudou'):' na origem'})()+'</p>':'<p class="bst ok">já está neste plano</p>'):'<p class="bst">ainda não está neste plano</p>';
   const ds=plain(n.type==="dist"?n.desc:(n.sint||n.desc)||"");
   return '<section class="bcard" style="--c:'+col(n.type)+'"><h3><span>'+E(n.title)+'</span><span class="ty">'+E(T[n.type].n)+(x.src.nodes.some(m=>m.su===n.id)?' · composto':'')+'</span></h3><p class="borg"><span class="mk'+(x.mk==="⇄"?' rd':'')+'">'+x.mk+'</span>'+E(x.org)+'</p><p class="mute bmeta">'+meta+'</p>'+(ds?'<p class="sn">'+E(ds.slice(0,220))+(ds.length>220?'…':'')+'</p>':'')+st
-   +'<div class="bact">'+(h&&h.nv&&(x.k.startsWith("fed:")||x.k==="pkg")?'<button class="pri" data-bup="'+E(x.k)+'|'+E(n.id)+'">Atualizar com a versão nova</button><button data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer como cópia</button>':h?'<button data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer outra cópia</button>':'<button class="pri" data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer</button>')+'</div></section>'}
+   +'<div class="bact">'+(h&&h.nv&&(x.k.startsWith("fed:")||x.k==="pkg")?'<button class="pri" data-bdf="'+E(x.k)+'|'+E(n.id)+'">Ver o que mudou</button><button data-bup="'+E(x.k)+'|'+E(n.id)+'">Atualizar</button>':h?'<button data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer outra cópia</button>':'<button class="pri" data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer</button>')+'</div></section>'}
 function bCardLin(g){const E=esc,top=g[0],n=top.n,key=top.lin||"",open=BF.open.has(key),plans=new Set(g.filter(x=>!x.k.startsWith("fed:")).map(x=>x.k)),insts=new Set(g.filter(x=>x.k.startsWith("fed:")).map(x=>x.ok));
   const here=S.nodes.filter(y=>isAct(y)&&key&&linKey(y)===key),upToDate=here.some(y=>y.or&&y.or.m===n.id&&String(y.or.mp)===top.k);
   const dts=[...new Set(g.flatMap(x=>x.dts))].slice(0,4).map(d=>'<span class="dtg">#'+E(d)+'</span>').join(" ");
@@ -3258,10 +3332,11 @@ function bPaint(){const W=$("#bagg"),E=esc,it=bLast,f=bFilter(it),G=bGroups(f).f
 const bAgo=ts=>{const m=Math.max(0,Math.round((Date.now()/1000-ts)/60));return m<1?"agora":m<60?"há "+m+" min":"há "+Math.round(m/60)+" h"};
 function bFind(v){const[k,...r]=v.split("|"),id=r.join("|");return{k,id,src:libC[k]}}
 document.addEventListener("click",e=>{const W=e.target.closest("#bagg");if(!W)return;const t=e.target;
-  const sc=t.closest("[data-bb],[data-bup],[data-blo],[data-bty],[data-bdt],[data-bclr],[data-bref],[data-bfil]");if(!sc)return;
+  const sc=t.closest("[data-bb],[data-bup],[data-bdf],[data-blo],[data-bty],[data-bdt],[data-bclr],[data-bref],[data-bfil]");if(!sc)return;
   if(sc.dataset.bb!=null){const{k,id,src}=bFind(sc.dataset.bb);if(!src||src==="erro")return;libO=k;const a=$("#b-aulas"),lo=$("#lo-aulas");if(a&&lo)lo.checked=a.checked;askBring([id],"");return}
+  if(sc.dataset.bdf!=null){dfOpen(sc.dataset.bdf);return}
   if(sc.dataset.bup!=null){const{k,id,src}=bFind(sc.dataset.bup);const n=src&&src!=="erro"&&src.nodes.find(x=>x.id===id);if(!n)return;const u=src.info.fedUrl||"";let c=0;
-    S.nodes.filter(y=>y.fed&&y.fed.id===id&&(y.fed.u||"")===u).forEach(y=>{["title","desc","sint","dur","dfo","um","local","lug","lugt","type","mod","av","pts","fmt","gsz","dt"].forEach(f=>{if(n[f]!==undefined)y[f]=n[f]});y.fed.h=fedHash(n);y.fed.d=ymNow();y.fed.lic=n.lic||y.fed.lic;c++});
+    S.nodes.filter(y=>y.fed&&y.fed.id===id&&(y.fed.u||"")===u).forEach(y=>{["title","desc","sint","dur","dfo","um","local","lug","lugt","type","mod","av","pts","fmt","gsz","dt"].forEach(f=>{if(n[f]!==undefined)y[f]=n[f]});y.fed.h=fedHash(n);y.fed.h2=fedHash2(n,src.nodes);y.fed.o=dfSnap(n,src.nodes);delete y.fed.sk;y.fed.d=ymNow();y.fed.lic=n.lic||y.fed.lic;c++});
     save();render();libMsg=c+" bloco"+(c===1?" atualizado":"s atualizados")+" com a versão nova da origem (posição, aulas e ligações deste plano foram mantidas).";bPaint();return}
   if(sc.dataset.blo!=null){const k=sc.dataset.blo;if(BF.open.has(k))BF.open.delete(k);else BF.open.add(k);bPaint();return}
   if(sc.dataset.bty!=null){BF.ty=BF.ty===sc.dataset.bty?"":sc.dataset.bty;bPaint();return}
