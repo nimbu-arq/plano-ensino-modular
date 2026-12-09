@@ -75,6 +75,7 @@ function db(): PDO {
     if ($cc && !in_array('shared', $cc, true)) $pdo->exec('ALTER TABLE cols ADD COLUMN shared INTEGER NOT NULL DEFAULT 0');
     $dc = array_column($pdo->query('PRAGMA table_info(docs)')->fetchAll(), 'name');
     if (!in_array('deleted_at', $dc, true)) { $pdo->exec('ALTER TABLE docs ADD COLUMN deleted_at INTEGER'); $pdo->exec('ALTER TABLE docs ADD COLUMN deleted_by TEXT'); }
+    if (!in_array('ics', $dc, true)) $pdo->exec('ALTER TABLE docs ADD COLUMN ics TEXT');   // agenda do plano em .ics, para assinar no calendário
     $pdo->exec('CREATE TABLE IF NOT EXISTS versions(id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id INTEGER NOT NULL, json TEXT NOT NULL, version INTEGER NOT NULL, saved_at INTEGER NOT NULL, saved_by TEXT, note TEXT)');
     $pdo->exec('CREATE INDEX IF NOT EXISTS versions_doc ON versions(doc_id, saved_at)');
     // ajustes do site, alterados pela administração sem mexer nos arquivos
@@ -410,6 +411,15 @@ function col_item($x): ?array {
     if (!is_array($x)) return null;
     $d = cut((string)($x['d'] ?? ''), 40); $n = cut((string)($x['n'] ?? ''), 80);
     return ($d === '' || $n === '') ? null : ['d' => $d, 'n' => $n];
+}
+
+// ===== agenda em .ics (assinatura no calendário) =====
+// O navegador de quem edita gera o .ics a cada salvamento (ics_put); o calendário de quem assina lê em a=ics.
+// Plano aberto a todos: o link dispensa chave. Plano só com login (ou Oficina): o link leva uma chave secreta.
+function ics_key(PDO $p, int $id): string {
+    $s = cfg_get($p, 'ics_secret', '');
+    if ($s === '') { $s = bin2hex(random_bytes(16)); cfg_set($p, 'ics_secret', $s); }
+    return substr(hash_hmac('sha256', 'ics:' . $id, $s), 0, 20);
 }
 
 function shared_out(PDO $p, bool $pub = false): void {
@@ -923,6 +933,27 @@ switch ($_GET['a'] ?? '') {
         if (count($l) > COL_MAX_ITEMS) fail('col_full', 422);
         $p->prepare('UPDATE cols SET items=?, updated_at=? WHERE id=?')->execute([json_encode($l, JSON_UNESCAPED_UNICODE), time(), $id]);
         cols_out($p);
+
+    case 'ics_put': // guarda a agenda .ics do plano (gerada pelo navegador de quem edita) e devolve a chave do link
+        need_post();
+        uid();
+        $id = (int)($_GET['p'] ?? 0);
+        $t = (string)(body()['ics'] ?? '');
+        if (strpos($t, 'BEGIN:VCALENDAR') !== 0 || strlen($t) > 2000000) fail('bad_ics', 422);
+        $s = $p->prepare('UPDATE docs SET ics=? WHERE id=? AND deleted_at IS NULL'); $s->execute([$t, $id]);
+        if (!$s->rowCount()) fail('not_found', 404);
+        out(['ok' => true, 'k' => ics_key($p, $id)]);
+
+    case 'ics': // agenda do plano para assinar no calendário (Google Agenda, Outlook, celular)
+        $id = (int)($_GET['p'] ?? 0);
+        $s = $p->prepare('SELECT json, ics FROM docs WHERE id=? AND deleted_at IS NULL'); $s->execute([$id]); $r = $s->fetch();
+        if (!$r || !$r['ics']) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo 'Agenda não encontrada.'; exit; }
+        if (is_of((string)$r['json']) && !hash_equals(ics_key($p, $id), (string)($_GET['k'] ?? ''))) { http_response_code(403); header('Content-Type: text/plain; charset=utf-8'); echo 'Link sem permissão.'; exit; }
+        header('Content-Type: text/calendar; charset=utf-8');
+        header('Content-Disposition: inline; filename="agenda-' . $id . '.ics"');
+        header('Cache-Control: max-age=300');
+        echo $r['ics'];
+        exit;
 
     case 'hist': // administração: versões guardadas de um plano
         admin($p);

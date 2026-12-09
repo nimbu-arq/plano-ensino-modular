@@ -1104,6 +1104,9 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 .cch{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);background:var(--node);min-height:28px;padding:0 9px;font-size:13px;color:var(--ink)}.cch i{width:9px;height:9px;border:1px solid var(--ink);display:inline-block}
 .cch[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}.cch[aria-pressed=true] i{border-color:var(--panel)}.cadd{border-style:dashed;border-color:var(--ink)}
 .cnew{display:inline-flex;gap:4px}.cnew input{width:180px;min-height:28px;padding:2px 7px}.cnew button{min-height:28px}
+.icsb{padding:8px 16px 14px}.icsh{font-size:14px;text-transform:lowercase;margin:14px 0 4px;border-top:1px solid var(--bd);padding-top:10px}.icsn{font-size:13px;margin:0 0 8px}
+.icsw{border-left:4px solid var(--danger);background:var(--node);padding:6px 10px;font-size:13.5px}.icsl{display:flex;gap:6px}#ics-wc{color:var(--ink);font-size:13px}.icsl input{flex:1;min-width:0;font-size:13px}
+#icsdlg{width:min(520px,calc(100vw - 16px));padding:0;border:2px solid var(--ink);border-radius:0}#icsdlg .cc-h,#icsdlg .cc-h h2{text-transform:lowercase}
 #colpop{position:absolute;z-index:60;width:260px;background:var(--panel);border:1.5px solid var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.18);padding:8px 10px;font-size:14px}
 #colpop .cph{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px}#colpop .cph b{font-size:13px;font-weight:600;color:var(--mute);line-height:1.3}#colpop .cph .ib{min-height:24px;width:24px}
 .cpl{display:flex!important;align-items:center;gap:7px;margin:3px 0!important;font-size:14px!important;color:var(--ink)!important;cursor:pointer}.cpl input{width:auto;margin:0}.cpl i,.bcl i,.bcol i{width:11px;height:11px;border:1.5px solid var(--ink);display:inline-block;flex:none}.cpl small{margin-left:auto;color:var(--mute)}.cpl span{flex:1}
@@ -1133,7 +1136,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.93 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.94 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1153,7 +1156,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
  Arraste a bolinha da direita de um bloco até outro para conectar.</div></div></div>
 
 <div class="pg pad" id="p-agenda" hidden><div class="wrap">
-  <div class="agh"><button id="ag-prev" aria-label="Mês anterior">‹</button><button id="ag-hoje">Hoje</button><button id="ag-next" aria-label="Próximo mês">›</button><h2 id="ag-tit">agenda</h2><span class="agv" role="group" aria-label="Modo de exibição"><button data-agv="mes" aria-pressed="true">mês</button><button data-agv="lista" aria-pressed="false">agenda</button></span></div>
+  <div class="agh"><button id="ag-prev" aria-label="Mês anterior">‹</button><button id="ag-hoje">Hoje</button><button id="ag-next" aria-label="Próximo mês">›</button><h2 id="ag-tit">agenda</h2><button id="ag-ics" class="agics" title="Levar as aulas para o Google Agenda, Outlook ou calendário do celular">calendário</button><span class="agv" role="group" aria-label="Modo de exibição"><button data-agv="mes" aria-pressed="true">mês</button><button data-agv="lista" aria-pressed="false">agenda</button></span></div>
   <div id="agenda"></div><p class="mute" id="ag-nota"></p></div></div>
 <div class="pg pad" id="p-aulas" hidden><div class="wrap">
   <h2 style="margin-top:0">aulas</h2><p class="tot">Organize cada aula: arraste as atividades pela alça ⋮⋮ (ou use ↑ ↓) para definir a ordem, ajuste os minutos e acrescente intervalos. O intervalo fixo entra no horário marcado e divide o bloco que estiver acontecendo. Num intervalo avulso, marque o início para fixá-lo no horário e escolha se ele corta o bloco ou espera o bloco terminar. A ordem definida aqui é a que aparece no cronograma do plano de ensino, sem os intervalos.</p>
@@ -1348,6 +1351,13 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <li>Ao editar um bloco, as distinções do plano aparecem como botões para inserir com um clique.</li></ul>
 </details>
 
+<details><summary>agenda no calendário</summary>
+<p>Na aba <b>agenda</b>, o botão <i>calendário</i> leva as aulas para o Google Agenda, o Outlook ou o calendário do celular. Cada aula vira um compromisso com data, horário, duração e a lista de blocos daquela aula. Atividades avaliativas aparecem marcadas, e os feriados e recessos entram como “sem aula”.</p>
+<ul><li><b>Baixar:</b> gera um arquivo <code>.ics</code> para importar. É uma cópia: se o plano mudar, é preciso importar de novo.</li>
+<li><b>Assinar</b> (versão do servidor): um link que o calendário acompanha sozinho. A cada vez que o plano é salvo, a agenda do link se atualiza. No Google Agenda, use <i>Outras agendas › + › Do URL</i>; no celular, <i>abrir no calendário</i>. É o jeito de os estudantes terem as aulas sempre em dia.</li>
+<li>Plano aberto a todos: o link funciona para qualquer pessoa. Plano só com login: o link leva uma chave secreta; compartilhe só com quem deve ver.</li>
+<li>O horário vem do calendário da disciplina (aba <b>disciplina</b>) e de cada aula (aba <b>aulas</b>). Sem horário, as aulas entram como compromissos do dia inteiro.</li></ul>
+</details>
 <details><summary>coleções de blocos</summary>
 <p>Uma <b>coleção</b> junta blocos de vários planos com um propósito comum, como “Fabricação básica” ou “Abertura de semestre”. Um mesmo bloco pode estar em várias coleções. A coleção não copia nada: aponta para os blocos nos planos deles, então, se o bloco muda lá, muda na coleção.</p>
 <ul><li><b>Pôr e tirar blocos:</b> na janela de edição do bloco, campo <i>Coleções</i>; no <b>+</b> ao lado das marcas de coleção de cada cartão da Biblioteca; ou, na aba Rede, selecionando vários blocos e usando <i>Coleção ▾</i> na barra de seleção. Nos três lugares dá para criar uma coleção nova.</li>
@@ -1734,7 +1744,7 @@ function uMark(){if(typeof isRO==="function"&&isRO())return;const cur=JSON.strin
   const now=Date.now();if(now-uT>1000){UND.push(uSnap);if(UND.length>60)UND.shift();RED=[]}uT=now;uSnap=cur;uBtns()}
 const tyS=t=>t==="drops"?"expositiva":t;
 function expoSync(){const L=[];try{cpWalk(n=>L.push(n))}catch(e){L.push(...(S.nodes||[]))}L.forEach(n=>{if(n.type==="expositiva"||n.type==="drops"){const t=(+n.dur||0)+(+n.dfo||0);n.type=t<=0.5?"drops":"expositiva"}})}
-const save=()=>{try{expoSync()}catch(e){}uMark();save0()};
+const save=()=>{try{expoSync()}catch(e){}uMark();save0();try{icsSoon()}catch(e){}};
 function uBtns(){const a=document.getElementById("zu"),b=document.getElementById("zr");if(a)a.disabled=!UND.length;if(b)b.disabled=!RED.length}
 
 function licSync(){const v=(S.info&&S.info.lic)||"",L=LICS[v],a=$("#i-licl");let ro;try{ro=isRO()}catch(e){ro=document.body.classList.contains("ro")}
@@ -3486,6 +3496,60 @@ $("#f-col").addEventListener("click",async e=>{const id=colFieldId,me=[{d:String
   if(e.target.closest("[data-fcadd]")){colNewOpen=true;colField();return}
   if(e.target.closest("[data-fcn]")){const v=($("#f-coln").value||"").trim();if(!v)return;await COLS.save({name:v,descr:"",color:COLC[COLS.list.length%COLC.length],items:me});colNewOpen=false;colField()}});
 $("#f-col").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="f-coln"){e.preventDefault();e.stopPropagation();$("#f-col [data-fcn]").click()}if(e.key==="Escape"&&e.target.id==="f-coln"){e.stopPropagation();e.preventDefault();colNewOpen=false;colField()}});
+/* ===== agenda no calendário (.ics) =====
+   icsBuild() gera um arquivo iCalendar com uma entrada por aula (data, horário, duração e blocos da aula)
+   e os feriados e recessos do período. Baixar: em qualquer versão. Assinar por link: só na versão do servidor,
+   que recebe o .ics de quem edita a cada salvamento (api.php: ics_put) e o entrega aos calendários (a=ics). */
+const icsEsc=t=>String(t==null?"":t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+function icsFold(l){const enc=new TextEncoder(),out=[];let s=l;
+  while(enc.encode(s).length>74){let i=Math.min(s.length,73);while(i>1&&enc.encode(s.slice(0,i)).length>73)i--;if(/[\uD800-\uDBFF]/.test(s[i-1]))i--;out.push(s.slice(0,i));s=" "+s.slice(i)}
+  out.push(s);return out.join("\r\n")}
+const icsD=s=>s.replace(/-/g,""),icsDT=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"T"+p2(d.getHours())+p2(d.getMinutes())+"00";
+function icsInfo(){const c=cal(),A=aulaDates(),d=auDef();return{c,A,d,n:A.length,hi:d.hi,du:d.du}}
+function icsBuild(stamp){const{c,A,d}=icsInfo(),E=icsEsc,nm=S.info.apel||S.info.nome||"Disciplina",pid=String(PLX.cur||"local"),host=(location.host||"local").replace(/[^\w.-]/g,"");
+  const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Sao_Paulo"}catch(e){return"America/Sao_Paulo"}})();
+  const st=stamp||new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),url=window.__api?location.origin+location.pathname+"?p="+encodeURIComponent(pid):"";
+  const acts=S.nodes.filter(n=>isAct(n)&&live(n)).map(eff),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Plano de ensino modular//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "X-WR-CALNAME:"+E(nm+(S.info.per?" · "+S.info.per:"")),"X-WR-TIMEZONE:"+tz,"X-PUBLISHED-TTL:PT6H","REFRESH-INTERVAL;VALUE=DURATION:PT6H"];
+  A.forEach((day,i)=>{const n=i+1,a=au(n),hi=a.hi||d.hi,du=a.du!=null&&a.du!==""?+a.du:d.du,bl=ordAula(n,acts.filter(x=>(x.aulas||[]).includes(n)));
+    const em=bl.filter(x=>x.local!=="fora"),fo=bl.filter(x=>x.local==="fora"),ext=bl.find(x=>x.lug==="ext"&&x.lugt);
+    const desc=(em.length?em.map(x=>"• "+x.title+(x.av==="sim"?" (avaliativa"+(x.pts!=null&&x.pts!==""?", "+x.pts+" ponto"+(+x.pts===1?"":"s"):"")+")":"")).join("\n"):"")
+      +(fo.length?(em.length?"\n\n":"")+"Fora de aula:\n"+fo.map(x=>"• "+x.title).join("\n"):"")+(url?"\n\n"+url:"");
+    L.push("BEGIN:VEVENT","UID:pem-"+pid+"-aula-"+n+"@"+host,"DTSTAMP:"+st);
+    if(hi&&hm(hi)!=null){const[y,m,dd]=day.split("-").map(Number),t=hm(hi),b=new Date(y,m-1,dd,Math.floor(t/60),t%60),e=new Date(b.getTime()+Math.round((du||2)*60)*60000);
+      L.push("DTSTART:"+icsDT(b),"DTEND:"+icsDT(e))}
+    else{const nx=pd(day);nx.setDate(nx.getDate()+1);L.push("DTSTART;VALUE=DATE:"+icsD(day),"DTEND;VALUE=DATE:"+icsD(ds(nx)))}
+    L.push("SUMMARY:"+E("Aula "+n+" · "+nm+(a.t?" — "+a.t:"")));if(desc)L.push("DESCRIPTION:"+E(desc));if(ext)L.push("LOCATION:"+E(ext.lugt));if(url)L.push("URL:"+url);L.push("END:VEVENT")});
+  if(A.length){const ini=A[0],fim=A[A.length-1];Object.keys(c.marks).sort().forEach(s=>{const m=c.marks[s];if(!m||(m.t!=="feriado"&&m.t!=="recesso")||s<ini||s>fim)return;const nx=pd(s);nx.setDate(nx.getDate()+1);
+    L.push("BEGIN:VEVENT","UID:pem-"+pid+"-sem-"+icsD(s)+"@"+host,"DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+icsD(s),"DTEND;VALUE=DATE:"+icsD(ds(nx)),"SUMMARY:"+E("Sem aula · "+(m.n||(m.t==="feriado"?"feriado":"recesso"))+" · "+nm),"TRANSP:TRANSPARENT","END:VEVENT")})}
+  L.push("END:VCALENDAR");return L.map(icsFold).join("\r\n")+"\r\n"}
+function icsName(){return"agenda-"+String(S.info.apel||S.info.nome||"disciplina").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)+(S.info.per?"-"+String(S.info.per).replace(/[^0-9a-z]+/gi,"-"):"")+".ics"}
+/* versão do servidor: manda o .ics a cada salvamento (só quando mudou) */
+let icsLast="",icsK="",icsT=0;const icsBody=t=>t.replace(/\r\nDTSTAMP:[^\r]*/g,"");
+function icsSoon(){if(!window.__api||!PLX.cur)return;try{if(isRO())return}catch(e){return}clearTimeout(icsT);icsT=setTimeout(icsPush,4000)}
+async function icsPush(force){if(!window.__api||!PLX.cur)return;const t=icsBuild();if(!force&&icsBody(t)===icsLast&&icsK)return;
+  try{const j=await window.__api("ics_put",{ics:t});if(j&&j.k){icsK=j.k;icsLast=icsBody(t)}}catch(e){}}
+function icsLink(web){if(!window.__api||!PLX.cur)return"";const b=location.origin+location.pathname.replace(/[^/]*$/,"")+"api.php?a=ics&p="+encodeURIComponent(PLX.cur)+(S.info.priv&&icsK?"&k="+icsK:"");return web?b.replace(/^https?:/,"webcal:"):b}
+async function icsOpen(){let d=$("#icsdlg");
+  if(!d){d=document.createElement("dialog");d.id="icsdlg";d.setAttribute("aria-labelledby","ics-t");document.body.appendChild(d);
+    d.addEventListener("click",async e=>{if(e.target===d){d.close();return}const b=e.target.closest("button");if(!b)return;
+      if(b.id==="ics-x")d.close();
+      if(b.id==="ics-dl"){const t=icsBuild(),bl=new Blob([t],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=icsName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+      if(b.id==="ics-cp"){const i=$("#ics-url");i.select();let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch(er){try{ok=document.execCommand("copy")}catch(e2){}}b.textContent=ok?"copiado":"copie o texto";setTimeout(()=>b.textContent="copiar",2000)}})}
+  const{c,A,hi,du}=icsInfo(),E=esc,ro=(()=>{try{return isRO()}catch(e){return true}})(),srv=!!(window.__api&&PLX.cur);
+  d.innerHTML='<div class="cc-h" style="--c:var(--ink);--t:var(--panel)"><h2 id="ics-t" style="margin:0">levar para o calendário</h2><button type="button" class="ib" id="ics-x" aria-label="Fechar">×</button></div><div class="icsb">'
+   +(!c.ini||!A.length?'<p class="icsw">'+(ro?'Esta disciplina ainda não tem calendário definido.':'Defina antes o calendário, na aba <b>disciplina</b>: início das aulas, dias da semana e horário.')+'</p>':
+     '<p class="tot">'+A.length+' aula'+(A.length===1?'':'s')+', de '+dBR(A[0])+' a '+dBR(A[A.length-1])+(hi?', a partir das '+E(hi)+(du?' ('+fmtMin(Math.round(du*60))+')':''):', o dia inteiro (sem horário definido)')+'. Cada aula leva a lista de blocos dela; feriados e recessos entram como “sem aula”.</p>'
+     +'<h3 class="icsh">baixar</h3><p class="mute icsn">Um arquivo para importar no Google Agenda (<i>Configurações › Importar e exportar</i>), no Outlook ou no calendário do celular. É uma cópia: mudanças no plano não chegam sozinhas.</p><p><button type="button" class="pri" id="ics-dl">Baixar agenda (.ics)</button></p>'
+     +(srv?'<h3 class="icsh">assinar</h3><p class="mute icsn">Quem assina recebe as mudanças do plano sozinho. No Google Agenda: <i>Outras agendas › + › Do URL</i> e cole o link (o Google atualiza algumas vezes por dia). No celular, use “abrir no calendário”.</p>'
+       +'<div class="icsl"><input id="ics-url" readonly aria-label="Link da agenda" value=""><button type="button" id="ics-cp">copiar</button></div><p class="icsn"><a id="ics-wc" href="#">abrir no calendário</a></p>'
+       +(S.info.priv?'<p class="icsw">Este plano é só para quem entrou: o link leva uma chave. Compartilhe só com quem deve ver a agenda.</p>':'')+'<p id="ics-st" class="mute icsn" role="status"></p>':''))
+   +'</div>';
+  d.showModal();
+  if(srv&&c.ini&&A.length){const st=$("#ics-st");if(!ro){st.textContent="Atualizando a agenda no servidor…";await icsPush(true);st.textContent=icsK?"Agenda atualizada agora; ela se atualiza sozinha a cada vez que o plano é salvo.":"Não foi possível atualizar a agenda no servidor agora."}
+    else{try{const r=await fetch(icsLink(),{method:"HEAD"});if(!r.ok){st.textContent="O link fica disponível depois que alguém da disciplina salvar o plano.";}}catch(e){}}
+    $("#ics-url").value=icsLink();$("#ics-wc").href=icsLink(true)}}
+$("#ag-ics").onclick=icsOpen;
 /* Biblioteca em três níveis: este plano · nesta instalação · na rede · pacote */
 let libScope="plano";const BF={q:"",ty:"",dt:"",org:new Set(),sem:"all",lic:new Set(),hide:true,nv:false,open:new Set(),fil:false,by:"lista",col:"",colOpen:new Set()};let bInstAt=0,bRedeAt=0,bRedeTs=0;
 
@@ -4780,7 +4844,7 @@ const SOB=[
   ["Levar os próprios dados","Cada plano exporta em JSON; falta baixar perfil e planos de uma vez.",20]]],
  ["continuidade e saída",[
   ["Backup e restauração","Cópia completa para baixar, cópias diárias automáticas dos últimos 7 dias e restauração pela administração, que guarda antes o estado atual. Falta enviar as cópias sozinhas para fora do servidor.",80],
-  ["Formatos de outros sistemas","Plano em PDF pela impressão; faltam ODT, referências em BibTeX/RIS e cronograma em .ics.",30],
+  ["Formatos de outros sistemas","Plano em PDF pela impressão e agenda em .ics (baixar ou assinar no calendário); faltam ODT e referências em BibTeX/RIS.",55],
   ["Funcionamento offline","Instalar como aplicativo e ler os planos sem internet.",0],
   ["Documentação técnica","README com instalação, histórico de cada versão e guia de contribuição no repositório; falta descrever dados e API.",50]]],
  ["licença e governança",[

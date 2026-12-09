@@ -519,3 +519,15 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - O código está publicado em **github.com/nimbu-arq/plano-ensino-modular**. O link *código-fonte* (créditos e instruções) aponta para lá.
 - Soberania digital: *Repositório público* passou para 80%. Falta um espelho fora de uma empresa comercial, como na universidade.
+
+## 2.94 · 09/12/2026 — Agenda no calendário (.ics)
+
+- Na aba **agenda**, o botão **calendário** leva as aulas para Google Agenda, Outlook ou o calendário do celular:
+  - cada aula vira um compromisso com data, horário (o padrão da disciplina ou o próprio da aula), duração e a lista de blocos;
+  - atividades avaliativas aparecem marcadas, as de fora de aula vão separadas e o local externo entra quando houver;
+  - feriados e recessos entram como "sem aula".
+- **Baixar (.ics):** um arquivo para importar, nas duas versões.
+- **Assinar (versão do servidor):** um link que o calendário acompanha sozinho. A cada salvamento, o navegador de quem edita envia a agenda ao servidor. Plano aberto: link público. Plano só com login: link com chave secreta.
+- `api.php`: coluna `ics` em `docs` (criada sozinha) e ações `ics_put` e `ics`.
+- Soberania digital: *Formatos de outros sistemas* foi de 30% para 55%.
+- Guia: novo tema *agenda no calendário*.

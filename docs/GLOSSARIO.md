@@ -101,6 +101,7 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 | `isRO()` | a tela está em modo só leitura (quem não entrou) |
 | `esc(t)` | protege um texto antes de pôr na tela |
 | `PEM_CONFIG` | os valores do `config.js` |
+| `icsBuild()` | monta a agenda .ics das aulas (datas, horários, blocos, feriados) |
 | `COLS` | as coleções: carregar, salvar, pôr e tirar blocos (no servidor ou, sem servidor, no navegador, em `pemCols`) |
 | `window.__api(ação, dados)` | conversa com o `api.php` (versão com servidor) |
 
@@ -110,6 +111,7 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 |---|---|
 | `docs` | tabela dos planos no banco |
 | `cfg` | tabela de ajustes guardados pelo próprio sistema (cadastro livre, rede de instalações) |
+| `docs.ics` | a agenda do plano em formato .ics, guardada a cada salvamento; lida em `a=ics&p=…` (com `&k=` nos planos só com login) |
 | `cols` | tabela das **coleções** de blocos: nome, descrição, cor, quem criou, `shared` (compartilhada na rede) e `items`, a lista de blocos `{d: id do plano, n: id do bloco}`; as compartilhadas vão no `feed` só com os blocos que já saem na rede |
 | `a=…` | a ação pedida, por exemplo `a=load`, `a=save`, `a=feed` |
 | `feed` | o endereço público com os blocos compartilhados na rede |
