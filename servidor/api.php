@@ -62,6 +62,8 @@ function db(): PDO {
     $pdo->exec('CREATE TABLE IF NOT EXISTS docs(id INTEGER PRIMARY KEY AUTOINCREMENT, json TEXT NOT NULL, version INTEGER NOT NULL, label TEXT NOT NULL DEFAULT \'\', updated_at INTEGER NOT NULL, updated_by TEXT)');
     $pdo->exec("INSERT INTO docs(id,json,version,label,updated_at,updated_by) SELECT 1, json, version, '', updated_at, updated_by FROM shared WHERE id=1 AND NOT EXISTS(SELECT 1 FROM docs)");
     // base comum de referências: dados bibliográficos únicos para todos os planos
+    // coleções de blocos da instalação: itens são {d: id do plano, n: id do bloco}
+    $pdo->exec('CREATE TABLE IF NOT EXISTS cols(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, descr TEXT NOT NULL DEFAULT \'\', color TEXT NOT NULL DEFAULT \'#e63b27\', items TEXT NOT NULL DEFAULT \'[]\', by_id INTEGER, by_name TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS refbase(id TEXT PRIMARY KEY, json TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)');
     // conta: dados básicos, versão da senha (encerra sessões antigas) e links de redefinição
     $cols = array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(), 'name');
@@ -373,6 +375,31 @@ function bak_restore(PDO $p, string $src): void {
 function ini_bytes(string $k): int {
     $v = trim((string)ini_get($k)); $n = (float)$v; $u = strtolower(substr($v, -1));
     return (int)($n * ($u === 'g' ? 1073741824 : ($u === 'm' ? 1048576 : ($u === 'k' ? 1024 : 1))));
+}
+
+// ===== coleções de blocos =====
+const COL_MAX_ITEMS = 500;
+function cols_out(PDO $p): void {
+    $u = me($p);
+    $rows = $p->query('SELECT id, name, descr, color, items, by_id, by_name, updated_at FROM cols ORDER BY name COLLATE NOCASE')->fetchAll();
+    out(['cols' => array_map(fn($r) => [
+        'id' => (int)$r['id'], 'name' => $r['name'], 'descr' => $r['descr'], 'color' => $r['color'],
+        'items' => json_decode((string)$r['items'], true) ?: [], 'by' => (string)$r['by_name'], 'at' => (int)$r['updated_at'],
+        'can' => ((int)$r['by_id'] === uid()) || !empty($u['adm']),
+    ], $rows)]);
+}
+// a coleção, se quem pede pode renomear/excluir (quem criou ou quem administra)
+function col_get(PDO $p, int $id, bool $own): array {
+    $s = $p->prepare('SELECT * FROM cols WHERE id=?'); $s->execute([$id]); $r = $s->fetch();
+    if (!$r) fail('not_found', 404);
+    if ($own) { $u = me($p); if ((int)$r['by_id'] !== uid() && empty($u['adm'])) fail('forbidden', 403); }
+    return $r;
+}
+function col_color($c): string { return preg_match('/^#[0-9a-fA-F]{6}$/', (string)$c) ? strtolower((string)$c) : '#e63b27'; }
+function col_item($x): ?array {
+    if (!is_array($x)) return null;
+    $d = cut((string)($x['d'] ?? ''), 40); $n = cut((string)($x['n'] ?? ''), 80);
+    return ($d === '' || $n === '') ? null : ['d' => $d, 'n' => $n];
 }
 
 function shared_out(PDO $p, bool $pub = false): void {
@@ -842,6 +869,50 @@ switch ($_GET['a'] ?? '') {
         $_SESSION = [];
         session_destroy();
         out(['ok' => true]);
+
+    case 'cols': // coleções de blocos da instalação
+        if (!me($p)) fail('unauthorized', 401);
+        cols_out($p);
+
+    case 'col_save': // cria ou edita (nome, descrição, cor) uma coleção
+        need_post();
+        $u = me($p); if (!$u) fail('unauthorized', 401);
+        $b = body();
+        $name = trim(cut((string)($b['name'] ?? ''), 80)); if ($name === '') fail('name_empty', 422);
+        $descr = cut((string)($b['descr'] ?? ''), 400); $color = col_color($b['color'] ?? '');
+        $id = (int)($b['id'] ?? 0);
+        if ($id) {
+            col_get($p, $id, true);
+            $p->prepare('UPDATE cols SET name=?, descr=?, color=?, updated_at=? WHERE id=?')->execute([$name, $descr, $color, time(), $id]);
+        } else {
+            $items = array_values(array_filter(array_map('col_item', is_array($b['items'] ?? null) ? $b['items'] : [])));
+            $p->prepare('INSERT INTO cols(name, descr, color, items, by_id, by_name, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?)')
+              ->execute([$name, $descr, $color, json_encode(array_slice($items, 0, COL_MAX_ITEMS), JSON_UNESCAPED_UNICODE), uid(), (string)($u['name'] ?: $u['email']), time(), time()]);
+        }
+        cols_out($p);
+
+    case 'col_del': // exclui uma coleção (os blocos continuam nos planos)
+        need_post();
+        if (!me($p)) fail('unauthorized', 401);
+        $id = (int)(body()['id'] ?? 0);
+        col_get($p, $id, true);
+        $p->prepare('DELETE FROM cols WHERE id=?')->execute([$id]);
+        cols_out($p);
+
+    case 'col_items': // põe e tira blocos de uma coleção (qualquer pessoa que entrou)
+        need_post();
+        if (!me($p)) fail('unauthorized', 401);
+        $b = body(); $id = (int)($b['id'] ?? 0);
+        $r = col_get($p, $id, false);
+        $l = json_decode((string)$r['items'], true) ?: [];
+        $key = fn($x) => $x['d'] . '|' . $x['n'];
+        $del = array_map($key, array_values(array_filter(array_map('col_item', is_array($b['del'] ?? null) ? $b['del'] : []))));
+        $l = array_values(array_filter($l, fn($x) => !in_array($key($x), $del, true)));
+        $have = array_map($key, $l);
+        foreach (array_filter(array_map('col_item', is_array($b['add'] ?? null) ? $b['add'] : [])) as $x) if (!in_array($key($x), $have, true)) { $l[] = $x; $have[] = $key($x); }
+        if (count($l) > COL_MAX_ITEMS) fail('col_full', 422);
+        $p->prepare('UPDATE cols SET items=?, updated_at=? WHERE id=?')->execute([json_encode($l, JSON_UNESCAPED_UNICODE), time(), $id]);
+        cols_out($p);
 
     case 'hist': // administração: versões guardadas de um plano
         admin($p);

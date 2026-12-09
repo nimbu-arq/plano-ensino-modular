@@ -1034,6 +1034,19 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 .bfb{display:none}
 @media (max-width:760px){.blay{grid-template-columns:1fr}.bgrid{grid-template-columns:1fr}.bfil{display:none;position:static}.bfil.open{display:block}.bfb{display:inline-flex}.bsc button{padding:0 12px;font-size:14px}}
 
+#colpop{position:absolute;z-index:60;width:260px;background:var(--panel);border:1.5px solid var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.18);padding:8px 10px;font-size:14px}
+#colpop .cph{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px}#colpop .cph b{font-size:13px;font-weight:600;color:var(--mute);line-height:1.3}#colpop .cph .ib{min-height:24px;width:24px}
+.cpl{display:flex!important;align-items:center;gap:7px;margin:3px 0!important;font-size:14px!important;color:var(--ink)!important;cursor:pointer}.cpl input{width:auto;margin:0}.cpl i,.bcl i,.bcol i{width:11px;height:11px;border:1.5px solid var(--ink);display:inline-block;flex:none}.cpl small{margin-left:auto;color:var(--mute)}.cpl span{flex:1}
+.cpn{display:flex;gap:6px;margin-top:8px;border-top:1px solid var(--bd);padding-top:8px}.cpn input{flex:1;min-width:0;padding:4px 7px}.cpn button{min-height:30px}.cpm{color:var(--danger);font-size:13px;margin:6px 0 0}
+#coldlg{width:min(440px,calc(100vw - 16px));padding:0;border:2px solid var(--ink);border-radius:0}#coldlg .cc-h,#coldlg .cc-h h2{text-transform:lowercase}
+.cdb{padding:6px 16px 10px}.cdb textarea{resize:vertical}.cdsw{display:flex;gap:6px;flex-wrap:wrap}.cdsw button{width:26px;height:26px;min-height:0;padding:0;border:1.5px solid var(--ink)!important;border-radius:0}.cdsw [aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:2px}
+.cdf{display:flex;justify-content:space-between;gap:6px;padding:10px 16px;border-top:1.5px solid var(--ink)}
+.btg{display:inline-flex;border:1.5px solid var(--ink)}.btg button{border:0!important;border-radius:0!important;min-height:26px;padding:0 9px;font-size:13px;background:none}.btg [aria-pressed=true]{background:var(--ink)!important;color:var(--panel)!important}
+.bfil label.bcl{grid-template-columns:18px 12px 1fr auto;align-items:center}.bfil label.bcl input{margin:0!important}
+.bcol{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 7px}.bcol span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;border:1px solid var(--ink);padding:0 6px;background:var(--node)}.bcol i{width:8px;height:8px;border-width:1px}
+.bcs{grid-column:1/-1;margin:0 0 14px}.bch{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--ink);border-left:10px solid var(--c);background:var(--panel);padding:8px 12px;margin:0 0 8px}
+.bch>div{flex:1}.bch b{font-size:16.5px}.bcd{margin:2px 0 0;font-size:13.5px;color:var(--mute)}.bchb{display:flex;gap:6px;align-items:center}.bchb button{min-height:30px}
+.bcx{font-size:13px;margin:-2px 0 8px}.bcs .bgrid{margin:0}.bcs>.lnk{margin-top:6px}
 .fedbx{border:1.5px solid var(--ink);background:var(--node);padding:10px 12px;margin:0 0 14px;display:flex;flex-direction:column;gap:3px;font-size:14px}.fedbx span{color:var(--mute);font-size:13px}.fedbx a{color:inherit}
 .fxw{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:14px}.fxw input{margin-top:3px}.node .fedo.fxo{right:auto;left:8px;background:var(--ink);color:#fff}
 .node .fedo{position:absolute;right:8px;bottom:-11px;font:700 10px Arial,sans-serif;padding:1px 6px;border:1.5px solid #111;background:#fff;color:#111;z-index:3;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
@@ -1054,7 +1067,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-estudio/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.90 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-estudio/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.91 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1183,7 +1196,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <input id="bq" type="search" placeholder="Buscar por título, autor ou ano" aria-label="Buscar na base">
   <div id="bl"></div><p class="mute" id="bmsg" role="status"></p><div class="acts"><button id="bx">Fechar</button></div></dialog>
 <dialog id="vdlg"><h2>verificações</h2><p class="tot">Pontos do plano que merecem atenção. Toque num item para ir até ele.</p><div id="vl"></div><div class="acts"><button id="vx">Fechar</button></div></dialog>
-<div id="selbar" hidden role="toolbar" aria-label="Blocos selecionados"><b id="sb-n"></b><button id="sb-gh"></button><select id="sb-mod" aria-label="Mover para o módulo"></select><button id="sb-pk" title="Baixa os blocos selecionados num arquivo para levar a outra instalação">Exportar pacote</button><button id="sb-off">Tirar da tela</button><button id="sb-del" class="dng">Excluir</button><button id="sb-x" aria-label="Limpar seleção" title="Limpar seleção (Esc)">×</button></div>
+<div id="selbar" hidden role="toolbar" aria-label="Blocos selecionados"><b id="sb-n"></b><button id="sb-gh"></button><select id="sb-mod" aria-label="Mover para o módulo"></select><button id="sb-col" title="Pôr os blocos selecionados em coleções">Coleção ▾</button><button id="sb-pk" title="Baixa os blocos selecionados num arquivo para levar a outra instalação">Exportar pacote</button><button id="sb-off">Tirar da tela</button><button id="sb-del" class="dng">Excluir</button><button id="sb-x" aria-label="Limpar seleção" title="Limpar seleção (Esc)">×</button></div>
 <div id="bsc" hidden><input id="bq2" type="search" placeholder="Buscar bloco na rede" aria-label="Buscar bloco na rede" autocomplete="off"><div id="bres"></div></div>
 <canvas id="minimap" width="200" height="130" aria-label="Minimapa da rede" hidden></canvas>
 <div id="pal" role="toolbar" aria-label="Inserir bloco"></div>
@@ -3047,8 +3060,77 @@ function dfPaint(){const c=dfCur,d=$("#dfdlg");if(!c||!d)return;const N=c.src.no
    +(!dfAll&&same.length?'<p class="dfeq">'+same.length+' campo'+(same.length>1?'s iguais':' igual')+' ('+E(same.join(", "))+') · <button type="button" class="lk" data-df="all">mostrar tudo</button></p>':'')
    +'<p class="dfeq">Riscado em vermelho: sai. Sublinhado em verde: entra. Atualizar mantém a posição, as aulas e as ligações deste plano.</p></div>'
    +'<div class="dff"><button type="button" data-df="keep">Manter a minha</button><button type="button" data-df="cp">Trazer como cópia ao lado</button><button type="button" class="pri" data-df="up">Atualizar com a versão nova</button></div>'}
+/* ===== coleções de blocos =====
+   Uma coleção é uma lista de blocos {d: id do plano, n: id do bloco} com nome, descrição e cor.
+   Na versão do servidor elas são da instalação (api.php: cols, col_save, col_del, col_items);
+   sem servidor, ficam no navegador (localStorage "pemCols"). Um bloco pode estar em várias coleções. */
+const COLC=["#e63b27","#f6d92b","#27a0da","#2faa63","#7a52c7","#0e8f86","#ee6a3c","#3a56b0","#c8609a","#7d5a44"];
+const COLS={list:[],ok:false,
+  srv:()=>!!window.__api,
+  can:()=>!isRO(),
+  _loc(){try{return JSON.parse(localStorage.getItem("pemCols")||"[]")||[]}catch(e){return[]}},
+  _put(l){try{localStorage.setItem("pemCols",JSON.stringify(l))}catch(e){}COLS.list=l.map(c=>Object.assign({can:true},c))},
+  _set(j){if(j&&j.cols){COLS.list=j.cols;COLS.ok=true;return true}if(j&&j.error){colMsg=MSGC[j.error]||("Erro: "+j.error)}return false},
+  async load(){if(!COLS.can()){COLS.list=[];COLS.ok=true;return}
+    if(COLS.srv()){try{COLS._set(await window.__api("cols"))}catch(e){}}else{COLS._put(COLS._loc())}COLS.ok=true},
+  async save(c){if(COLS.srv())return COLS._set(await window.__api("col_save",c));
+    const l=COLS._loc();if(c.id){const x=l.find(y=>y.id===c.id);if(x)Object.assign(x,{name:c.name,descr:c.descr||"",color:c.color,at:Date.now()/1000|0})}
+    else l.push({id:"c"+Date.now().toString(36),name:c.name,descr:c.descr||"",color:c.color,items:c.items||[],by:"",at:Date.now()/1000|0});
+    l.sort((a,b)=>a.name.localeCompare(b.name,"pt"));COLS._put(l);return true},
+  async del(id){if(COLS.srv())return COLS._set(await window.__api("col_del",{id}));COLS._put(COLS._loc().filter(c=>c.id!==id));return true},
+  async items(id,add,del){if(COLS.srv())return COLS._set(await window.__api("col_items",{id,add,del}));
+    const l=COLS._loc(),c=l.find(x=>x.id===id);if(!c)return false;const k=x=>x.d+"|"+x.n,dk=new Set(del.map(k));
+    c.items=c.items.filter(x=>!dk.has(k(x)));add.forEach(x=>{if(!c.items.some(y=>k(y)===k(x)))c.items.push(x)});c.at=Date.now()/1000|0;COLS._put(l);return true},
+  of(d,n){d=String(d);return COLS.list.filter(c=>c.items.some(x=>String(x.d)===d&&x.n===n))}};
+const MSGC={name_empty:"Dê um nome à coleção.",forbidden:"Só quem criou a coleção (ou a administração) pode renomear ou excluir.",col_full:"Essa coleção chegou ao limite de 500 blocos.",unauthorized:"Entre na ferramenta para usar coleções.",not_found:"Essa coleção não existe mais."};
+let colMsg="",colTargets=[],colAnchor=null;
+/* janelinha para marcar em quais coleções estão os blocos escolhidos */
+function colPop(anchor,targets,title){colTargets=targets;colAnchor=anchor;let p=$("#colpop");
+  if(!p){p=document.createElement("div");p.id="colpop";p.setAttribute("role","dialog");p.setAttribute("aria-label","Coleções");document.body.appendChild(p);
+    p.addEventListener("change",async e=>{const c=e.target.closest("[data-cpt]");if(!c)return;const id=COLS.list.find(x=>String(x.id)===c.dataset.cpt);if(!id)return;
+      const ok=await COLS.items(id.id,c.checked?colTargets:[],c.checked?[]:colTargets);colPaint(p.dataset.t);colAfter(ok)});
+    p.addEventListener("click",async e=>{if(e.target.closest("[data-cpn]")){const i=$("#cp-new"),v=i.value.trim();if(!v){i.focus();return}
+        const ok=await COLS.save({name:v,descr:"",color:COLC[COLS.list.length%COLC.length],items:colTargets});colPaint(p.dataset.t);colAfter(ok)}
+      if(e.target.closest("[data-cpx]"))colPopClose()});
+    p.addEventListener("keydown",e=>{if(e.key==="Escape")colPopClose();if(e.key==="Enter"&&e.target.id==="cp-new"){e.preventDefault();p.querySelector("[data-cpn]").click()}})}
+  p.dataset.t=title;colPaint(title);p.hidden=false;
+  const r=anchor.getBoundingClientRect(),w=260;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";p.style.top=(r.bottom+6+scrollY)+"px";
+  if(r.bottom+300>innerHeight){p.style.top=Math.max(8,r.top+scrollY-6-p.offsetHeight)+"px"}
+  const f=p.querySelector("input");if(f)f.focus()}
+function colPaint(title){const p=$("#colpop");if(!p)return;const E=esc,k=x=>x.d+"|"+x.n,T0=colTargets.map(k);
+  p.innerHTML='<div class="cph"><b>'+E(title)+'</b><button type="button" class="ib" data-cpx aria-label="Fechar">×</button></div>'
+   +(COLS.list.length?COLS.list.map(c=>{const n=T0.filter(t=>c.items.some(x=>k(x)===t)).length;return'<label class="cpl"><input type="checkbox" data-cpt="'+E(c.id)+'"'+(n&&n===T0.length?' checked':'')+(n&&n<T0.length?' data-mid':'')+'><i style="background:'+E(c.color)+'"></i><span>'+E(c.name)+'</span><small>'+c.items.length+'</small></label>'}).join(""):'<p class="mute" style="margin:4px 0">Ainda não há coleções.</p>')
+   +'<div class="cpn"><input id="cp-new" maxlength="80" placeholder="nova coleção…" aria-label="Nome da nova coleção"><button type="button" data-cpn>criar</button></div>'+(colMsg?'<p class="cpm">'+E(colMsg)+'</p>':'');
+  p.querySelectorAll("[data-mid]").forEach(i=>i.indeterminate=true);colMsg=""}
+function colPopClose(){const p=$("#colpop");if(p)p.hidden=true;colAnchor=null}
+function colAfter(ok){if(!$("#bagg").hidden)bPaint();if(!ok&&colMsg)colPaint($("#colpop").dataset.t)}
+document.addEventListener("mousedown",e=>{const p=$("#colpop");if(p&&!p.hidden&&!p.contains(e.target)&&!e.target.closest("[data-bcm],#sb-col"))colPopClose()});
+/* janela para criar ou editar uma coleção */
+let colEd=null,colArm=false;
+function colDlg(c){colEd=c||null;colArm=false;let d=$("#coldlg");
+  if(!d){d=document.createElement("dialog");d.id="coldlg";d.setAttribute("aria-labelledby","cd-t");document.body.appendChild(d);
+    d.addEventListener("click",async e=>{if(e.target===d){d.close();return}const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.cdc){d.querySelectorAll("[data-cdc]").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+      if(b.id==="cd-x"||b.id==="cd-no"){d.close();return}
+      if(b.id==="cd-ok"){const sw=d.querySelector('[data-cdc][aria-pressed="true"]'),o={name:$("#cd-n").value.trim(),descr:$("#cd-d").value.trim(),color:sw?sw.dataset.cdc:COLC[0]};if(colEd)o.id=colEd.id;
+        if(!o.name){$("#cd-m").textContent=MSGC.name_empty;return}const ok=await COLS.save(o);if(!ok){$("#cd-m").textContent=colMsg;colMsg="";return}d.close();if(!$("#bagg").hidden)bPaint();return}
+      if(b.id==="cd-del"){if(!colArm){colArm=true;b.textContent="confirmar exclusão";return}const ok=await COLS.del(colEd.id);if(!ok){$("#cd-m").textContent=colMsg;colMsg="";return}d.close();if(!$("#bagg").hidden)bPaint()}})}
+  const E=esc,can=!c||c.can,cur=c?c.color:COLC[COLS.list.length%COLC.length];
+  d.innerHTML='<div class="cc-h" style="--c:var(--ink);--t:var(--panel)"><h2 id="cd-t" style="margin:0">'+(c?'coleção':'nova coleção')+'</h2><button type="button" class="ib" id="cd-x" aria-label="Fechar">×</button></div><div class="cdb">'
+   +'<label>Nome<input id="cd-n" maxlength="80" value="'+E(c?c.name:"")+'"'+(can?'':' disabled')+'></label>'
+   +'<label>Para que serve<textarea id="cd-d" maxlength="400" rows="3"'+(can?'':' disabled')+'>'+E(c?c.descr:"")+'</textarea></label>'
+   +'<label>Cor</label><div class="cdsw">'+COLC.map(x=>'<button type="button" data-cdc="'+x+'" aria-pressed="'+(x===cur)+'" aria-label="cor '+x+'" style="background:'+x+'"'+(can?'':' disabled')+'></button>').join("")+'</div>'
+   +(c?'<p class="mute" style="font-size:13px;margin:10px 0 0">'+c.items.length+' bloco'+(c.items.length===1?'':'s')+(c.by?' · criada por '+E(c.by):'')+(can?'':' · só quem criou ou quem administra pode mudar o nome e a cor')+'</p>':'')
+   +'<p id="cd-m" class="cpm" role="status"></p></div><div class="cdf">'+(c&&can?'<button type="button" id="cd-del" class="dng">Excluir coleção</button>':'<span></span>')+'<span style="display:flex;gap:6px"><button type="button" id="cd-no">Cancelar</button>'+(can?'<button type="button" id="cd-ok" class="pri">Salvar</button>':'')+'</span></div>';
+  d.showModal();if(can)$("#cd-n").focus()}
+/* traz para este plano todos os blocos de uma coleção que estão em outros planos */
+function colBring(c){const k=x=>x.d+"|"+x.n,want=new Set(c.items.map(k)),by=new Map();
+  bLast.forEach(x=>{if(!want.has(x.k+"|"+x.n.id))return;const h=bHere(x);if(h&&!h.nv&&h.L.some(y=>y.or&&y.or.m===x.n.id&&String(y.or.mp)===x.k))return;if(!by.has(x.k))by.set(x.k,[]);by.get(x.k).push(x.n.id)});
+  if(!by.size){libMsg="Os blocos dessa coleção já estão neste plano.";bPaint();return}
+  const a=$("#b-aulas"),lo=$("#lo-aulas");if(a&&lo)lo.checked=a.checked;let n=0;by.forEach((ids,k)=>{libO=k;n+=importNodes(ids,"")});
+  libSel.clear();libO="";libMsg=n+" bloco"+(n===1?"":"s")+" da coleção “"+c.name+"” trazido"+(n===1?"":"s")+" para este plano.";pages()}
 /* Biblioteca em três níveis: este plano · nesta instalação · na rede · pacote */
-let libScope="plano";const BF={q:"",ty:"",dt:"",org:new Set(),sem:"all",lic:new Set(),hide:true,nv:false,open:new Set(),fil:false};let bInstAt=0,bRedeAt=0,bRedeTs=0;
+let libScope="plano";const BF={q:"",ty:"",dt:"",org:new Set(),sem:"all",lic:new Set(),hide:true,nv:false,open:new Set(),fil:false,by:"lista",colOff:new Set(),colOpen:new Set()};let bInstAt=0,bRedeAt=0,bRedeTs=0;
 
 const bTypeOk=n=>n&&T[n.type]&&!["param","ref","comentario","drops","cxok"].includes(n.type);
 async function bLoadInst(){let L=[];try{L=(await PLX.list()).filter(p=>String(p.id)!==String(PLX.cur))}catch(e){}
@@ -3066,25 +3148,27 @@ async function bItems(){const it=[];
   else if(libScope==="rede"){const L=await bLoadRede(false);L.forEach(({k,p})=>{const src=libC[k];if(!src||src==="erro")return;
       src.nodes.forEach(n=>{if(!bTypeOk(n)||n.su)return;it.push({k,src,n,mk:"⇄",org:(src.info.fedName||p.n)+(n.src?" · "+n.src:""),ok:k,oname:src.info.fedName||p.n,sem:"",d:"",lic:n.lic||src.info.fedLic,lin:n.lin||("fed:"+(src.info.fedUrl||"")+":"+n.id)})})})}
   else if(libScope==="pk"){const src=libC.pkg;if(src&&src!=="erro")src.nodes.forEach(n=>{if(!bTypeOk(n)||n.su)return;it.push({k:"pkg",src,n,mk:"📦",org:n.src||src.info.fedName||"pacote",ok:"pkg",sem:"",d:"",lic:n.lic||src.info.fedLic,lin:n.lin||("pkg:"+n.id)})})}
+  if(libScope==="inst"&&!COLS.ok)await COLS.load();
   it.forEach(x=>{x.txt=[x.n.title,x.n.desc,x.n.sint,x.n.mod].join(" ");x.dts=[...new Set([...x.txt.matchAll(DRE)].map(m=>m[2].toLowerCase()).concat(x.n.type==="dist"&&x.n.dt?[x.n.dt.toLowerCase()]:[]))]});
   return it}
 /* o que já existe neste plano para um item */
 function bHere(x){if(x.k.startsWith("fed:")||x.k==="pkg"){const u=x.src.info.fedUrl||"",L=S.nodes.filter(y=>y.fed&&y.fed.id===x.n.id&&(y.fed.u||"")===u);if(!L.length)return null;return{L,nv:L.some(y=>fedNv(y,x.n,x.src.nodes))}}
   const L=S.nodes.filter(y=>isAct(y)&&((y.or&&y.or.m===x.n.id&&String(y.or.mp)===x.k)||(x.lin&&linKey(y)===x.lin)));return L.length?{L}:null}
 const LICG=l=>l==="cc0"?"cc0":/nc/.test(l||"")?"nc":l?"adapt":"";
-function bFilter(it){const q=BF.q.trim().toLowerCase();return it.filter(x=>{
+function bFilter(it){const q=BF.q.trim().toLowerCase(),ci=libScope==="inst";it.forEach(x=>{x.cols=ci?COLS.of(x.k,x.n.id):[]});return it.filter(x=>{
+  if(ci&&COLS.list.length){const ids=x.cols.map(c=>String(c.id));if(ids.length?ids.every(i=>BF.colOff.has(i)):BF.colOff.has("-"))return false}
   if(BF.ty&&tyS(x.n.type)!==BF.ty)return false;if(BF.dt&&!x.dts.includes(BF.dt))return false;if(BF.org.has(x.ok))return false;
   if(BF.sem!=="all"&&x.sem&&(BF.sem==="atpl"?x.sem==="an":x.sem!=="an"))return false;
   if(libScope==="rede"&&BF.lic.size&&BF.lic.has(LICG(x.lic)))return false;
-  if(q){if(q[0]==="#"){if(!x.dts.some(d=>d.startsWith(q.slice(1))))return false}else if(!x.txt.toLowerCase().includes(q))return false}
+  if(q){if(q[0]==="#"){if(!x.dts.some(d=>d.startsWith(q.slice(1))))return false}else if(!(x.txt+" "+x.cols.map(c=>c.name).join(" ")).toLowerCase().includes(q))return false}
   const h=bHere(x);x.here=h;if(BF.hide&&h&&!h.nv&&!(x.lin&&!x.k.startsWith("fed:")&&x.k!=="pkg"))return false;if(BF.nv&&!(h&&h.nv))return false;return true})}
 function bGroups(it){const G=new Map();it.forEach(x=>{const k=x.lin||x.k+":"+x.n.id;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
   return[...G.values()].map(v=>v.sort((a,b)=>(b.d||"").localeCompare(a.d||"")||genIn(b.src.nodes,b.n)-genIn(a.src.nodes,a.n)))}
 function bCardOne(x){const E=esc,n=x.n,h=x.here,lic=x.lic&&LICN[x.lic]?' · '+LICN[x.lic]:'',meta=(n.mod?E(n.mod)+' · ':'')+(isAct(n)?E(hTag(n)):E(T[n.type].n))+lic;
   const st=h?(h.nv?'<p class="bst nv">● há versão nova'+(()=>{const y=h.L.find(y=>fedNv(y,n,x.src.nodes));const l=y?dfChanged(y,n,x.src.nodes):[];return l.length?' · '+E(l.join(", "))+(l.length>1?' mudaram':' mudou'):' na origem'})()+'</p>':'<p class="bst ok">já está neste plano</p>'):'<p class="bst">ainda não está neste plano</p>';
   const ds=plain(n.type==="dist"?n.desc:(n.sint||n.desc)||"");
-  return '<section class="bcard" style="--c:'+col(n.type)+'"><h3><span>'+E(n.title)+'</span><span class="ty">'+E(T[n.type].n)+(x.src.nodes.some(m=>m.su===n.id)?' · composto':'')+'</span></h3><p class="borg"><span class="mk'+(x.mk==="⇄"?' rd':'')+'">'+x.mk+'</span>'+E(x.org)+'</p><p class="mute bmeta">'+meta+'</p>'+(ds?'<p class="sn">'+E(ds.slice(0,220))+(ds.length>220?'…':'')+'</p>':'')+st
-   +'<div class="bact">'+(h&&h.nv&&(x.k.startsWith("fed:")||x.k==="pkg")?'<button class="pri" data-bdf="'+E(x.k)+'|'+E(n.id)+'">Ver o que mudou</button><button data-bup="'+E(x.k)+'|'+E(n.id)+'">Atualizar</button>':h?'<button data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer outra cópia</button>':'<button class="pri" data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer</button>')+'</div></section>'}
+  return '<section class="bcard" style="--c:'+col(n.type)+'"><h3><span>'+E(n.title)+'</span><span class="ty">'+E(T[n.type].n)+(x.src.nodes.some(m=>m.su===n.id)?' · composto':'')+'</span></h3><p class="borg"><span class="mk'+(x.mk==="⇄"?' rd':'')+'">'+x.mk+'</span>'+E(x.org)+'</p><p class="mute bmeta">'+meta+'</p>'+(ds?'<p class="sn">'+E(ds.slice(0,220))+(ds.length>220?'…':'')+'</p>':'')+colTags(x)+st
+   +'<div class="bact">'+(h&&h.nv&&(x.k.startsWith("fed:")||x.k==="pkg")?'<button class="pri" data-bdf="'+E(x.k)+'|'+E(n.id)+'">Ver o que mudou</button><button data-bup="'+E(x.k)+'|'+E(n.id)+'">Atualizar</button>':h?'<button data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer outra cópia</button>':'<button class="pri" data-bb="'+E(x.k)+'|'+E(n.id)+'">Trazer</button>')+colBtn(x)+'</div></section>'}
 function bCardLin(g){const E=esc,top=g[0],n=top.n,key=top.lin||"",open=BF.open.has(key),plans=new Set(g.filter(x=>!x.k.startsWith("fed:")).map(x=>x.k)),insts=new Set(g.filter(x=>x.k.startsWith("fed:")).map(x=>x.ok));
   const here=S.nodes.filter(y=>isAct(y)&&key&&linKey(y)===key),upToDate=here.some(y=>y.or&&y.or.m===n.id&&String(y.or.mp)===top.k);
   const dts=[...new Set(g.flatMap(x=>x.dts))].slice(0,4).map(d=>'<span class="dtg">#'+E(d)+'</span>').join(" ");
@@ -3092,7 +3176,7 @@ function bCardLin(g){const E=esc,top=g[0],n=top.n,key=top.lin||"",open=BF.open.h
   const lab=(x,i)=>{const o=x.n.or||{};return i===g.length-1&&!(o.m&&!o.mp)?"mãe":HOWL[o.how]||(x.k.startsWith("fed:")?"compartilhada":"versão")};
   const rows=g.map((x,i)=>'<div class="tlr"><span class="dot'+(i===0?' cur':'')+'"></span><div><span class="how">'+lab(x,i)+'</span> <b>'+E(x.n.title)+'</b>'+(x.n.cp?' <small style="display:inline">· composto</small>':'')+'<small>'+x.mk+' '+E(x.org)+'</small></div><div><small>'+E((x.k.startsWith("fed:")?"":((bPlanMeta[x.k]||{}).label||"").split(" · ").slice(1).join(" · ")))+'</small>'+(i?'<button class="bsm" data-bb="'+E(x.k)+'|'+E(x.n.id)+'">Trazer esta</button>':'')+'</div></div>').join("");
   return '<section class="bcard blin" style="--c:'+col(n.type)+'"><h3><span>'+E(n.title)+'</span><span class="ty">'+E(T[n.type].n)+'</span></h3><p class="borg"><span class="mk">'+top.mk+'</span>linhagem com <b>'+g.length+' versões</b> · '+(plans.size?plans.size+' plano'+(plans.size>1?'s':''):'')+(plans.size&&insts.size?' e ':'')+(insts.size?insts.size+' instalaç'+(insts.size>1?'ões':'ão')+' parceira'+(insts.size>1?'s':''):'')+(dts?' · '+dts:'')+'</p>'
-   +(plain(n.sint||n.desc)?'<p class="sn">'+E(plain(n.sint||n.desc).slice(0,220))+'</p>':'')+st+'<div class="bact"><button class="pri" data-bb="'+E(top.k)+'|'+E(n.id)+'">Trazer a mais recente</button><button data-blo="'+E(key)+'" aria-expanded="'+open+'">ver versões '+(open?'▴':'▾')+'</button></div>'+(open?'<div class="btl">'+rows+'</div>':'')+'</section>'}
+   +(plain(n.sint||n.desc)?'<p class="sn">'+E(plain(n.sint||n.desc).slice(0,220))+'</p>':'')+colTags(top)+st+'<div class="bact"><button class="pri" data-bb="'+E(top.k)+'|'+E(n.id)+'">Trazer a mais recente</button>'+colBtn(top)+'<button data-blo="'+E(key)+'" aria-expanded="'+open+'">ver versões '+(open?'▴':'▾')+'</button></div>'+(open?'<div class="btl">'+rows+'</div>':'')+'</section>'}
 let bLast=[];
 let bLoadedAt=0;
 function bUnhide(){const W=$("#bagg");if(W)W.hidden=true;["#mods","#blk","#brefs","#lt","#blk-tx"].forEach(q=>{const e=$(q);if(e)e.hidden=false});document.querySelectorAll("#p-mods .flt,#p-mods h2").forEach(e=>e.hidden=false)}
@@ -3102,30 +3186,56 @@ async function libAgg(){const W=$("#bagg");W.hidden=false;["#mods","#blk","#bref
   if(W.dataset.ready&&W.dataset.sc===libScope&&libScope!=="pk"&&Date.now()-bLoadedAt<60000){bPaint();return}
   if(!W.dataset.ready||W.dataset.sc!==libScope)W.innerHTML='<p class="tot">'+(libScope==="rede"?"Buscando os blocos das parceiras…":"Reunindo os blocos…")+'</p>';W.dataset.sc=libScope;
   const it=await bItems();if(W.dataset.sc!==libScope)return;bLast=it;bLoadedAt=Date.now();W.dataset.ready=1;bPaint()}
+function colTags(x){if(!x.cols||!x.cols.length)return"";return'<p class="bcol">'+x.cols.map(c=>'<span><i style="background:'+esc(c.color)+'"></i>'+esc(c.name)+'</span>').join("")+'</p>'}
+function colBtn(x){return libScope==="inst"&&COLS.can()?'<button data-bcm="'+esc(x.k)+'|'+esc(x.n.id)+'" aria-haspopup="dialog">coleções ▾</button>':""}
+/* itens da coleção que não aparecem mais (plano ou bloco excluído); os deste plano não contam */
+function colGone(c){return c.items.filter(i=>String(i.d)!==String(PLX.cur)&&!bLast.some(x=>x.k===String(i.d)&&x.n.id===i.n))}
+function colSecs(it,f){const E=esc,cur=String(PLX.cur);let h="";
+  COLS.list.forEach(c=>{const id=String(c.id);if(BF.colOff.has(id))return;const mem=f.filter(x=>x.cols.includes(c)),G=bGroups(mem),open=BF.colOpen.has(id),shown=open?G:G.slice(0,6);
+    const here=c.items.filter(i=>String(i.d)===cur).length,gone=colGone(c).length;
+    const nb=it.filter(x=>{if(!x.cols.includes(c))return false;const h=bHere(x);return!(h&&!h.nv&&h.L.some(y=>y.or&&y.or.m===x.n.id&&String(y.or.mp)===x.k))}).length;
+    h+='<div class="bcs"><div class="bch" style="--c:'+E(c.color)+'"><div><b>'+E(c.name)+'</b> <span class="mute">· '+c.items.length+' bloco'+(c.items.length===1?'':'s')+(c.by?' · '+E(c.by):'')+'</span>'+(c.descr?'<p class="bcd">'+E(c.descr)+'</p>':'')+'</div><span class="bchb">'+(nb?'<button class="pri" data-bcb="'+E(id)+'">Trazer '+(nb===1?'o bloco':'os '+nb)+'</button>':'')+'<button data-bce="'+E(id)+'" title="Editar coleção" aria-label="Editar coleção '+E(c.name)+'">⋯</button></span></div>'
+     +(here||gone?'<p class="bcx mute">'+(here?here+' já '+(here===1?'é':'são')+' deste plano':'')+(here&&gone?' · ':'')+(gone?gone+' não '+(gone===1?'existe':'existem')+' mais nos planos · <button class="lnk" data-bcclean="'+E(id)+'">tirar da coleção</button>':'')+'</p>':'')
+     +(shown.length?'<div class="bgrid">'+shown.map(g=>g.length>1?bCardLin(g):bCardOne(g[0])).join("")+'</div>':'<p class="mute" style="font-size:13.5px">Nenhum bloco desta coleção com os filtros atuais.</p>')
+     +(G.length>6?'<button class="lnk" data-bco="'+E(id)+'">'+(open?'mostrar menos':'+ '+(G.length-6)+' · ver todos')+'</button>':'')+'</div>'});
+  if(!BF.colOff.has("-")){const mem=f.filter(x=>!x.cols.length),G=bGroups(mem),open=BF.colOpen.has("-");
+    h+='<div class="bcs"><div class="bch" style="--c:var(--bd)"><div><b>Sem coleção</b> <span class="mute">· '+mem.length+' bloco'+(mem.length===1?'':'s')+'</span></div><span class="bchb"><button data-bco="-" aria-expanded="'+open+'">'+(open?'recolher':'mostrar')+'</button></span></div>'+(open&&G.length?'<div class="bgrid">'+G.map(g=>g.length>1?bCardLin(g):bCardOne(g[0])).join("")+'</div>':'')+'</div>'}
+  if(!COLS.list.length)h='<p class="tot">Ainda não há coleções. Crie uma em <b>+ nova coleção</b>, no painel ao lado, ou pelo botão <b>coleções ▾</b> de um cartão.</p>'+h;
+  return h}
 function bPaint(){const W=$("#bagg"),E=esc,it=bLast,f=bFilter(it),G=bGroups(f).filter(g=>!(BF.hide&&g[0].lin&&g[0].here&&g[0].here.L.some(y=>y.or&&y.or.m===g[0].n.id&&String(y.or.mp)===g[0].k))),sc=libScope;
   const tys=[...new Set(it.map(x=>tyS(x.n.type)))],dtc={};it.forEach(x=>x.dts.forEach(d=>dtc[d]=(dtc[d]||0)+1));const dts=Object.entries(dtc).sort((a,b)=>b[1]-a[1]).slice(0,14);
   const orgs=new Map();it.forEach(x=>{const o=orgs.get(x.ok)||{n:sc==="rede"?x.oname:x.org.replace(/ · (publicado|em teste)$/,""),c:0,mk:x.mk};o.c++;orgs.set(x.ok,o)});
   const nf=(BF.ty?1:0)+(BF.dt?1:0)+BF.org.size+(BF.sem!=="all"?1:0)+BF.lic.size+(BF.nv?1:0);
   const where=sc==="inst"?(window.__api?'todos os planos desta instalação e a Oficina':'todos os planos salvos neste navegador'):sc==="rede"?'blocos compartilhados por '+fedParts.length+' instalaç'+(fedParts.length===1?'ão parceira':'ões parceiras')+(bRedeTs?' · atualizado '+bAgo(bRedeTs):''):'o pacote <b>'+E((libC.pkg&&libC.pkg.info.fedName)||"")+'</b>';
-  let F='<aside class="bfil'+(BF.fil?' open':'')+'" aria-label="Filtros"><h4>tipo</h4><button class="fc'+(BF.ty?'':' on')+'" data-bty="">todos</button>'+tys.map(t=>{const k=Object.keys(T).find(k=>tyS(k)===t)||t;return'<button class="fc'+(BF.ty===t?' on':'')+'" data-bty="'+E(t)+'"><i style="background:'+col(k)+'"></i>'+E(T[k]?T[k].g||T[k].s:t)+'</button>'}).join("");
+  const ci=sc==="inst"&&COLS.can(),byc=ci&&BF.by==="col";
+  let F='<aside class="bfil'+(BF.fil?' open':'')+'" aria-label="Filtros">'+(ci?'<h4>organizar</h4><div class="btg" role="group" aria-label="Organizar"><button type="button" data-bby="lista" aria-pressed="'+!byc+'">em lista</button><button type="button" data-bby="col" aria-pressed="'+byc+'">por coleção</button></div><h4>coleções</h4>'
+    +COLS.list.map(c=>'<label class="bcl"><input type="checkbox" data-bcol="'+E(c.id)+'"'+(BF.colOff.has(String(c.id))?'':' checked')+'><i style="background:'+E(c.color)+'"></i><span>'+E(c.name)+'</span><small class="mute">'+it.filter(x=>x.cols.includes(c)).length+'</small></label>').join("")
+    +'<label class="bcl"><input type="checkbox" data-bcol="-"'+(BF.colOff.has("-")?'':' checked')+'><i style="background:var(--node)"></i><span>sem coleção</span><small class="mute">'+it.filter(x=>!x.cols.length).length+'</small></label><p style="margin:4px 0 0"><button class="lnk" data-bcnew>+ nova coleção</button></p>':'')+'<h4>tipo</h4><button class="fc'+(BF.ty?'':' on')+'" data-bty="">todos</button>'+tys.map(t=>{const k=Object.keys(T).find(k=>tyS(k)===t)||t;return'<button class="fc'+(BF.ty===t?' on':'')+'" data-bty="'+E(t)+'"><i style="background:'+col(k)+'"></i>'+E(T[k]?T[k].g||T[k].s:t)+'</button>'}).join("");
   if(dts.length)F+='<h4>distinções</h4>'+dts.map(([d,c])=>'<button class="dtg'+(BF.dt===d?' on':'')+'" data-bdt="'+E(d)+'" title="'+c+' bloco'+(c>1?'s':'')+'">#'+E(d)+'</button>').join("");
   if(orgs.size>1)F+='<h4>'+(sc==="rede"?'instalações':'origem')+'</h4>'+[...orgs].map(([k,o])=>'<label><input type="checkbox" data-borg="'+E(k)+'"'+(BF.org.has(k)?'':' checked')+'><span>'+(sc==="inst"&&o.mk==="⚒"?'⚒ ':'')+E(o.n)+'</span><small class="mute">('+o.c+')</small></label>').join("");
   if(sc==="rede")F+='<h4>licença</h4>'+[["adapt","permite adaptar (BY, BY-SA)"],["nc","só não comercial (NC)"],["cc0","domínio público (CC0)"]].map(([k,l])=>'<label><input type="checkbox" data-blic="'+k+'"'+(BF.lic.has(k)?'':' checked')+'><span>'+l+'</span></label>').join("");
   if(sc==="inst")F+='<h4>semestre</h4>'+[["all","todos"],["atpl","atual e em planejamento"],["an","anteriores"]].map(([k,l])=>'<label><input type="radio" name="bsem" data-bsem="'+k+'"'+(BF.sem===k?' checked':'')+'><span>'+l+'</span></label>').join("");
   F+='<h4>situação</h4><label><input type="checkbox" data-bhide'+(BF.hide?' checked':'')+'><span>esconder o que já está neste plano</span></label><label><input type="checkbox" data-bnv'+(BF.nv?' checked':'')+'><span>só com versão nova</span></label>'+(nf?'<p><button class="lnk" data-bclr>limpar filtros</button></p>':'')+'</aside>';
-  const cards=G.map(g=>g.length>1?bCardLin(g):bCardOne(g[0])).join("");
+  const cards=byc?colSecs(it,f):G.map(g=>g.length>1?bCardLin(g):bCardOne(g[0])).join("");
   const err=sc==="rede"?fedParts.filter(p=>libC["fed:"+p.i]==="erro").map(p=>p.n):[];
-  W.innerHTML=(libMsg?'<p class="okm" role="status">'+E(libMsg)+'</p>':'')+'<p class="bwhere">Você está vendo: <b>'+where+'</b> · '+f.length+' bloco'+(f.length===1?'':'s')+(BF.dt?' com <b>#'+E(BF.dt)+'</b>':'')+(sc==="rede"?' · <button class="lnk" data-bref>atualizar agora</button>':'')+(sc==="pk"?' · <button class="lnk" id="b-pkopen">abrir outro pacote</button>':'')+'</p>'
+  W.innerHTML=(libMsg?'<p class="okm" role="status">'+E(libMsg)+'</p>':'')+'<p class="bwhere">Você está vendo: <b>'+where+'</b>'+(byc?', organizados <b>por coleção</b>':'')+' · '+f.length+' bloco'+(f.length===1?'':'s')+(BF.dt?' com <b>#'+E(BF.dt)+'</b>':'')+(sc==="rede"?' · <button class="lnk" data-bref>atualizar agora</button>':'')+(sc==="pk"?' · <button class="lnk" id="b-pkopen">abrir outro pacote</button>':'')+'</p>'
    +(err.length?'<p class="bst nv">Sem resposta de: '+E(err.join(", "))+'. Os blocos dessas parceiras não aparecem agora.</p>':'')
    +(sc==="rede"&&!fedParts.length?'<p class="tot">Esta instalação ainda não segue nenhuma outra. Quem administra adiciona parceiras em <i>minha conta › administração › rede</i>.</p>':'')
-   +'<div class="bq"><input type="search" id="bq" placeholder="Buscar por título, descrição, módulo ou #distinção" value="'+E(BF.q)+'" aria-label="Buscar"><button class="bfb" data-bfil aria-expanded="'+BF.fil+'">filtros'+(nf?' ('+nf+')':'')+'</button><label class="ckl bka"><input type="checkbox" id="b-aulas"'+($("#lo-aulas")&&$("#lo-aulas").checked?' checked':'')+'> trazer com as aulas marcadas</label></div>'
+   +'<div class="bq"><input type="search" id="bq" placeholder="Buscar por título, descrição, módulo'+(ci?', coleção':'')+' ou #distinção" value="'+E(BF.q)+'" aria-label="Buscar"><button class="bfb" data-bfil aria-expanded="'+BF.fil+'">filtros'+(nf?' ('+nf+')':'')+'</button><label class="ckl bka"><input type="checkbox" id="b-aulas"'+($("#lo-aulas")&&$("#lo-aulas").checked?' checked':'')+'> trazer com as aulas marcadas</label></div>'
    +'<div class="blay">'+F+'<div class="bgrid">'+(cards||'<p class="tot">Nenhum bloco com esses filtros.</p>')+'</div></div>';
   const bq=$("#bq");bq.oninput=e=>{BF.q=e.target.value;clearTimeout(bq._t);bq._t=setTimeout(()=>{const p=bq.selectionStart;bPaint();const n=$("#bq");n.focus();n.selectionStart=n.selectionEnd=p},180)};
   const pk=$("#b-pkopen");if(pk)pk.onclick=()=>fedOpen("pkg")}
 const bAgo=ts=>{const m=Math.max(0,Math.round((Date.now()/1000-ts)/60));return m<1?"agora":m<60?"há "+m+" min":"há "+Math.round(m/60)+" h"};
 function bFind(v){const[k,...r]=v.split("|"),id=r.join("|");return{k,id,src:libC[k]}}
 document.addEventListener("click",e=>{const W=e.target.closest("#bagg");if(!W)return;const t=e.target;
-  const sc=t.closest("[data-bb],[data-bup],[data-bdf],[data-blo],[data-bty],[data-bdt],[data-bclr],[data-bref],[data-bfil]");if(!sc)return;
+  const sc=t.closest("[data-bb],[data-bup],[data-bdf],[data-blo],[data-bty],[data-bdt],[data-bclr],[data-bref],[data-bfil],[data-bby],[data-bcnew],[data-bcb],[data-bce],[data-bco],[data-bcclean],[data-bcm]");if(!sc)return;
+  if(sc.dataset.bby!=null){BF.by=sc.dataset.bby;bPaint();return}
+  if(sc.dataset.bcnew!=null){colDlg(null);return}
+  if(sc.dataset.bce!=null){const c=COLS.list.find(x=>String(x.id)===sc.dataset.bce);if(c)colDlg(c);return}
+  if(sc.dataset.bcb!=null){const c=COLS.list.find(x=>String(x.id)===sc.dataset.bcb);if(c)colBring(c);return}
+  if(sc.dataset.bco!=null){const k=sc.dataset.bco;if(BF.colOpen.has(k))BF.colOpen.delete(k);else BF.colOpen.add(k);bPaint();return}
+  if(sc.dataset.bcclean!=null){const c=COLS.list.find(x=>String(x.id)===sc.dataset.bcclean);if(c)COLS.items(c.id,[],colGone(c)).then(()=>bPaint());return}
+  if(sc.dataset.bcm!=null){const{k,id,src}=bFind(sc.dataset.bcm);const n=src&&src!=="erro"&&src.nodes.find(x=>x.id===id);colPop(sc,[{d:k,n:id}],"“"+(n?n.title:"bloco")+"” está em");return}
   if(sc.dataset.bb!=null){const{k,id,src}=bFind(sc.dataset.bb);if(!src||src==="erro")return;libO=k;const a=$("#b-aulas"),lo=$("#lo-aulas");if(a&&lo)lo.checked=a.checked;askBring([id],"");return}
   if(sc.dataset.bdf!=null){dfOpen(sc.dataset.bdf);return}
   if(sc.dataset.bup!=null){const{k,id,src}=bFind(sc.dataset.bup);const n=src&&src!=="erro"&&src.nodes.find(x=>x.id===id);if(!n)return;const u=src.info.fedUrl||"";let c=0;
@@ -3140,6 +3250,7 @@ document.addEventListener("click",e=>{const W=e.target.closest("#bagg");if(!W)re
 document.addEventListener("change",e=>{const t=e.target;if(!t.closest||!t.closest("#bagg"))return;
   if(t.dataset.borg!=null){if(t.checked)BF.org.delete(t.dataset.borg);else BF.org.add(t.dataset.borg)}
   else if(t.dataset.blic!=null){if(t.checked)BF.lic.delete(t.dataset.blic);else BF.lic.add(t.dataset.blic)}
+  else if(t.dataset.bcol!=null){if(t.checked)BF.colOff.delete(t.dataset.bcol);else BF.colOff.add(t.dataset.bcol)}
   else if(t.dataset.bsem!=null)BF.sem=t.dataset.bsem;else if(t.hasAttribute("data-bhide"))BF.hide=t.checked;else if(t.hasAttribute("data-bnv"))BF.nv=t.checked;else return;bPaint()});
 function bScopeBar(){const el=$("#bscope");if(!el)return;const cnt=k=>k==="plano"?S.nodes.filter(n=>bTypeOk(n)&&!n.su).length:"";
   const B=[["plano","este plano"],["inst",window.__api?"nesta instalação":"neste navegador"]].concat(window.__api?[["rede","na rede"]]:[]).concat([["pk","📦 pacote"]]);
@@ -3856,6 +3967,7 @@ const selDo=fn=>{fn([...SEL].map(byId).filter(Boolean));save();render()};
 $("#sb-x").onclick=selClear;
 $("#sb-gh").onclick=()=>selDo(l=>{const g=l.some(n=>!n.gh);l.forEach(n=>{if(g)n.gh=true;else delete n.gh})});
 $("#sb-mod").onchange=e=>{const v=e.target.value;if(v==="__")return;selDo(l=>l.forEach(n=>{if(isAct(n))n.mod=v}))};
+$("#sb-col").onclick=async()=>{if(!COLS.ok)await COLS.load();const l=[...SEL].map(byId).filter(n=>n&&bTypeOk(n)&&!n.su);if(!l.length)return;colPop($("#sb-col"),l.map(n=>({d:String(PLX.cur),n:n.id})),(l.length===1?"“"+l[0].title+"” está em":"pôr os "+l.length+" blocos em"))};
 $("#sb-pk").onclick=()=>{const r=pkgExport([...SEL].map(byId).filter(Boolean));selClear();setTimeout(()=>alert(r.n+" bloco"+(r.n===1?"":"s")+" no pacote "+r.nm+"."+(r.lic?"":" Este plano não tem licença definida: escolha uma na aba disciplina para que outras pessoas saibam o que podem fazer com os blocos.")),50)};
 $("#sb-off").onclick=()=>selDo(l=>{l.forEach(n=>{if(n.type!=="param")n.on=false});SEL.clear()});
 $("#sb-del").onclick=()=>{if(!sbArm){sbArm=true;selBar();return}sbArm=false;selDo(l=>{const ids=new Set(l.map(n=>n.id));S.nodes=S.nodes.filter(n=>!ids.has(n.id));S.edges=S.edges.filter(e=>!ids.has(e.from)&&!ids.has(e.to));SEL.clear()})};

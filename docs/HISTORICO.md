@@ -488,3 +488,17 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Soberania digital: *Backup e restauração* passou de 10% para 80%.
 - O pacote do servidor agora traz a pasta `docs/`, com `EDITAR-SEM-PROGRAMAR.md` (receitas) e `GLOSSARIO.md` (nomes do código e dos dados). O guia aponta para ela.
 - Licenças confirmadas pelos dois autores (código AGPL-3.0-or-later; guia e esquemas CC BY-SA 4.0); registrado em `LICENCA.md`.
+
+## 2.91 · 09/12/2026 — Coleções de blocos
+
+- **Coleções:** conjuntos de blocos com nome, descrição e cor, da instalação inteira (sem servidor, ficam no navegador). Um bloco pode estar em várias coleções. A coleção aponta para os blocos nos planos deles, sem copiar nada.
+- **Pôr e tirar blocos:**
+  - pelo botão *coleções ▾* nos cartões da *Biblioteca › nesta instalação*;
+  - pela barra de seleção da aba Rede (*Coleção ▾*), para vários blocos de uma vez.
+  
+  Nos dois lugares dá para criar uma coleção nova.
+- **Biblioteca organizada por coleção:** no painel de filtros, *em lista* ou *por coleção*. Por coleção, cada uma vira uma seção com descrição, autor e o botão *Trazer os N*, que traz todos os blocos que ainda não estão no plano. Os blocos sem coleção ficam numa seção recolhida. As coleções também filtram, e a busca encontra pelo nome da coleção.
+- **Avisos:** a seção avisa quantos blocos já são deste plano e quantos não existem mais (com *tirar da coleção*).
+- **Permissões:** qualquer pessoa que entrou põe e tira blocos; só quem criou a coleção (ou a administração) muda nome e cor ou exclui.
+- `api.php`: tabela `cols` e ações `cols`, `col_save`, `col_del`, `col_items`.
+- Guia: novo tema *coleções de blocos*.
