@@ -492,7 +492,8 @@ switch ($_GET['a'] ?? '') {
     case 'me':
         $u = me($p); $weak = false;
         if ($u) { $s = $p->prepare('SELECT email, pass FROM users WHERE id=?'); $s->execute([uid()]); $r = $s->fetch(); $weak = $r && $r['email'] === ADMIN_LOGIN && password_verify(ADMIN_INICIAL, (string)$r['pass']); }
-        out(['user' => $u, 'csrf' => $_SESSION['csrf'], 'allowRegister' => reg_open($p), 'privacy' => PRIVACY_CONTACT, 'weakAdmin' => $weak]);
+        out(['user' => $u, 'csrf' => $_SESSION['csrf'], 'allowRegister' => reg_open($p), 'privacy' => PRIVACY_CONTACT, 'weakAdmin' => $weak]
+            + ($u && !empty($u['adm']) ? ['fedPend' => count(array_filter(fed_in($p), fn($x) => ($x['st'] ?? '') === 'pend'))] : []));
 
     case 'register':
         need_post();

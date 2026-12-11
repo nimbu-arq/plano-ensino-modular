@@ -14,7 +14,7 @@ PHP 7.4 ou mais novo com a extensão `pdo_sqlite` (vem ativa na maioria das hosp
 2. Dê à pasta permissão de escrita para o PHP, para que ele crie a subpasta `data/` com o banco `plano.sqlite`.
 3. **Primeiro acesso:** abra o endereço no navegador, clique em **entrar para editar** e entre com o usuário `admin` e a senha `adminplano`.
 4. **Troque a senha logo em seguida:** clique em **minha conta**, preencha a senha atual (`adminplano`) e a nova senha (no mínimo 8 caracteres) e salve. Enquanto a senha inicial não for trocada, uma barra no rodapé avisa, com o botão **trocar a senha**.
-5. Crie as demais contas em **minha conta › gerenciar usuários**. Se preferir criar várias de uma vez, preencha o `criar_usuarios.php`, envie e abra uma vez no navegador: ele cria as contas e se apaga.
+5. Crie as demais contas em **minha conta › administração › usuários**. Se preferir criar várias de uma vez, preencha o `criar_usuarios.php`, envie e abra uma vez no navegador: ele cria as contas e se apaga.
 6. O cadastro livre já vem fechado (`ALLOW_REGISTER = false` em `api.php`). Quem administra liga e desliga em *minha conta › administração*.
 
 Se a senha `adminplano` não entrar: recarregue a página com Ctrl+F5 (para o navegador não usar o `index.html` antigo) e confira se o `api.php` novo foi enviado. Se a senha já tiver sido trocada e esquecida, use o `redefinir_senha.php`.
@@ -34,7 +34,7 @@ Na versão antiga: aba **Disciplina**, **Exportar / importar**, **Copiar**. Na v
 - **O que o público vê:** o mesmo plano compartilhado. Tudo o que está nele fica visível a qualquer pessoa com o endereço.
 
 ## Contas iniciais
-`admin`, criada sozinha na primeira abertura, com a senha inicial `adminplano`. Entre com ela e troque logo em "minha conta" (veja os passos 3 e 4 da instalação). As demais contas são criadas pela administração em "minha conta › gerenciar usuários", ou pelo cadastro na tela de entrada, quando estiver aberto.
+`admin`, criada sozinha na primeira abertura, com a senha inicial `adminplano`. Entre com ela e troque logo em "minha conta" (veja os passos 3 e 4 da instalação). As demais contas são criadas pela administração em "minha conta › administração › usuários", ou pelo cadastro na tela de entrada, quando estiver aberto.
 
 ## Classificação da disciplina
 
@@ -565,3 +565,14 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Segurança:** quem pede cria uma chave secreta; a instalação seguida confere com a outra que o pedido saiu mesmo de lá antes de registrá-lo, e só entrega os blocos a quem tem a chave e foi aceita. O endereço público deixou de mostrar os blocos a qualquer pessoa.
 - **Deixar de seguir** avisa a outra instalação, que tira esta da lista de seguidoras.
 - **Quem já se seguia antes da 2.99 precisa pedir de novo**: a lista mostra *precisa pedir de novo*, com o botão. As duas instalações precisam estar na versão 2.99 ou mais nova.
+
+## 3.0 · 11/12/2026 — Administração e rede de colaboração em abas próprias
+
+- **Minha conta separada em duas partes.** As abas da pessoa (*meus dados*, *instruções*, *soberania digital*) ficam de um lado; depois de um separador marcado **instalação**, aparecem só para quem administra:
+  - **administração**, com as sub-abas *usuários*, *lixeira*, *histórico* e *cópias*. É a antiga janela "gerenciar usuários", agora dentro da conta. A opção *permitir que novas pessoas criem conta* foi para *usuários*;
+  - **rede de colaboração**, com o compartilhamento entre instalações, *quem segue esta instalação* e *instalações que esta segue*.
+- *Meus dados* ficou só com nome, e-mail, filiações, senha e excluir conta.
+- **"Rede de instalações" passou a se chamar "rede de colaboração"**, para não confundir com a aba *rede* dos blocos. Na Biblioteca, *na rede* virou *na rede de colaboração*; no bloco, *compartilhado na rede* virou *compartilhado na rede de colaboração*; a marca nos cartões virou *⇄ colaboração*.
+- **Pedidos para seguir à vista:** um selo amarelo com o número de pedidos aparece no botão *minha conta* e na aba *rede de colaboração* (só para quem administra).
+- Na Biblioteca, em *na rede de colaboração*, quem administra vê o link **gerenciar parceiras**, que abre direto a aba.
+- Só quem administra vê e usa as abas da instalação; o servidor também recusa essas ações para as demais contas.
