@@ -30,7 +30,7 @@ Na versão antiga: aba **Disciplina**, **Exportar / importar**, **Copiar**. Na v
 - **O que o público vê:** o mesmo plano compartilhado. Tudo o que está nele fica visível a qualquer pessoa com o endereço.
 
 ## Contas iniciais
-`admin`, criada sozinha na primeira abertura, com a senha inicial `admin` (troque logo em "minha conta"). As demais contas são criadas pela administração em "minha conta › gerenciar usuários", ou pelo cadastro na tela de entrada, quando estiver aberto.
+`admin`, criada sozinha na primeira abertura, com a senha inicial `adminplano` (troque logo em "minha conta"). As demais contas são criadas pela administração em "minha conta › gerenciar usuários", ou pelo cadastro na tela de entrada, quando estiver aberto.
 
 ## Classificação da disciplina
 
@@ -536,3 +536,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - **A senha inicial `admin` não entrava pela tela de login.** O campo de senha exigia no mínimo 8 caracteres também para entrar, e o navegador bloqueava `admin` antes de enviar. Agora o mínimo de 8 vale só para criar conta e criar senha nova.
 - **Sessões separadas por instalação.** Duas instalações no mesmo domínio (em pastas diferentes) usavam o mesmo cookie de sessão. Agora cada instalação tem um cookie com nome próprio, preso à sua pasta. Depois desta atualização, todos precisam entrar de novo uma vez.
+
+## 2.96 · 11/12/2026
+
+- **Senha inicial da conta admin passou a ser `adminplano`** (10 caracteres, aceita em qualquer campo de senha). Instalações em que a admin ainda está com a senha antiga `admin` passam sozinhas para `adminplano` na primeira visita; quem já trocou a senha não é afetado.
+- O aviso "a conta admin ainda usa a senha inicial" passa a valer para `adminplano`.

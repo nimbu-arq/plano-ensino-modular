@@ -18,7 +18,8 @@ const PRIVACY_CONTACT = '';                     // e-mail para pedidos sobre dad
 const FUSO = 'America/Sao_Paulo';                // fuso horário dos nomes das cópias de segurança e das datas do servidor
 // conta de administração criada sozinha quando não existe; a senha inicial é admin e deve ser trocada no primeiro acesso
 const ADMIN_LOGIN = 'admin';
-const ADMIN_HASH = '$2y$10$mpswQSSFs0n0qJG0jnR4E.3OqFNMn2NtB3yFshmmCZ1t7t9tEleoq';   // senha inicial da conta admin: admin (troque logo depois em "minha conta")
+const ADMIN_HASH = '$2y$10$MRw239rvd.3XLhkRy2zSVu/JjA1CgZTEdsqgCOX9oeqQm6h9pHHQ2';   // senha inicial da conta admin: adminplano (troque logo depois em "minha conta")
+const ADMIN_INICIAL = 'adminplano';   // usada só para avisar que a senha inicial ainda não foi trocada
 /* ======================== fim dos ajustes ======================== */
 @date_default_timezone_set(FUSO);
 
@@ -85,7 +86,12 @@ function db(): PDO {
     // a conta admin é fixa: sempre existe e sempre é administradora
     $s = $pdo->prepare('SELECT id FROM users WHERE email=?');
     $s->execute([ADMIN_LOGIN]);
-    if ($s->fetchColumn()) $pdo->prepare('UPDATE users SET adm=1 WHERE email=? AND adm<>1')->execute([ADMIN_LOGIN]);
+    if ($s->fetchColumn()) {
+        $pdo->prepare('UPDATE users SET adm=1 WHERE email=? AND adm<>1')->execute([ADMIN_LOGIN]);
+        // instalações feitas com a senha inicial antiga (admin) passam para a nova (adminplano), se ainda não foi trocada
+        $q = $pdo->prepare('SELECT pass FROM users WHERE email=?'); $q->execute([ADMIN_LOGIN]);
+        if (password_verify('admin', (string)$q->fetchColumn())) $pdo->prepare('UPDATE users SET pass=? WHERE email=?')->execute([ADMIN_HASH, ADMIN_LOGIN]);
+    }
     else $pdo->prepare('INSERT INTO users(email,name,pass,created_at,adm) VALUES(?,?,?,?,1)')->execute([ADMIN_LOGIN, 'Administração', ADMIN_HASH, time()]);
     return $pdo;
 }
@@ -441,7 +447,7 @@ try { bak_auto($p); } catch (Throwable $e) {}   // cópia diária automática
 switch ($_GET['a'] ?? '') {
     case 'me':
         $u = me($p); $weak = false;
-        if ($u) { $s = $p->prepare('SELECT email, pass FROM users WHERE id=?'); $s->execute([uid()]); $r = $s->fetch(); $weak = $r && $r['email'] === ADMIN_LOGIN && password_verify('admin', (string)$r['pass']); }
+        if ($u) { $s = $p->prepare('SELECT email, pass FROM users WHERE id=?'); $s->execute([uid()]); $r = $s->fetch(); $weak = $r && $r['email'] === ADMIN_LOGIN && password_verify(ADMIN_INICIAL, (string)$r['pass']); }
         out(['user' => $u, 'csrf' => $_SESSION['csrf'], 'allowRegister' => reg_open($p), 'privacy' => PRIVACY_CONTACT, 'weakAdmin' => $weak]);
 
     case 'register':
