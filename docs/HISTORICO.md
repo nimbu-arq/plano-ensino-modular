@@ -556,3 +556,12 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 2.98 · 11/12/2026
 
 - Turno **diurno** acrescentado às opções (matutino, diurno, noturno, integral).
+
+## 2.99 · 11/12/2026 — Seguir com pedido e aceite
+
+- **Seguir agora depende de aceite.** Em *minha conta › administração › rede de instalações*, o botão passou a ser **pedir para seguir**. A outra instalação recebe o pedido em **quem segue esta instalação** e pode **aceitar**, **recusar** ou **bloquear**. Até o aceite, a parceira aparece como *aguardando aceite* e os blocos dela não chegam à Biblioteca.
+- **Bloquear e excluir seguidoras.** Uma seguidora aceita pode ser **bloqueada** (deixa de ver os blocos daqui e novos pedidos dela são ignorados, sem aviso) ou **excluída** (deixa de ver os blocos, mas pode pedir de novo). As duas ações pedem confirmação. Bloqueadas ficam na lista com **desbloquear**.
+- Pedidos pendentes aparecem com um selo amarelo (por exemplo, *1 pedido*) no título da seção.
+- **Segurança:** quem pede cria uma chave secreta; a instalação seguida confere com a outra que o pedido saiu mesmo de lá antes de registrá-lo, e só entrega os blocos a quem tem a chave e foi aceita. O endereço público deixou de mostrar os blocos a qualquer pessoa.
+- **Deixar de seguir** avisa a outra instalação, que tira esta da lista de seguidoras.
+- **Quem já se seguia antes da 2.99 precisa pedir de novo**: a lista mostra *precisa pedir de novo*, com o botão. As duas instalações precisam estar na versão 2.99 ou mais nova.

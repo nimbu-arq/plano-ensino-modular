@@ -255,13 +255,57 @@ function fed_url(string $u): string {
     $u = preg_replace('~\?.*$~', '', $u);
     return $u . '?a=feed';
 }
-function fed_fetch(string $url): ?array {
+// pede um endereço de outra instalação (GET, ou POST com JSON) e devolve a resposta em JSON
+function fed_get(string $url, ?array $post = null): ?array {
     if (!preg_match('~^https?://~i', $url)) return null;
-    $ctx = stream_context_create(['http' => ['timeout' => 8, 'header' => "Accept: application/json\r\nUser-Agent: plano-ensino-modular\r\n", 'ignore_errors' => true], 'ssl' => ['verify_peer' => true]]);
-    $raw = @file_get_contents($url, false, $ctx, 0, 6000000);
+    $h = ['timeout' => 8, 'header' => "Accept: application/json\r\nUser-Agent: plano-ensino-modular\r\n", 'ignore_errors' => true];
+    if ($post !== null) { $h['method'] = 'POST'; $h['header'] .= "Content-Type: application/json\r\n"; $h['content'] = json_encode($post, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
+    $raw = @file_get_contents($url, false, stream_context_create(['http' => $h, 'ssl' => ['verify_peer' => true]]), 0, 6000000);
     if ($raw === false) return null;
     $d = json_decode($raw, true);
+    return is_array($d) ? $d : null;
+}
+// o feed de uma parceira; $k é a chave que ela nos deu ao aceitar o pedido de seguir
+function fed_fetch(string $url, string $k = ''): ?array {
+    $d = fed_get($url . ($k !== '' ? '&k=' . rawurlencode($k) : ''));
     return is_array($d) && ($d['fmt'] ?? '') === 'pem-feed' ? $d : null;
+}
+// ===== pedidos de seguir =====
+// Quem quer seguir (A) cria uma chave secreta e manda um pedido para quem será seguida (B).
+// B confere com A que o pedido saiu mesmo de lá (fed_check) e o guarda como "aguardando".
+// Quem administra B aceita, recusa, bloqueia ou exclui. B só entrega os blocos a quem tem a chave e foi aceita.
+function fed_base(string $u): string { return preg_replace('~api\.php.*$~', '', fed_url($u)); }
+function fed_same(string $a, string $b): bool { return preg_replace('~^https?://~i', '', fed_url($a)) === preg_replace('~^https?://~i', '', fed_url($b)); }
+function fed_in(PDO $p): array { $l = json_decode(cfg_get($p, 'fed_in', '[]'), true); return is_array($l) ? $l : []; }
+function fed_in_set(PDO $p, array $l): void { cfg_set($p, 'fed_in', json_encode(array_values($l), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); }
+function fed_partners_set(PDO $p, array $l): void { cfg_set($p, 'fed_partners', json_encode(array_values(array_slice($l, 0, 30)), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); }
+// situação de cada parceira vista daqui: ok (aceitou), pend (aguardando), no (recusou ou removeu), old (seguida antes da 2.99, sem chave)
+function fed_acc(array $x): string { return empty($x['k']) ? 'old' : (string)($x['st'] ?? 'pend'); }
+// manda o pedido de seguir; devolve '' se deu certo ou o código do erro
+function fed_ask(PDO $p, string $u): string {
+    $k = bin2hex(random_bytes(24));
+    $l = fed_partners($p); $i = null; foreach ($l as $j => $x) if (fed_same($x['u'] ?? '', $u)) $i = $j;
+    if ($i === null) return 'not_found';
+    $l[$i]['k'] = $k; $l[$i]['st'] = 'pend'; $l[$i]['chk'] = time(); fed_partners_set($p, $l);   // guardada antes, para a outra conferir
+    $r = fed_get(fed_base($u) . 'api.php?a=fed_req', ['from' => self_base(), 'name' => cfg_get($p, 'fed_name', $_SERVER['HTTP_HOST'] ?? ''), 'k' => $k]);
+    if (!$r) return 'fed_unreachable';
+    if (($r['error'] ?? '') === 'not_found') return 'fed_old';
+    if (!empty($r['error'])) return (string)$r['error'];
+    return '';
+}
+// confere as parceiras que estão aguardando: se a outra já aceitou, o feed passa a vir completo
+function fed_refresh(PDO $p, int $max = 4): void {
+    $l = fed_partners($p); $ch = false;
+    foreach ($l as $j => $x) {
+        if ($max <= 0) break;
+        if (fed_acc($x) !== 'pend' || time() - (int)($x['chk'] ?? 0) < 30) continue;
+        $max--; $f = fed_fetch($x['u'], (string)$x['k']); $l[$j]['chk'] = time(); $ch = true;
+        if (!$f) continue;
+        $l[$j]['st'] = empty($f['locked']) ? 'ok' : (($f['st'] ?? '') === 'pend' ? 'pend' : 'no');
+        if (!empty($f['inst']['name'])) $l[$j]['n'] = cut((string)$f['inst']['name'], 80);
+        if ($l[$j]['st'] === 'ok') cfg_set($p, 'fedc:' . md5($x['u']), json_encode(['at' => time(), 'feed' => $f], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    }
+    if ($ch) fed_partners_set($p, $l);
 }
 // blocos que esta instalação oferece: os marcados para o intercâmbio em qualquer plano e os da Oficina "na biblioteca",
 // com suas etapas e referências, sem dados de pessoas; a licença de cada bloco é a do seu plano (ou a padrão da instalação)
@@ -590,10 +634,40 @@ switch ($_GET['a'] ?? '') {
         if ($id === (int)$_SESSION['uid']) login_as($p, $id);
         out(['ok' => true]);
 
-    case 'feed': // público: o que esta instalação compartilha com as parceiras
-        header('Access-Control-Allow-Origin: *');
-        header('Cache-Control: public, max-age=300');
-        out(fed_feed($p));
+    case 'feed': // o que esta instalação compartilha: completo só para seguidoras aceitas (com a chave)
+        header('Cache-Control: private, no-store');
+        $k = (string)($_GET['k'] ?? ''); $st = 'no';
+        if ($k !== '') { $h = hash('sha256', $k); foreach (fed_in($p) as $x) if (hash_equals((string)($x['h'] ?? ''), $h)) { $st = ($x['st'] ?? '') === 'ok' ? 'ok' : (($x['st'] ?? '') === 'pend' ? 'pend' : 'no'); break; } }
+        $f = fed_feed($p);
+        if ($st !== 'ok') out(['fmt' => $f['fmt'], 'v' => $f['v'], 'inst' => $f['inst'], 'at' => $f['at'], 'on' => $f['on'] ?? true, 'locked' => true, 'st' => $st, 'nodes' => [], 'edges' => [], 'refs' => [], 'mods' => [], 'tags' => []]);
+        out($f);
+
+    case 'fed_req': // outra instalação pede para seguir esta (servidor a servidor)
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('bad_request', 405);
+        $ip = throttle($p, 30); $p->prepare('INSERT INTO attempts(ip,at) VALUES(?,?)')->execute([$ip, time()]);
+        $b = body(); $k = (string)($b['k'] ?? ''); $from = fed_base((string)($b['from'] ?? ''));
+        if (strlen($k) < 32 || strlen($k) > 128 || !preg_match('~^https?://[^/\s]+~i', $from)) fail('bad_request', 422);
+        if (fed_same($from, self_base())) fail('fed_self', 422);
+        $c = fed_get($from . 'api.php?a=fed_check&h=' . hash('sha256', $k) . '&to=' . rawurlencode(self_base()));
+        if (!$c || empty($c['ok'])) fail('fed_unverified', 422);
+        $l = fed_in($p); $i = null; foreach ($l as $j => $x) if (fed_same($x['u'] ?? '', $from)) $i = $j;
+        if ($i !== null && ($l[$i]['st'] ?? '') === 'blk') out(['ok' => true, 'st' => 'pend']);   // bloqueada: o pedido some sem aviso
+        if ($i === null && count(array_filter($l, fn($x) => ($x['st'] ?? '') === 'pend')) >= 50) fail('too_many', 429);
+        $e = ['u' => $from, 'n' => cut((string)($b['name'] ?? ''), 80) ?: $from, 'h' => hash('sha256', $k), 'st' => 'pend', 'at' => time()];
+        if ($i === null) $l[] = $e; else $l[$i] = $e;
+        fed_in_set($p, array_slice($l, -200));
+        out(['ok' => true, 'st' => 'pend']);
+
+    case 'fed_check': // a outra instalação confere se o pedido de seguir saiu mesmo daqui
+        $h = (string)($_GET['h'] ?? ''); $to = (string)($_GET['to'] ?? ''); $ok = false;
+        foreach (fed_partners($p) as $x) if (!empty($x['k']) && fed_same($x['u'] ?? '', $to) && hash_equals(hash('sha256', (string)$x['k']), $h)) $ok = true;
+        out(['ok' => $ok]);
+
+    case 'fed_bye': // uma seguidora deixou de seguir: some da lista daqui
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('bad_request', 405);
+        $b = body(); $h = hash('sha256', (string)($b['k'] ?? ''));
+        fed_in_set($p, array_filter(fed_in($p), fn($x) => ($x['st'] ?? '') === 'blk' || !hash_equals((string)($x['h'] ?? ''), $h)));
+        out(['ok' => true]);
 
     case 'fed_cfg': // administração: ajustes da federação
         admin($p);
@@ -603,40 +677,64 @@ switch ($_GET['a'] ?? '') {
             if (isset($b['on'])) cfg_set($p, 'fed_on', !empty($b['on']) ? '1' : '0');
             if (isset($b['name'])) cfg_set($p, 'fed_name', cut((string)$b['name'], 80));
             if (isset($b['lic']) && in_array($b['lic'], FED_LICS, true)) cfg_set($p, 'fed_lic', $b['lic']);
-            if (isset($b['add'])) {
-                $u = fed_url((string)$b['add']);
+            if (isset($b['add']) || isset($b['ask'])) {   // pedir para seguir (nova parceira ou pedir de novo)
+                $u = fed_url((string)($b['add'] ?? $b['ask']));
                 $f = fed_fetch($u);
                 if (!$f) fail('fed_unreachable', 422);
-                if (rtrim((string)($f['inst']['url'] ?? ''), '/') === rtrim(self_base(), '/')) fail('fed_self', 422);
-                $l = array_values(array_filter(fed_partners($p), fn($x) => ($x['u'] ?? '') !== $u));
-                $l[] = ['u' => $u, 'n' => cut((string)($f['inst']['name'] ?? $u), 80)];
-                cfg_set($p, 'fedc:' . md5($u), json_encode(['at' => time(), 'feed' => $f], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-                cfg_set($p, 'fed_partners', json_encode(array_slice($l, 0, 30), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+                if (fed_same((string)($f['inst']['url'] ?? ''), self_base())) fail('fed_self', 422);
+                $l = fed_partners($p); $old = null; foreach ($l as $j => $x) if (fed_same($x['u'] ?? '', $u)) $old = $j;
+                if ($old === null && count($l) >= 30) fail('too_many', 429);
+                $e = ['u' => $u, 'n' => cut((string)($f['inst']['name'] ?? $u), 80)];
+                if ($old === null) $l[] = $e; else $l[$old] = $e + $l[$old];
+                fed_partners_set($p, $l);
+                $err = fed_ask($p, $u);
+                if ($err !== '') {   // não deu: uma parceira nova sai da lista; uma antiga fica como estava
+                    $l = fed_partners($p);
+                    if ($old === null) $l = array_filter($l, fn($x) => !fed_same($x['u'] ?? '', $u)); else foreach ($l as $j => $x) if (fed_same($x['u'] ?? '', $u)) $l[$j]['st'] = 'no';
+                    fed_partners_set($p, $l);
+                    fail($err, 422);
+                }
             }
-            if (isset($b['del'])) {
-                $l = array_values(array_filter(fed_partners($p), fn($x) => ($x['u'] ?? '') !== (string)$b['del']));
-                cfg_set($p, 'fed_partners', json_encode($l, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+            if (isset($b['del'])) {   // deixar de seguir: avisa a outra, que tira esta da lista de seguidoras
+                foreach (fed_partners($p) as $x) if (fed_same($x['u'] ?? '', (string)$b['del']) && !empty($x['k'])) fed_get(fed_base($x['u']) . 'api.php?a=fed_bye', ['k' => $x['k']]);
+                fed_partners_set($p, array_filter(fed_partners($p), fn($x) => !fed_same($x['u'] ?? '', (string)$b['del'])));
+                cfg_set($p, 'fedc:' . md5(fed_url((string)$b['del'])), '');
+            }
+            // quem segue esta instalação: aceitar, recusar, bloquear, desbloquear, excluir
+            foreach (['acc' => 'ok', 'blk' => 'blk', 'rej' => '', 'rm' => '', 'unblk' => ''] as $act => $to) if (isset($b[$act])) {
+                $l = fed_in($p);
+                foreach ($l as $j => $x) if (fed_same($x['u'] ?? '', (string)$b[$act])) {
+                    if ($to === '') unset($l[$j]); else { $l[$j]['st'] = $to; $l[$j]['at2'] = time(); }
+                }
+                fed_in_set($p, $l);
             }
         }
+        fed_refresh($p);
+        $fi = fed_in($p); usort($fi, fn($a, $b) => (($a['st'] ?? '') !== 'pend') <=> (($b['st'] ?? '') !== 'pend') ?: ((int)($b['at'] ?? 0) <=> (int)($a['at'] ?? 0)));
         out(['on' => cfg_get($p, 'fed_on', '0') === '1', 'name' => cfg_get($p, 'fed_name', $_SERVER['HTTP_HOST'] ?? ''), 'lic' => cfg_get($p, 'fed_lic', 'by-sa'),
-             'feed' => self_base() . 'api.php?a=feed', 'count' => fed_count(fed_feed($p)),
-             'partners' => array_map(function ($x) use ($p) { $c = json_decode(cfg_get($p, 'fedc:' . md5($x['u'] ?? ''), ''), true); $f = is_array($c) ? ($c['feed'] ?? null) : null;
-                 return $x + ['st' => !$f ? '' : (($f['on'] ?? true) === false ? 'off' : (string)fed_count($f)), 'at' => is_array($c) ? (int)($c['at'] ?? 0) : 0]; }, fed_partners($p))]);
+             'feed' => self_base(), 'count' => fed_count(fed_feed($p)),
+             'followers' => array_map(fn($x) => ['u' => $x['u'] ?? '', 'n' => $x['n'] ?? '', 'st' => $x['st'] ?? 'pend', 'at' => (int)($x['at'] ?? 0)], $fi),
+             'partners' => array_map(function ($x) use ($p) { $c = json_decode(cfg_get($p, 'fedc:' . md5($x['u'] ?? ''), ''), true); $f = is_array($c) ? ($c['feed'] ?? null) : null; $acc = fed_acc($x);
+                 return ['u' => $x['u'] ?? '', 'n' => $x['n'] ?? '', 'acc' => $acc, 'st' => $acc !== 'ok' || !$f || !empty($f['locked']) ? '' : (($f['on'] ?? true) === false ? 'off' : (string)fed_count($f)), 'at' => is_array($c) ? (int)($c['at'] ?? 0) : 0]; }, fed_partners($p))]);
 
     case 'fed_list': // quem entrou: lista de parceiras (sem os blocos)
         if (!me($p)) fail('unauthorized', 401);
-        out(['partners' => array_map(fn($x, $i) => ['i' => $i, 'n' => $x['n'] ?? $x['u']], fed_partners($p), array_keys(fed_partners($p)))]);
+        fed_refresh($p, 3);
+        $l = fed_partners($p);   // só as que aceitaram; o índice é o da lista completa
+        out(['partners' => array_values(array_filter(array_map(fn($x, $i) => fed_acc($x) === 'ok' ? ['i' => $i, 'n' => $x['n'] ?? $x['u']] : null, $l, array_keys($l))))]);
 
     case 'fed_pull': // quem entrou: o servidor busca os blocos de uma parceira (o navegador não fala com o outro servidor)
         if (!me($p)) fail('unauthorized', 401);
         $l = fed_partners($p); $i = (int)($_GET['i'] ?? -1);
-        if (!isset($l[$i])) fail('not_found', 404);
+        if (!isset($l[$i]) || fed_acc($l[$i]) !== 'ok') fail('not_found', 404);
         // cópia local por 10 minutos: a Biblioteca abre rápido e funciona com a parceira fora do ar
         $ck = 'fedc:' . md5($l[$i]['u']);
         $c = json_decode(cfg_get($p, $ck, ''), true);
         if (empty($_GET['f']) && is_array($c) && time() - (int)($c['at'] ?? 0) < fed_ttl($c['feed'] ?? null)) out(['feed' => $c['feed'], 'at' => (int)$c['at'], 'cached' => true]);
-        $f = fed_fetch($l[$i]['u']);
+        $f = fed_fetch($l[$i]['u'], (string)$l[$i]['k']);
+        if ($f && !empty($f['locked'])) { $l[$i]['st'] = ($f['st'] ?? '') === 'pend' ? 'pend' : 'no'; fed_partners_set($p, $l); cfg_set($p, $ck, ''); out(['feed' => $f, 'at' => time()]); }
         if (!$f) { if (is_array($c) && isset($c['feed'])) out(['feed' => $c['feed'], 'at' => (int)$c['at'], 'cached' => true, 'stale' => true]); fail('fed_unreachable', 502); }
+        if (!empty($f['inst']['name']) && ($l[$i]['n'] ?? '') !== $f['inst']['name']) { $l[$i]['n'] = cut((string)$f['inst']['name'], 80); fed_partners_set($p, $l); }
         cfg_set($p, $ck, json_encode(['at' => time(), 'feed' => $f], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         out(['feed' => $f, 'at' => time()]);
 
