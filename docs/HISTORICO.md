@@ -581,3 +581,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - **Compartilhar um bloco é decisão de quem edita, dentro do que a instalação permite.** A opção *Compartilhado na rede de colaboração* (no bloco) e *Compartilhar na rede de colaboração* (na coleção) só aparecem quando a administração ligou a rede de colaboração da instalação. Com ela ligada, qualquer professor pode marcar ou desmarcar; desmarcar deixa de compartilhar.
 - As abas *administração* e *rede de colaboração* aparecem para todas as contas definidas como administradoras da instalação.
+
+## 3.2 · 11/12/2026
+
+- **Correção:** ao editar um bloco, as abas *objetivos*, *registro*, *anexos* e *pessoas* não abriam. As abas eram redesenhadas sem parar (60 vezes por segundo) quando o bloco não tinha os botões de *+ recurso*, e o clique caía num botão que já tinha sido trocado. Agora elas só são redesenhadas quando algo muda.

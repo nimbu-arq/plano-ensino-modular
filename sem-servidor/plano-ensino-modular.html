@@ -1078,7 +1078,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.1 · atualizada em 11/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.2 · atualizada em 11/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -4216,13 +4216,14 @@ const dtVis=d=>d&&!d.hidden&&d.id!=="fs-cp"&&!(d.id==="fs-or"&&!rxOn("lin"))&&!(
 function dtDraw(){const V=DTO.map(id=>$("#"+id)).filter(dtVis);DT.hidden=V.length<2;
   if(!V.some(d=>d.id===dtCur))dtCur=V.length?V[0].id:null;
   DTO.forEach(id=>{const d=$("#"+id);if(!d)return;d.classList.add("dtp");const on=V.length<2||id===dtCur;d.classList.toggle("dth",!on);if(on&&!d.open)d.open=true});
-  DT.innerHTML=V.map(d=>{const sm=d.querySelector("summary small"),t=sm?sm.textContent.trim():"",m=/^(\d+ª?)(\s|$)/.exec(t),b=m?m[1]:"";return '<button type="button" role="tab" data-dt="'+d.id+'" aria-selected="'+(d.id===dtCur)+'">'+DTN[d.id]+(b?'<small>'+esc(b)+'</small>':'')+'</button>'}).join("");
-  RCS.hidden=![$("#b-cp"),$("#b-ng")].some(b=>!b.hidden&&getComputedStyle(b).display!=="none")}
+  const H=V.map(d=>{const sm=d.querySelector("summary small"),t=sm?sm.textContent.trim():"",m=/^(\d+ª?)(\s|$)/.exec(t),b=m?m[1]:"";return '<button type="button" role="tab" data-dt="'+d.id+'" aria-selected="'+(d.id===dtCur)+'">'+DTN[d.id]+(b?'<small>'+esc(b)+'</small>':'')+'</button>'}).join("");
+  if(DT.innerHTML!==H)DT.innerHTML=H;   // só redesenha se mudou: redesenhar à toa troca os botões e o clique se perde
+  const rh=![$("#b-cp"),$("#b-ng")].some(b=>!b.hidden&&getComputedStyle(b).display!=="none");if(RCS.hidden!==rh)RCS.hidden=rh}
 DT.addEventListener("click",e=>{const b=e.target.closest("[data-dt]");if(!b)return;dtCur=b.dataset.dt;dtDraw()});
 {let q=0;const raf=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;dtDraw()})};
   new MutationObserver(M=>{const d=$("#dlg");if(M.some(m=>m.target===d&&m.attributeName==="open")){if(d.open){dtCur=dtWant||null;dtWant=null;dtT0=Date.now();try{etDraw()}catch(x){console.warn(x)}}raf();return}
     if(Date.now()-dtT0>300){const o=M.find(m=>m.attributeName==="open"&&m.target.classList&&m.target.classList.contains("fsd")&&m.target.open&&m.target.id!==dtCur&&!m.target.hidden);if(o)dtCur=o.target.id}
-    if(M.some(m=>!DT.contains(m.target)))raf()}).observe($("#dlg"),{attributes:true,attributeFilter:["hidden","open"],subtree:true});
+    if(M.some(m=>!DT.contains(m.target)&&m.target!==RCS))raf()}).observe($("#dlg"),{attributes:true,attributeFilter:["hidden","open"],subtree:true});
   $("#frm").addEventListener("input",raf);$("#frm").addEventListener("change",raf);$("#frm").addEventListener("click",()=>setTimeout(raf,0))}
 /* primeiro contato */
 $("#p-rede").appendChild($("#vazio"));
