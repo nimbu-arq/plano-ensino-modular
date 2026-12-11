@@ -36,7 +36,9 @@ Requisitos: PHP 7.4 ou mais novo, com `pdo_sqlite`. Sem banco externo, sem compi
 
 1. Copie o conteúdo de `servidor/` (incluindo o `.htaccess`) para uma pasta do servidor.
 2. Garanta que o PHP possa criar a pasta `data/` ao lado, ou ajuste `DB_FILE` em `api.php` para um caminho fora da pasta pública.
-3. Abra o endereço no navegador. A conta **admin** é criada com a senha **adminplano**: entre e troque a senha em *minha conta* logo em seguida. Enquanto não trocar, uma barra avisa.
+3. Abra o endereço no navegador, clique em **entrar para editar** e entre com o usuário **admin** e a senha **adminplano** (a conta é criada sozinha no primeiro acesso).
+   Em seguida, troque a senha: **minha conta** › senha atual `adminplano` › nova senha (no mínimo 8 caracteres) › salvar. Enquanto não trocar, uma barra no rodapé avisa.
+   Se não entrar, recarregue com Ctrl+F5 e confira se o `api.php` novo foi enviado.
 4. Opcional: copie `config.exemplo.js` para `config.js` para ajustar nomes, cores e relações sem mexer no código (as atualizações não apagam esse arquivo).
 5. Opcional: copie `criar_usuarios.exemplo.php` para `criar_usuarios.php`, defina as contas, suba e abra uma vez. Ele cria as contas e se apaga.
 

@@ -1413,6 +1413,12 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <li>Abra a ferramenta e entre com uma conta que exista na cópia.</li></ol>
 <p>Para mudar de servidor: instale a ferramenta no servidor novo e restaure a cópia ali, pela página ou pelo FTP.</p>
 </details>
+<details><summary>primeiro acesso (para quem instala)</summary>
+<ol><li>Clique em <b>entrar para editar</b> e entre com o usuário <code>admin</code> e a senha <code>adminplano</code>. A conta é criada sozinha na primeira abertura.</li>
+<li>Logo em seguida, abra <b>minha conta</b>, preencha a senha atual (<code>adminplano</code>) e a nova senha, com no mínimo 8 caracteres, e salve.</li>
+<li>Crie as contas de quem vai editar em <b>minha conta › gerenciar usuários</b>.</li></ol>
+<p>Enquanto a senha inicial não for trocada, uma barra no rodapé avisa. Se <code>adminplano</code> não entrar, recarregue a página com Ctrl+F5 e confira se o <code>api.php</code> novo foi enviado.</p>
+</details>
 <details><summary>ajustar a ferramenta (para quem administra)</summary>
 <p>Dá para mudar nomes, cores e durações dos tipos de bloco, criar relações, acrescentar licenças e registrar o avanço da soberania digital <b>sem programar</b>.</p>
 <ol><li>Na pasta da ferramenta no servidor, copie <code>config.exemplo.js</code> com o nome <code>config.js</code>.</li>
@@ -3175,7 +3181,7 @@ $("#pl-list").onclick=async e=>{
   if(d){const id=d.dataset.pd;if(plArm!==id){plArm=id;plList();return}plArm=null;
     try{await PLX.remove(id);$("#pl-msg").textContent="Plano movido para a lixeira. A administração pode restaurá-lo."}catch(err){$("#pl-msg").textContent="Não foi possível excluir: "+(err&&err.message||err)}plList()}};
 window.__weakWarn=function(){if(document.getElementById("wkbar"))return;const b=document.createElement("div");b.id="wkbar";b.setAttribute("role","alert");
-  b.innerHTML='<span><b>A conta admin ainda usa a senha inicial.</b> Troque agora para proteger a instalação.</span><button type="button" id="wk-go">trocar a senha</button><button type="button" id="wk-x" aria-label="Fechar aviso">×</button>';document.body.appendChild(b);
+  b.innerHTML='<span><b>A conta admin ainda usa a senha inicial (adminplano).</b> Troque agora em minha conta para proteger a instalação.</span><button type="button" id="wk-go">trocar a senha</button><button type="button" id="wk-x" aria-label="Fechar aviso">×</button>';document.body.appendChild(b);
   document.getElementById("wk-x").onclick=()=>b.remove();document.getElementById("wk-go").onclick=()=>{b.remove();const c=document.getElementById("conta");if(c)c.click();setTimeout(()=>{const x=document.getElementById("u-cur");if(x){x.scrollIntoView({block:"center"});x.focus()}},700)}}
 /* privacidade e licença */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pv]");if(!b)return;e.preventDefault();e.stopPropagation();
@@ -4759,7 +4765,7 @@ window.__PL={get cur(){return window.__pid},
 const MSG={network:"Sem resposta do servidor. Confira a conexão e tente de novo.",backup_invalid:"Esse arquivo não é uma cópia de segurança válida desta ferramenta (ou está danificado). Nada foi alterado.",backup_failed:"O servidor não conseguiu gravar a cópia. Confira se a pasta data/ permite gravação.",backup_empty:"A cópia chegou vazia. Ela pode ser maior do que o servidor aceita; restaure pelo FTP (veja o guia, em instruções › cópias de segurança). Nada foi alterado.",protected:"A conta admin é fixa: não pode ser excluída nem perder a administração.",last_admin:"É preciso ficar ao menos uma conta de administração.",login_invalid:"Usuário inválido: use de 3 a 60 caracteres entre letras, números, ponto, hífen, sublinhado ou @.",login_taken:"Este usuário já existe.",forbidden:"Só a administração pode fazer isso.",self:"Você não pode excluir a própria conta por aqui.",bad_current:"A senha atual não confere.",bad_token:"Este link expirou ou já foi usado. Peça um novo em “esqueci a senha”.",password_long:"Senha longa demais.",email_invalid:"E-mail inválido.",password_short:"A senha precisa ter ao menos 8 caracteres.",email_taken:"Este e-mail já tem conta.",bad_login:"Usuário ou senha incorretos.",too_many:"Muitas tentativas. Aguarde alguns minutos.",closed:"O cadastro está fechado neste servidor."};
 const RT=new URLSearchParams(location.search).get("reset")||"";if(RT)mode="reset";
 function view(){const reg=mode==="register",fg=mode==="forgot",rs=mode==="reset";
-  // o mínimo de 8 caracteres vale para criar conta ou senha nova; para entrar, não (a senha inicial do admin é "admin")
+  // o mínimo de 8 caracteres vale para criar conta ou senha nova; para entrar, não (a senha inicial do admin é "adminplano")
   if(reg||rs)$("#a-pass").setAttribute("minlength","8");else $("#a-pass").removeAttribute("minlength");
   $("#a-mail").parentElement.hidden=rs;$("#a-mail").required=!rs;$("#a-pass").parentElement.hidden=fg;$("#a-pass").required=!fg;
   $("#a-pass").parentElement.firstChild.nodeValue=rs?"Senha nova":"Senha";$("#a-p2l").hidden=!rs;$("#a-pass2").required=rs;

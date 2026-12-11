@@ -10,10 +10,14 @@
 PHP 7.4 ou mais novo com a extensão `pdo_sqlite` (vem ativa na maioria das hospedagens) e HTTPS.
 
 ## Instalação
-1. Envie os quatro arquivos (`index.html`, `api.php`, `.htaccess` e `criar_usuarios.php`) para uma pasta do seu servidor, por exemplo `https://seusite.com/plano/`.
+1. Envie os arquivos (`index.html`, `api.php`, `.htaccess` e a pasta `docs/`) para uma pasta do seu servidor, por exemplo `https://seusite.com/plano/`.
 2. Dê à pasta permissão de escrita para o PHP, para que ele crie a subpasta `data/` com o banco `plano.sqlite`.
-3. Abra `criar_usuarios.php` uma vez no navegador (ou rode `php criar_usuarios.php`). Ele cria as cinco contas e se apaga ao terminar; se não conseguir se apagar, apague você mesmo.
-4. O cadastro livre já vem fechado (`ALLOW_REGISTER = false` em `api.php`). Para abrir temporariamente, mude para `true`.
+3. **Primeiro acesso:** abra o endereço no navegador, clique em **entrar para editar** e entre com o usuário `admin` e a senha `adminplano`.
+4. **Troque a senha logo em seguida:** clique em **minha conta**, preencha a senha atual (`adminplano`) e a nova senha (no mínimo 8 caracteres) e salve. Enquanto a senha inicial não for trocada, uma barra no rodapé avisa, com o botão **trocar a senha**.
+5. Crie as demais contas em **minha conta › gerenciar usuários**. Se preferir criar várias de uma vez, preencha o `criar_usuarios.php`, envie e abra uma vez no navegador: ele cria as contas e se apaga.
+6. O cadastro livre já vem fechado (`ALLOW_REGISTER = false` em `api.php`). Quem administra liga e desliga em *minha conta › administração*.
+
+Se a senha `adminplano` não entrar: recarregue a página com Ctrl+F5 (para o navegador não usar o `index.html` antigo) e confira se o `api.php` novo foi enviado. Se a senha já tiver sido trocada e esquecida, use o `redefinir_senha.php`.
 
 ## Levar os dados que você já criou
 Na versão antiga: aba **Disciplina**, **Exportar / importar**, **Copiar**. Na versão nova, abra o mesmo botão, cole o texto e clique em **Importar**.
@@ -30,7 +34,7 @@ Na versão antiga: aba **Disciplina**, **Exportar / importar**, **Copiar**. Na v
 - **O que o público vê:** o mesmo plano compartilhado. Tudo o que está nele fica visível a qualquer pessoa com o endereço.
 
 ## Contas iniciais
-`admin`, criada sozinha na primeira abertura, com a senha inicial `adminplano` (troque logo em "minha conta"). As demais contas são criadas pela administração em "minha conta › gerenciar usuários", ou pelo cadastro na tela de entrada, quando estiver aberto.
+`admin`, criada sozinha na primeira abertura, com a senha inicial `adminplano`. Entre com ela e troque logo em "minha conta" (veja os passos 3 e 4 da instalação). As demais contas são criadas pela administração em "minha conta › gerenciar usuários", ou pelo cadastro na tela de entrada, quando estiver aberto.
 
 ## Classificação da disciplina
 
@@ -540,4 +544,5 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 2.96 · 11/12/2026
 
 - **Senha inicial da conta admin passou a ser `adminplano`** (10 caracteres, aceita em qualquer campo de senha). Instalações em que a admin ainda está com a senha antiga `admin` passam sozinhas para `adminplano` na primeira visita; quem já trocou a senha não é afetado.
-- O aviso "a conta admin ainda usa a senha inicial" passa a valer para `adminplano`.
+- O aviso "a conta admin ainda usa a senha inicial" passa a valer para `adminplano` e diz qual é a senha.
+- Instruções de primeiro acesso reescritas (README, README do repositório e novo item **primeiro acesso** em *minha conta › instruções*): entrar com `admin` / `adminplano` e trocar a senha em *minha conta* logo em seguida.
