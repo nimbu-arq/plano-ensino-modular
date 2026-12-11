@@ -576,3 +576,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Pedidos para seguir à vista:** um selo amarelo com o número de pedidos aparece no botão *minha conta* e na aba *rede de colaboração* (só para quem administra).
 - Na Biblioteca, em *na rede de colaboração*, quem administra vê o link **gerenciar parceiras**, que abre direto a aba.
 - Só quem administra vê e usa as abas da instalação; o servidor também recusa essas ações para as demais contas.
+
+## 3.1 · 11/12/2026
+
+- **Compartilhar um bloco é decisão de quem edita, dentro do que a instalação permite.** A opção *Compartilhado na rede de colaboração* (no bloco) e *Compartilhar na rede de colaboração* (na coleção) só aparecem quando a administração ligou a rede de colaboração da instalação. Com ela ligada, qualquer professor pode marcar ou desmarcar; desmarcar deixa de compartilhar.
+- As abas *administração* e *rede de colaboração* aparecem para todas as contas definidas como administradoras da instalação.
