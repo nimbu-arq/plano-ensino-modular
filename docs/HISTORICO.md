@@ -552,3 +552,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Novo campo **Turno** na aba Disciplina, ao lado de Curso: matutino, noturno ou integral.
 - No topo, ao lado do nome da disciplina (apelido), aparecem o **semestre e o turno** (por exemplo, `2027/1 · noturno`), em letra menor e mais discreta. No celular, eles ficam numa segunda linha, embaixo do nome.
 - O turno também entra na identificação do plano de ensino.
+
+## 2.98 · 11/12/2026
+
+- Turno **diurno** acrescentado às opções (matutino, diurno, noturno, integral).
