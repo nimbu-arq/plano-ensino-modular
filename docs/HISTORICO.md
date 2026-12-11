@@ -531,3 +531,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - `api.php`: coluna `ics` em `docs` (criada sozinha) e ações `ics_put` e `ics`.
 - Soberania digital: *Formatos de outros sistemas* foi de 30% para 55%.
 - Guia: novo tema *agenda no calendário*.
+
+## 2.95 · 11/12/2026 — Correções de acesso
+
+- **A senha inicial `admin` não entrava pela tela de login.** O campo de senha exigia no mínimo 8 caracteres também para entrar, e o navegador bloqueava `admin` antes de enviar. Agora o mínimo de 8 vale só para criar conta e criar senha nova.
+- **Sessões separadas por instalação.** Duas instalações no mesmo domínio (em pastas diferentes) usavam o mesmo cookie de sessão. Agora cada instalação tem um cookie com nome próprio, preso à sua pasta. Depois desta atualização, todos precisam entrar de novo uma vez.

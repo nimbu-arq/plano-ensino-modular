@@ -33,8 +33,10 @@ set_exception_handler(function (Throwable $e) {
 });
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-session_name('plano_sess');
-session_set_cookie_params(['lifetime' => 2592000, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
+// cada instalação tem o próprio cookie de sessão, preso à própria pasta: duas instalações no mesmo domínio não se misturam
+$cpath = rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/'))), '/') . '/';
+session_name('plano_' . substr(md5(__DIR__), 0, 10));
+session_set_cookie_params(['lifetime' => 2592000, 'path' => $cpath, 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
 session_start();
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 

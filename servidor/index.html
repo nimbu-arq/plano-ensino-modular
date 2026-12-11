@@ -1136,7 +1136,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.94 · atualizada em 09/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 2.95 · atualizada em 11/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1217,7 +1217,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <h1>plano de ensino modular</h1>
   <label>Nome<input id="a-name" autocomplete="name"></label>
   <label>Usuário ou e-mail<input id="a-mail" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
-  <label>Senha<input id="a-pass" type="password" required minlength="8" autocomplete="current-password"></label>
+  <label>Senha<input id="a-pass" type="password" required autocomplete="current-password"></label>
   <label id="a-p2l" hidden>Repita a senha nova<input id="a-pass2" type="password" minlength="8" autocomplete="new-password"></label>
   <p id="a-tip" class="mute" hidden></p>
   <p id="a-msg" role="alert"></p>
@@ -4759,6 +4759,8 @@ window.__PL={get cur(){return window.__pid},
 const MSG={network:"Sem resposta do servidor. Confira a conexão e tente de novo.",backup_invalid:"Esse arquivo não é uma cópia de segurança válida desta ferramenta (ou está danificado). Nada foi alterado.",backup_failed:"O servidor não conseguiu gravar a cópia. Confira se a pasta data/ permite gravação.",backup_empty:"A cópia chegou vazia. Ela pode ser maior do que o servidor aceita; restaure pelo FTP (veja o guia, em instruções › cópias de segurança). Nada foi alterado.",protected:"A conta admin é fixa: não pode ser excluída nem perder a administração.",last_admin:"É preciso ficar ao menos uma conta de administração.",login_invalid:"Usuário inválido: use de 3 a 60 caracteres entre letras, números, ponto, hífen, sublinhado ou @.",login_taken:"Este usuário já existe.",forbidden:"Só a administração pode fazer isso.",self:"Você não pode excluir a própria conta por aqui.",bad_current:"A senha atual não confere.",bad_token:"Este link expirou ou já foi usado. Peça um novo em “esqueci a senha”.",password_long:"Senha longa demais.",email_invalid:"E-mail inválido.",password_short:"A senha precisa ter ao menos 8 caracteres.",email_taken:"Este e-mail já tem conta.",bad_login:"Usuário ou senha incorretos.",too_many:"Muitas tentativas. Aguarde alguns minutos.",closed:"O cadastro está fechado neste servidor."};
 const RT=new URLSearchParams(location.search).get("reset")||"";if(RT)mode="reset";
 function view(){const reg=mode==="register",fg=mode==="forgot",rs=mode==="reset";
+  // o mínimo de 8 caracteres vale para criar conta ou senha nova; para entrar, não (a senha inicial do admin é "admin")
+  if(reg||rs)$("#a-pass").setAttribute("minlength","8");else $("#a-pass").removeAttribute("minlength");
   $("#a-mail").parentElement.hidden=rs;$("#a-mail").required=!rs;$("#a-pass").parentElement.hidden=fg;$("#a-pass").required=!fg;
   $("#a-pass").parentElement.firstChild.nodeValue=rs?"Senha nova":"Senha";$("#a-p2l").hidden=!rs;$("#a-pass2").required=rs;
   $("#a-tip").hidden=!(fg||rs);$("#a-tip").textContent=fg?"Escreva seu usuário ou o e-mail cadastrado em “minha conta”. Enviaremos um link para criar uma senha nova.":rs?"Crie uma senha nova, com ao menos 8 caracteres.":"";
