@@ -546,3 +546,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Senha inicial da conta admin passou a ser `adminplano`** (10 caracteres, aceita em qualquer campo de senha). Instalações em que a admin ainda está com a senha antiga `admin` passam sozinhas para `adminplano` na primeira visita; quem já trocou a senha não é afetado.
 - O aviso "a conta admin ainda usa a senha inicial" passa a valer para `adminplano` e diz qual é a senha.
 - Instruções de primeiro acesso reescritas (README, README do repositório e novo item **primeiro acesso** em *minha conta › instruções*): entrar com `admin` / `adminplano` e trocar a senha em *minha conta* logo em seguida.
+
+## 2.97 · 11/12/2026 — Turno do curso
+
+- Novo campo **Turno** na aba Disciplina, ao lado de Curso: matutino, noturno ou integral.
+- No topo, ao lado do nome da disciplina (apelido), aparecem o **semestre e o turno** (por exemplo, `2027/1 · noturno`), em letra menor e mais discreta. No celular, eles ficam numa segunda linha, embaixo do nome.
+- O turno também entra na identificação do plano de ensino.
