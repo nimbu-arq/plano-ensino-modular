@@ -585,3 +585,10 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 3.2 · 11/12/2026
 
 - **Correção:** ao editar um bloco, as abas *objetivos*, *registro*, *anexos* e *pessoas* não abriam. As abas eram redesenhadas sem parar (60 vezes por segundo) quando o bloco não tinha os botões de *+ recurso*, e o clique caía num botão que já tinha sido trocado. Agora elas só são redesenhadas quando algo muda.
+
+## 3.3 · 11/12/2026 — Etapas e pontos no bloco síntese
+
+- O **bloco síntese** (o cabeçalho branco de uma atividade composta) passa a listar as etapas conectadas, na ordem, dizendo de cada uma se é **avaliativa** e **quantos pontos** vale, ou *não avaliativa*. Embaixo vem o **total de pontos** das etapas (por exemplo, *Total: 20 pts · 2 de 3 etapas avaliativas*).
+- A pontuação do bloco síntese passa a ser a **soma das etapas**: se alguma etapa é avaliativa, o composto conta como avaliativo e vale a soma. Isso entra no resumo da disciplina e na tabela de avaliação do plano de ensino, sem contar duas vezes. Se nenhuma etapa for avaliativa, valem a avaliação e os pontos do próprio bloco síntese; ao desfazer o composto, eles voltam.
+- Ao ver o bloco, a seção *Etapas* traz a mesma lista e cada etapa diz *avaliativa, N pts* ou *não avaliativa*.
+- Na tabela de avaliação do plano de ensino, a atividade composta mostra embaixo do nome a soma das etapas (por exemplo, *Estudo de referências (5 pts) + Orientação (não avaliativa) + Maquete (15 pts)*).
