@@ -606,3 +606,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 3.5 · 12/12/2026 — Soltar arquivos num bloco de mídia
 
 - Arrastar uma imagem, vídeo, PDF ou outro arquivo **para cima de um bloco de mídia** incorpora o arquivo ao bloco: o primeiro vira a mídia principal (se o bloco estava vazio) e os seguintes entram no **carrossel**, que passa a mostrar o último incorporado. Vários arquivos de uma vez entram em sequência.
+
+## 3.6 · 12/12/2026 — Correção: edição de blocos que não abria nem salvava
+
+- **Correção de um erro da 3.4.** Na 3.4, a dica da aba *anexos* era reescrita sempre que a janela de edição abria, e isso apagava o botão de enviar arquivo que ficava dentro dela. Na segunda edição em diante, a janela deixava de abrir (ou abria e não salvava) até recarregar a página. Agora o botão fica fora da dica e nada é apagado.
