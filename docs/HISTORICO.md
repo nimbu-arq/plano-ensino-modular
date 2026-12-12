@@ -602,3 +602,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Em *minha conta › administração › cópias* há uma linha **arquivos enviados** com o total e o botão para apagar os que nenhum plano usa mais (com mais de um dia).
 - Os botões *enviar imagem* dos anexos e do carrossel passaram a aceitar qualquer arquivo e vários de uma vez (na versão com servidor).
 - **Sem servidor** (versão em um arquivo só): só imagens, reduzidas para dentro do plano; o limite por imagem subiu de cerca de 360 KB para 900 KB.
+
+## 3.5 · 12/12/2026 — Soltar arquivos num bloco de mídia
+
+- Arrastar uma imagem, vídeo, PDF ou outro arquivo **para cima de um bloco de mídia** incorpora o arquivo ao bloco: o primeiro vira a mídia principal (se o bloco estava vazio) e os seguintes entram no **carrossel**, que passa a mostrar o último incorporado. Vários arquivos de uma vez entram em sequência.
