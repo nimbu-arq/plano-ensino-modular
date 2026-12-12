@@ -144,7 +144,7 @@ textarea{min-height:80px;resize:vertical}
 #pal button{display:flex;align-items:center;border:0;background:none;text-align:left;min-height:38px;padding:0 10px;font-size:14px}
 #pal button:hover{background:var(--bg)}
 #pal .g{margin-right:8px}
-#menu .g{margin-right:8px}
+#menu .g{margin-right:8px}#fov{position:fixed;z-index:80;pointer-events:none;border:3px dashed var(--ink);background:color-mix(in srgb,var(--panel) 80%,transparent);display:flex;align-items:center;justify-content:center;font:700 18px/1.2 Archivo,Arial,sans-serif;color:var(--ink);box-sizing:border-box}#fov[hidden],#fup[hidden]{display:none}#fup{position:fixed;left:12px;bottom:12px;z-index:90;max-width:min(420px,calc(100vw - 24px));background:var(--ink);color:var(--panel);padding:9px 13px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 @media (max-width:640px){#pal{top:auto;transform:none;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));flex-direction:row;overflow-x:auto}#pal button{flex:none}}
 .fsonly{display:none}
 body.fs .fsonly{display:inline-block}
@@ -1078,7 +1078,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.3 · atualizada em 11/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.4 · atualizada em 12/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1234,8 +1234,8 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
     <details class="fsd" id="fs-rv"><summary><span>registro após a aula</span><small id="sm-rv"></small></summary><p class="mute" style="margin:4px 0 0;font-size:13px">Depois de aplicar, registre como foi. O registro acompanha o bloco quando ele é levado para outro plano.</p><div class="rvb"><button type="button" data-rv="ok">✓ Funcionou</button><button type="button" data-rv="aj">~ Ajustar</button><button type="button" data-rv="sub">↻ Substituir</button></div><textarea id="rv-t" maxlength="400" style="min-height:52px" placeholder="nota curta: o que aconteceu, o que mudar"></textarea><button type="button" id="rv-add" disabled>Registrar</button><ul class="rvl" id="rv-l"></ul></details>
     <details class="fsd" id="fs-ax"><summary><span>anexos</span><small id="sm-ax"></small></summary>
     <div id="ax-l"></div>
-    <div class="axa"><select id="ax-k" aria-label="Tipo"><option value="pdf">PDF</option><option value="video">Vídeo</option><option value="img">Imagem</option><option value="link">Link</option></select><input id="ax-t" maxlength="80" placeholder="título (ex.: apostila)" aria-label="Título do anexo"><input id="ax-u" type="url" placeholder="https://" aria-label="Link do anexo" spellcheck="false"><button type="button" id="ax-ok">+ Anexar</button></div>
-    <small class="mute">Vídeos, PDFs e páginas entram por link (Drive, YouTube, Moodle…). Imagens também podem ser <label class="lnk" for="ax-f">enviadas</label><input type="file" id="ax-f" accept="image/*" hidden>.</small>
+    <div class="axa"><select id="ax-k" aria-label="Tipo"><option value="pdf">PDF</option><option value="video">Vídeo</option><option value="img">Imagem</option><option value="link">Link</option><option value="arq">Arquivo</option></select><input id="ax-t" maxlength="80" placeholder="título (ex.: apostila)" aria-label="Título do anexo"><input id="ax-u" type="url" placeholder="https://" aria-label="Link do anexo" spellcheck="false"><button type="button" id="ax-ok">+ Anexar</button></div>
+    <small class="mute" id="ax-hint">Vídeos, PDFs e páginas entram por link (Drive, YouTube, Moodle…). Imagens também podem ser <label class="lnk" for="ax-f">enviadas</label><input type="file" id="ax-f" accept="image/*" hidden>.</small>
     </details>
     <details class="fsd" id="fs-dt"><summary><span class="fst">responsáveis</span><small id="sm-dt"></small></summary>
     <div id="g-resp"><label>Responsável <button type="button" class="hlp" data-h="Marque só quem conduz esta atividade. Sem nenhuma marcação, a atividade é de todos os professores da disciplina. Também dá para indicar um professor convidado." aria-label="Ajuda: responsáveis">?</button></label><div class="ag" id="rs"></div><label>Professor convidado<input id="f-conv" maxlength="80" placeholder="nome (opcional)"></label></div>
@@ -1248,7 +1248,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
     <div class="row" id="g-rng"><div><label>Mínimo<span class="hmi" data-for="f-min"><input type="number" min="0" step="1" aria-label="Horas"> h <input type="number" min="0" max="59" step="5" aria-label="Minutos"> min</span></label><input type="hidden" id="f-min"></div><div><label>Máximo<span class="hmi" data-for="f-max"><input type="number" min="0" step="1" aria-label="Horas"> h <input type="number" min="0" max="59" step="5" aria-label="Minutos"> min</span></label><input type="hidden" id="f-max"></div><div><label>Passo<span class="hmi" data-for="f-step"><input type="number" min="0" step="1" aria-label="Horas"> h <input type="number" min="0" max="59" step="5" aria-label="Minutos"> min</span></label><input type="hidden" id="f-step"></div></div>
   </div>
   <div id="g-mid">
-    <div class="row"><label>Tipo de mídia<select id="f-mk"><option value="img">Imagem</option><option value="video">Vídeo (YouTube, Vimeo…)</option><option value="pdf">PDF</option><option value="link">Página (site)</option></select></label><label id="l-url">Link<input id="f-url" type="url" inputmode="url" placeholder="https://" spellcheck="false"></label></div>
+    <div class="row"><label>Tipo de mídia<select id="f-mk"><option value="img">Imagem</option><option value="video">Vídeo (YouTube, Vimeo…)</option><option value="pdf">PDF</option><option value="link">Página (site)</option><option value="arq">Arquivo</option></select></label><label id="l-url">Link<input id="f-url" type="url" inputmode="url" placeholder="https://" spellcheck="false"></label></div>
     <div id="g-mimg" class="mup"><div class="mupb"><img id="mi-prev" alt="" hidden><span id="mi-none" class="mute">sem imagem</span></div><span><label class="btn" for="mi-f">enviar imagem</label><input type="file" id="mi-f" accept="image/*" hidden> <button type="button" id="mi-x" hidden>Remover</button><br><small class="mute" id="mi-tip">Ou cole o link de uma imagem acima.</small></span></div>
     <div id="g-mx"><p class="tgh">mais imagens e vídeos (carrossel)</p><div id="mx-l"></div><div class="mxa"><input id="mx-u" type="url" inputmode="url" spellcheck="false" placeholder="link de imagem, vídeo, PDF ou site" aria-label="Link de outra mídia"><button type="button" id="mx-ok">+ Adicionar</button><label class="btn" for="mx-f">enviar imagens</label><input type="file" id="mx-f" accept="image/*" multiple hidden></div><label class="ck" style="margin-top:6px"><input type="checkbox" id="mx-auto" checked><span>passar sozinho no bloco (a cada 4 s; pausa ao passar o mouse)</span></label></div>
     <label>Quem vê<select id="f-vis"><option value="all">todos, inclusive visitantes sem login</option><option value="team">só quem está logado</option></select></label>
@@ -1339,7 +1339,7 @@ const LICN={by:"CC BY 4.0","by-sa":"CC BY-SA 4.0","by-nc":"CC BY-NC 4.0","by-nc-
 const OFS={r:"rascunho",t:"em teste",p:"publicado"};
 
 /* Tipos de mídia: nome e símbolo. */
-const MK={img:{n:"imagem",i:"◩"},video:{n:"vídeo",i:"▶"},pdf:{n:"PDF",i:"▤"},link:{n:"link",i:"↗"}};
+const MK={img:{n:"imagem",i:"◩"},video:{n:"vídeo",i:"▶"},pdf:{n:"PDF",i:"▤"},link:{n:"link",i:"↗"},arq:{n:"arquivo",i:"▣"}};
 
 /* Como uma versão nasce de outra, na linhagem. */
 const HOWL={aju:"ajuste",var:"variação",rec:"recombinação",tra:"cópia"};
@@ -1962,8 +1962,8 @@ $("#bx-b").addEventListener("change",e=>{if(e.target.matches("[data-bxo2]"))bxTm
 
 /* carrossel de mídias */
 const MI={};
-function mItems(n){return[{k:n.mk||"img",u:n.url||"",img:n.img||""}].concat((n.mx||[]).map(x=>({k:x.k||"img",u:x.u||"",img:x.img||""})))}
-function mCar(n){const L=mItems(n),i=Math.min(MI[n.id]||0,L.length-1),it=L[i],th=mThumb({mk:it.k,url:it.u,img:it.img});if(L.length<2)return th;
+function mItems(n){return[{k:n.mk||"img",u:n.url||"",img:n.img||"",fn:n.fn,fz:n.fz}].concat((n.mx||[]).map(x=>({k:x.k||"img",u:x.u||"",img:x.img||"",fn:x.fn,fz:x.fz})))}
+function mCar(n){const L=mItems(n),i=Math.min(MI[n.id]||0,L.length-1),it=L[i],th=mThumb({mk:it.k,url:it.u,img:it.img,fn:it.fn,fz:it.fz});if(L.length<2)return th;
   return '<div class="mcar">'+th+'<button type="button" class="mcb mcp" data-mc="-1" aria-label="Anterior">‹</button><button type="button" class="mcb mcn" data-mc="1" aria-label="Próxima">›</button><button type="button" class="mcb mcz" data-mcz aria-label="'+(mPaused(n)?'Retomar':'Pausar')+' o carrossel" title="'+(mPaused(n)?'Retomar':'Pausar')+' a passagem automática">'+(mPaused(n)?'▶':'❚❚')+'</button><span class="mcc">'+(i+1)+'/'+L.length+'</span></div>'}
 const MPZ={};const mPaused=n=>n.mauto===false||!!MPZ[n.id];
 world.addEventListener("click",e=>{const z=e.target.closest("[data-mcz]");if(!z)return;e.stopImmediatePropagation();e.preventDefault();const el=z.closest(".node"),n=el&&byId(el.dataset.id);if(!n)return;
@@ -1976,7 +1976,7 @@ function mxDraw(){const E=esc;$("#mx-l").innerHTML=mxTmp.map((x,i)=>{const s=mIm
 $("#mx-l").addEventListener("click",e=>{const m=e.target.closest("[data-mxm]"),x=e.target.closest("[data-mxx]");if(m){const i=+m.dataset.mxm,j=i+ +m.dataset.d;if(j<0||j>=mxTmp.length)return;[mxTmp[i],mxTmp[j]]=[mxTmp[j],mxTmp[i]];mxDraw()}else if(x){mxTmp.splice(+x.dataset.mxx,1);mxDraw()}});
 $("#mx-ok").onclick=()=>{const u=$("#mx-u").value.trim();if(!okUrl(u)){$("#mx-u").focus();return}mxTmp.push({k:mKind(u),u});$("#mx-u").value="";mxDraw()};
 $("#mx-u").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#mx-ok").click()}});
-$("#mx-f").onchange=e=>{const fs=[...e.target.files];e.target.value="";fs.forEach(f=>mShrink(f,900,u=>{mxTmp.push({k:"img",img:u});mxDraw()},t=>alertSoft(t)))};
+$("#mx-f").onchange=async e=>{const fs=[...e.target.files];e.target.value="";for(const f of fs){try{const o=await fPut(f,q=>alertSoft("Enviando "+f.name+" · "+Math.round(q*100)+"%"));mxTmp.push({k:o.k,u:o.u,img:o.img||undefined,fn:o.fn,fz:o.fz});mxDraw();alertSoft("")}catch(x){alertSoft(fErr(x));return}}};
 
 
 /* gerações e linhagem */
@@ -3840,6 +3840,7 @@ function mEmbed(k,u){if(!okUrl(u))return null;let y;if(k==="video"||ytId(u)||vmI
   if(k==="pdf"){const g=/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u);if(g)return"https://drive.google.com/file/d/"+g[1]+"/preview";return u}return null}
 function mImgSrc(o){return o.img&&/^data:image\//.test(o.img)?o.img:(o.mk||o.k)==="img"&&okUrl(o.url||o.u)?(o.url||o.u):null}
 function mThumb(n){const k=n.mk||"img",u=n.url||"",own=n.img&&/^data:image\//.test(n.img)?n.img:"";
+  if(k==="arq")return '<div class="mth mtl"><i class="mfv" aria-hidden="true">▣</i><span><b>'+esc(n.fn||"arquivo")+'</b><small>'+esc((FEXT(n.fn).toUpperCase()||"arquivo")+(n.fz?" · "+fSz(n.fz):""))+' · abrir ↗</small></span></div>';
   if(own&&k!=="img")return '<div class="mth"><img src="'+esc(own)+'" alt="" draggable="false">'+(k==="video"?'<span class="mpl mabs"></span>':k==="pdf"?'<span class="mbdg">PDF</span>':k==="link"?'<span class="mbdg">↗ '+esc(dom(u))+'</span>':'')+'</div>';
   if(k==="img"){const s=mImgSrc(n);return s?'<div class="mth"><img src="'+esc(s)+'" alt="" loading="lazy" draggable="false"></div>':'<div class="mth mte">sem imagem</div>'}
   if(k==="video"){const y=ytId(u);return '<div class="mth mtv"'+(y?' style="background-image:url(https://i.ytimg.com/vi/'+y+'/hqdefault.jpg)"':'')+'><span class="mpl"></span></div>'}
@@ -3855,6 +3856,8 @@ function mvDraw(){const m=mvL[mvI];if(!m){mv.hidden=true;return}const emb=mEmbed
   const lk=okUrl(m.u)?'<a href="'+esc(m.u)+'" target="_blank" rel="noopener">abrir '+(m.k==="video"&&ytId(m.u)?"no YouTube":m.k==="pdf"?"o PDF":"em nova aba")+' ↗</a>':'';
   const mid=String(m.id).split("@")[0],rel=S.edges.filter(e=>e.from===mid||e.to===mid).map(e=>{const o=byId(e.from===mid?e.to:e.from);return o?esc(o.title):""}).filter(Boolean);
   let body;if(m.k==="img"&&src)body='<div class="mvb mvi"><img src="'+esc(src)+'" alt="'+esc(m.t)+'"></div>';
+  else if(m.k==="arq")body='<div class="mvb mve"><p>'+esc(m.t)+'</p><a href="'+esc(m.u)+(fOwn(m.u)?"&dl=1":"")+'" download>baixar o arquivo ↓</a></div>';
+  else if((m.k==="video"||m.k==="audio")&&fOwn(m.u))body='<div class="mvb mvv"><video controls autoplay src="'+esc(m.u)+'" style="width:100%;height:100%;background:#000"></video></div>';
   else if(emb)body='<div class="mvb '+(m.k==="pdf"?'mvp':'mvv')+'"><iframe src="'+esc(emb)+'" title="'+esc(m.t)+'" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   else body='<div class="mvb mve"><p>'+(okUrl(m.u)?'Esta mídia não pode ser mostrada aqui dentro.':'Sem link ou imagem.')+'</p>'+lk+'</div>';
   mv.innerHTML='<div class="mvx"><div class="mvh"><span><b>'+esc(m.t)+'</b><small>'+MK[m.k].n+(dom(m.u)?' · '+esc(dom(m.u)):'')+'</small></span><button data-mv="x" aria-label="Fechar">×</button></div>'+body
@@ -3868,7 +3871,7 @@ document.addEventListener("paste",e=>{if($("#p-rede").hidden||isRO()||document.q
   window.__mPaste=1;addBlock("midia");window.__mPaste=0;const n=S.nodes[S.nodes.length-1];if(n&&n.type==="midia"){n.mk=k;n.url=t;n.title=(k==="video"?"Vídeo":k==="pdf"?"PDF":k==="img"?"Imagem":"Site")+" · "+dom(t);save();render()}});
 /* imagem enviada: reduzida no navegador */
 function mShrink(f,M,cb,msg){if(!f||!/^image\//.test(f.type)){msg("Escolha um arquivo de imagem.");return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,M/Math.max(im.naturalWidth||M,im.naturalHeight||M)),w=Math.max(1,Math.round((im.naturalWidth||M)*k)),h=Math.max(1,Math.round((im.naturalHeight||M)*k));
-  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);let u=c.toDataURL("image/jpeg",.8);if(u.length>260000)u=c.toDataURL("image/jpeg",.6);if(u.length>360000){msg("Imagem grande demais mesmo reduzida.");return}cb(u)};im.onerror=()=>msg("Não foi possível ler esta imagem.");im.src=r.result};r.readAsDataURL(f)}
+  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);let u=c.toDataURL("image/jpeg",.8);if(u.length>600000)u=c.toDataURL("image/jpeg",.6);if(u.length>900000){msg("Imagem grande demais mesmo reduzida.");return}cb(u)};im.onerror=()=>msg("Não foi possível ler esta imagem.");im.src=r.result};r.readAsDataURL(f)}
 /* formulário: mídia e anexos */
 let miImg="",axTmp=[];
 function miShow(){const s=miImg||(okUrl($("#f-url").value)&&$("#f-mk").value==="img"?$("#f-url").value:"");$("#mi-prev").hidden=!s;if(s)$("#mi-prev").src=s;$("#mi-none").hidden=!!s;$("#mi-x").hidden=!miImg;
@@ -3880,14 +3883,60 @@ $("#f-mk").onchange=miShow;$("#f-url").oninput=miShow;
 $("#mi-f").onchange=e=>{const f=e.target.files[0];e.target.value="";mShrink(f,900,u=>{miImg=u;miShow()},t=>alertSoft(t))};
 $("#mi-x").onclick=()=>{miImg="";miShow()};
 function alertSoft(t){const s=$("#sm-ax")||{};s.textContent=t}
-function axDraw(){$("#ax-l").innerHTML=axTmp.map((a,i)=>'<div class="axr"><span class="axk">'+MK[a.k].i+'</span><span class="axt">'+esc(a.t||MK[a.k].n)+(a.u?' <small>'+esc(dom(a.u))+'</small>':a.img?' <small>imagem enviada</small>':'')+'</span><button type="button" class="axv" data-axv="'+i+'" aria-pressed="'+!!a.priv+'" title="Quem vê este anexo">'+(a.priv?'só logados':'todos')+'</button><button type="button" data-axd="'+i+'" aria-label="Remover anexo">×</button></div>').join("");
-  $("#sm-ax").textContent=axTmp.length?axTmp.length+" anexo"+(axTmp.length>1?"s":""):""}
+function axDraw(){$("#ax-l").innerHTML=axTmp.map((a,i)=>'<div class="axr"><span class="axk">'+MK[a.k].i+'</span><span class="axt">'+esc(a.t||MK[a.k].n)+(a.fn?' <small>'+esc(a.fn)+(a.fz?' · '+fSz(a.fz):'')+'</small>':a.u?' <small>'+esc(dom(a.u))+'</small>':a.img?' <small>imagem enviada</small>':'')+'</span><button type="button" class="axv" data-axv="'+i+'" aria-pressed="'+!!a.priv+'" title="Quem vê este anexo">'+(a.priv?'só logados':'todos')+'</button><button type="button" data-axd="'+i+'" aria-label="Remover anexo">×</button></div>').join("");
+  $("#sm-ax").textContent=axTmp.length?axTmp.length+" anexo"+(axTmp.length>1?"s":""):"";{const up=!!window.__upl;$("#ax-f").accept=up?"":"image/*";$("#ax-f").multiple=true;$("#mx-f").accept=up?"":"image/*";const h=$("#ax-hint");if(h)h.innerHTML=up?'Vídeos, PDFs e páginas entram por link (Drive, YouTube, Moodle…). Arquivos de qualquer tipo (até '+fSz(window.__maxFile||0)+') também podem ser <label class="lnk" for="ax-f">enviados</label> ou arrastados para o bloco.':'Vídeos, PDFs e páginas entram por link (Drive, YouTube, Moodle…). Imagens também podem ser <label class="lnk" for="ax-f">enviadas</label> ou arrastadas para o bloco.'}}
 $("#ax-ok").onclick=()=>{const k=$("#ax-k").value,u=$("#ax-u").value.trim(),t=$("#ax-t").value.trim();if(!okUrl(u)){$("#sm-ax").textContent="Cole um link que comece com https://";$("#ax-u").focus();return}
   axTmp.push({k:k||mKind(u),t:t||MK[k].n,u});$("#ax-u").value="";$("#ax-t").value="";axDraw()};
-$("#ax-f").onchange=e=>{const f=e.target.files[0];e.target.value="";mShrink(f,900,u=>{axTmp.push({k:"img",t:$("#ax-t").value.trim()||f.name.replace(/\.[^.]+$/,""),img:u});$("#ax-t").value="";axDraw()},t=>{$("#sm-ax").textContent=t})};
+$("#ax-f").onchange=async e=>{const fs=[...e.target.files];e.target.value="";for(const f of fs){try{$("#sm-ax").textContent="Enviando "+f.name+"…";const o=await fPut(f,q=>{$("#sm-ax").textContent="Enviando "+f.name+" · "+Math.round(q*100)+"%"});axTmp.push({k:o.k,t:$("#ax-t").value.trim()||fBase(f.name),u:o.u,img:o.img||undefined,fn:o.fn,fz:o.fz});$("#ax-t").value="";axDraw()}catch(x){$("#sm-ax").textContent=fErr(x);return}}};
 $("#ax-u").addEventListener("input",()=>{const u=$("#ax-u").value.trim();if(okUrl(u))$("#ax-k").value=mKind(u)});
 $("#ax-l").onclick=e=>{const v=e.target.closest("[data-axv]");if(v){const a=axTmp[+v.dataset.axv];a.priv=!a.priv;if(!a.priv)delete a.priv;axDraw();return}const b=e.target.closest("[data-axd]");if(b){axTmp.splice(+b.dataset.axd,1);axDraw()}};
 
+/* 3.4 arrastar arquivos para a rede: como referência ou como registro (bloco de mídia), ou como anexo de uma atividade */
+const FEXT=n=>(/\.([a-z0-9]{1,8})$/i.exec(n||"")||[])[1]||"";
+const fBase=n=>String(n||"arquivo").replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim()||"arquivo";
+const fKind=f=>/^image\//.test(f.type)||/^(png|jpe?g|gif|webp|svg|avif)$/i.test(FEXT(f.name))?"img":/^(video|audio)\//.test(f.type)||/^(mp4|webm|mov|mp3|m4a|ogg|wav)$/i.test(FEXT(f.name))?"video":f.type==="application/pdf"||/^pdf$/i.test(FEXT(f.name))?"pdf":"arq";
+const fSz=n=>n>=1048576?(n/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const fOwn=u=>/[?&]a=arq&id=[a-f0-9]{32}/.test(String(u||""));
+let fTt=null;
+function fToast(t,keep){let b=$("#fup");if(!b){b=document.createElement("div");b.id="fup";b.setAttribute("role","status");b.setAttribute("aria-live","polite");document.body.appendChild(b)}
+  b.textContent=t;b.hidden=false;clearTimeout(fTt);if(!keep)fTt=setTimeout(()=>{b.hidden=true},5000)}
+function fErr(e){const c=e&&e.error;return c==="too_large"?"Arquivo grande demais"+(window.__maxFile?" (o limite é "+fSz(window.__maxFile)+")":"")+".":c==="unauthorized"?"Entre na sua conta para enviar arquivos.":c==="csrf"?"Sessão expirada: recarregue a página.":e&&e.msg?e.msg:"Não foi possível enviar o arquivo."}
+/* guarda o arquivo: no servidor (em partes, sem limite do PHP) ou, sem servidor, só imagens reduzidas dentro do plano */
+async function fPut(f,prog){
+  if(window.__upl){if(window.__maxFile&&f.size>window.__maxFile)throw{error:"too_large"};const j=await window.__upl(f,prog);return{k:fKind(f),u:new URL(j.url,location.href).href,fn:j.name,fz:j.size}}
+  if(fKind(f)!=="img"||/svg/.test(f.type))throw{msg:"Nesta versão, sem servidor, só entram imagens arrastadas. PDFs, vídeos e outros arquivos entram por link, ou na versão com servidor."};
+  const u=await new Promise((res,rej)=>mShrink(f,1400,res,t=>rej({msg:t})));return{k:"img",u:"",img:u,fn:f.name,fz:f.size}}
+function fOv(on){let o=$("#fov");if(!o){o=document.createElement("div");o.id="fov";o.textContent="Solte para adicionar à rede";document.body.appendChild(o)}
+  if(on){const r=pr.getBoundingClientRect();o.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px"}o.hidden=!on}
+const fHas=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes("Files");
+pr.addEventListener("dragenter",e=>{if(isRO()||!fHas(e))return;e.preventDefault();fOv(true)});
+pr.addEventListener("dragover",e=>{if(isRO()||!fHas(e))return;e.preventDefault();e.dataTransfer.dropEffect="copy"});
+pr.addEventListener("dragleave",e=>{if(!pr.contains(e.relatedTarget))fOv(false)});
+pr.addEventListener("drop",e=>{if(!fHas(e))return;e.preventDefault();fOv(false);if(isRO())return;
+  const fs=[...e.dataTransfer.files].filter(f=>f.size>0);if(!fs.length){fToast("Pastas não podem ser arrastadas: solte os arquivos.");return}
+  const nd=e.target.closest&&e.target.closest(".node"),n=nd&&byId(nd.dataset.id);
+  if(n&&isAct(n)){fAnex(n,fs);return}
+  const wr=world.getBoundingClientRect();fAsk(fs,(e.clientX-wr.left)/Z,(e.clientY-wr.top)/Z)});
+document.addEventListener("dragend",()=>fOv(false));
+document.addEventListener("drop",e=>{if(fHas(e)&&!e.defaultPrevented)e.preventDefault();fOv(false)});
+document.addEventListener("dragover",e=>{if(fHas(e))e.preventDefault()});
+function fAsk(fs,x,y){let m=$("#menu");if(m)m.remove();m=document.createElement("div");m.id="menu";m.style.left=x+"px";m.style.top=y+"px";m.style.transform="scale("+1/Z+")";m.style.transformOrigin="0 0";
+  m.innerHTML='<p class="mh">'+(fs.length>1?fs.length+" arquivos":"“"+esc(fs[0].name)+"”")+' soltar como</p><button data-fk="reg"><i class="g g-midia" style="background:'+col("midia")+'"></i>Registro (bloco de mídia)</button>'+(window.__upl?'<button data-fk="ref"><i class="g g-ref" style="background:'+col("ref")+'"></i>Referência (bibliografia)</button>':'');
+  world.appendChild(m);{const r=m.getBoundingClientRect(),q=pr.getBoundingClientRect(),dx=Math.max(0,r.right-q.right+8),dy=Math.max(0,r.bottom-q.bottom+8);if(dx)m.style.left=Math.max(0,x-dx/Z)+"px";if(dy)m.style.top=Math.max(0,y-dy/Z)+"px"}
+  m.onclick=ev=>{const b=ev.target.closest("[data-fk]");if(!b)return;m.remove();fRun(fs,b.dataset.fk,Math.max(0,Math.round(x)),Math.max(0,Math.round(y)))}}
+async function fRun(fs,how,x,y){let ok=0;
+  for(let i=0;i<fs.length;i++){const f=fs[i],pre=(fs.length>1?"("+(i+1)+"/"+fs.length+") ":"")+f.name;
+    try{fToast("Enviando "+pre+"…",true);const o=await fPut(f,q=>fToast("Enviando "+pre+" · "+Math.round(q*100)+"%",true)),px=x+(i%3)*270,py=y+Math.floor(i/3)*190,t=fBase(f.name);
+      if(how==="ref"){const tp=o.k==="video"?(/^audio\//.test(f.type)||/^(mp3|m4a|ogg|wav)$/i.test(FEXT(f.name))?"podcast":"video"):o.k==="img"?"web":"texto";
+        const r={id:"r"+Date.now().toString(36)+Math.floor(Math.random()*999),tipo:tp,titulo:t,url:o.u,nota:"Arquivo enviado: "+o.fn+" ("+fSz(o.fz)+")."};S.refs.push(r);baseUp([r]);addRefNode(r,px,py)}
+      else{window.__mPaste=1;addBlock("midia",px,py);window.__mPaste=0;const n=S.nodes[S.nodes.length-1];if(n&&n.type==="midia"){Object.assign(n,{title:t,mk:o.k,url:o.u,img:o.img||"",fn:o.fn,fz:o.fz,pub:true});save();render()}}
+      ok++}catch(e){fToast(f.name+": "+fErr(e));return}}
+  fToast(ok+(ok>1?" arquivos adicionados à rede.":" arquivo adicionado à rede."))}
+async function fAnex(n,fs){let ok=0;
+  for(let i=0;i<fs.length;i++){const f=fs[i],pre=(fs.length>1?"("+(i+1)+"/"+fs.length+") ":"")+f.name;
+    try{fToast("Enviando "+pre+"…",true);const o=await fPut(f,q=>fToast("Enviando "+pre+" · "+Math.round(q*100)+"%",true));
+      const m=byId(n.id);if(!m)return;m.anx=(m.anx||[]).concat([{k:o.k,t:fBase(f.name),u:o.u,img:o.img||undefined,fn:o.fn,fz:o.fz}]);save();render();ok++}catch(e){fToast(f.name+": "+fErr(e));return}}
+  fToast(ok+(ok>1?" anexos adicionados":" anexo adicionado")+" a “"+n.title+"”.")}
 /* vistas da rede (inspiradas no Kumu): Livre, Mapa, Grupos, Linha do tempo e Apresentação */
 const KPAL=["#4f86b8","#e08a2e","#5c9a4e","#8b62b5","#c4544b","#3a9c9c","#b58b2e","#7a7a7a"];
 const KV={v:"livre",cor:"tipo",tam:"em",grp:"modulo",foco:0,dest:"",filt:"",pan:false};

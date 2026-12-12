@@ -97,6 +97,7 @@ Abra o `api.php` e procure o bloco **AJUSTES DA INSTALAÇÃO**, logo no começo:
 | `PRIVACY_CONTACT` | e-mail para pedidos sobre dados pessoais (LGPD), mostrado no aviso de privacidade |
 | `DB_FILE` | onde fica o banco de dados; o ideal é fora da pasta pública |
 | `MAX_BYTES` | tamanho máximo de um plano salvo |
+| `MAX_ARQUIVO_MB` | tamanho máximo de cada arquivo arrastado ou anexado, em MB (200 por padrão) |
 | `RESET_TTL` | validade do link de troca de senha, em segundos |
 
 Os valores em texto ficam entre aspas simples: `'assim'`. **Ao subir uma versão nova**, o `api.php` é substituído: copie de volta os valores que você tinha mudado.

@@ -592,3 +592,13 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - A pontuação do bloco síntese passa a ser a **soma das etapas**: se alguma etapa é avaliativa, o composto conta como avaliativo e vale a soma. Isso entra no resumo da disciplina e na tabela de avaliação do plano de ensino, sem contar duas vezes. Se nenhuma etapa for avaliativa, valem a avaliação e os pontos do próprio bloco síntese; ao desfazer o composto, eles voltam.
 - Ao ver o bloco, a seção *Etapas* traz a mesma lista e cada etapa diz *avaliativa, N pts* ou *não avaliativa*.
 - Na tabela de avaliação do plano de ensino, a atividade composta mostra embaixo do nome a soma das etapas (por exemplo, *Estudo de referências (5 pts) + Orientação (não avaliativa) + Maquete (15 pts)*).
+
+## 3.4 · 12/12/2026 — Arrastar arquivos para a rede e arquivos maiores
+
+- **Arraste imagens e arquivos para dentro da rede.** Ao soltar na área vazia, aparece a pergunta *soltar como*: **Registro** (vira um bloco de mídia: imagem, vídeo, áudio, PDF ou arquivo) ou **Referência** (entra na bibliografia, com o arquivo como link). Vários arquivos de uma vez ficam lado a lado. Solto **em cima de uma atividade**, o arquivo vira **anexo** dela.
+- **Novo tipo de mídia: arquivo.** Qualquer documento (planilha, zip, apresentação…) aparece como um cartão com nome, tipo e tamanho; ao abrir, dá para baixar. Imagens, PDFs, vídeos e áudios enviados abrem no visualizador do plano (o vídeo avança e retrocede).
+- **Limite maior.** Na versão com servidor, cada arquivo pode ter até **200 MB** (antes, só imagens pequenas dentro do plano). O envio é feito em **partes de 1 MB**, então não esbarra no limite do PHP nem do servidor. Para mudar o número, edite `MAX_ARQUIVO_MB` no começo do `api.php`.
+- Os arquivos ficam na pasta `data/arquivos` do servidor, fora do plano (o plano continua com o limite de 4 MB). Eles **não entram na cópia de segurança (.sqlite)**: guarde essa pasta junto.
+- Em *minha conta › administração › cópias* há uma linha **arquivos enviados** com o total e o botão para apagar os que nenhum plano usa mais (com mais de um dia).
+- Os botões *enviar imagem* dos anexos e do carrossel passaram a aceitar qualquer arquivo e vários de uma vez (na versão com servidor).
+- **Sem servidor** (versão em um arquivo só): só imagens, reduzidas para dentro do plano; o limite por imagem subiu de cerca de 360 KB para 900 KB.

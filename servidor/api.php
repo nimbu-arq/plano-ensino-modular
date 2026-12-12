@@ -12,6 +12,7 @@ declare(strict_types=1);
 const ALLOW_REGISTER = false;                   // valor inicial do cadastro livre; depois quem é administrador liga e desliga em "minha conta"
 const DB_FILE = __DIR__ . '/data/plano.sqlite'; // ideal: um caminho fora da pasta pública
 const MAX_BYTES = 4000000;                      // tamanho máximo de um plano salvo, em bytes (4 MB)
+const MAX_ARQUIVO_MB = 200;                     // tamanho máximo de um arquivo enviado por arrastar ou anexar, em MB (vai em partes de 1 MB, então não depende do limite do PHP)
 const MAIL_FROM = '';                           // remetente dos e-mails de redefinição; vazio = noreply@<domínio>
 const RESET_TTL = 3600;                         // validade do link de redefinição de senha, em segundos (1 hora)
 const PRIVACY_CONTACT = '';                     // e-mail para pedidos sobre dados pessoais (LGPD), mostrado no aviso de privacidade; vazio = sem contato
@@ -83,6 +84,7 @@ function db(): PDO {
     $pdo->exec('CREATE INDEX IF NOT EXISTS versions_doc ON versions(doc_id, saved_at)');
     // ajustes do site, alterados pela administração sem mexer nos arquivos
     $pdo->exec('CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, name TEXT NOT NULL, size INTEGER NOT NULL, by_id INTEGER, at INTEGER NOT NULL)');
     // a conta admin é fixa: sempre existe e sempre é administradora
     $s = $pdo->prepare('SELECT id FROM users WHERE email=?');
     $s->execute([ADMIN_LOGIN]);
@@ -230,6 +232,27 @@ function valid_state(): string {
     return $st;
 }
 // visitantes sem login não recebem mídias e anexos marcados como "só quem está logado"
+
+// ===== arquivos enviados (arrastar para a rede e anexos) =====
+const ARQ_DIR = __DIR__ . '/data/arquivos';
+const ARQ_CH = 1000000;   // tamanho de cada parte enviada pelo navegador (abaixo de 1 MB, o limite padrão do nginx)
+const ARQ_INLINE = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'gif' => 'image/gif', 'webp' => 'image/webp', 'pdf' => 'application/pdf',
+    'mp4' => 'video/mp4', 'webm' => 'video/webm', 'mov' => 'video/quicktime', 'mp3' => 'audio/mpeg', 'ogg' => 'audio/ogg', 'wav' => 'audio/wav', 'm4a' => 'audio/mp4', 'txt' => 'text/plain; charset=utf-8'];
+function arq_name(string $n): string {
+    $n = basename(str_replace('\\', '/', $n));
+    $n = preg_replace('~[\x00-\x1f\x7f"<>|?*]~u', '', $n) ?? '';
+    $n = trim($n);
+    if ($n === '' || $n[0] === '.') $n = 'arquivo' . $n;
+    return mb_substr($n, 0, 150);
+}
+function arq_path(string $id): string { return ARQ_DIR . '/' . $id; }
+function arq_ref(PDO $p, string $id): bool {   // algum plano, versão, coleção ou referência ainda usa este arquivo?
+    $q = '%' . $id . '%';
+    foreach ([['docs', 'json'], ['versions', 'json'], ['shared', 'json'], ['refbase', 'json'], ['cols', 'items'], ['plans', 'json']] as [$t, $c]) {
+        try { $s = $p->prepare("SELECT 1 FROM $t WHERE $c LIKE ? LIMIT 1"); $s->execute([$q]); if ($s->fetchColumn()) return true; } catch (Throwable $e) {}
+    }
+    return false;
+}
 // ===== federação: troca de blocos entre instalações =====
 function cfg_get(PDO $p, string $k, string $def = ''): string {
     $s = $p->prepare('SELECT v FROM cfg WHERE k=?'); $s->execute([$k]); $v = $s->fetchColumn();
@@ -492,7 +515,7 @@ switch ($_GET['a'] ?? '') {
     case 'me':
         $u = me($p); $weak = false;
         if ($u) { $s = $p->prepare('SELECT email, pass FROM users WHERE id=?'); $s->execute([uid()]); $r = $s->fetch(); $weak = $r && $r['email'] === ADMIN_LOGIN && password_verify(ADMIN_INICIAL, (string)$r['pass']); }
-        out(['user' => $u, 'csrf' => $_SESSION['csrf'], 'allowRegister' => reg_open($p), 'privacy' => PRIVACY_CONTACT, 'weakAdmin' => $weak, 'fedOn' => $u ? cfg_get($p, 'fed_on', '0') === '1' : false]
+        out(['user' => $u, 'csrf' => $_SESSION['csrf'], 'allowRegister' => reg_open($p), 'privacy' => PRIVACY_CONTACT, 'weakAdmin' => $weak, 'fedOn' => $u ? cfg_get($p, 'fed_on', '0') === '1' : false, 'maxFile' => MAX_ARQUIVO_MB * 1048576]
             + ($u && !empty($u['adm']) ? ['fedPend' => count(array_filter(fed_in($p), fn($x) => ($x['st'] ?? '') === 'pend'))] : []));
 
     case 'register':
@@ -1090,6 +1113,85 @@ switch ($_GET['a'] ?? '') {
           ->execute([$v['json'], $nv, vinfo((string)$v['json'])['label'], time(), $who . ' (restaurou a versão de ' . date('d/m H:i', (int)$v['saved_at']) . ')', $id]);
         $p->exec('COMMIT');
         out(['ok' => true, 'version' => $nv]);
+
+    case 'up_part': { // envio de arquivo em partes (cada parte vai como corpo bruto)
+        need_post();
+        $u = uid();
+        $id = (string)($_GET['id'] ?? ''); $i = (int)($_GET['i'] ?? -1); $n = (int)($_GET['n'] ?? 0); $sz = (int)($_GET['sz'] ?? -1);
+        if (!preg_match('~^[a-f0-9]{32}$~', $id)) fail('bad_request', 400);
+        if ($sz < 0 || $sz > MAX_ARQUIVO_MB * 1048576) fail('too_large', 413);
+        $esp = max(1, intdiv($sz + ARQ_CH - 1, ARQ_CH));
+        if ($n !== $esp || $i < 0 || $i >= $n) fail('bad_request', 400);
+        if (!is_dir(ARQ_DIR)) @mkdir(ARQ_DIR, 0750, true);
+        $in = fopen('php://input', 'rb'); $buf = $in ? stream_get_contents($in, ARQ_CH + 1) : false;
+        if ($buf === false || strlen($buf) > ARQ_CH) fail('too_large', 413);
+        $esperado = $i < $n - 1 ? ARQ_CH : $sz - ($n - 1) * ARQ_CH;
+        if (strlen($buf) !== $esperado) fail('bad_chunk', 422);
+        $tmp = arq_path($id) . '.part';
+        $f = fopen($tmp, 'c+b'); if (!$f) fail('write_failed', 500);
+        fseek($f, $i * ARQ_CH); $w = fwrite($f, $buf); fclose($f);
+        if ($w !== strlen($buf)) fail('write_failed', 500);
+        if ($i < $n - 1) out(['ok' => true, 'done' => false]);
+        if ((int)@filesize($tmp) !== $sz) { @unlink($tmp); fail('bad_chunk', 422); }
+        $nome = arq_name((string)($_GET['nm'] ?? 'arquivo'));
+        rename($tmp, arq_path($id));
+        $p->prepare('INSERT OR REPLACE INTO files(id,name,size,by_id,at) VALUES(?,?,?,?,?)')->execute([$id, $nome, $sz, $u, time()]);
+        out(['ok' => true, 'done' => true, 'id' => $id, 'name' => $nome, 'size' => $sz, 'url' => 'api.php?a=arq&id=' . $id]);
+    }
+
+    case 'arq': { // entrega o arquivo (com suporte a vídeo que avança e retrocede)
+        $id = (string)($_GET['id'] ?? '');
+        if (!preg_match('~^[a-f0-9]{32}$~', $id)) fail('not_found', 404);
+        $s = $p->prepare('SELECT name,size FROM files WHERE id=?'); $s->execute([$id]); $r = $s->fetch();
+        $path = arq_path($id);
+        if (!$r || !is_file($path)) fail('not_found', 404);
+        if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+        $ext = strtolower(pathinfo((string)$r['name'], PATHINFO_EXTENSION));
+        $mime = ARQ_INLINE[$ext] ?? 'application/octet-stream';
+        $inline = isset(ARQ_INLINE[$ext]) && empty($_GET['dl']);
+        $size = (int)$r['size']; $ini = 0; $fim = $size - 1; $code = 200;
+        if (preg_match('~^bytes=(\d*)-(\d*)$~', (string)($_SERVER['HTTP_RANGE'] ?? ''), $m) && ($m[1] !== '' || $m[2] !== '')) {
+            if ($m[1] === '') { $ini = max(0, $size - (int)$m[2]); } else { $ini = (int)$m[1]; if ($m[2] !== '') $fim = min($fim, (int)$m[2]); }
+            if ($ini > $fim || $ini >= $size) { header('Content-Range: bytes */' . $size); http_response_code(416); exit; }
+            $code = 206;
+        }
+        header_remove('Cache-Control'); header_remove('Content-Type');
+        header('Content-Type: ' . $mime);
+        header('Cache-Control: private, max-age=86400');
+        header('Accept-Ranges: bytes');
+        header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . "; filename*=UTF-8''" . rawurlencode((string)$r['name']));
+        if ($code === 206) header("Content-Range: bytes $ini-$fim/$size");
+        http_response_code($code);
+        header('Content-Length: ' . ($fim - $ini + 1));
+        $f = fopen($path, 'rb'); fseek($f, $ini); $falta = $fim - $ini + 1;
+        while ($falta > 0 && !feof($f)) { $d = fread($f, min(1048576, $falta)); if ($d === false || $d === '') break; echo $d; $falta -= strlen($d); flush(); }
+        fclose($f); exit;
+    }
+
+    case 'arq_info': { // administração: quanto espaço os arquivos ocupam e quantos não são usados por nenhum plano
+        admin($p);
+        $tot = 0; $bytes = 0; $orf = 0; $obytes = 0;
+        foreach ($p->query('SELECT id,size,at FROM files')->fetchAll() as $r) {
+            $tot++; $bytes += (int)$r['size'];
+            if (time() - (int)$r['at'] > 86400 && !arq_ref($p, (string)$r['id'])) { $orf++; $obytes += (int)$r['size']; }
+        }
+        out(['count' => $tot, 'bytes' => $bytes, 'orphans' => $orf, 'orphanBytes' => $obytes, 'maxMb' => MAX_ARQUIVO_MB]);
+    }
+
+    case 'arq_gc': { // administração: apaga arquivos que nenhum plano usa mais (com mais de 1 dia)
+        need_post(); admin($p);
+        $n = 0; $b = 0;
+        foreach ($p->query('SELECT id,size,at FROM files')->fetchAll() as $r) {
+            if (time() - (int)$r['at'] <= 86400 || arq_ref($p, (string)$r['id'])) continue;
+            @unlink(arq_path((string)$r['id']));
+            $p->prepare('DELETE FROM files WHERE id=?')->execute([$r['id']]);
+            $n++; $b += (int)$r['size'];
+        }
+        // partes de envios interrompidos há mais de um dia
+        foreach (glob(ARQ_DIR . '/*.part') ?: [] as $pf) if (time() - (int)@filemtime($pf) > 86400) @unlink($pf);
+        out(['ok' => true, 'removed' => $n, 'bytes' => $b]);
+    }
+
 
     case 'save':
         need_post();
