@@ -619,3 +619,12 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Administração.** Em *administração › Disciplinas*, a administração vê todas as disciplinas e as contas vinculadas (ou *sem professor com conta*) e abre qualquer uma.
 - **Também leciono.** Contas de administração não entram na lista de professores, a menos que marquem *também leciono* em *meus dados*.
 - Os vínculos ficam dentro do plano e **não saem** na leitura pública.
+
+## 3.8 — quem pode editar cada disciplina (13/12/2026)
+
+- Três níveis de edição por disciplina, definidos só pela administração: **todas as contas** (padrão, como antes, com o aviso "você não é professor desta disciplina"), **só professores** (edita quem está vinculado em "Professores com conta", além da administração; exige ao menos um vínculo) e **travada** (só a administração edita).
+- Quem não pode editar abre a disciplina em modo leitura, com uma faixa explicando o motivo. Leitura pública e cópia de blocos para outros planos continuam iguais.
+- O servidor também recusa: `save`, exclusão e agenda `.ics` retornam `locked` (403); quem não é administrador não consegue mudar o nível (`mode_admin`); `só professores` sem vínculo retorna `no_teachers`.
+- Painel "disciplina": seletor **Edição** (visível só à administração). Aba admin "Disciplinas": seletor rápido por disciplina, com 🔒.
+- Nova ação `plan_mode` (administração). A lista de planos passa a trazer `edit`.
+- Atualizar: enviar `index.html` e `api.php`, depois Ctrl+F5.

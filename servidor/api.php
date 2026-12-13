@@ -233,6 +233,27 @@ function valid_state(): string {
 }
 // visitantes sem login não recebem mídias e anexos marcados como "só quem está logado"
 
+// ===== quem pode editar um plano: todas as contas, só professores vinculados ou só a administração =====
+function edit_mode(string $json): string {
+    $d = json_decode($json, true);
+    $m = is_array($d) && isset($d['info']) && is_array($d['info']) ? (string)($d['info']['edit'] ?? '') : '';
+    return $m === 'prof' || $m === 'lock' ? $m : 'all';
+}
+function edit_pu(string $json): array {
+    $d = json_decode($json, true);
+    $o = [];
+    if (is_array($d) && isset($d['info']['pu']) && is_array($d['info']['pu'])) foreach ($d['info']['pu'] as $x) if (is_array($x) && isset($x['u'])) $o[] = (int)$x['u'];
+    return $o;
+}
+function can_edit(PDO $p, string $json): bool {
+    $m = me($p);
+    if (!$m) return false;
+    if (!empty($m['adm'])) return true;
+    $mode = edit_mode($json);
+    if ($mode === 'all') return true;
+    if ($mode === 'lock') return false;
+    return in_array((int)$m['id'], edit_pu($json), true);
+}
 // ===== arquivos enviados (arrastar para a rede e anexos) =====
 const ARQ_DIR = __DIR__ . '/data/arquivos';
 const ARQ_CH = 1000000;   // tamanho de cada parte enviada pelo navegador (abaixo de 1 MB, o limite padrão do nginx)
@@ -635,6 +656,26 @@ switch ($_GET['a'] ?? '') {
         unset($r);
         out(['users' => $rows, 'me' => (int)$_SESSION['uid']]);
 
+    case 'plan_mode': // administração: muda quem pode editar um plano (all, prof ou lock)
+        need_post(); admin($p);
+        $b = body();
+        $id = (int)($b['p'] ?? 0); $mode = (string)($b['mode'] ?? '');
+        if (!in_array($mode, ['all', 'prof', 'lock'], true)) fail('bad_request', 400);
+        $who = (string)(me($p)['email'] ?? '');
+        $p->exec('BEGIN IMMEDIATE');
+        $s = $p->prepare('SELECT json, version, updated_at, updated_by FROM docs WHERE id=? AND deleted_at IS NULL'); $s->execute([$id]); $r = $s->fetch();
+        if (!$r) { $p->exec('ROLLBACK'); fail('not_found', 404); }
+        $d = json_decode((string)$r['json']);
+        if (!is_object($d) || !isset($d->info) || !is_object($d->info)) { $p->exec('ROLLBACK'); fail('bad_request', 400); }
+        if ($mode === 'prof' && !edit_pu((string)$r['json'])) { $p->exec('ROLLBACK'); fail('no_teachers', 422); }
+        if ($mode === 'all') unset($d->info->edit); else $d->info->edit = $mode;
+        $st = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
+        snap($p, $id, (string)$r['json'], (int)$r['version'], (string)$r['updated_by'], '', false, (int)$r['updated_at']);
+        $v = (int)$r['version'] + 1;
+        $p->prepare('UPDATE docs SET json=?, version=?, updated_at=?, updated_by=? WHERE id=?')->execute([$st, $v, time(), $who, $id]);
+        $p->exec('COMMIT');
+        out(['ok' => true, 'version' => $v]);
+
     case 'teachers': // contas que podem ser vinculadas como professoras (administração só se marcou "também leciona")
         uid(); $m = me($p); if (!$m) fail('unauthorized', 401);
         $rows = $p->query('SELECT id, email, name FROM users WHERE adm=0 OR teach=1 ORDER BY name, email')->fetchAll();
@@ -880,6 +921,7 @@ switch ($_GET['a'] ?? '') {
             $row['ini'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($cal['ini'] ?? '')) ? $cal['ini'] : '';
             $row['priv'] = !empty($d['info']['priv']);
             $row['prof'] = cut((string)($d['info']['prof'] ?? ''), 300);
+            $row['edit'] = in_array($d['info']['edit'] ?? '', ['prof', 'lock'], true) ? $d['info']['edit'] : 'all';
             $row['pu'] = [];
             if (me($p) && is_array($d['info']['pu'] ?? null)) foreach ($d['info']['pu'] as $x) if (is_array($x) && isset($x['u'])) $row['pu'][] = (int)$x['u'];
             $row['fim'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($cal['fim'] ?? '')) ? $cal['fim'] : '';
@@ -955,6 +997,8 @@ switch ($_GET['a'] ?? '') {
         $b = body();
         $id = (int)($b['p'] ?? 0);
         if ((int)$p->query('SELECT COUNT(*) FROM docs WHERE deleted_at IS NULL')->fetchColumn() <= 1) fail('last', 409);
+        { $s = $p->prepare('SELECT json FROM docs WHERE id=?'); $s->execute([$id]); $j = $s->fetchColumn();
+          if ($j !== false && edit_mode((string)$j) !== 'all' && empty(me($p)['adm'])) fail('locked', 403); }
         // vai para a lixeira; só a administração apaga de vez
         $p->prepare('UPDATE docs SET deleted_at=?, deleted_by=? WHERE id=? AND deleted_at IS NULL')->execute([time(), (string)(me($p)['email'] ?? ''), $id]);
         out(['ok' => true, 'trash' => true]);
@@ -1080,6 +1124,7 @@ switch ($_GET['a'] ?? '') {
         $id = (int)($_GET['p'] ?? 0);
         $t = (string)(body()['ics'] ?? '');
         if (strpos($t, 'BEGIN:VCALENDAR') !== 0 || strlen($t) > 2000000) fail('bad_ics', 422);
+        { $s = $p->prepare('SELECT json FROM docs WHERE id=?'); $s->execute([$id]); $j = $s->fetchColumn(); if ($j !== false && !can_edit($p, (string)$j)) fail('locked', 403); }
         $s = $p->prepare('UPDATE docs SET ics=? WHERE id=? AND deleted_at IS NULL'); $s->execute([$t, $id]);
         if (!$s->rowCount()) fail('not_found', 404);
         out(['ok' => true, 'k' => ics_key($p, $id)]);
@@ -1223,6 +1268,10 @@ switch ($_GET['a'] ?? '') {
                 exit;
             }
             if ($r) {
+                $adm = !empty(me($p)['adm']);
+                if (!can_edit($p, (string)$r['json'])) { $p->exec('ROLLBACK'); fail('locked', 403); }
+                if (!$adm && edit_mode($st) !== edit_mode((string)$r['json'])) { $p->exec('ROLLBACK'); fail('mode_admin', 403); }
+                if (edit_mode($st) === 'prof' && !edit_pu($st)) { $p->exec('ROLLBACK'); fail('no_teachers', 422); }
                 snap($p, $id, (string)$r['json'], (int)$r['version'], (string)$r['updated_by'], '', false, (int)$r['updated_at']);
                 $v = (int)$r['version'] + 1;
                 $p->prepare('UPDATE docs SET json=?, version=?, label=?, updated_at=?, updated_by=? WHERE id=?')->execute([$st, $v, $label, time(), $who, $id]);
