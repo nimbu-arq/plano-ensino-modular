@@ -635,3 +635,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Novas formatações na barra de texto: sublinhado (`++texto++`, Ctrl+U), sobrescrito (`^^2^^`), subscrito (`~~2~~`), destaque (`==texto==`) e recuo do parágrafo (aumentar/diminuir, até 4 níveis, marca `>` no início da linha). Funcionam também em listas. Aplicar de novo sobre o mesmo trecho remove a marca.
 - Link: botão e Ctrl+K abrem uma janela com "Texto que aparece" e "Endereço do link". Com o cursor dentro de um link existente, a janela abre para editar ou remover. Aceita http, https e mailto.
 - "Limpar formatação" remove também as novas marcas.
+
+## 4.0 — PDF do bloco e roteiro da aula (13/12/2026)
+
+- Na visualização de um bloco, o botão da impressora gera a ficha do bloco em A4 (cabeçalho com disciplina e aula, dados do bloco, roteiro com a formatação, links com o endereço escrito, rodapé com autoria, versão e data). Usa a impressão do navegador: escolha "Salvar como PDF".
+- Na guia Aulas, cada aula ganhou "Roteiro em PDF": cabeçalho com data e horário, tabela de horários (com intervalos), o roteiro de cada atividade na ordem da aula, links e a lista do que fica fora de aula.
+- Funciona também para quem só lê (visitantes), pois não grava nada.

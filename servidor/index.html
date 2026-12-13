@@ -326,7 +326,7 @@ body.ro #chips button{display:none!important}
 .rt .cs{margin:2px 0 8px;color:#555}
 .rt h4{margin:12px 0 4px;font-size:14px}
 .rt p,.rt li{margin:3px 0;text-align:left}
-@media print{body.pr-rot>*:not(#proc){display:none!important}body.pr-rot #proc{display:block}.rt{break-inside:avoid}}
+@media print{@page{size:A4;margin:16mm 15mm 20mm}body.pr-rot>*:not(#proc){display:none!important}body.pr-rot #proc{display:block}.rt{break-inside:avoid}.pfoot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;border-top:.5px solid #999;padding-top:4px;font:10px/1.3 Arial,sans-serif;color:#555}.pfoot b{font-weight:600}.pfi{margin:6px 0 14px}.pfi table{width:100%;border-collapse:collapse;font-size:12px}.pfi th,.pfi td{border:.5px solid #888;padding:3px 6px;text-align:left;vertical-align:top}.pfi th{background:#f1efe8!important;font-weight:600}.pfi tr.iv td{color:#666;font-style:italic}.doc .pfl{font:11px/1.4 Arial,sans-serif;color:#444;margin:2px 0 8px}.doc .rt .dl{display:block}}.pfoot{display:none}@media print{.pfoot{display:flex}}
 .stc{margin-bottom:18px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0 14px}
 .kp{border:1.5px solid var(--ink);padding:8px 10px}
@@ -1139,7 +1139,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.9 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.0 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1486,7 +1486,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 
 <dialog id="ddlg"><h2>Exportar e importar</h2><p class="tot">Copie o texto abaixo para guardar seus dados. Para importar, cole aqui dados exportados e clique em Importar (isso substitui tudo o que existe agora).</p><textarea id="dd-t" spellcheck="false"></textarea><p class="mute" id="dd-m"></p><div class="acts"><button id="dd-x">Fechar</button><button id="dd-copy">Copiar</button><button id="dd-dl">Baixar arquivo</button><button class="pri" id="dd-imp">Importar</button></div></dialog>
 <div id="proc"></div>
-<dialog id="cdlg"><div class="cc-h"><span id="c-kind"></span><span class="nb"><button class="ib" id="c-edit" title="Editar" aria-label="Editar bloco"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 2.7l2.5 2.5L5.2 13.3l-3.2.7.7-3.2z"/></svg></button><button class="ib" id="c-x" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div><div id="c-body"></div></dialog>
+<dialog id="cdlg"><div class="cc-h"><span id="c-kind"></span><span class="nb"><button class="ib" id="c-edit" title="Editar" aria-label="Editar bloco"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 2.7l2.5 2.5L5.2 13.3l-3.2.7.7-3.2z"/></svg></button><button class="ib" id="c-pdf" title="Gerar PDF para impressão" aria-label="Gerar PDF para impressão"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6V2h7v4M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4.5h-7z"/></svg></button><button class="ib" id="c-x" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div><div id="c-body"></div></dialog>
 <dialog id="rdlg"><form method="dialog" id="rfrm" style="margin:0"><h2 id="rtit">Referência</h2>
   <label>Tipo de referência <button type="button" class="hlp" data-h="Os dados bibliográficos valem para todos os planos que usam esta referência. A classificação e as observações são só deste plano." aria-label="Ajuda: Os dados bibliográficos valem para todos os planos que usam esta referência. A classificação e as observações são só deste plano.">?</button><select id="r-tipo"></select></label>
   <div id="r-busca" class="rbusca"><label>Buscar por ISBN ou DOI<span class="rbr"><input id="r-ib" placeholder="ISBN (978-85-…) ou DOI (10.xxxx/…)" autocomplete="off" inputmode="text"><button type="button" id="r-ibb">buscar e preencher</button></span></label><small class="mute" id="r-ibm">ISBN: consulta BrasilAPI (CBL), Open Library e Google Books. DOI: consulta Crossref e DataCite (artigos, capítulos, anais, livros, teses). Preenche só os campos vazios; confira antes de salvar.</small></div>
@@ -2916,6 +2916,29 @@ function printRot(){
   $("#proc").innerHTML=h;document.body.classList.add("pr-rot");
   setTimeout(()=>{try{window.print()}catch(e){document.body.classList.remove("pr-rot")}},60);
 }
+function pFoot(){const i=S.info,v=((document.getElementById("lg")||{}).textContent||"").match(/versão [\d.]+/);return '<div class="pfoot"><span>'+esc(i.prof||"")+(i.inst?' · '+esc(i.inst):'')+'</span><span>'+esc(i.nome||"")+(i.per?' · '+esc(i.per):'')+' · plano de ensino modular'+(v?' · '+esc(v[0]):'')+' · '+new Date().toLocaleDateString("pt-BR")+'</span></div>'}
+function pLinks(n){const o=[],seen=new Set;const add=(t,u)=>{try{u=new URL(u,location.href).href}catch(e){return}if(u&&/^https?:/i.test(u)&&!seen.has(u)){seen.add(u);o.push([t,u])}};
+  [n.desc,n.sint].forEach(x=>String(x||"").replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(m,t,u)=>add(t,u)));(n.anx||[]).forEach(a=>{if(a&&a.u)add(a.t||a.n||a.u,a.u)});return o}
+function pPrint(h){$("#proc").innerHTML=h+pFoot();document.body.classList.add("pr-rot");setTimeout(()=>{try{window.print()}catch(e){document.body.classList.remove("pr-rot")}},60)}
+function printCard(id){const n=byId(id);if(!n)return;const i=S.info,dn=n.cp&&cpVar(n)?(cpView(n)||n):n;
+  const au=isAct(n)&&(n.aulas||[]).length?'Aula '+fmtA(n.aulas).toLowerCase().replace(/^aulas? /,""):"";
+  let h='<div class="doc"><div class="dh" style="display:flex;justify-content:space-between;border-bottom:1.5px solid #111;padding-bottom:4px"><span>'+esc(i.nome||"")+(i.per?' · '+esc(i.per):'')+'</span><span>'+esc(au)+'</span></div>';
+  h+='<section class="rt" style="--c:'+col(dn.type)+';margin-top:10px"><div class="rk">'+esc(T[dn.type].n)+'</div>'+roteiro(n)+'</section>';
+  const L=isAct(n)?pLinks(dn):[];if(L.length)h+='<h4>Links</h4><ul>'+L.map(x=>'<li>'+esc(x[0])+' — '+esc(x[1])+'</li>').join("")+'</ul>';
+  pPrint(h+'</div>')}
+function printAula(n){n=+n;const i=S.info,acts=S.nodes.filter(x=>isAct(x)&&live(x)).map(eff),Lz=lesson(n,acts),dts=aulaDates(),dd=dts[n-1];
+  const t0=hm(Lz.hi),cap=Lz.du*60,E=esc;
+  let h='<div class="doc"><div class="dh">'+(i.inst?'<b>'+E(i.inst).toUpperCase()+'</b><br>':'')+E(i.curso||"")+'</div><h1>ROTEIRO DA AULA '+n+'</h1><p class="dh">'+E(i.nome||"")+(i.per?' · '+E(i.per):'')+(i.prof?'<br>'+E(i.prof):'')+'</p>';
+  h+='<p class="pfl"><b>'+(dd?dBRs(dd)+' · ':'')+(t0!=null?mh(t0)+'–'+mh(t0+cap)+' · ':'')+fmtMin(cap)+'</b>'+(Lz.items.length?' · '+Lz.items.filter(x=>!x.iv).length+' atividade'+(Lz.items.filter(x=>!x.iv).length===1?'':'s'):'')+'</p>';
+  if(!Lz.items.length&&!Lz.fora.length)h+='<p class="ph">[Nenhuma atividade nesta aula]</p>';
+  else{
+    h+='<div class="pfi"><table><tr><th>Horário</th><th>Min</th><th>Atividade</th><th>Local</th></tr>'+Lz.items.map(it=>it.iv?'<tr class="iv"><td>'+(it.s!=null?mh(it.s)+'–'+mh(it.e):'')+'</td><td>'+it.min+'</td><td colspan="2">'+E(it.t||"Intervalo")+'</td></tr>':'<tr><td>'+(it.s!=null?mh(it.s)+'–'+mh(it.e):'')+'</td><td>'+it.min+'</td><td><b>'+E(it.b.title)+'</b>'+(it.cont?' <small>(continuação)</small>':'')+'<br><small>'+E(T[it.b.type].n)+'</small></td><td>'+E(ondeT(it.b))+'</td></tr>').join("")+'</table></div>';
+    const seen=new Set;Lz.items.forEach(it=>{if(it.iv||seen.has(it.b.id))return;seen.add(it.b.id);const nd=byId(it.b.id)||it.b;
+      h+='<section class="rt" style="--c:'+col(it.b.type)+'"><div class="rk">'+(it.s!=null?mh(it.s)+' · ':'')+fmtMin(it.min)+' · '+E(T[it.b.type].n)+'</div>'+roteiro(nd)+'</section>';
+      const L=pLinks(nd);if(L.length)h+='<ul class="pfl">'+L.map(x=>'<li>'+E(x[0])+' — '+E(x[1])+'</li>').join("")+'</ul>'});
+    if(Lz.fora.length)h+='<h3>Fora de aula</h3><ul>'+Lz.fora.map(f=>'<li><b>'+E(f.b.title)+'</b> ('+fmtMin(f.min)+')</li>').join("")+'</ul>'}
+  pPrint(h+'</div>')}
+$("#c-pdf").onclick=()=>{const id=$("#cdlg").dataset.id;$("#cdlg").close();printCard(id)};
 window.addEventListener("afterprint",()=>document.body.classList.remove("pr-rot"));
 $("#c-x").onclick=()=>$("#cdlg").close();
 $("#c-edit").onclick=()=>{const id=$("#cdlg").dataset.id;$("#cdlg").close();editNode(id)};
@@ -3879,7 +3902,7 @@ function aulasTab(){
   for(let n=1;n<=N;n++){
     const L=lesson(n,acts);if(auF==="com"&&!auArm&&!L.items.length&&!L.fora.length)continue;
     const cap=L.du*60,tot=Math.max(cap,L.used)||1,rest=cap-L.used,t0=hm(L.hi),A=au(n);
-    h+='<section class="au'+(auC.has(n)?' col':'')+'" data-au="'+n+'"><div class="auh"><h3><button class="auc" data-auc aria-expanded="'+!auC.has(n)+'" aria-label="Recolher ou expandir a aula '+n+'"></button>aula '+n+(AQ[n-1]?'<small>'+dBRs(AQ[n-1])+'</small>':'')+'</h3><span class="aut">'+(t0!=null?mh(t0)+'–'+mh(t0+cap):fmtMin(cap))+' · '+ha(Math.max(0,cap-L.items.filter(x=>x.iv).reduce((q,x)=>q+x.min,0))/60)+' h/a'+(L.items.some(x=>x.iv)?' <small class="mute">(sem intervalos)</small>':'')+'</span>'
+    h+='<section class="au'+(auC.has(n)?' col':'')+'" data-au="'+n+'"><div class="auh"><h3><button class="auc" data-auc aria-expanded="'+!auC.has(n)+'" aria-label="Recolher ou expandir a aula '+n+'"></button>aula '+n+(AQ[n-1]?'<small>'+dBRs(AQ[n-1])+'</small>':'')+'</h3><span class="aut">'+(t0!=null?mh(t0)+'–'+mh(t0+cap):fmtMin(cap))+' · '+ha(Math.max(0,cap-L.items.filter(x=>x.iv).reduce((q,x)=>q+x.min,0))/60)+' h/a'+(L.items.some(x=>x.iv)?' <small class="mute">(sem intervalos)</small>':'')+'</span><button type="button" class="auiv aupdf" data-aupdf="'+n+'" title="Gerar o roteiro desta aula em PDF para impressão">Roteiro em PDF</button>'
       +(ro?'':'<label>Início'+(!A.hi&&d.hi?' (padrão '+d.hi+')':'')+'<input type="time" data-auhi value="'+E(A.hi||"")+'"></label><label>Duração<span class="hmi"><input type="number" min="0" step="1" data-audh value="'+(A.du!=null&&A.du!==""?dH(A.du):"")+'" placeholder="'+dH(d.du)+'" aria-label="Horas"> h <input type="number" min="0" max="59" step="5" data-audm value="'+(A.du!=null&&A.du!==""?dM(A.du):"")+'" placeholder="'+dM(d.du)+'" aria-label="Minutos"> min</span></label>')+'</div>'
       +'<div class="aubar" role="img" aria-label="Ocupação da aula">'+L.items.map(it=>'<i style="width:'+(it.min/tot*100)+'%;background:'+(it.iv?'repeating-linear-gradient(135deg,var(--bd) 0 4px,transparent 4px 8px)':col(it.b.type))+'" title="'+E((it.iv?it.t:it.b.title)+" · "+fmtMin(it.min))+'"></i>').join("")+'</div>'
       +'<p class="mute aurest">'+(L.items.length?(rest>0?'Sobram '+fmtMin(rest)+' de '+fmtMin(cap)+'.':rest<0?'<b class="exc">Passa '+fmtMin(-rest)+' da duração da aula ('+fmtMin(cap)+').</b>':'Aula completa ('+fmtMin(cap)+').'):'Nenhuma atividade em aula.')+'</p>'
@@ -3932,6 +3955,7 @@ $("#aulas").addEventListener("change",e=>{
     b.dur=tot/60;done()}});
 $("#aulas").addEventListener("focusout",e=>{const w=e.target.closest(".hmi");if(w&&w.dataset.dirty&&!w.contains(e.relatedTarget)){delete w.dataset.dirty;setTimeout(render,0)}});
 $("#aulas").addEventListener("click",e=>{
+  {const pb=e.target.closest("[data-aupdf]");if(pb){printAula(pb.dataset.aupdf);return}}
   const rd=e.target.closest("[data-aurd]");if(rd){const id=rd.dataset.aurd;tab("rede");setTimeout(()=>{centerOn(id);SEL.clear();SEL.add(id);selPaint()},60);return}
   const un=e.target.closest("[data-un]");if(un){if(unDrag&&unDrag.moved)return;auArm=auArm===un.dataset.un?null:un.dataset.un;aulasTab();return}
   const pu=e.target.closest("[data-put]");if(pu){unPut(auArm,+pu.dataset.put);return}
