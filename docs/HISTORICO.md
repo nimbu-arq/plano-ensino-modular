@@ -646,3 +646,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 4.1 — correção no celular (13/12/2026)
 
 - Guia Aulas: as linhas de um bloco composto (etapas empilhadas) passavam da caixa da aula em telas estreitas, deslocando a página. Em telas até 640 px a linha agora quebra: horário, título, minutos e botões ↑ ↓ ficam em linhas que cabem na largura.
+
+## 4.2 — vincular professor com conta pela lista (13/12/2026)
+
+- Em *Professores com conta* (aba Disciplina), as contas disponíveis aparecem direto numa lista para escolher, sem precisar digitar. O campo ficou só como filtro por nome ou e-mail.
+- Se a busca das contas falhar, ela é refeita na próxima vez (antes a lista ficava vazia até recarregar a página).
+- Administradores só entram na lista com a opção "também leciona" marcada na conta.

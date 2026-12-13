@@ -4,7 +4,7 @@ Plano de ensino modular, por Erica Mattos e Diego Fagundes. Este quadro resume o
 
 Como ler: **base** quer dizer que o recurso já existia quando o histórico por versão começou (antes da 2.44). O histórico traz cada mudança com número a partir da 2.44; o que veio antes está descrito nele sem número próprio.
 
-Versão atual: **4.1** (13/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
+Versão atual: **4.2** (13/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
 
 ## 1. Montar a disciplina
 
@@ -93,6 +93,7 @@ Versão atual: **4.1** (13/12/2026). "S" marca recursos que só existem na vers�
 | Senha inicial `adminplano` | 2.96 |
 | Administração e rede de colaboração em abas próprias | 3.0 |
 | Professores com conta, "minhas disciplinas", aviso a quem não é da disciplina, admin que também leciona | 3.7 |
+| Escolher o professor numa lista das contas, sem digitar | 4.2 |
 | Quem pode editar cada disciplina: todas as contas, só professores ou travada | 3.8 |
 
 ## 7. Rede de colaboração entre instalações (S)
