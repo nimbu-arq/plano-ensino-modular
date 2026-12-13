@@ -379,13 +379,13 @@ nav .hi[aria-selected="true"] .tl{display:inline}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:8px 0}
 #c-sum{font-weight:600}
 #c-list .mi span:nth-child(2){font-size:14px}
-.tb{display:flex;align-items:center;gap:1px;margin:4px 0 0;opacity:.45;transition:opacity .15s}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:1px;margin:4px 0 0;opacity:.45;transition:opacity .15s}
 label:hover .tb,label:focus-within .tb,.tb:hover{opacity:1}
 .tb button{min-height:26px!important;min-width:28px;padding:0 6px;border:0!important;background:none!important;color:var(--mute);border-radius:4px!important;box-shadow:none!important}
 .tb button:hover,.tb button:focus-visible{color:var(--ink);background:var(--bg)!important}
 .tb svg{display:block}
 .tb .tbs{width:1px;height:14px;background:var(--bd);margin:0 4px}
-.tb+textarea{margin-top:2px}
+.tb+textarea{margin-top:2px}mark{background:#fff0a0;color:inherit;padding:0 1px;border-radius:2px}sup,sub{line-height:0}#lkdlg label{display:block;margin-top:10px}#lkdlg input{width:100%}#lkdlg .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .mdx p,.doc .mdx p,#c-body p,.cmx p{margin:0 0 .6em}.mdx p:last-child,#c-body p:last-child,.cmx p:last-child{margin-bottom:0}p.sp{margin:0!important;height:.9em}
 .mdx ul,.mdx ol,#c-body ul,#c-body ol{margin:0 0 .6em}
 .node .nd{white-space:pre-line}
@@ -1139,7 +1139,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.8 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.9 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -2875,10 +2875,10 @@ function roteiro(n){
     const kv=(k,v)=>v?'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>':"";
     h+='<p class="cs">'+E(e.mod||"Sem módulo")+(n.gh?' · <b>bloco fantasma: não entra nas contas</b>':'')+'</p><dl class="kv">'+kv("Tempo em aula",fmtH(hrs([e]).em)+" ("+ha(hrs([e]).em)+" h/a)")+kv("Tempo fora de aula",hrs([e]).fo?fmtH(hrs([e]).fo):"")+kv("Aulas",E(fmtA(n.aulas)+aDates(n.aulas)))+kv("Tempo por aula",E(paOf(n)))+kv("Local",E(ondeT(n)))+(n.type==="sintegracao"?kv("Sintegração",'<a href="'+E(n.surl||SXURL)+'" target="_blank" rel="noopener">abrir a ferramenta ↗</a>'):"")+kv("Responsável",E(respTxt(n)))
       +(n.type==="pratica"?kv("Formato",n.fmt==="grupo"?"Em grupo ("+(n.gsz||"?")+" pessoas)":"Individual")+kv("Avaliação",n.av?"Avaliativa, vale "+nn(n.pts||0)+" pontos":"Não avaliativa"):"")+'</dl>';
-    if(n.sint&&!n.desc)h+='<h4>Síntese</h4>'+md(n.sint);if(n.desc){const ls=n.desc.split("\n").map(x=>x.trim()).filter(Boolean);h+=(n.sint?'<h4>Síntese</h4>'+md(n.sint):'')+'<h4>Roteiro</h4>'+(ls.length>1&&!ls.some(x=>/^([-•*]|\d+[.)]) /.test(x))?'<ol>'+ls.map(x=>'<li>'+inl(E(x))+'</li>').join("")+'</ol>':md(n.desc))}
+    if(n.sint&&!n.desc)h+='<h4>Síntese</h4>'+md(n.sint);if(n.desc){const ls=n.desc.split("\n").map(x=>x.trim()).filter(Boolean);h+=(n.sint?'<h4>Síntese</h4>'+md(n.sint):'')+'<h4>Roteiro</h4>'+md(n.desc)}
     if(n.cp){const ch=cpChosen(n),vr=cpVar(n);if(ch.length)h+='<h4>Etapas</h4>'+(stIsHead(n)?stSumHTML(n,"stcd"):'');ch.forEach(x=>{const v=x.v,l2=(v.desc||"").split("\n").map(q=>q.trim()).filter(Boolean),vt=ntags(v);
       h+='<section class="cvr" style="--c:'+col(v.type)+'"><h4>'+E(v.title)+' <small class="mute">· '+fmtMin((+v.dur||0)*60)+(stIsHead(n)?' · '+(v.type==="pratica"&&v.av?'avaliativa, '+nn(+v.pts||0)+' pts':'não avaliativa'):'')+'</small></h4>'
-        +(v.sint?md(v.sint):'')+(v.desc?(v.sint?'<p class="cs" style="margin:8px 0 2px">Roteiro</p>':'')+(l2.length>1&&!l2.some(q=>/^([-•*]|\d+[.)]) /.test(q))?'<ol>'+l2.map(q=>'<li>'+inl(E(q))+'</li>').join("")+'</ol>':md(v.desc)):'')
+        +(v.sint?md(v.sint):'')+(v.desc?(v.sint?'<p class="cs" style="margin:8px 0 2px">Roteiro</p>':'')+md(v.desc):'')
         
         +(vt.length?'<p class="cs" style="margin-top:6px">'+vt.map(t=>(t.k==="obj"?"◎ ":"# ")+E(t.n)).join(" · ")+'</p>':'')
         +((v.anx||[]).length?'<p class="cs">Anexos: '+v.anx.filter(q=>!(isRO()&&q.priv)).map(q=>E(q.t||MK[q.k].n)).join(", ")+'</p>':'')+'</section>'})}
@@ -3146,30 +3146,59 @@ $("#ag-next").onclick=()=>{agM=new Date(agM.getFullYear(),agM.getMonth()+1,1);ag
 $("#ag-hoje").onclick=()=>{const t=new Date();if(agV==="mes"){agM=new Date(t.getFullYear(),t.getMonth(),1);agenda()}else{const s=ds(t),r=[...document.querySelectorAll("#agenda .lr")].find(x=>x.id.slice(3)>=s);if(r)r.scrollIntoView({block:"start"})}};
 
 /* ferramentas de texto: negrito, itálico, listas e link (guardado como texto simples com marcas) */
-const TB='<span class="tb" role="toolbar" aria-label="Formatação"><button type="button" data-f="b" title="Negrito (Ctrl+B)" aria-label="Negrito (Ctrl+B)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.8h4.3a2.6 2.6 0 010 5.2H4.5zM4.5 8h5a2.6 2.6 0 010 5.2h-5z" stroke-width="1.8"/></svg></button><button type="button" data-f="i" title="Itálico (Ctrl+I)" aria-label="Itálico (Ctrl+I)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.8h5M4 13.2h5M9.6 2.8L6.4 13.2"/></svg></button><i class="tbs"></i><button type="button" data-f="ul" title="Lista com marcadores" aria-label="Lista com marcadores"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h7M6.5 8h7M6.5 12h7"/><circle cx="3" cy="4" r=".9" fill="currentColor"/><circle cx="3" cy="8" r=".9" fill="currentColor"/><circle cx="3" cy="12" r=".9" fill="currentColor"/></svg></button><button type="button" data-f="ol" title="Lista numerada" aria-label="Lista numerada"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h7M6.5 8h7M6.5 12h7M2.4 2.8l1-.6v3.4M2.2 9.6c.2-.9 2-.9 2 .1 0 .8-2 1.5-2 2.5h2.1" stroke-width="1.2"/></svg></button><i class="tbs"></i><button type="button" data-f="a" title="Link (Ctrl+K)" aria-label="Link (Ctrl+K)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 9.2a2.8 2.8 0 004 0l2-2a2.8 2.8 0 00-4-4l-.8.8M9.2 6.8a2.8 2.8 0 00-4 0l-2 2a2.8 2.8 0 004 4l.8-.8"/></svg></button><i class="tbs"></i><button type="button" data-f="x" title="Limpar formatação (do trecho selecionado ou da caixa inteira)" aria-label="Limpar formatação"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h7.5M7.2 3.5L5.3 12.5"/><path d="M9.8 9.2l3.6 3.6M13.4 9.2l-3.6 3.6"/></svg></button></span>';
-const inl=x=>x.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])_(.+?)_(?=$|[\s).,;:!?])/g,"$1<i>$2</i>").replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(m,t,u)=>/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^https?:/i.test(u)?t:'<a href="'+(/^https?:\/\//i.test(u)?u:"https://"+u)+'" target="_blank" rel="noopener">'+t+'</a>');
-function md(t){const L=String(t||"").replace(/\r/g,"").split("\n");let h="",ls=null,pa=[],bl=0,any=false;
-  const cp=()=>{if(pa.length){h+="<p>"+pa.join("<br>")+"</p>";pa=[]}},cl=()=>{if(ls){h+="</"+ls+">";ls=null}},gap=()=>{if(any&&bl>1)h+='<p class="sp" aria-hidden="true"></p>'.repeat(bl-1);bl=0};
-  L.forEach(l=>{let m;
+const TB='<span class="tb" role="toolbar" aria-label="Formatação"><button type="button" data-f="b" title="Negrito (Ctrl+B)" aria-label="Negrito (Ctrl+B)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.8h4.3a2.6 2.6 0 010 5.2H4.5zM4.5 8h5a2.6 2.6 0 010 5.2h-5z" stroke-width="1.8"/></svg></button><button type="button" data-f="i" title="Itálico (Ctrl+I)" aria-label="Itálico (Ctrl+I)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.8h5M4 13.2h5M9.6 2.8L6.4 13.2"/></svg></button><i class="tbs"></i><button type="button" data-f="u" title="Sublinhado (Ctrl+U)" aria-label="Sublinhado (Ctrl+U)"><u style="font-weight:600">U</u></button><button type="button" data-f="sp" title="Sobrescrito (x²)" aria-label="Sobrescrito">x<sup style="font-size:.7em">2</sup></button><button type="button" data-f="sb" title="Subscrito (x₂)" aria-label="Subscrito">x<sub style="font-size:.7em">2</sub></button><button type="button" data-f="hl" title="Destaque (marca-texto)" aria-label="Destaque"><mark style="padding:0 3px;border-radius:2px">A</mark></button><i class="tbs"></i><button type="button" data-f="ul" title="Lista com marcadores" aria-label="Lista com marcadores"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h7M6.5 8h7M6.5 12h7"/><circle cx="3" cy="4" r=".9" fill="currentColor"/><circle cx="3" cy="8" r=".9" fill="currentColor"/><circle cx="3" cy="12" r=".9" fill="currentColor"/></svg></button><button type="button" data-f="ol" title="Lista numerada" aria-label="Lista numerada"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h7M6.5 8h7M6.5 12h7M2.4 2.8l1-.6v3.4M2.2 9.6c.2-.9 2-.9 2 .1 0 .8-2 1.5-2 2.5h2.1" stroke-width="1.2"/></svg></button><i class="tbs"></i><button type="button" data-f="out" title="Diminuir recuo do parágrafo" aria-label="Diminuir recuo"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3h11M7 6.5h6.5M7 9.5h6.5M2.5 13h11M5 6l-2.5 2L5 10"/></svg></button><button type="button" data-f="in" title="Aumentar recuo do parágrafo" aria-label="Aumentar recuo"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3h11M7 6.5h6.5M7 9.5h6.5M2.5 13h11M2.5 6L5 8l-2.5 2"/></svg></button><button type="button" data-f="a" title="Link (Ctrl+K)" aria-label="Link (Ctrl+K)"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 9.2a2.8 2.8 0 004 0l2-2a2.8 2.8 0 00-4-4l-.8.8M9.2 6.8a2.8 2.8 0 00-4 0l-2 2a2.8 2.8 0 004 4l.8-.8"/></svg></button><i class="tbs"></i><button type="button" data-f="x" title="Limpar formatação (do trecho selecionado ou da caixa inteira)" aria-label="Limpar formatação"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h7.5M7.2 3.5L5.3 12.5"/><path d="M9.8 9.2l3.6 3.6M13.4 9.2l-3.6 3.6"/></svg></button></span>';
+const MK2=(x)=>x.replace(/\+\+(\S(?:.*?\S)?)\+\+/g,"<u>$1</u>").replace(/\^\^(\S(?:.*?\S)?)\^\^/g,"<sup>$1</sup>").replace(/~~(\S(?:.*?\S)?)~~/g,"<sub>$1</sub>").replace(/==(\S(?:.*?\S)?)==/g,"<mark>$1</mark>");
+const inl=x=>MK2(x.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")).replace(/(^|[\s(>])_(.+?)_(?=$|[\s).,;:!?<])/g,"$1<i>$2</i>").replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(m,t,u)=>/^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^https?:/i.test(u)?t:'<a href="'+(/^https?:\/\//i.test(u)?u:"https://"+u)+'" target="_blank" rel="noopener">'+t+'</a>');
+function md(t){const L=String(t||"").replace(/\r/g,"").split("\n");let h="",ls=null,pa=[],pl=0,bl=0,any=false;
+  const ind=n=>n?' style="margin-left:'+n*1.6+'em"':"";
+  const cp=()=>{if(pa.length){h+="<p"+ind(pl)+">"+pa.join("<br>")+"</p>";pa=[]}},cl=()=>{if(ls){h+="</"+ls+">";ls=null}},gap=()=>{if(any&&bl>1)h+='<p class="sp" aria-hidden="true"></p>'.repeat(bl-1);bl=0};
+  L.forEach(l=>{let m,lv=0;if((m=/^(>{1,4}) ?/.exec(l))){lv=m[1].length;l=l.slice(m[0].length)}
     if(!l.trim()){cp();cl();bl++;return}
-    if((m=/^\s*[-•*] (.*)/.exec(l))){cp();gap();if(ls!=="ul"){cl();h+="<ul>";ls="ul"}h+="<li>"+inl(esc(m[1]))+"</li>"}
-    else if((m=/^\s*\d+[.)] (.*)/.exec(l))){cp();gap();if(ls!=="ol"){cl();h+="<ol>";ls="ol"}h+="<li>"+inl(esc(m[1]))+"</li>"}
-    else{cl();if(bl){cp();gap()}pa.push(inl(esc(l)))}
+    if((m=/^\s*[-•*] (.*)/.exec(l))){cp();gap();if(ls!=="ul"){cl();h+="<ul>";ls="ul"}h+="<li"+ind(lv)+">"+inl(esc(m[1]))+"</li>"}
+    else if((m=/^\s*\d+[.)] (.*)/.exec(l))){cp();gap();if(ls!=="ol"){cl();h+="<ol>";ls="ol"}h+="<li"+ind(lv)+">"+inl(esc(m[1]))+"</li>"}
+    else{cl();if(bl){cp();gap()}if(pa.length&&pl!==lv)cp();pl=lv;pa.push(inl(esc(l)))}
     any=true});
   cp();cl();return h}
-const plain=t=>String(t||"").replace(/\*\*(.+?)\*\*/g,"$1").replace(/(^|[\s(])_(.+?)_(?=$|[\s).,;:!?])/g,"$1$2").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/^\s*([-•*]|\d+[.)]) /gm,"");
+const plain=t=>String(t||"").replace(/\*\*(.+?)\*\*/g,"$1").replace(/\+\+(\S(?:.*?\S)?)\+\+/g,"$1").replace(/\^\^(\S(?:.*?\S)?)\^\^/g,"$1").replace(/~~(\S(?:.*?\S)?)~~/g,"$1").replace(/==(\S(?:.*?\S)?)==/g,"$1").replace(/(^|[\s(])_(.+?)_(?=$|[\s).,;:!?])/g,"$1$2").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/^>{1,4} ?/gm,"").replace(/^\s*([-•*]|\d+[.)]) /gm,"");
+const WR={b:["**","negrito"],i:["_","itálico"],u:["++","sublinhado"],sp:["^^","sobrescrito"],sb:["~~","subscrito"],hl:["==","destaque"]};
+const lnSp=l=>{const m=/^(>{1,4}) ?/.exec(l);return m?[m[1].length,l.slice(m[0].length)]:[0,l]};
 function fmtTA(ta,k){
   const v=ta.value,s=ta.selectionStart,e=ta.selectionEnd,sel=v.slice(s,e);let a=s,z=e,ins,c0,c1;
-  if(k==="x"){const whole=s===e;if(whole){a=0;z=v.length}const src=v.slice(a,z);ins=src.replace(/\*\*(.+?)\*\*/g,"$1").replace(/(^|[\s(])_(.+?)_(?=$|[\s).,;:!?])/g,"$1$2").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/^[ \t]*([-•*]|\d+[.)]) /gm,"");c0=a;c1=a+ins.length;if(whole)c0=c1=Math.min(s,ins.length)}
-  else if(k==="b"||k==="i"){const m=k==="b"?"**":"_",t=sel||(k==="b"?"negrito":"itálico");ins=m+t+m;c0=s+m.length;c1=c0+t.length}
-  else if(k==="a"){const t=sel||"texto do link";ins="["+t+"](https://)";c0=c1=s+t.length+11}
+  if(k==="a"){linkAsk(ta);return}
+  if(k==="x"){const whole=s===e;if(whole){a=0;z=v.length}ins=plain(v.slice(a,z));c0=a;c1=a+ins.length;if(whole)c0=c1=Math.min(s,ins.length)}
+  else if(WR[k]){const m=WR[k][0],t0=WR[k][1];
+    if(sel.length>2*m.length&&sel.startsWith(m)&&sel.endsWith(m)){ins=sel.slice(m.length,-m.length);c0=s;c1=s+ins.length}
+    else if(v.slice(s-m.length,s)===m&&v.slice(e,e+m.length)===m&&s!==e){a=s-m.length;z=e+m.length;ins=sel;c0=a;c1=a+ins.length}
+    else{const t=sel||t0;ins=m+t+m;c0=s+m.length;c1=c0+t.length}}
+  else if(k==="in"||k==="out"){a=v.lastIndexOf("\n",s-1)+1;z=v.indexOf("\n",e>s&&v[e-1]==="\n"?e-1:e);if(z<0)z=v.length;
+    ins=v.slice(a,z).split("\n").map(l=>{const[n,r]=lnSp(l);const q=Math.max(0,Math.min(4,n+(k==="in"?1:-1)));return q?">".repeat(q)+" "+r:r}).join("\n");c0=a;c1=a+ins.length}
   else{a=v.lastIndexOf("\n",s-1)+1;z=v.indexOf("\n",e>s&&v[e-1]==="\n"?e-1:e);if(z<0)z=v.length;
-    const L=v.slice(a,z).split("\n"),re=k==="ul"?/^\s*[-•*] /:/^\s*\d+[.)] /,all=L.every(l=>re.test(l));
-    ins=L.map((l,i)=>{const c=l.replace(/^\s*([-•*]|\d+[.)]) /,"");return all?c:(k==="ul"?"- ":(i+1)+". ")+c}).join("\n");c0=a;c1=a+ins.length}
+    const L=v.slice(a,z).split("\n").map(lnSp),re=k==="ul"?/^\s*[-•*] /:/^\s*\d+[.)] /,all=L.every(x=>re.test(x[1]));
+    ins=L.map((x,i)=>{const c=x[1].replace(/^\s*([-•*]|\d+[.)]) /,"");return (x[0]?">".repeat(x[0])+" ":"")+(all?c:(k==="ul"?"- ":(i+1)+". ")+c)}).join("\n");c0=a;c1=a+ins.length}
   ta.focus();ta.setRangeText(ins,a,z,"end");ta.setSelectionRange(c0,c1);
   ta.dispatchEvent(new Event("input",{bubbles:true}))}
+/* janela de link: texto + endereço (cria, edita ou remove) */
+function linkAsk(ta){
+  let d=document.getElementById("lkdlg");
+  if(!d){d=document.createElement("dialog");d.id="lkdlg";d.innerHTML='<h2>Link</h2><label>Texto que aparece<input id="lk-t" autocomplete="off"></label><label>Endereço do link<input id="lk-u" inputmode="url" autocomplete="off" placeholder="https://"></label><p class="mute" id="lk-m" role="status" style="min-height:1.2em;margin:6px 0 0"></p><div class="acts"><button type="button" class="pri" id="lk-ok">Aplicar</button><button type="button" id="lk-rm" hidden>Remover link</button><button type="button" id="lk-x">Cancelar</button></div>';document.body.appendChild(d);
+    d.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.tagName==="INPUT"){ev.preventDefault();document.getElementById("lk-ok").click()}})}
+  const v=ta.value,s=ta.selectionStart,e=ta.selectionEnd;let a=s,z=e,t=v.slice(s,e),u="",ex=null;
+  const re=/\[([^\]\n]+)\]\(([^)\s]*)\)/g;let m;while((m=re.exec(v))){if(m.index<=s&&e<=m.index+m[0].length){ex=m;break}}
+  if(ex){a=ex.index;z=a+ex[0].length;t=ex[1];u=ex[2]}else if(/^(https?:\/\/|www\.)\S+$/i.test(t.trim())){u=t.trim()}
+  const T=document.getElementById("lk-t"),U=document.getElementById("lk-u"),M=document.getElementById("lk-m");
+  T.value=t;U.value=u&&u!=="https://"?u:"";M.textContent="";document.getElementById("lk-rm").hidden=!ex;
+  const done=txt=>{d.close();ta.focus();ta.setRangeText(txt,a,z,"end");ta.setSelectionRange(a,a+txt.length);ta.dispatchEvent(new Event("input",{bubbles:true}))};
+  document.getElementById("lk-ok").onclick=()=>{let uu=U.value.trim(),tt=T.value.trim().replace(/[\[\]\n]/g," ");
+    if(!uu){M.textContent="Escreva o endereço do link.";U.focus();return}
+    if(/\s|[()]/.test(uu)){M.textContent="O endereço não pode ter espaços nem parênteses.";U.focus();return}
+    if(!/^[a-z][a-z0-9+.-]*:/i.test(uu))uu="https://"+uu;
+    if(!/^(https?:|mailto:)/i.test(uu)){M.textContent="Use um endereço que comece com http, https ou mailto.";U.focus();return}
+    done("["+(tt||uu.replace(/^(https?:\/\/|mailto:)/i,""))+"]("+uu+")")};
+  document.getElementById("lk-rm").onclick=()=>done(T.value.trim()||t);
+  document.getElementById("lk-x").onclick=()=>{d.close();ta.focus()};
+  d.showModal();(t&&!u?U:T).focus()}
 document.addEventListener("mousedown",e=>{if(e.target.closest(".tb button"))e.preventDefault()});
-document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const ta=e.target;if(!ta||ta.tagName!=="TEXTAREA"||!ta.previousElementSibling||!ta.previousElementSibling.classList.contains("tb"))return;const k={b:"b",i:"i",k:"a"}[e.key.toLowerCase()];if(k){e.preventDefault();fmtTA(ta,k)}});
+document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const ta=e.target;if(!ta||ta.tagName!=="TEXTAREA"||!ta.previousElementSibling||!ta.previousElementSibling.classList.contains("tb"))return;const k={b:"b",i:"i",u:"u",k:"a"}[e.key.toLowerCase()];if(k){e.preventDefault();fmtTA(ta,k)}});
 document.addEventListener("click",e=>{const b=e.target.closest(".tb [data-f]");if(!b)return;const ta=b.closest(".tb").nextElementSibling;if(ta&&ta.tagName==="TEXTAREA"&&!ta.disabled)fmtTA(ta,b.dataset.f)});
 ["f-sint","f-desc","i-ementa","i-objg","i-obje","i-met","i-aval"].forEach(id=>{const t=document.getElementById(id);if(t)t.insertAdjacentHTML("beforebegin",TB)});
 

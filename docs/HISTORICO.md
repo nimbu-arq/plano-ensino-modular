@@ -628,3 +628,10 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Painel "disciplina": seletor **Edição** (visível só à administração). Aba admin "Disciplinas": seletor rápido por disciplina, com 🔒.
 - Nova ação `plan_mode` (administração). A lista de planos passa a trazer `edit`.
 - Atualizar: enviar `index.html` e `api.php`, depois Ctrl+F5.
+
+## 3.9 — mais formatação de texto e janela de link (13/12/2026)
+
+- A descrição de várias linhas deixou de ser numerada automaticamente no roteiro (visualização e roteiro impresso). Agora aparece como texto normal; só vira lista se você usar os botões de lista.
+- Novas formatações na barra de texto: sublinhado (`++texto++`, Ctrl+U), sobrescrito (`^^2^^`), subscrito (`~~2~~`), destaque (`==texto==`) e recuo do parágrafo (aumentar/diminuir, até 4 níveis, marca `>` no início da linha). Funcionam também em listas. Aplicar de novo sobre o mesmo trecho remove a marca.
+- Link: botão e Ctrl+K abrem uma janela com "Texto que aparece" e "Endereço do link". Com o cursor dentro de um link existente, a janela abre para editar ou remover. Aceita http, https e mailto.
+- "Limpar formatação" remove também as novas marcas.
