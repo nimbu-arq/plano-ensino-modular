@@ -641,3 +641,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Na visualização de um bloco, o botão da impressora gera a ficha do bloco em A4 (cabeçalho com disciplina e aula, dados do bloco, roteiro com a formatação, links com o endereço escrito, rodapé com autoria, versão e data). Usa a impressão do navegador: escolha "Salvar como PDF".
 - Na guia Aulas, cada aula ganhou "Roteiro em PDF": cabeçalho com data e horário, tabela de horários (com intervalos), o roteiro de cada atividade na ordem da aula, links e a lista do que fica fora de aula.
 - Funciona também para quem só lê (visitantes), pois não grava nada.
+
+## 4.1 — correção no celular (13/12/2026)
+
+- Guia Aulas: as linhas de um bloco composto (etapas empilhadas) passavam da caixa da aula em telas estreitas, deslocando a página. Em telas até 640 px a linha agora quebra: horário, título, minutos e botões ↑ ↓ ficam em linhas que cabem na largura.
