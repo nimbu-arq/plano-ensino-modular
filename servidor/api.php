@@ -71,7 +71,7 @@ function db(): PDO {
     $pdo->exec('CREATE TABLE IF NOT EXISTS refbase(id TEXT PRIMARY KEY, json TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)');
     // conta: dados básicos, versão da senha (encerra sessões antigas) e links de redefinição
     $cols = array_column($pdo->query('PRAGMA table_info(users)')->fetchAll(), 'name');
-    foreach (['mail' => 'TEXT', 'inst' => 'TEXT', 'role' => 'TEXT', 'affs' => 'TEXT', 'pv' => 'INTEGER NOT NULL DEFAULT 0', 'adm' => 'INTEGER NOT NULL DEFAULT 0'] as $c => $t)
+    foreach (['mail' => 'TEXT', 'inst' => 'TEXT', 'role' => 'TEXT', 'affs' => 'TEXT', 'pv' => 'INTEGER NOT NULL DEFAULT 0', 'adm' => 'INTEGER NOT NULL DEFAULT 0', 'teach' => 'INTEGER NOT NULL DEFAULT 0'] as $c => $t)
         if (!in_array($c, $cols, true)) $pdo->exec("ALTER TABLE users ADD COLUMN $c $t");
     $pdo->exec('CREATE TABLE IF NOT EXISTS resets(h TEXT PRIMARY KEY, uid INTEGER NOT NULL, exp INTEGER NOT NULL)');
     // lixeira de planos e histórico de versões
@@ -117,12 +117,12 @@ function uid(): int {
 }
 function me(PDO $p): ?array {
     if (empty($_SESSION['uid'])) return null;
-    $s = $p->prepare('SELECT email, name, pv, adm FROM users WHERE id=?');
+    $s = $p->prepare('SELECT email, name, pv, adm, teach FROM users WHERE id=?');
     $s->execute([$_SESSION['uid']]);
     $u = $s->fetch();
     // senha trocada em outro lugar: esta sessão deixa de valer
     if (!$u || (int)$u['pv'] !== (int)($_SESSION['pv'] ?? 0)) { unset($_SESSION['uid'], $_SESSION['pv']); return null; }
-    return ['email' => $u['email'], 'name' => $u['name'], 'adm' => (int)$u['adm'] === 1];
+    return ['id' => (int)$_SESSION['uid'], 'email' => $u['email'], 'name' => $u['name'], 'adm' => (int)$u['adm'] === 1, 'teach' => (int)$u['teach'] === 1];
 }
 function login_as(PDO $p, int $id): void {
     session_regenerate_id(true);
@@ -388,6 +388,7 @@ function strip_private(string $json): string {
         if (is_object($n) && ($n->type ?? '') === 'midia' && ($n->pub ?? true) === false) { $gone[$n->id ?? ''] = 1; return false; }
         return true;
     }));
+    if (isset($d->info) && is_object($d->info)) unset($d->info->pu);   // vínculos com contas não saem para quem não entrou
     // registros após a aula são da equipe: não saem para quem não entrou
     foreach ($d->nodes as $n) if (is_object($n) && isset($n->rv)) unset($n->rv);
     foreach ($d->nodes as $n) if (is_object($n) && isset($n->anx) && is_array($n->anx)) $n->anx = array_values(array_filter($n->anx, fn($a) => !(is_object($a) && !empty($a->priv))));
@@ -554,7 +555,7 @@ switch ($_GET['a'] ?? '') {
     case 'profile': // dados da própria conta
         $u = uid();
         if (!me($p)) fail('unauthorized', 401);
-        $s = $p->prepare('SELECT email AS login, name, mail, inst, role, adm, affs FROM users WHERE id=?');
+        $s = $p->prepare('SELECT email AS login, name, mail, inst, role, adm, teach, affs FROM users WHERE id=?');
         $s->execute([$u]);
         $f = $s->fetch();
         // filiações: lista de {inst, role, site, mail}; contas antigas partem da instituição e função
@@ -584,6 +585,7 @@ switch ($_GET['a'] ?? '') {
             }
             $inst = $affs[0]['inst'] ?? ''; $role = $affs[0]['role'] ?? '';
         } else { $inst = cut((string)($b['inst'] ?? ''), 120); $role = cut((string)($b['role'] ?? ''), 80); }
+        if (array_key_exists('teach', $b)) $p->prepare('UPDATE users SET teach=? WHERE id=?')->execute([!empty($b['teach']) ? 1 : 0, $u]);
         $p->prepare('UPDATE users SET name=?, mail=?, inst=?, role=?, affs=? WHERE id=?')
           ->execute([cut((string)($b['name'] ?? ''), 80), $mail, $inst, $role, json_encode($affs, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $u]);
         out(['ok' => true, 'user' => me($p)]);
@@ -632,6 +634,11 @@ switch ($_GET['a'] ?? '') {
         foreach ($rows as &$r) { $r['root'] = $r['login'] === ADMIN_LOGIN; $r['id'] = (int)$r['id']; $r['adm'] = (int)$r['adm'] === 1; $r['created_at'] = (int)$r['created_at']; }
         unset($r);
         out(['users' => $rows, 'me' => (int)$_SESSION['uid']]);
+
+    case 'teachers': // contas que podem ser vinculadas como professoras (administração só se marcou "também leciona")
+        uid(); $m = me($p); if (!$m) fail('unauthorized', 401);
+        $rows = $p->query('SELECT id, email, name FROM users WHERE adm=0 OR teach=1 ORDER BY name, email')->fetchAll();
+        out(['teachers' => array_map(fn($r) => ['id' => (int)$r['id'], 'n' => trim((string)$r['name']) !== '' ? (string)$r['name'] : (string)strstr((string)$r['email'] . '@', '@', true), 'e' => !empty($m['adm']) ? (string)$r['email'] : ''], $rows)]);
 
     case 'user_create':
         need_post();
@@ -872,6 +879,9 @@ switch ($_GET['a'] ?? '') {
             $cal = is_array($d['info']['cal'] ?? null) ? $d['info']['cal'] : [];
             $row['ini'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($cal['ini'] ?? '')) ? $cal['ini'] : '';
             $row['priv'] = !empty($d['info']['priv']);
+            $row['prof'] = cut((string)($d['info']['prof'] ?? ''), 300);
+            $row['pu'] = [];
+            if (me($p) && is_array($d['info']['pu'] ?? null)) foreach ($d['info']['pu'] as $x) if (is_array($x) && isset($x['u'])) $row['pu'][] = (int)$x['u'];
             $row['fim'] = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($cal['fim'] ?? '')) ? $cal['fim'] : '';
             unset($row['json']);
             if ($row['label'] === '') {

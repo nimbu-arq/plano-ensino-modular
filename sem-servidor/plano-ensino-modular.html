@@ -144,7 +144,7 @@ textarea{min-height:80px;resize:vertical}
 #pal button{display:flex;align-items:center;border:0;background:none;text-align:left;min-height:38px;padding:0 10px;font-size:14px}
 #pal button:hover{background:var(--bg)}
 #pal .g{margin-right:8px}
-#menu .g{margin-right:8px}#fov{position:fixed;z-index:80;pointer-events:none;border:3px dashed var(--ink);background:color-mix(in srgb,var(--panel) 80%,transparent);display:flex;align-items:center;justify-content:center;font:700 18px/1.2 Archivo,Arial,sans-serif;color:var(--ink);box-sizing:border-box}#fov[hidden],#fup[hidden]{display:none}#fup{position:fixed;left:12px;bottom:12px;z-index:90;max-width:min(420px,calc(100vw - 24px));background:var(--ink);color:var(--panel);padding:9px 13px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#menu .g{margin-right:8px}body.ro #i-pus,body.ro #i-pu .pu-c button{display:none}.pu{margin:2px 0 12px}.pu-c{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:2px 4px 2px 10px;border:1px solid var(--bd);background:var(--panel);margin:2px 6px 2px 0}.pu-c button{border:0;background:none;cursor:pointer;font-size:15px;line-height:1;padding:0 4px;color:inherit}#i-pur{display:flex;flex-direction:column;align-items:flex-start;margin-top:4px}.pu-r{border:0;background:none;text-align:left;padding:5px 2px;cursor:pointer;color:inherit;font:inherit;font-size:13px}.pu-r:hover{background:var(--fill-ghost-hover,#0001)}#pwarn{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 16px;background:#ffe9a8;color:#4a3800;font-size:14px;border-bottom:1px solid #d9b94a}#pwarn[hidden]{display:none}#pwarn button{border:1px solid currentColor;background:none;color:inherit;font:inherit;font-size:13px;padding:2px 10px;cursor:pointer}#fov{position:fixed;z-index:80;pointer-events:none;border:3px dashed var(--ink);background:color-mix(in srgb,var(--panel) 80%,transparent);display:flex;align-items:center;justify-content:center;font:700 18px/1.2 Archivo,Arial,sans-serif;color:var(--ink);box-sizing:border-box}#fov[hidden],#fup[hidden]{display:none}#fup{position:fixed;left:12px;bottom:12px;z-index:90;max-width:min(420px,calc(100vw - 24px));background:var(--ink);color:var(--panel);padding:9px 13px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 @media (max-width:640px){#pal{top:auto;transform:none;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));flex-direction:row;overflow-x:auto}#pal button{flex:none}}
 .fsonly{display:none}
 body.fs .fsonly{display:inline-block}
@@ -1078,7 +1078,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.6 · atualizada em 12/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.7 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1111,6 +1111,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <div class="row"><label>Nome oficial <button type="button" class="hlp" data-h="Nome que vai no plano de ensino e nos documentos." aria-label="Ajuda: Nome que vai no plano de ensino e nos documentos.">?</button><input id="i-nome"></label><label>Apelido <button type="button" class="hlp" data-h="Aparece no título da ferramenta. Se ficar vazio, usa o nome oficial." aria-label="Ajuda: Aparece no título da ferramenta. Se ficar vazio, usa o nome oficial.">?</button><input id="i-apel" placeholder="opcional; se vazio, usa o nome oficial"></label></div>
   <div class="row"><label>Semestre<span class="semi"><input id="i-ano" type="number" min="2000" max="2100" step="1" placeholder="ano" aria-label="Ano"><select id="i-semn" aria-label="Semestre"><option value="">—</option><option value="1">1º semestre</option><option value="2">2º semestre</option></select></span></label><label>Tipo de disciplina<select id="i-tipo"><option value="">—</option><option value="obrigatoria">Obrigatória</option><option value="optativa">Optativa</option></select></label><label>Classificação<select id="i-cls"><option value="">—</option><option value="pratica">Prática</option><option value="teorica">Teórica</option><option value="teoricopratica">Teórico-prática</option></select></label></div>
   <label>Professores<input id="i-prof" placeholder="separe por vírgulas"></label>
+  <div id="i-pu" class="pu" hidden><span class="lgl">Professores com conta <button type="button" class="hlp" data-h="Quem tem conta e leciona esta disciplina. A disciplina aparece em minha conta, em minhas disciplinas, para essas pessoas. Quem não tem conta continua no campo acima, só com o nome." aria-label="Ajuda: professores com conta">?</button></span><div id="i-pul"></div><input id="i-pus" placeholder="adicionar por nome" autocomplete="off" aria-label="Buscar professor com conta"><div id="i-pur"></div></div>
   <div class="row"><label>Carga horária (horas/aula)<input id="i-ch" type="number" min="0"></label><label>Hora/aula (min) <button type="button" class="hlp" data-h="Quantos minutos valem 1 hora/aula. Em geral, 50." aria-label="Ajuda: Quantos minutos valem 1 hora/aula. Em geral, 50.">?</button><input id="i-hamin" type="number" min="1" max="120" placeholder="50"></label><label>Total de aulas<input id="i-total" type="number" min="1" max="200"></label><label>Aulas por semana<input id="i-sem" type="number" min="1" max="20"></label></div>
   <p class="tot" id="semanas"></p>
   <h2>Dados para o plano de ensino</h2>
@@ -1444,7 +1445,7 @@ function licDoc(){const v=S.info&&S.info.lic,L=LICS[v];if(!L)return"";const E=es
   return'<p class="dh plicd">'+quem+'. Este plano de ensino está disponível sob a licença <a href="'+L[2]+'" target="_blank" rel="noopener">'+L[0]+'</a> ('+L[1]+').</p>'}
 function pubSync(){try{licSync()}catch(e){}const w=$("#i-pubw");if(!w)return;let ro;try{ro=isRO()}catch(e){ro=document.body.classList.contains("ro")}w.hidden=!window.__api||ro||!!(S.info&&S.info.oficina);const pv=!!(S.info&&S.info.priv);$("#i-pub").checked=!pv;$("#i-pub0").checked=pv}
 ["#i-pub","#i-pub0"].forEach(q=>$(q).onchange=e=>{if(!e.target.checked)return;if(e.target.value==="1")delete S.info.priv;else S.info.priv=1;save();try{plList()}catch(x){}});
-function uRefresh(){try{infoX();pubSync()}catch(e){}["nome","apel","hamin","prof","ch","total","sem","inst","curso","cod","per","ementa","objg","obje","met","aval"].forEach(k=>{const e=document.getElementById("i-"+k);if(e){const v=(S.info||{})[k];e.value=v==null?"":v}});
+function uRefresh(){try{infoX();pubSync();puDraw()}catch(e){}["nome","apel","hamin","prof","ch","total","sem","inst","curso","cod","per","ementa","objg","obje","met","aval"].forEach(k=>{const e=document.getElementById("i-"+k);if(e){const v=(S.info||{})[k];e.value=v==null?"":v}});
   hdr();chips();refsList();render()}
 function uGo(back){const from=back?UND:RED,to=back?RED:UND;if(!from.length)return;to.push(JSON.stringify(S));const st=from.pop();S=JSON.parse(st);uSnap=st;uT=0;save0();uRefresh();uBtns()}
 document.addEventListener("keydown",e=>{
@@ -1558,7 +1559,7 @@ $("#dlg").addEventListener("click",e=>{const b=e.target.closest("[data-ins]");if
 function dtNorm(v){return String(v||"").trim().replace(/^#+/,"").replace(/\s+/g,"-").replace(/[^\p{L}\d_-]/gu,"").slice(0,41).toLowerCase()}
 function dtFill(cur){const L=distincoes();const opts=L.map(o=>o.w);if(cur&&!opts.includes(cur))opts.unshift(cur);
   $("#f-dts").innerHTML='<option value="">— escolha —</option>'+opts.map(w=>{const o=L.find(x=>x.w===w);return'<option value="'+esc(w)+'">#'+esc(w)+(o&&o.n?' ('+o.n+'×)':'')+'</option>'}).join("");$("#f-dts").value=cur||"";$("#f-dtn").value=""}
-function render(){parMig();stSync();
+function render(){parMig();stSync();try{pwDraw()}catch(e){}
   fitWorld();L=lay();$$(".node").forEach(e=>e.remove());
   S.nodes.forEach(n=>{if(n.on===false||((n.gh||n.type==="comentario"||(n.type==="midia"&&n.pub===false))&&isRO()))return;const d=document.createElement("div");d.className="node";d.dataset.id=n.id;d.style.left=n.x+"px";d.style.top=n.y+"px";fill(d,n);d.querySelectorAll(".nt,.nd").forEach(hashText);if(+n.fx===1&&window.__api&&!isRO()){const x=document.createElement("div");x.className="fedo fxo";x.title="Compartilhado na rede de colaboração";x.textContent="⇄ colaboração";d.appendChild(x)}if(n.fed){const x=document.createElement("div");x.className="fedo";x.title="Origem: "+(n.fed.n||"")+(n.fed.lic&&LICN[n.fed.lic]?" · "+LICN[n.fed.lic]:"");x.textContent=(n.fed.k==="pkg"?"📦 ":"⇄ ")+(n.fed.n||"de fora");d.appendChild(x)}world.appendChild(d)});try{distMark()}catch(e){}
   $("#vazio").hidden=S.nodes.some(n=>n.on!==false&&!((n.gh||n.type==="comentario")&&isRO()));stLayout();rxApply();ofApply();ofPaint();try{psDraw()}catch(e){}startDraw();insSync(); edges(); pages();selPaint();mmQ();try{dRender()}catch(e){}try{kLens();if(KV.v!=="livre"&&!kv.hidden)kDraw(false)}catch(e){}
@@ -3947,6 +3948,31 @@ async function fAnex(n,fs){let ok=0;
     try{fToast("Enviando "+pre+"…",true);const o=await fPut(f,q=>fToast("Enviando "+pre+" · "+Math.round(q*100)+"%",true));
       const m=byId(n.id);if(!m)return;m.anx=(m.anx||[]).concat([{k:o.k,t:fBase(f.name),u:o.u,img:o.img||undefined,fn:o.fn,fz:o.fz}]);save();render();ok++}catch(e){fToast(f.name+": "+fErr(e));return}}
   fToast(ok+(ok>1?" anexos adicionados":" anexo adicionado")+" a “"+n.title+"”.")}
+/* 3.7 professores com conta: vínculo da disciplina com contas (quem não tem conta continua no campo de texto) */
+let PUT=null;
+const puIds=()=>((S.info||{}).pu||[]).map(x=>+x.u);
+const puNames=()=>(S.info.prof||"").split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);
+async function puLoad(){if(!window.__api||PUT)return;try{const j=await window.__api("teachers");PUT=(j&&j.teachers)||[]}catch(e){PUT=[]}}
+function puDraw(){const box=$("#i-pu");if(!box)return;const on=!!window.__api&&!!window.__uid;box.hidden=!on;if(!on)return;
+  $("#i-pul").innerHTML=((S.info||{}).pu||[]).map(x=>'<span class="pu-c">'+esc(x.n||"conta")+'<button type="button" data-pud="'+(+x.u)+'" aria-label="Remover '+esc(x.n||"conta")+'">×</button></span>').join("")||'<small class="mute">nenhum professor com conta vinculado</small>';puFind()}
+function puFind(){const q=($("#i-pus").value||"").trim().toLowerCase(),r=$("#i-pur");if(!q||!PUT){r.innerHTML="";return}
+  const have=puIds(),L=PUT.filter(t=>!have.includes(+t.id)&&((t.n||"").toLowerCase().includes(q)||(t.e||"").toLowerCase().includes(q))).slice(0,6);
+  r.innerHTML=L.map(t=>'<button type="button" class="pu-r" data-pua="'+(+t.id)+'">'+esc(t.n)+(t.e?' <small class="mute">'+esc(t.e)+'</small>':'')+'</button>').join("")||'<small class="mute">ninguém encontrado entre as contas de professor</small>'}
+function puSet(){S.info.prof=puNames().join(", ");$("#i-prof").value=S.info.prof}
+{const bx=$("#i-pu");if(bx){
+  $("#i-pus").addEventListener("input",()=>{puLoad().then(puFind)});
+  $("#i-pus").addEventListener("focus",()=>{puLoad()});
+  bx.addEventListener("click",e=>{if(isRO())return;
+    const a=e.target.closest("[data-pua]"),d=e.target.closest("[data-pud]");
+    if(a&&PUT){const t=PUT.find(x=>+x.id===+a.dataset.pua);if(!t)return;S.info.pu=(S.info.pu||[]).concat([{u:+t.id,n:t.n}]);if(!puNames().includes(t.n)){S.info.prof=puNames().concat([t.n]).join(", ");$("#i-prof").value=S.info.prof}$("#i-pus").value="";save();hdr();puDraw();render()}
+    if(d){const u=+d.dataset.pud,x=(S.info.pu||[]).find(y=>+y.u===u);S.info.pu=(S.info.pu||[]).filter(y=>+y.u!==u);if(x&&x.n&&puNames().includes(x.n)){S.info.prof=puNames().filter(n=>n!==x.n).join(", ");$("#i-prof").value=S.info.prof}save();hdr();puDraw();render()}})}}
+/* aviso a quem não é professor da disciplina (as contas vinculadas à disciplina não veem o aviso) */
+const PWD=new Set();
+function pwDraw(){let b=$("#pwarn");const pu=puIds(),show=!!window.__uid&&!isRO()&&pu.length>0&&!pu.includes(+window.__uid)&&!PWD.has(window.__pid||0);
+  if(!b){if(!show)return;b=document.createElement("div");b.id="pwarn";b.setAttribute("role","alert");b.innerHTML='<span>Você não é professor desta disciplina, tenha cuidado ao modificar dados.</span><button type="button" id="pw-x">entendi</button>';document.querySelector("header").after(b);$("#pw-x").onclick=()=>{PWD.add(window.__pid||0);b.hidden=true}}
+  b.hidden=!show}
+window.__pwDraw=()=>{try{pwDraw();puDraw()}catch(e){}};
+{let u=window.__uid||0;Object.defineProperty(window,"__uid",{get:()=>u,set:v=>{u=v;setTimeout(()=>window.__pwDraw(),0)},configurable:true});if(u)setTimeout(()=>window.__pwDraw(),0)}
 /* vistas da rede (inspiradas no Kumu): Livre, Mapa, Grupos, Linha do tempo e Apresentação */
 const KPAL=["#4f86b8","#e08a2e","#5c9a4e","#8b62b5","#c4544b","#3a9c9c","#b58b2e","#7a7a7a"];
 const KV={v:"livre",cor:"tipo",tam:"em",grp:"modulo",foco:0,dest:"",filt:"",pan:false};

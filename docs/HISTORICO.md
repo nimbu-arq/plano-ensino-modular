@@ -610,3 +610,12 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 3.6 · 12/12/2026 — Correção: edição de blocos que não abria nem salvava
 
 - **Correção de um erro da 3.4.** Na 3.4, a dica da aba *anexos* era reescrita sempre que a janela de edição abria, e isso apagava o botão de enviar arquivo que ficava dentro dela. Na segunda edição em diante, a janela deixava de abrir (ou abria e não salvava) até recarregar a página. Agora o botão fica fora da dica e nada é apagado.
+
+## 3.7 · 13/12/2026 — Professores com conta e minhas disciplinas
+
+- **Professores com conta.** Em *Disciplina › Professores com conta*, cada plano pode ter contas vinculadas como professoras (busca por nome; a administração também busca por e-mail). Quem **não tem conta** continua no campo *Professores*, só com o nome, como antes. Ao vincular uma conta, o nome entra também no campo de texto; ao desvincular, sai.
+- **Minhas disciplinas.** Em *minha conta*, a nova aba mostra as disciplinas em que você está vinculado, com os colegas, o último salvamento e o botão *Abrir*. Semestres já encerrados ficam recolhidos em *Semestres anteriores*.
+- **Aviso.** Quem tem conta mas não é professor daquela disciplina vê, no alto, o aviso *Você não é professor desta disciplina, tenha cuidado ao modificar dados* (com o botão *entendi*). Todas as contas continuam podendo editar todos os planos. O aviso só aparece quando a disciplina já tem algum professor com conta vinculado.
+- **Administração.** Em *administração › Disciplinas*, a administração vê todas as disciplinas e as contas vinculadas (ou *sem professor com conta*) e abre qualquer uma.
+- **Também leciono.** Contas de administração não entram na lista de professores, a menos que marquem *também leciono* em *meus dados*.
+- Os vínculos ficam dentro do plano e **não saem** na leitura pública.

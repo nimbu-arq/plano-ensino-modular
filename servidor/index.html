@@ -144,7 +144,7 @@ textarea{min-height:80px;resize:vertical}
 #pal button{display:flex;align-items:center;border:0;background:none;text-align:left;min-height:38px;padding:0 10px;font-size:14px}
 #pal button:hover{background:var(--bg)}
 #pal .g{margin-right:8px}
-#menu .g{margin-right:8px}#fov{position:fixed;z-index:80;pointer-events:none;border:3px dashed var(--ink);background:color-mix(in srgb,var(--panel) 80%,transparent);display:flex;align-items:center;justify-content:center;font:700 18px/1.2 Archivo,Arial,sans-serif;color:var(--ink);box-sizing:border-box}#fov[hidden],#fup[hidden]{display:none}#fup{position:fixed;left:12px;bottom:12px;z-index:90;max-width:min(420px,calc(100vw - 24px));background:var(--ink);color:var(--panel);padding:9px 13px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#menu .g{margin-right:8px}body.ro #i-pus,body.ro #i-pu .pu-c button{display:none}.pu{margin:2px 0 12px}.pu-c{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:2px 4px 2px 10px;border:1px solid var(--bd);background:var(--panel);margin:2px 6px 2px 0}.pu-c button{border:0;background:none;cursor:pointer;font-size:15px;line-height:1;padding:0 4px;color:inherit}#i-pur{display:flex;flex-direction:column;align-items:flex-start;margin-top:4px}.pu-r{border:0;background:none;text-align:left;padding:5px 2px;cursor:pointer;color:inherit;font:inherit;font-size:13px}.pu-r:hover{background:var(--fill-ghost-hover,#0001)}#pwarn{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 16px;background:#ffe9a8;color:#4a3800;font-size:14px;border-bottom:1px solid #d9b94a}#pwarn[hidden]{display:none}#pwarn button{border:1px solid currentColor;background:none;color:inherit;font:inherit;font-size:13px;padding:2px 10px;cursor:pointer}#fov{position:fixed;z-index:80;pointer-events:none;border:3px dashed var(--ink);background:color-mix(in srgb,var(--panel) 80%,transparent);display:flex;align-items:center;justify-content:center;font:700 18px/1.2 Archivo,Arial,sans-serif;color:var(--ink);box-sizing:border-box}#fov[hidden],#fup[hidden]{display:none}#fup{position:fixed;left:12px;bottom:12px;z-index:90;max-width:min(420px,calc(100vw - 24px));background:var(--ink);color:var(--panel);padding:9px 13px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 @media (max-width:640px){#pal{top:auto;transform:none;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));flex-direction:row;overflow-x:auto}#pal button{flex:none}}
 .fsonly{display:none}
 body.fs .fsonly{display:inline-block}
@@ -1139,7 +1139,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.6 · atualizada em 12/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 3.7 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1172,6 +1172,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <div class="row"><label>Nome oficial <button type="button" class="hlp" data-h="Nome que vai no plano de ensino e nos documentos." aria-label="Ajuda: Nome que vai no plano de ensino e nos documentos.">?</button><input id="i-nome"></label><label>Apelido <button type="button" class="hlp" data-h="Aparece no título da ferramenta. Se ficar vazio, usa o nome oficial." aria-label="Ajuda: Aparece no título da ferramenta. Se ficar vazio, usa o nome oficial.">?</button><input id="i-apel" placeholder="opcional; se vazio, usa o nome oficial"></label></div>
   <div class="row"><label>Semestre<span class="semi"><input id="i-ano" type="number" min="2000" max="2100" step="1" placeholder="ano" aria-label="Ano"><select id="i-semn" aria-label="Semestre"><option value="">—</option><option value="1">1º semestre</option><option value="2">2º semestre</option></select></span></label><label>Tipo de disciplina<select id="i-tipo"><option value="">—</option><option value="obrigatoria">Obrigatória</option><option value="optativa">Optativa</option></select></label><label>Classificação<select id="i-cls"><option value="">—</option><option value="pratica">Prática</option><option value="teorica">Teórica</option><option value="teoricopratica">Teórico-prática</option></select></label></div>
   <label>Professores<input id="i-prof" placeholder="separe por vírgulas"></label>
+  <div id="i-pu" class="pu" hidden><span class="lgl">Professores com conta <button type="button" class="hlp" data-h="Quem tem conta e leciona esta disciplina. A disciplina aparece em minha conta, em minhas disciplinas, para essas pessoas. Quem não tem conta continua no campo acima, só com o nome." aria-label="Ajuda: professores com conta">?</button></span><div id="i-pul"></div><input id="i-pus" placeholder="adicionar por nome" autocomplete="off" aria-label="Buscar professor com conta"><div id="i-pur"></div></div>
   <div class="row"><label>Carga horária (horas/aula)<input id="i-ch" type="number" min="0"></label><label>Hora/aula (min) <button type="button" class="hlp" data-h="Quantos minutos valem 1 hora/aula. Em geral, 50." aria-label="Ajuda: Quantos minutos valem 1 hora/aula. Em geral, 50.">?</button><input id="i-hamin" type="number" min="1" max="120" placeholder="50"></label><label>Total de aulas<input id="i-total" type="number" min="1" max="200"></label><label>Aulas por semana<input id="i-sem" type="number" min="1" max="20"></label></div>
   <p class="tot" id="semanas"></p>
   <h2>Dados para o plano de ensino</h2>
@@ -1230,7 +1231,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <div id="zc" role="toolbar" aria-label="Zoom e tela cheia"><button id="zn" class="fsonly pri">Novo bloco</button><button id="zu" aria-label="Desfazer" title="Desfazer (Ctrl+Z)" disabled>↶</button><button id="zr" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)" disabled>↷</button><button id="zo" aria-label="Diminuir zoom">−</button><button id="zl" title="Voltar a 100%">100%</button><button id="zi" aria-label="Aumentar zoom">+</button><button id="zb" aria-label="Buscar na rede" title="Buscar na rede ( / )"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg></button><button id="zm" aria-label="Minimapa" title="Mostrar ou esconder o minimapa" aria-pressed="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3" width="12.4" height="10"/><rect x="7.6" y="7.4" width="4.4" height="3.4"/></svg></button><button id="zsel" aria-label="Modo seleção" title="Selecionar arrastando (ou Shift + arrastar)" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5v-3h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3" stroke-dasharray="0"/><path d="M6 6l5 2.2-2.1.8-.8 2.1z"/></svg></button><button id="zf" title="Enquadrar todos os blocos" aria-label="Ajustar"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5V2h3.5M10.5 2H14v3.5M14 10.5V14h-3.5M5.5 14H2v-3.5"/><rect x="5.2" y="5.2" width="5.6" height="5.6"/></svg><span class="zt">Ajustar</span></button><button id="zs" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span class="zt">Tela cheia</span></button></div>
 <dialog id="udlg"><form id="uf" style="margin:0">
   <div class="cc-h"><h2 style="margin:0">minha conta</h2><button type="button" class="ib" id="u-x" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
-  <div class="utabs" role="tablist"><button type="button" role="tab" data-ut="d" aria-selected="true">meus dados</button><button type="button" role="tab" data-ut="i" aria-selected="false">instruções</button><button type="button" role="tab" data-ut="s" aria-selected="false">soberania digital</button><span class="usep" data-uadm hidden></span><span class="uadm" data-uadm hidden>instalação</span><button type="button" role="tab" data-ut="a" aria-selected="false" data-uadm hidden>administração</button><button type="button" role="tab" data-ut="c" aria-selected="false" data-uadm hidden>rede de colaboração<span class="fdinc" id="u-cinc" hidden></span></button></div>
+  <div class="utabs" role="tablist"><button type="button" role="tab" data-ut="d" aria-selected="true">meus dados</button><button type="button" role="tab" data-ut="m" aria-selected="false">minhas disciplinas</button><button type="button" role="tab" data-ut="i" aria-selected="false">instruções</button><button type="button" role="tab" data-ut="s" aria-selected="false">soberania digital</button><span class="usep" data-uadm hidden></span><span class="uadm" data-uadm hidden>instalação</span><button type="button" role="tab" data-ut="a" aria-selected="false" data-uadm hidden>administração</button><button type="button" role="tab" data-ut="c" aria-selected="false" data-uadm hidden>rede de colaboração<span class="fdinc" id="u-cinc" hidden></span></button></div>
   <section id="u-td">
   <p class="tot">Usuário: <b id="u-login"></b>. Estes dados só aparecem para você.</p>
   <label>Nome<input id="u-name" maxlength="80" autocomplete="name"></label>
@@ -1238,6 +1239,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <label class="chk" id="u-same-l" hidden><input type="checkbox" id="u-same"><span>usar o meu usuário (<b id="u-same-t"></b>) como e-mail de recuperação</span></label>
   <h3 class="u-h">filiações</h3><p class="tot">Instituições, grupos e laboratórios a que você está ligado, com o site e o e-mail de cada um.</p>
   <div id="u-affs"></div><button type="button" id="u-aff-add">+ filiação</button>
+  <label class="chk" data-uadm hidden><input type="checkbox" id="u-teach"><span>também leciono: posso ser vinculado como professor de disciplinas <button type="button" class="hlp" data-h="Contas de administração não entram na lista de professores. Marque esta opção se você administra e também dá aulas." aria-label="Ajuda: também leciono">?</button></span></label>
   <p id="u-msg" class="mute" role="status"></p>
   <div class="acts"><button class="pri" id="u-save" type="submit">Salvar dados</button></div>
   <h3 class="u-h">alterar senha</h3>
@@ -1252,6 +1254,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
     <div class="acts"><button type="button" id="u-dme" class="dang">Excluir minha conta</button></div>
   </details>
   </section>
+  <section id="u-tm" hidden><p class="tot">Disciplinas em que você está vinculado como professor. Para vincular, abra o plano, vá em <b>Disciplina</b> e use <b>Professores com conta</b>.</p><div id="u-ml"></div></section>
   <section id="u-ts" hidden></section>
   <section id="u-ti" hidden><div class="gd">
 <p class="tot">Como usar a ferramenta e o que querem dizer as ideias por trás dela. Toque num tema para abrir.</p>
@@ -1444,13 +1447,14 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </div>
 </section>
 </form>
-  <section id="u-ta" hidden><div class="adt sub" role="tablist"><button type="button" data-at="u" aria-selected="true">Usuários</button><button type="button" data-at="t" aria-selected="false">Lixeira</button><button type="button" data-at="h" aria-selected="false">Histórico</button><button type="button" data-at="b" aria-selected="false">Cópias</button></div>
+  <section id="u-ta" hidden><div class="adt sub" role="tablist"><button type="button" data-at="u" aria-selected="true">Usuários</button><button type="button" data-at="p" aria-selected="false">Disciplinas</button><button type="button" data-at="t" aria-selected="false">Lixeira</button><button type="button" data-at="h" aria-selected="false">Histórico</button><button type="button" data-at="b" aria-selected="false">Cópias</button></div>
   <section id="ad-u">
   <label class="chk"><input type="checkbox" id="u-reg"><span>permitir que novas pessoas criem conta na tela de entrada</span></label><p id="u-rmsg" class="mute" role="status"></p>
   <form id="ad-new" class="ad-new"><label>Usuário ou e-mail<input id="ad-login" required minlength="3" maxlength="60" autocapitalize="none" spellcheck="false" placeholder="ex.: professor03"></label><label>Nome<input id="ad-name" maxlength="80"></label><label>Senha inicial<input id="ad-pass" required minlength="8" autocomplete="new-password"></label><button class="pri" type="submit">Criar</button><label class="chk ad-same" id="ad-same-l" hidden><input type="checkbox" id="ad-same" checked><span>usar este e-mail também para recuperar a senha</span></label></form>
   <p id="ad-msg" class="mute" role="status"></p>
   <div id="ad-list"></div>
   </section>
+  <section id="ad-p" hidden><p class="tot">Todas as disciplinas da instalação e as contas vinculadas como professoras. A administração abre e configura qualquer uma; para vincular um professor, abra o plano.</p><div id="ad-pl"></div></section>
   <section id="ad-t" hidden><p class="tot">Planos excluídos ficam aqui até a administração restaurar ou apagar de vez.</p><p id="ad-tmsg" class="mute" role="status"></p><div id="ad-tl"></div></section>
   <section id="ad-h" hidden><p class="tot">O servidor guarda versões anteriores de cada plano: até uma a cada 30 minutos de edição; depois de 2 dias, uma por dia; por 120 dias. Restaurar guarda também a versão atual, então dá para voltar atrás.</p>
     <label>Plano<select id="ad-hp"></select></label><p id="ad-hmsg" class="mute" role="status"></p><div id="ad-hl"></div></section>
@@ -1723,7 +1727,7 @@ function merge(base,mine,theirs){
   ["info","cores"].forEach(k=>{const bb=base[k]||{},mm=mine[k]||{};out[k]=out[k]||{};Object.keys(mm).forEach(f=>{if(J(bb[f])!==J(mm[f]))out[k][f]=mm[f]})});
   const ok=new Set(out.nodes.map(n=>n.id));out.edges=out.edges.filter(e=>ok.has(e.from)&&ok.has(e.to));
   return out}
-function refreshView(){try{infoX()}catch(e){}
+function refreshView(){try{infoX()}catch(e){}try{puDraw()}catch(e){}
   ["nome","apel","hamin","prof","ch","total","sem","inst","curso","cod","per","ementa","objg","obje","met","aval"].forEach(k=>{const v=(S.info||{})[k];$("#i-"+k).value=v==null?"":v});
   hdr();chips();refsList();render()}
 function busy(){return dlg.open||ddlg.open||drag||link||pan||pinch||auDrag||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")}
@@ -1799,7 +1803,7 @@ function licDoc(){const v=S.info&&S.info.lic,L=LICS[v];if(!L)return"";const E=es
   return'<p class="dh plicd">'+quem+'. Este plano de ensino está disponível sob a licença <a href="'+L[2]+'" target="_blank" rel="noopener">'+L[0]+'</a> ('+L[1]+').</p>'}
 function pubSync(){try{licSync()}catch(e){}const w=$("#i-pubw");if(!w)return;let ro;try{ro=isRO()}catch(e){ro=document.body.classList.contains("ro")}w.hidden=!window.__api||ro||!!(S.info&&S.info.oficina);const pv=!!(S.info&&S.info.priv);$("#i-pub").checked=!pv;$("#i-pub0").checked=pv}
 ["#i-pub","#i-pub0"].forEach(q=>$(q).onchange=e=>{if(!e.target.checked)return;if(e.target.value==="1")delete S.info.priv;else S.info.priv=1;save();try{plList()}catch(x){}});
-function uRefresh(){try{infoX();pubSync()}catch(e){}["nome","apel","hamin","prof","ch","total","sem","inst","curso","cod","per","ementa","objg","obje","met","aval"].forEach(k=>{const e=document.getElementById("i-"+k);if(e){const v=(S.info||{})[k];e.value=v==null?"":v}});
+function uRefresh(){try{infoX();pubSync();puDraw()}catch(e){}["nome","apel","hamin","prof","ch","total","sem","inst","curso","cod","per","ementa","objg","obje","met","aval"].forEach(k=>{const e=document.getElementById("i-"+k);if(e){const v=(S.info||{})[k];e.value=v==null?"":v}});
   hdr();chips();refsList();render()}
 function uGo(back){const from=back?UND:RED,to=back?RED:UND;if(!from.length)return;to.push(JSON.stringify(S));const st=from.pop();S=JSON.parse(st);uSnap=st;uT=0;save0();uRefresh();uBtns()}
 document.addEventListener("keydown",e=>{
@@ -1915,7 +1919,7 @@ $("#dlg").addEventListener("click",e=>{const b=e.target.closest("[data-ins]");if
 function dtNorm(v){return String(v||"").trim().replace(/^#+/,"").replace(/\s+/g,"-").replace(/[^\p{L}\d_-]/gu,"").slice(0,41).toLowerCase()}
 function dtFill(cur){const L=distincoes();const opts=L.map(o=>o.w);if(cur&&!opts.includes(cur))opts.unshift(cur);
   $("#f-dts").innerHTML='<option value="">— escolha —</option>'+opts.map(w=>{const o=L.find(x=>x.w===w);return'<option value="'+esc(w)+'">#'+esc(w)+(o&&o.n?' ('+o.n+'×)':'')+'</option>'}).join("");$("#f-dts").value=cur||"";$("#f-dtn").value=""}
-function render(){parMig();stSync();
+function render(){parMig();stSync();try{pwDraw()}catch(e){}
   fitWorld();L=lay();$$(".node").forEach(e=>e.remove());
   S.nodes.forEach(n=>{if(n.on===false||((n.gh||n.type==="comentario"||(n.type==="midia"&&n.pub===false))&&isRO()))return;const d=document.createElement("div");d.className="node";d.dataset.id=n.id;d.style.left=n.x+"px";d.style.top=n.y+"px";fill(d,n);d.querySelectorAll(".nt,.nd").forEach(hashText);if(+n.fx===1&&window.__api&&!isRO()){const x=document.createElement("div");x.className="fedo fxo";x.title="Compartilhado na rede de colaboração";x.textContent="⇄ colaboração";d.appendChild(x)}if(n.fed){const x=document.createElement("div");x.className="fedo";x.title="Origem: "+(n.fed.n||"")+(n.fed.lic&&LICN[n.fed.lic]?" · "+LICN[n.fed.lic]:"");x.textContent=(n.fed.k==="pkg"?"📦 ":"⇄ ")+(n.fed.n||"de fora");d.appendChild(x)}world.appendChild(d)});try{distMark()}catch(e){}
   $("#vazio").hidden=S.nodes.some(n=>n.on!==false&&!((n.gh||n.type==="comentario")&&isRO()));stLayout();rxApply();ofApply();ofPaint();try{psDraw()}catch(e){}startDraw();insSync(); edges(); pages();selPaint();mmQ();try{dRender()}catch(e){}try{kLens();if(KV.v!=="livre"&&!kv.hidden)kDraw(false)}catch(e){}
@@ -3759,8 +3763,7 @@ $("#blk").addEventListener("change",e=>{const c=e.target.closest("[data-is]");if
 
 /* base comum de referências */
 const bdlg=$("#bdlg");let bArm=null,bList=[];
-const isRO=()=>document.body.classList.contains("ro");
-function bibOf(r){const c={};Object.keys(r||{}).forEach(k=>{if(k!=="classe"&&k!=="nota"&&k!=="fp")c[k]=r[k]});return c}
+const isRO=()=>document.body.classList.contains("ro");function bibOf(r){const c={};Object.keys(r||{}).forEach(k=>{if(k!=="classe"&&k!=="nota"&&k!=="fp")c[k]=r[k]});return c}
 function applyBib(r,b){const k1=Object.keys(r).filter(k=>k!=="id"&&k!=="classe"&&k!=="nota"&&k!=="fp").sort(),k2=Object.keys(b).filter(k=>k!=="id").sort();
   if(JSON.stringify(k1.map(k=>[k,r[k]]))===JSON.stringify(k2.map(k=>[k,b[k]])))return false;
   k1.forEach(k=>{delete r[k]});k2.forEach(k=>{r[k]=b[k]});return true}
@@ -4310,6 +4313,31 @@ async function fAnex(n,fs){let ok=0;
     try{fToast("Enviando "+pre+"…",true);const o=await fPut(f,q=>fToast("Enviando "+pre+" · "+Math.round(q*100)+"%",true));
       const m=byId(n.id);if(!m)return;m.anx=(m.anx||[]).concat([{k:o.k,t:fBase(f.name),u:o.u,img:o.img||undefined,fn:o.fn,fz:o.fz}]);save();render();ok++}catch(e){fToast(f.name+": "+fErr(e));return}}
   fToast(ok+(ok>1?" anexos adicionados":" anexo adicionado")+" a “"+n.title+"”.")}
+/* 3.7 professores com conta: vínculo da disciplina com contas (quem não tem conta continua no campo de texto) */
+let PUT=null;
+const puIds=()=>((S.info||{}).pu||[]).map(x=>+x.u);
+const puNames=()=>(S.info.prof||"").split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);
+async function puLoad(){if(!window.__api||PUT)return;try{const j=await window.__api("teachers");PUT=(j&&j.teachers)||[]}catch(e){PUT=[]}}
+function puDraw(){const box=$("#i-pu");if(!box)return;const on=!!window.__api&&!!window.__uid;box.hidden=!on;if(!on)return;
+  $("#i-pul").innerHTML=((S.info||{}).pu||[]).map(x=>'<span class="pu-c">'+esc(x.n||"conta")+'<button type="button" data-pud="'+(+x.u)+'" aria-label="Remover '+esc(x.n||"conta")+'">×</button></span>').join("")||'<small class="mute">nenhum professor com conta vinculado</small>';puFind()}
+function puFind(){const q=($("#i-pus").value||"").trim().toLowerCase(),r=$("#i-pur");if(!q||!PUT){r.innerHTML="";return}
+  const have=puIds(),L=PUT.filter(t=>!have.includes(+t.id)&&((t.n||"").toLowerCase().includes(q)||(t.e||"").toLowerCase().includes(q))).slice(0,6);
+  r.innerHTML=L.map(t=>'<button type="button" class="pu-r" data-pua="'+(+t.id)+'">'+esc(t.n)+(t.e?' <small class="mute">'+esc(t.e)+'</small>':'')+'</button>').join("")||'<small class="mute">ninguém encontrado entre as contas de professor</small>'}
+function puSet(){S.info.prof=puNames().join(", ");$("#i-prof").value=S.info.prof}
+{const bx=$("#i-pu");if(bx){
+  $("#i-pus").addEventListener("input",()=>{puLoad().then(puFind)});
+  $("#i-pus").addEventListener("focus",()=>{puLoad()});
+  bx.addEventListener("click",e=>{if(isRO())return;
+    const a=e.target.closest("[data-pua]"),d=e.target.closest("[data-pud]");
+    if(a&&PUT){const t=PUT.find(x=>+x.id===+a.dataset.pua);if(!t)return;S.info.pu=(S.info.pu||[]).concat([{u:+t.id,n:t.n}]);if(!puNames().includes(t.n)){S.info.prof=puNames().concat([t.n]).join(", ");$("#i-prof").value=S.info.prof}$("#i-pus").value="";save();hdr();puDraw();render()}
+    if(d){const u=+d.dataset.pud,x=(S.info.pu||[]).find(y=>+y.u===u);S.info.pu=(S.info.pu||[]).filter(y=>+y.u!==u);if(x&&x.n&&puNames().includes(x.n)){S.info.prof=puNames().filter(n=>n!==x.n).join(", ");$("#i-prof").value=S.info.prof}save();hdr();puDraw();render()}})}}
+/* aviso a quem não é professor da disciplina (as contas vinculadas à disciplina não veem o aviso) */
+const PWD=new Set();
+function pwDraw(){let b=$("#pwarn");const pu=puIds(),show=!!window.__uid&&!isRO()&&pu.length>0&&!pu.includes(+window.__uid)&&!PWD.has(window.__pid||0);
+  if(!b){if(!show)return;b=document.createElement("div");b.id="pwarn";b.setAttribute("role","alert");b.innerHTML='<span>Você não é professor desta disciplina, tenha cuidado ao modificar dados.</span><button type="button" id="pw-x">entendi</button>';document.querySelector("header").after(b);$("#pw-x").onclick=()=>{PWD.add(window.__pid||0);b.hidden=true}}
+  b.hidden=!show}
+window.__pwDraw=()=>{try{pwDraw();puDraw()}catch(e){}};
+{let u=window.__uid||0;Object.defineProperty(window,"__uid",{get:()=>u,set:v=>{u=v;setTimeout(()=>window.__pwDraw(),0)},configurable:true});if(u)setTimeout(()=>window.__pwDraw(),0)}
 /* vistas da rede (inspiradas no Kumu): Livre, Mapa, Grupos, Linha do tempo e Apresentação */
 const KPAL=["#4f86b8","#e08a2e","#5c9a4e","#8b62b5","#c4544b","#3a9c9c","#b58b2e","#7a7a7a"];
 const KV={v:"livre",cor:"tipo",tam:"em",grp:"modulo",foco:0,dest:"",filt:"",pan:false};
@@ -4864,7 +4892,7 @@ function view(){const reg=mode==="register",fg=mode==="forgot",rs=mode==="reset"
   if(fg||rs){$("#a-name").parentElement.hidden=true;$("#a-alt").hidden=true;$("#a-ok").textContent=fg?"enviar link":"salvar senha nova";$("#a-pass").autocomplete="new-password";return}
   $("#a-name").parentElement.hidden=!reg;$("#a-ok").textContent=reg?"criar conta":"entrar";$("#a-alt").textContent=reg?"já tenho conta":"criar conta";$("#a-alt").hidden=!allow;$("#a-pass").autocomplete=reg?"new-password":"current-password"}
 async function pub(){const l=await api("public");setPid(l.id);window.__semPub=!l.state;$("#entrar").hidden=false;window.__ver=l.version;window.startApp(l.state||null,true)}
-async function enter(){api("me").then(m=>{window.__adm=!!(m.user&&m.user.adm);window.__fedOn=!!m.fedOn;window.__maxFile=+m.maxFile||0;if(m.fedPend!=null)pendBadge(+m.fedPend||0)}).catch(()=>{});
+async function enter(){api("me").then(m=>{window.__adm=!!(m.user&&m.user.adm);window.__uid=m.user?+m.user.id:0;if(window.__pwDraw)window.__pwDraw();window.__fedOn=!!m.fedOn;window.__maxFile=+m.maxFile||0;if(m.fedPend!=null)pendBadge(+m.fedPend||0)}).catch(()=>{});
   const l=await api("load");
   if(l._status!==200){$("#auth").hidden=false;$("#a-msg").textContent="Não foi possível carregar seus dados.";return}
   setPid(l.id);window.__ver=l.version;$("#auth").hidden=true;$("#sair").hidden=false;$("#conta").hidden=false;window.startApp(l.state,false);
@@ -4887,12 +4915,12 @@ $("#sair").onclick=async()=>{try{if(window.__flush)await window.__flush()}catch(
 const ud=$("#udlg"),um=(el,t,ok)=>{el.textContent=t;el.className=ok===true?"ok":ok===false?"er":"mute"};
 $("#conta").onclick=async()=>{um($("#u-msg"),"");um($("#u-pmsg"),"");["u-cur","u-new","u-new2"].forEach(i=>{$("#"+i).value=""});
   $("#u-dpass").value="";um($("#u-dmsg"),"");$("#u-dme").textContent="excluir minha conta";delete $("#u-dme").dataset.arm;
-  const j=await api("profile");if(!j.profile){um($("#u-msg"),"Entre novamente para ver seus dados.",false)}else{const f=j.profile;document.querySelectorAll("#udlg [data-uadm]").forEach(e=>e.hidden=!+f.adm);window.__adm=!!+f.adm;if(+f.adm)fedAdm();document.querySelector(".u-del").hidden=!!f.root;$("#u-reg").checked=!!f.allowRegister;um($("#u-rmsg"),"");{const em=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.login||"");$("#u-same-l").hidden=!em;$("#u-same-t").textContent=f.login||"";$("#u-same").checked=em&&(f.mail||"")===f.login;$("#u-mail").disabled=$("#u-same").checked}$("#u-login").textContent=f.login||"";$("#u-name").value=f.name||"";$("#u-mail").value=f.mail||"";affDraw(f.affs||[])}{const nt=window.__uNext;window.__uNext="";uTab(nt&&window.__adm?nt:"d")}
+  const j=await api("profile");if(!j.profile){um($("#u-msg"),"Entre novamente para ver seus dados.",false)}else{const f=j.profile;document.querySelectorAll("#udlg [data-uadm]").forEach(e=>e.hidden=!+f.adm);window.__adm=!!+f.adm;$("#u-teach").checked=!!+f.teach;if(+f.adm)fedAdm();document.querySelector(".u-del").hidden=!!f.root;$("#u-reg").checked=!!f.allowRegister;um($("#u-rmsg"),"");{const em=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.login||"");$("#u-same-l").hidden=!em;$("#u-same-t").textContent=f.login||"";$("#u-same").checked=em&&(f.mail||"")===f.login;$("#u-mail").disabled=$("#u-same").checked}$("#u-login").textContent=f.login||"";$("#u-name").value=f.name||"";$("#u-mail").value=f.mail||"";affDraw(f.affs||[])}{const nt=window.__uNext;window.__uNext="";uTab(nt&&window.__adm?nt:"d")}
   ud.showModal()};
 $("#u-reg").onchange=async e=>{const c=e.target,on=c.checked;c.disabled=true;const j=await api("cfg_register",{on});c.disabled=false;if(j.error){c.checked=!on;um($("#u-rmsg"),MSG[j.error]||"Erro: "+j.error,false);return}allow=!!j.allowRegister;um($("#u-rmsg"),allow?"Criação de contas aberta: o botão “criar conta” aparece na tela de entrada.":"Criação de contas fechada: só a administração cria contas.",true)};
 $("#u-same").onchange=e=>{const on=e.target.checked;$("#u-mail").disabled=on;if(on)$("#u-mail").value=$("#u-same-t").textContent;else{$("#u-mail").value="";$("#u-mail").focus()}};
 $("#u-x").onclick=()=>ud.close();ud.addEventListener("click",e=>{if(e.target===ud)ud.close()});
-$("#uf").addEventListener("submit",async e=>{e.preventDefault();const affs=affGet();const j=await api("profile_save",{name:$("#u-name").value,mail:$("#u-mail").value,affs});
+$("#uf").addEventListener("submit",async e=>{e.preventDefault();const affs=affGet();const j=await api("profile_save",{name:$("#u-name").value,mail:$("#u-mail").value,affs,teach:$("#u-teach").checked});
   if(j.error){const c=document.querySelectorAll("#u-affs .aff")[j.i];if(c){const x=c.querySelector(j.error==="aff_site"?"[data-af=site]":"[data-af=mail]");if(x)x.focus()}
     um($("#u-msg"),j.error==="aff_site"?"Site inválido na filiação "+(j.i+1)+": use um endereço completo, como https://exemplo.org.":j.error==="aff_mail"?"E-mail inválido na filiação "+(j.i+1)+".":MSG[j.error]||"Erro: "+j.error,false)}
   else{affDraw(affs.filter(a=>Object.values(a).some(v=>v)));um($("#u-msg"),"Dados salvos.",true)}});
@@ -4930,7 +4958,7 @@ function affGet(){return[...document.querySelectorAll("#u-affs .aff")].map(c=>{c
   if(o.site&&!/^https?:\/\//i.test(o.site))o.site="https://"+o.site;return o})}
 $("#u-aff-add").onclick=()=>{const l=affGet();l.push({});affDraw(l);const c=document.querySelectorAll("#u-affs .aff");c[c.length-1].querySelector("input").focus()};
 $("#u-affs").onclick=e=>{const b=e.target.closest("[data-afx]");if(!b)return;const cs=[...document.querySelectorAll("#u-affs .aff")],k=cs.indexOf(b.closest(".aff")),l=affGet();l.splice(k,1);affDraw(l)};
-function uTab(k){{const m=/versão\s*([\d.]+)\s*·\s*atualizada em\s*([\d/]+)/.exec(($("#sobre")||{}).textContent||"");if(m){$("#gc-v").textContent=m[1];$("#gc-d").textContent=m[2]}}document.querySelectorAll("#udlg [data-ut]").forEach(b=>b.setAttribute("aria-selected",b.dataset.ut===k));$("#u-td").hidden=k!=="d";$("#u-ti").hidden=k!=="i";$("#u-ts").hidden=k!=="s";$("#u-ta").hidden=k!=="a";$("#u-tc").hidden=k!=="c";if(k==="s")sobDraw();if(k==="a"){adArm=adPw=null;um($("#ad-msg"),"");adTab("u")}if(k==="c"){um($("#fd-msg"),"");fedAdm()}}
+function uTab(k){{const m=/versão\s*([\d.]+)\s*·\s*atualizada em\s*([\d/]+)/.exec(($("#sobre")||{}).textContent||"");if(m){$("#gc-v").textContent=m[1];$("#gc-d").textContent=m[2]}}document.querySelectorAll("#udlg [data-ut]").forEach(b=>b.setAttribute("aria-selected",b.dataset.ut===k));$("#u-td").hidden=k!=="d";$("#u-ti").hidden=k!=="i";$("#u-ts").hidden=k!=="s";$("#u-ta").hidden=k!=="a";$("#u-tc").hidden=k!=="c";$("#u-tm").hidden=k!=="m";if(k==="m")minhasDisc();if(k==="s")sobDraw();if(k==="a"){adArm=adPw=null;um($("#ad-msg"),"");adTab("u")}if(k==="c"){um($("#fd-msg"),"");fedAdm()}}
 /* soberania digital: estado de cada frente (atualize os números a cada versão) */
 const SOB=[
  ["infraestrutura",[
@@ -4983,8 +5011,18 @@ async function adList(){const j=await api("users");if(j.error){um($("#ad-msg"),M
     +(adPw===u.id?'<div class="rp"><input type="text" minlength="8" placeholder="senha nova (8+ caracteres)" data-pin><button class="pri" data-pok="'+u.id+'">Salvar</button><button data-pno>Cancelar</button></div>':'')+'</div>'}).join("");
   const pi=$("#ad-list [data-pin]");if(pi)pi.focus()}
 const dt=t=>new Date(t*1000).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});let tArm=null,hArm=null;
-function adTab(k){document.querySelectorAll(".adt [data-at]").forEach(b=>b.setAttribute("aria-selected",b.dataset.at===k));["u","t","h","b"].forEach(x=>{$("#ad-"+x).hidden=x!==k});
-  if(k==="u")adList();if(k==="t"){tArm=null;um($("#ad-tmsg"),"");tList()}if(k==="h"){hArm=null;um($("#ad-hmsg"),"");hPlans()}if(k==="b"){bArm=null;um($("#ad-bmsg"),"");bList()}}
+function adTab(k){document.querySelectorAll(".adt [data-at]").forEach(b=>b.setAttribute("aria-selected",b.dataset.at===k));["u","p","t","h","b"].forEach(x=>{$("#ad-"+x).hidden=x!==k});
+  if(k==="u")adList();if(k==="p")adPlans();if(k==="t"){tArm=null;um($("#ad-tmsg"),"");tList()}if(k==="h"){hArm=null;um($("#ad-hmsg"),"");hPlans()}if(k==="b"){bArm=null;um($("#ad-bmsg"),"");bList()}}
+async function minhasDisc(){const box=$("#u-ml");box.innerHTML='<p class="mute">Carregando…</p>';const j=await api("list");if(!j.plans){box.innerHTML='<p class="mute">Não foi possível carregar as disciplinas.</p>';return}
+  const me=+window.__uid,hoje=new Date().toISOString().slice(0,10),mine=j.plans.filter(r=>(r.pu||[]).includes(me)),
+  card=r=>'<div class="adv"><div><b>'+E(r.label)+'</b><br><small>'+(r.prof?E(r.prof)+' · ':'')+'salvo em '+dt(r.updated_at)+'</small></div><div class="ra"><button class="pri" data-go="'+r.id+'">Abrir</button></div></div>',
+  cur=mine.filter(r=>!r.fim||r.fim>=hoje),old=mine.filter(r=>r.fim&&r.fim<hoje);
+  box.innerHTML=mine.length?cur.map(card).join("")+(old.length?'<details><summary>Semestres anteriores ('+old.length+')</summary>'+old.map(card).join("")+'</details>':""):'<p class="mute">Você ainda não está vinculado a nenhuma disciplina.</p>'}
+async function adPlans(){const box=$("#ad-pl");box.innerHTML='<p class="mute">Carregando…</p>';const[j,t]=await Promise.all([api("list"),api("teachers")]);if(!j.plans){box.innerHTML='<p class="mute">Não foi possível carregar as disciplinas.</p>';return}
+  const nm={};(t.teachers||[]).forEach(x=>nm[x.id]=x.n);
+  box.innerHTML=j.plans.map(r=>{const ac=(r.pu||[]).map(i=>nm[i]||"conta "+i);return'<div class="adv"><div><b>'+E(r.label)+'</b><br><small>'+(ac.length?E(ac.join(", ")):'<em>sem professor com conta</em>'+(r.prof?' · '+E(r.prof):''))+'</small></div><div class="ra"><button data-go="'+r.id+'">Abrir</button></div></div>'}).join("")||'<p class="mute">Nenhuma disciplina.</p>'}
+function goPlan(e){const b=e.target.closest("[data-go]");if(!b)return;const id=+b.dataset.go;if(id===+window.__pid){$("#u-x").click();return}location.href="?p="+id}
+$("#u-ml").onclick=goPlan;$("#ad-pl").onclick=goPlan;
 document.querySelector(".adt").onclick=e=>{const b=e.target.closest("[data-at]");if(b)adTab(b.dataset.at)};
 async function tList(){const j=await api("trash");if(j.error){um($("#ad-tmsg"),MSG[j.error]||"Erro: "+j.error,false);return}
   $("#ad-tl").innerHTML=j.trash.length?j.trash.map(t=>'<div class="adv"><div><b>'+E(t.label)+'</b><br><small>excluído em '+dt(t.deleted_at)+(t.deleted_by?' por '+E(t.deleted_by):'')+' · '+t.blocks+' blocos</small></div><div class="ra"><button class="pri" data-tr="'+t.id+'">Restaurar</button><button class="dang" data-tp="'+t.id+'">'+(tArm===t.id?'confirmar: apagar de vez':'apagar de vez')+'</button></div></div>').join("")
