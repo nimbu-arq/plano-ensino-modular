@@ -1,0 +1,135 @@
+# Funcionalidades principais e versões em que entraram
+
+Plano de ensino modular, por Erica Mattos e Diego Fagundes. Este quadro resume o que a ferramenta faz e em que versão cada recurso apareceu. O detalhe de cada mudança está em [`HISTORICO.md`](HISTORICO.md).
+
+Como ler: **base** quer dizer que o recurso já existia quando o histórico por versão começou (antes da 2.44). O histórico traz cada mudança com número a partir da 2.44; o que veio antes está descrito nele sem número próprio.
+
+Versão atual: **4.1** (13/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
+
+## 1. Montar a disciplina
+
+| Recurso | Versão |
+|---|---|
+| Rede de blocos (atividades, módulos, conexões), zoom, vistas da rede | base; zoom pela roda do mouse 2.47 |
+| Tipos de bloco: aula expositiva (drops e aula longa), leitura, prática, orientação, visita, discussão, evento, sintegração, caixa preta, referência, comentário, mídia | base; caixa preta nas pilhas 2.54; sintegração nas pilhas 2.55 |
+| Objetivos, etiquetas e registro após a aula | base |
+| Entradas e saídas dos blocos; gerações e linhagem | base |
+| Blocos compostos por justaposição (etapas e variações, pilhas) | 2.50 |
+| Etapas com aulas, datas e horários próprios | 2.56 |
+| Horas do cabeçalho de uma pilha na agenda | 2.61 |
+| Bloco síntese lista etapas e soma pontos | 3.3 |
+| Distinções (`#palavra`) e bloco Distinção | 2.80 |
+| Ligações de atividades com referências e mídias; lâmpada vivo/fantasma | 2.85 |
+| Mídias na rede e ligar desenhos aos blocos | base |
+| Arrastar arquivos para a rede, anexos e mídias; arquivos até 200 MB (S) | 3.4 |
+| Soltar arquivos num bloco de mídia, que vai incorporando | 3.5 |
+| Edição de bloco no celular em coluna única | 2.46 |
+| Texto com negrito, itálico, listas e link | base |
+| Sublinhado, sobrescrito, subscrito, destaque, recuo de parágrafo e janela de link (texto + endereço) | 3.9 |
+| Descrição de várias linhas sem numeração automática | 3.9 |
+
+## 2. Aulas, agenda e calendário
+
+| Recurso | Versão |
+|---|---|
+| Aba Aulas: ordem, minutos por atividade, intervalos | base |
+| Intervalo fixo nas aulas (por horário ou depois de um tempo) | base |
+| Aba Aulas em leitura mostra o resumo de horários | 2.72 |
+| Agenda por mês e lista, com feriados e recessos | base |
+| Agenda no calendário: baixar `.ics` e assinar por link (assinatura em S) | 2.94 |
+| Turno do curso (matutino, diurno, noturno, integral) | 2.97 e 2.98 |
+| Roteiro da aula em PDF (guia Aulas) | 4.0 |
+| Aba Aulas legível no celular com blocos compostos | 4.1 |
+
+## 3. Plano de ensino, resumo e impressão
+
+| Recurso | Versão |
+|---|---|
+| Plano de ensino no formato tradicional (identificação, ementa, objetivos, conteúdo, metodologia, cronograma, avaliação, bibliografia) | base |
+| Escolher quais seções entram no documento | 2.62 |
+| Resumo com horas, pontos, tipos e módulos | base |
+| Classificação da disciplina (prática, teórica, teórico-prática) | base |
+| Roteiros de todas as atividades para impressão | base |
+| PDF do bloco individual (botão de impressora na visualização) | 4.0 |
+| Licença do plano no rodapé do documento | 2.79 |
+| Atividade composta com soma das etapas na tabela de avaliação | 3.3 |
+
+## 4. Referências e bibliografia
+
+| Recurso | Versão |
+|---|---|
+| Referências em ABNT, tipos de fonte, classes de bibliografia | base |
+| Base comum de referências (S) | base |
+| Referência fora do plano de ensino | 2.45 |
+| Busca por ISBN ou DOI | 2.71 |
+
+## 5. Vários planos e biblioteca
+
+| Recurso | Versão |
+|---|---|
+| Vários planos (disciplinas e semestres), duplicar para o próximo semestre | base |
+| Biblioteca: trazer blocos de outro plano | base |
+| Planos agrupados por semestre (atual, em planejamento, anteriores) | 2.68 |
+| QR code de cada plano, com tela cheia e cartão para baixar | 2.67 |
+| Oficina: espaço comum para criar e testar blocos | 2.57 e 2.58 |
+| Biblioteca em três níveis (este plano, esta instalação, rede) e filtros | 2.82 |
+| Coleções de blocos | 2.91 e 2.92 |
+| Pacotes de blocos (`.json`) para exportar e importar | 2.81 |
+| Ver o que mudou num bloco trazido (comparação lado a lado) | 2.86 |
+
+## 6. Contas, acesso e administração (S)
+
+| Recurso | Versão |
+|---|---|
+| Login, modo de leitura sem login, plano compartilhado com conferência do servidor | base |
+| Conta, senha, filiações e recuperação pelo administrador | base; várias filiações 2.69 |
+| Administração de usuários | base |
+| Lixeira e histórico de versões de cada plano | base |
+| Criação de contas pela tela de entrada (opcional) | 2.65 |
+| Conta `admin` fixa (não se exclui nem perde a administração) | 2.66 |
+| Visibilidade da disciplina: aberta a todos ou só com login | 2.75 |
+| Cópias de segurança (manual e diária automática), restauração | 2.90 |
+| Correções de acesso e sessões separadas por instalação | 2.95 |
+| Senha inicial `adminplano` | 2.96 |
+| Administração e rede de colaboração em abas próprias | 3.0 |
+| Professores com conta, "minhas disciplinas", aviso a quem não é da disciplina, admin que também leciona | 3.7 |
+| Quem pode editar cada disciplina: todas as contas, só professores ou travada | 3.8 |
+
+## 7. Rede de colaboração entre instalações (S)
+
+| Recurso | Versão |
+|---|---|
+| Compartilhar blocos entre instalações (feed público, pacotes, trazer com origem) | 2.81 |
+| Diagnóstico da rede | 2.85 |
+| Seguir com pedido e aceite, chave secreta, bloquear e excluir seguidoras | 2.99 |
+| Compartilhar um bloco é decisão de quem edita, dentro do que a instalação permite | 3.1 |
+
+## 8. Soberania, licenças e código aberto
+
+| Recurso | Versão |
+|---|---|
+| Fonte local (sem Google Fonts), visão pública enxuta, aviso de privacidade | 2.77 |
+| Aba "soberania digital" em minha conta | 2.76 |
+| Licenças: código AGPL-3.0-or-later, guia CC BY-SA 4.0, fonte OFL | 2.77 e 2.90 |
+| Código em github.com/nimbu-arq/plano-ensino-modular | 2.93 |
+| Painel de configuração, `config.js` e guias para editar sem programar | 2.89 |
+| Instruções ilustradas dentro da ferramenta e créditos | 2.69 e 2.70 |
+
+## 9. Linguagem e interface
+
+| Recurso | Versão |
+|---|---|
+| Convenções de linguagem e interface | 2.44 |
+| Abas em grupos (montar, ver, entregar) e cartões da rede mais legíveis | 2.49 |
+| Menus e botões da conta reorganizados | 3.0 |
+
+## Correções importantes
+
+| Problema | Corrigido em |
+|---|---|
+| Encaixe depois de desfazer | 2.53 |
+| Linha cinza sobre o menu | 2.84 |
+| Entrar com a senha inicial | 2.95 |
+| Abas objetivos, registro, anexos e pessoas do bloco não abriam | 3.2 |
+| Janela de edição de bloco não abria nem salvava | 3.6 |
+| Guia Aulas passando da largura no celular | 4.1 |

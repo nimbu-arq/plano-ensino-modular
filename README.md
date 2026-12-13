@@ -60,7 +60,7 @@ Roda inteira no seu servidor. Não usa CDN, fontes externas, métricas nem IA. O
 
 ## Histórico
 
-O histórico de versões está em [`docs/HISTORICO.md`](docs/HISTORICO.md).
+As funcionalidades principais e as versões em que entraram estão em [`docs/FUNCIONALIDADES.md`](docs/FUNCIONALIDADES.md). O histórico completo de versões está em [`docs/HISTORICO.md`](docs/HISTORICO.md).
 
 ## Como contribuir
 

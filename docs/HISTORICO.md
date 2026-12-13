@@ -3,6 +3,7 @@
 ## O que tem aqui
 - `index.html`: a ferramenta, com tela de login e salvamento automático no servidor
 - `api.php`: back-end (contas, sessão, armazenamento em SQLite)
+- `docs/FUNCIONALIDADES.md`: quadro das funcionalidades e das versões em que entraram
 - `.htaccess`: bloqueia o acesso direto ao banco (Apache)
 - `criar_usuarios.php`: cria as cinco contas iniciais e se apaga (contém as senhas iniciais, não o deixe no servidor)
 
