@@ -1139,7 +1139,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.2 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.3 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1484,7 +1484,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   </section>
 </dialog>
 
-<dialog id="ddlg"><h2>Exportar e importar</h2><p class="tot">Copie o texto abaixo para guardar seus dados. Para importar, cole aqui dados exportados e clique em Importar (isso substitui tudo o que existe agora).</p><textarea id="dd-t" spellcheck="false"></textarea><p class="mute" id="dd-m"></p><div class="acts"><button id="dd-x">Fechar</button><button id="dd-copy">Copiar</button><button id="dd-dl">Baixar arquivo</button><button class="pri" id="dd-imp">Importar</button></div></dialog>
+<dialog id="ddlg"><h2>Exportar e importar</h2><p class="tot">Copie o texto abaixo para guardar seus dados. Para importar, cole aqui dados exportados e clique em Importar (isso substitui tudo o que existe agora).</p><textarea id="dd-t" spellcheck="false"></textarea><p class="mute" id="dd-m"></p><div class="acts"><button id="dd-x">Fechar</button><button id="dd-copy">Copiar</button><button id="dd-dl">Baixar arquivo</button><button id="dd-md" title="Um arquivo markdown por atividade, num zip, para abrir no Obsidian ou em qualquer editor de texto">Baixar pasta markdown (.zip)</button><button class="pri" id="dd-imp">Importar</button></div></dialog>
 <div id="proc"></div>
 <dialog id="cdlg"><div class="cc-h"><span id="c-kind"></span><span class="nb"><button class="ib" id="c-edit" title="Editar" aria-label="Editar bloco"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 2.7l2.5 2.5L5.2 13.3l-3.2.7.7-3.2z"/></svg></button><button class="ib" id="c-pdf" title="Gerar PDF para impressão" aria-label="Gerar PDF para impressão"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6V2h7v4M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4.5h-7z"/></svg></button><button class="ib" id="c-x" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div><div id="c-body"></div></dialog>
 <dialog id="rdlg"><form method="dialog" id="rfrm" style="margin:0"><h2 id="rtit">Referência</h2>
@@ -2938,6 +2938,93 @@ function printAula(n){n=+n;const i=S.info,acts=S.nodes.filter(x=>isAct(x)&&live(
       const L=pLinks(nd);if(L.length)h+='<ul class="pfl">'+L.map(x=>'<li>'+E(x[0])+' — '+E(x[1])+'</li>').join("")+'</ul>'});
     if(Lz.fora.length)h+='<h3>Fora de aula</h3><ul>'+Lz.fora.map(f=>'<li><b>'+E(f.b.title)+'</b> ('+fmtMin(f.min)+')</li>').join("")+'</ul>'}
   pPrint(h+'</div>')}
+/* 4.3 exportar o plano como pasta de arquivos markdown (zip), compatível com Obsidian */
+const MDX={
+  slug:s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"sem-titulo",
+  y:v=>JSON.stringify(v==null?"":v),
+  txt(t){return String(t||"").replace(/\r/g,"").split("\n").map(l=>{const m=/^(>{1,4}) ?/.exec(l);return m?"&emsp;".repeat(m[1].length)+l.slice(m[0].length):l}).join("\n")
+    .replace(/\+\+(\S(?:.*?\S)?)\+\+/g,"<u>$1</u>").replace(/\^\^(\S(?:.*?\S)?)\^\^/g,"<sup>$1</sup>").replace(/~~(\S(?:.*?\S)?)~~/g,"<sub>$1</sub>").replace(/\[([^\]]+)\]\((?!https?:|mailto:)([^)]*)\)/g,"$1")},
+  html2md(h){return String(h||"").replace(/<b>(.*?)<\/b>/g,"**$1**").replace(/<i>(.*?)<\/i>/g,"_$1_").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'")},
+  abs(u){try{return new URL(u,location.href).href}catch(e){return u||""}}
+};
+function mdBuild(){
+  const i=S.info||{},F=[],nm=i.nome||"Plano de ensino",Y=MDX.y,tx=MDX.txt;
+  const nodes=S.nodes||[],acts=nodes.filter(n=>isAct(n)&&live(n)&&!n.gh&&!n.su);
+  const used=new Set(),file={};
+  const mk=(n,k)=>{let b=String(k).padStart(2,"0")+"-"+MDX.slug(n.title||T[n.type].n),u=b,j=2;while(used.has(u))u=b+"-"+j++;used.add(u);return u};
+  acts.slice().sort((a,b)=>((a.aulas||[])[0]||999)-((b.aulas||[])[0]||999)||(a.title||"").localeCompare(b.title||"","pt")).forEach((n,k)=>{file[n.id]=mk(n,k+1)});
+  const link=id=>{const f=file[id],n=byId(id);if(f)return "[["+f+"|"+(n.title||T[n.type].n).replace(/[\[\]|]/g," ")+"]]";return n?(n.title||T[n.type].n):""};
+  const R=RELS(),tag=id=>{const t=(i.tags||[]).find(x=>x.id===id);return t?t.n:""};
+  const aD=(()=>{try{return aulaDates()}catch(e){return[]}})();
+  const aulaTxt=l=>{if(!l||!l.length)return"";return fmtA(l)};
+  const body=(n,h)=>{ // h = nível de título
+    let o="";const H="#".repeat(h)+" ";
+    if(n.sint)o+="\n"+tx(n.sint)+"\n";
+    if(n.desc)o+="\n"+H+"Roteiro\n\n"+tx(n.desc)+"\n";
+    if((n.rv||[]).length){o+="\n"+H+"Registros após a aula\n\n";(n.rv||[]).forEach(r=>{const R2=RVS[r.s]||{n:r.s};o+="- "+(r.d?dBR(r.d)+" · ":"")+R2.n+(r.t?": "+tx(r.t).replace(/\n+/g," "):"")+(r.p?" ("+r.p+")":"")+"\n"})}
+    if((n.anx||[]).length){o+="\n"+H+"Anexos e links\n\n";n.anx.forEach(a=>{const u=a.u?MDX.abs(a.u):"";o+="- "+(u?"["+(a.t||a.fn||u).replace(/[\[\]]/g," ")+"]("+u+")":(a.t||a.fn||""))+"\n"})}
+    return o};
+  const meta=(n)=>{const a=[];a.push("tipo: "+Y(T[n.type].n));if(n.mod)a.push("modulo: "+Y(n.mod));
+    if((n.aulas||[]).length){a.push("aulas: ["+n.aulas.slice().sort((x,y)=>x-y).join(", ")+"]");const ds=n.aulas.slice().sort((x,y)=>x-y).map(k=>aD[k-1]).filter(Boolean);if(ds.length)a.push("datas: ["+ds.map(Y).join(", ")+"]")}
+    if(n.dur!=null)a.push("duracao_horas: "+(+n.dur||0));
+    if(n.type==="pratica"){a.push("formato: "+Y(n.fmt==="grupo"?"em grupo":"individual"));if(n.fmt==="grupo"&&n.gsz)a.push("pessoas_por_grupo: "+(+n.gsz||0));a.push("avaliativa: "+(n.av?"true":"false"));if(n.av)a.push("pontos: "+(+n.pts||0))}
+    if(n.lug)a.push("local: "+Y(n.lug==="ext"?(n.lugt||"externo"):n.lug==="fora"?"fora de aula":"em aula"));
+    const tg=(n.tg||[]).map(tag).filter(Boolean);if(tg.length)a.push("etiquetas: ["+tg.map(Y).join(", ")+"]");
+    return a};
+  // atividades
+  acts.forEach(n0=>{const n=eff(n0),f=file[n0.id];let o="---\ntitle: "+Y(n.title||"")+"\n"+meta(n).join("\n")+"\n---\n\n# "+(n.title||T[n.type].n)+"\n";
+    o+=body(n,2);
+    const ch=(typeof stChain==="function")?stChain(n0):[];
+    if(ch.length){o+="\n## Etapas\n";ch.forEach((m,k)=>{const e=eff(m);o+="\n### "+(m.sj==="w"?"Variação":"Etapa "+(k+1))+": "+(e.title||T[e.type].n)+"\n\n"+meta(e).filter(x=>!/^(modulo|tipo):/.test(x)).map(x=>"- "+x.replace(/^([a-z_]+): /,"$1: ")).join("\n")+"\n"+body(e,4)})}
+    const out=[],inn=[];(S.edges||[]).forEach(e=>{const r=R.find(x=>x.k===relOf(e).k)||relOf(e);if(e.from===n0.id)out.push("- "+r.n+" "+link(e.to));else if(e.to===n0.id)inn.push("- "+(r.p||r.n)+" "+link(e.from))});
+    if(out.length||inn.length)o+="\n## Relações\n\n"+out.concat(inn).filter(x=>!/ $/.test(x)).join("\n")+"\n";
+    F.push(["atividades/"+f+".md",o])});
+  // plano
+  const lb=[["Instituição","inst"],["Curso","curso"],["Código","cod"],["Período","per"],["Turno","turno"],["Professores","prof"],["Carga horária","ch"],["Número de aulas","total"],["Classificação","cls"]];
+  let p="---\ntitle: "+Y(nm)+"\n"+(i.per?"periodo: "+Y(i.per)+"\n":"")+(i.prof?"professores: "+Y(i.prof)+"\n":"")+"exportado_em: "+Y(new Date().toISOString().slice(0,10))+"\n---\n\n# "+nm+"\n\n";
+  const rows=lb.map(([l,k])=>i[k]?"- **"+l+":** "+i[k]:"").filter(Boolean);if(rows.length)p+=rows.join("\n")+"\n";
+  [["Ementa","ementa"],["Objetivo geral","objg"],["Objetivos específicos","obje"],["Metodologia","met"],["Avaliação","aval"]].forEach(([l,k])=>{if(i[k])p+="\n## "+l+"\n\n"+tx(i[k])+"\n"});
+  const mods=(i.mods||[]).slice();acts.forEach(n=>{if(n.mod&&!mods.includes(n.mod))mods.push(n.mod)});
+  p+="\n## Módulos e atividades\n";
+  mods.concat([""]).forEach(m=>{const L=acts.filter(n=>(n.mod||"")===m);if(!L.length)return;p+="\n### "+(m||"Sem módulo")+"\n\n"+L.map(n=>"- "+link(n.id)+" · "+T[n.type].n+(n.aulas&&n.aulas.length?" · "+fmtA(n.aulas).toLowerCase():"")).join("\n")+"\n"});
+  p+="\nVeja também: [[aulas]] · [[referencias]]"+(nodes.some(n=>n.type==="dist")?" · [[distincoes]]":"")+(nodes.some(n=>n.type==="midia")?" · [[midias]]":"")+"\n";
+  F.unshift(["00-plano.md",p]);
+  // aulas
+  let a="---\ntitle: \"Aulas\"\n---\n\n# Aulas\n";
+  try{const A=acts.map(eff),N=Math.max(+i.total||0,...acts.map(n=>Math.max(0,...(n.aulas||[0]))));
+    for(let k=1;k<=N;k++){const Lz=lesson(k,A);if(!Lz||(!Lz.items.length&&!(Lz.fora||[]).length))continue;
+      a+="\n## Aula "+k+(aD[k-1]?" · "+dBR(aD[k-1]):"")+"\n\n";
+      Lz.items.forEach(it=>{const t=it.s!=null?hm0(it.s)+"–"+hm0(it.e)+" · ":"";a+="- "+t+(it.iv?(it.t||"Intervalo"):link(it.b.id)+" ("+fmtMin(it.min)+")")+"\n"});
+      if((Lz.fora||[]).length)a+="\nFora de aula:\n\n"+Lz.fora.map(f=>"- "+link(f.b.id)+" ("+fmtMin(f.min)+")").join("\n")+"\n"}}catch(e){a+="\n(Não foi possível montar a lista de aulas.)\n"}
+  F.push(["aulas.md",a]);
+  // referências
+  const bs=(S.refs||[]).slice().sort(cmp);
+  F.push(["referencias.md","---\ntitle: \"Referências\"\n---\n\n# Referências\n\n"+(bs.map(r=>"- "+MDX.html2md(cite(r))).join("\n")||"Nenhuma referência.")+"\n"]);
+  // distinções, mídias, notas
+  const D=nodes.filter(n=>n.type==="dist");if(D.length)F.push(["distincoes.md","---\ntitle: \"Distinções\"\n---\n\n# Distinções\n"+D.map(n=>"\n## "+(n.title||"")+"\n\n"+tx(n.desc||n.sint||"")).join("\n")+"\n"]);
+  const M=nodes.filter(n=>n.type==="midia");if(M.length)F.push(["midias.md","---\ntitle: \"Mídias\"\n---\n\n# Mídias\n\n"+M.map(n=>"- "+(n.url?"["+(n.title||n.url).replace(/[\[\]]/g," ")+"]("+MDX.abs(n.url)+")":(n.title||"mídia"))).join("\n")+"\n"]);
+  const C=nodes.filter(n=>n.type==="comentario");if(C.length)F.push(["comentarios.md","---\ntitle: \"Comentários\"\n---\n\n# Comentários\n\n"+C.map(n=>"- "+tx(n.title||n.desc||"").replace(/\n+/g," ")).join("\n")+"\n"]);
+  F.push(["LEIA-ME.md","# Pasta exportada do Plano de ensino modular\n\nCada atividade é um arquivo em `atividades/`, com os dados em cabeçalho YAML e o texto em markdown. Os `[[links]]` funcionam no Obsidian e em qualquer editor que entenda wikilinks.\n\n- `00-plano.md`: identificação, ementa, objetivos e a lista de módulos\n- `aulas.md`: as aulas, com data e horário\n- `referencias.md`: bibliografia\n- `plano.json`: o plano completo, para importar de volta em *Exportar / importar*\n\nArquivos enviados para a ferramenta (imagens, PDFs, vídeos) não vêm nesta pasta: os anexos aparecem como links para o endereço onde estão.\n\nExportado em "+new Date().toLocaleDateString("pt-BR")+".\n"]);
+  F.push(["plano.json",JSON.stringify(S,null,1)]);
+  return F}
+const hm0=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+function zipStore(files){
+  const enc=new TextEncoder(),tb=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[n]=c>>>0}
+  const crc=b=>{let c=0xFFFFFFFF;for(let k=0;k<b.length;k++)c=tb[(c^b[k])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+  const d=new Date(),dt=((d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate())&0xFFFF,tm=(d.getHours()<<11|d.getMinutes()<<5|(d.getSeconds()>>1))&0xFFFF;
+  const parts=[],cen=[];let off=0;
+  const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+  files.forEach(([n,t])=>{const nb=enc.encode(n),db=enc.encode(t),c=crc(db);
+    const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dt),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+    parts.push(lh,nb,db);
+    cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dt),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=lh.length+nb.length+db.length});
+  let cs=0;cen.forEach(x=>cs+=x.length);
+  const end=new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);
+  return new Blob(parts.concat(cen,[end]),{type:"application/zip"})}
+function mdExport(){const F=mdBuild(),root=MDX.slug(S.info.apel||S.info.nome||"plano")+"-markdown",z=zipStore(F.map(([n,t])=>[root+"/"+n,t])),a=document.createElement("a");a.href=URL.createObjectURL(z);a.download=root+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return F.length}
+
+$("#dd-md").onclick=()=>{try{const n=mdExport();$("#dd-m").textContent="Pasta gerada: "+n+" arquivos no zip."}catch(e){$("#dd-m").textContent="Não foi possível gerar a pasta: "+e.message}};
 $("#c-pdf").onclick=()=>{const id=$("#cdlg").dataset.id;$("#cdlg").close();printCard(id)};
 window.addEventListener("afterprint",()=>document.body.classList.remove("pr-rot"));
 $("#c-x").onclick=()=>$("#cdlg").close();

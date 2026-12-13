@@ -652,3 +652,15 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Em *Professores com conta* (aba Disciplina), as contas disponíveis aparecem direto numa lista para escolher, sem precisar digitar. O campo ficou só como filtro por nome ou e-mail.
 - Se a busca das contas falhar, ela é refeita na próxima vez (antes a lista ficava vazia até recarregar a página).
 - Administradores só entram na lista com a opção "também leciona" marcada na conta.
+
+## 4.3 — exportar o plano como pasta de arquivos markdown (13/12/2026)
+
+- Em *Exportar / importar* (aba Disciplina), o botão **Baixar pasta markdown (.zip)** gera uma pasta com:
+  - `00-plano.md`: identificação, ementa, objetivos, metodologia, avaliação e a lista de módulos com as atividades;
+  - `atividades/NN-título.md`: um arquivo por atividade, com os dados em cabeçalho YAML (tipo, módulo, aulas, datas, duração, formato, pontos, local, etiquetas), roteiro, registros após a aula, anexos, etapas de blocos compostos e relações;
+  - `aulas.md`: cada aula com data, horários e atividades; `referencias.md`: bibliografia; `distincoes.md`, `midias.md` e `comentarios.md` quando houver;
+  - `plano.json`: o plano completo, para importar de volta;
+  - `LEIA-ME.md`: explica a estrutura.
+- As ligações entre atividades viram `[[links]]` (Obsidian e editores com wikilinks). Sublinhado, sobrescrito e subscrito saem como HTML simples; o destaque `==texto==` é aceito pelo Obsidian.
+- Arquivos enviados à ferramenta não vão dentro do zip: os anexos viram links para o endereço onde estão.
+- O zip é montado no próprio navegador, sem enviar nada a servidores.

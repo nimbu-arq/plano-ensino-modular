@@ -4,7 +4,7 @@ Plano de ensino modular, por Erica Mattos e Diego Fagundes. Este quadro resume o
 
 Como ler: **base** quer dizer que o recurso já existia quando o histórico por versão começou (antes da 2.44). O histórico traz cada mudança com número a partir da 2.44; o que veio antes está descrito nele sem número próprio.
 
-Versão atual: **4.2** (13/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
+Versão atual: **4.3** (13/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
 
 ## 1. Montar a disciplina
 
@@ -68,6 +68,7 @@ Versão atual: **4.2** (13/12/2026). "S" marca recursos que só existem na vers�
 | Recurso | Versão |
 |---|---|
 | Vários planos (disciplinas e semestres), duplicar para o próximo semestre | base |
+| Exportar o plano como pasta de arquivos markdown (zip, para Obsidian), com um arquivo por atividade | 4.3 |
 | Biblioteca: trazer blocos de outro plano | base |
 | Planos agrupados por semestre (atual, em planejamento, anteriores) | 2.68 |
 | QR code de cada plano, com tela cheia e cartão para baixar | 2.67 |
