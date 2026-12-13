@@ -664,3 +664,12 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - As ligações entre atividades viram `[[links]]` (Obsidian e editores com wikilinks). Sublinhado, sobrescrito e subscrito saem como HTML simples; o destaque `==texto==` é aceito pelo Obsidian.
 - Arquivos enviados à ferramenta não vão dentro do zip: os anexos viram links para o endereço onde estão.
 - O zip é montado no próprio navegador, sem enviar nada a servidores.
+
+## 4.4 — distinções com mais de uma palavra (13/12/2026)
+
+- **Expressões:** `#{corte a laser}` cria uma distinção composta. Maiúsculas e espaços repetidos não importam. `#palavra` continua como antes.
+- **Botão # na barra de texto:** envolve o trecho selecionado em `#palavra` ou `#{expressão}`.
+- **Também aparece como** (bloco Distinção): variações separadas por vírgula, por exemplo o plural. Onde elas aparecem nos textos, contam como a mesma distinção, mesmo sem o `#`. Uma distinção composta também é reconhecida sozinha, sem as chaves.
+- Na rede, a expressão inteira fica sublinhada e o clique destaca os blocos que a usam, inclusive pelas variações.
+- Nas leituras e no plano de ensino, `#{expressão}` aparece como `#expressão`, sublinhada.
+- Na exportação markdown, `#{corte a laser}` vira a etiqueta `#corte-a-laser`.
