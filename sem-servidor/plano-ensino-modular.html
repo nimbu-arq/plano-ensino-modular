@@ -773,6 +773,7 @@ body.ro #draw *{pointer-events:none!important;cursor:default}
 .lgbox img{max-width:100%;max-height:100%;object-fit:contain}
 .lgbt{display:flex;gap:6px;flex-wrap:wrap}.lgbt .btn,.lgbt button{min-height:32px!important;height:32px;padding:0 10px;font-size:13px;display:inline-flex;align-items:center;border:1.5px solid var(--ink);background:var(--node,var(--panel));color:var(--ink);cursor:pointer}
 body.ro .lgbt{display:none}
+#i-pc{margin:2px 0 10px}#i-pcl{display:grid;gap:5px;margin-top:5px}#i-pcl .pc-r{display:grid;grid-template-columns:minmax(90px,1fr) 2fr;gap:8px;align-items:center;margin:0;font-size:13px}#i-pcl .pc-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body.ro #i-pcl input{background:transparent;pointer-events:none}
 .doc .dlogo{text-align:center;margin:0 0 14px}.doc .dlogo img{max-height:72px;max-width:260px;object-fit:contain}
 @media (max-width:640px){.lgw3{grid-template-columns:1fr}}
 
@@ -1101,7 +1102,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.6 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.7 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1135,6 +1136,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <div class="row"><label>Nome oficial <button type="button" class="hlp" data-h="Nome que vai no plano de ensino e nos documentos." aria-label="Ajuda: Nome que vai no plano de ensino e nos documentos.">?</button><input id="i-nome"></label><label>Apelido <button type="button" class="hlp" data-h="Aparece no título da ferramenta. Se ficar vazio, usa o nome oficial." aria-label="Ajuda: Aparece no título da ferramenta. Se ficar vazio, usa o nome oficial.">?</button><input id="i-apel" placeholder="opcional; se vazio, usa o nome oficial"></label></div>
   <div class="row"><label>Semestre<span class="semi"><input id="i-ano" type="number" min="2000" max="2100" step="1" placeholder="ano" aria-label="Ano"><select id="i-semn" aria-label="Semestre"><option value="">—</option><option value="1">1º semestre</option><option value="2">2º semestre</option></select></span></label><label>Tipo de disciplina<select id="i-tipo"><option value="">—</option><option value="obrigatoria">Obrigatória</option><option value="optativa">Optativa</option></select></label><label>Classificação<select id="i-cls"><option value="">—</option><option value="pratica">Prática</option><option value="teorica">Teórica</option><option value="teoricopratica">Teórico-prática</option></select></label></div>
   <label>Professores<input id="i-prof" placeholder="separe por vírgulas"></label>
+  <div id="i-pc" hidden><span class="lgl">E-mail de contato <button type="button" class="hlp" data-h="Opcional. O e-mail que aparece no plano de ensino ao lado do nome de cada professor; pode ser diferente do e-mail da conta. Deixe em branco para não mostrar. Atenção: o plano de ensino pode ser público." aria-label="Ajuda: e-mail de contato">?</button></span><div id="i-pcl"></div></div>
   <div id="i-pu" class="pu" hidden><span class="lgl">Professores com conta <button type="button" class="hlp" data-h="Quem tem conta e leciona esta disciplina. A disciplina aparece em minha conta, em minhas disciplinas, para essas pessoas. Quem não tem conta continua no campo acima, só com o nome." aria-label="Ajuda: professores com conta">?</button></span><div id="i-pul"></div><small class="mute" id="i-pul2">Escolha na lista para vincular:</small><input id="i-pus" placeholder="filtrar por nome ou e-mail" autocomplete="off" aria-label="Buscar professor com conta"><div id="i-pur"></div></div>
   <div class="row"><label>Carga horária (horas/aula)<input id="i-ch" type="number" min="0"></label><label>Hora/aula (min) <button type="button" class="hlp" data-h="Quantos minutos valem 1 hora/aula. Em geral, 50." aria-label="Ajuda: Quantos minutos valem 1 hora/aula. Em geral, 50.">?</button><input id="i-hamin" type="number" min="1" max="120" placeholder="50"></label><label>Total de aulas<input id="i-total" type="number" min="1" max="200"></label><label>Aulas por semana<input id="i-sem" type="number" min="1" max="20"></label></div>
   <p class="tot" id="semanas"></p>
@@ -2326,7 +2328,12 @@ $("#lg-f").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return
     if(u.length>400000){$("#lg-msg").textContent="Imagem grande demais mesmo reduzida.";return}
     S.info.logo=u;save();lgShow();$("#lg-msg").textContent="Logo atualizado."};im.onerror=()=>{$("#lg-msg").textContent="Não foi possível ler esta imagem."};im.src=r.result};r.readAsDataURL(f)};
 $("#lg-x").onclick=()=>{delete S.info.logo;save();lgShow();$("#lg-msg").textContent="Logo removido."};
-function infoX(){try{lgShow();relsEd()}catch(e){}const i=S.info,cp=i.ano&&i.semn?i.ano+"/"+i.semn:String(i.ano||"");if(i.per&&String(i.per)!==cp){const m=/(\d{4})\D*([12])\b/.exec(String(i.per));if(m){i.ano=+m[1];i.semn=m[2]}}
+const PCRE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+function profTxt(i){const pe=(i&&i.pe)||{};return String((i&&i.prof)||"").split(/[,;\n]/).map(x=>x.trim()).filter(Boolean).map(n=>PCRE.test(pe[n]||"")?n+" ("+pe[n]+")":n).join(", ")}
+function pcDraw(){const b=$("#i-pc");if(!b)return;const N=profs(),pe=S.info.pe||{};b.hidden=!N.length;$("#i-pcl").innerHTML=N.map((n,k)=>'<label class="pc-r"><span title="'+esc(n)+'">'+esc(n)+'</span><input type="email" data-pcn="'+k+'" value="'+esc(pe[n]||"")+'" placeholder="e-mail de contato" autocomplete="off" aria-label="E-mail de contato de '+esc(n)+'"></label>').join("")}
+$("#i-pcl").addEventListener("input",e=>{const t=e.target.closest("[data-pcn]");if(!t||document.body.classList.contains("ro"))return;const n=profs()[+t.dataset.pcn];if(!n)return;S.info.pe=S.info.pe||{};const v=t.value.trim();if(v)S.info.pe[n]=v;else delete S.info.pe[n];if(!Object.keys(S.info.pe).length)delete S.info.pe;save()});
+$("#i-prof").addEventListener("input",pcDraw);
+function infoX(){try{pcDraw()}catch(e){}try{lgShow();relsEd()}catch(e){}const i=S.info,cp=i.ano&&i.semn?i.ano+"/"+i.semn:String(i.ano||"");if(i.per&&String(i.per)!==cp){const m=/(\d{4})\D*([12])\b/.exec(String(i.per));if(m){i.ano=+m[1];i.semn=m[2]}}
   $("#i-ano").value=i.ano||"";$("#i-semn").value=i.semn||"";$("#i-turno").value=i.turno||"";$("#i-tipo").value=i.tipo||"";$("#i-cls").value=i.cls||""}
 function perSet(){const i=S.info,a=$("#i-ano").value.trim(),n=$("#i-semn").value;i.ano=a?+a:"";i.semn=n;i.per=a&&n?a+"/"+n:a||"";$("#i-per").value=i.per;save();hdr()}
 $("#i-turno").onchange=e=>{S.info.turno=e.target.value;save();hdr()};$("#i-ano").oninput=perSet;$("#i-semn").onchange=perSet;$("#i-tipo").onchange=e=>{S.info.tipo=e.target.value;save()};$("#i-cls").onchange=e=>{S.info.cls=e.target.value;save()};
@@ -2597,7 +2604,7 @@ function pLinks(n){const o=[],seen=new Set;const add=(t,u)=>{try{u=new URL(u,loc
   [n.desc,n.sint].forEach(x=>String(x||"").replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(m,t,u)=>add(t,u)));(n.anx||[]).forEach(a=>{if(a&&a.u)add(a.t||a.n||a.u,a.u)});return o}
 function pPrint(h){$("#proc").innerHTML=h+pFoot();document.body.classList.add("pr-rot");setTimeout(()=>{try{window.print()}catch(e){document.body.classList.remove("pr-rot")}},60)}
 function pHead(kick,tit,meta){const i=S.info,E=esc,lg=i.logo&&/^data:image\//.test(i.logo)?'<img src="'+i.logo+'" alt="">':'';
-  return '<div class="phd">'+lg+'<div class="pht">'+(i.inst?'<b>'+E(i.inst)+'</b>':'')+E([i.curso,i.nome,i.per].filter(Boolean).join(" · "))+(i.prof?'<br>'+E(i.prof):'')+'</div></div><p class="pkick">'+E(kick)+'</p>'+(tit?'<h1 class="ptit">'+E(tit)+'</h1>':'')+(meta?'<div class="pmeta">'+meta+'</div>':'')}
+  return '<div class="phd">'+lg+'<div class="pht">'+(i.inst?'<b>'+E(i.inst)+'</b>':'')+E([i.curso,i.nome,i.per].filter(Boolean).join(" · "))+(i.prof?'<br>'+E(profTxt(i)):'')+'</div></div><p class="pkick">'+E(kick)+'</p>'+(tit?'<h1 class="ptit">'+E(tit)+'</h1>':'')+(meta?'<div class="pmeta">'+meta+'</div>':'')}
 function printCard(id){const n=byId(id);if(!n)return;const i=S.info,dn=n.cp&&cpVar(n)?(cpView(n)||n):n;
   const au=isAct(n)&&(n.aulas||[]).length?'Aula '+fmtA(n.aulas).toLowerCase().replace(/^aulas? /,""):"";
   let h='<div class="doc">'+pHead('Roteiro do bloco',"",au?'<span><b>'+esc(au.replace(/^Aula/,'Aula'))+'</b></span>':'');
@@ -2659,7 +2666,7 @@ function mdBuild(){
     F.push(["atividades/"+f+".md",o])});
   // plano
   const lb=[["Instituição","inst"],["Curso","curso"],["Código","cod"],["Período","per"],["Turno","turno"],["Professores","prof"],["Carga horária","ch"],["Número de aulas","total"],["Classificação","cls"]];
-  let p="---\ntitle: "+Y(nm)+"\n"+(i.per?"periodo: "+Y(i.per)+"\n":"")+(i.prof?"professores: "+Y(i.prof)+"\n":"")+"exportado_em: "+Y(new Date().toISOString().slice(0,10))+"\n---\n\n# "+nm+"\n\n";
+  let p="---\ntitle: "+Y(nm)+"\n"+(i.per?"periodo: "+Y(i.per)+"\n":"")+(i.prof?"professores: "+Y(profTxt(i))+"\n":"")+"exportado_em: "+Y(new Date().toISOString().slice(0,10))+"\n---\n\n# "+nm+"\n\n";
   const rows=lb.map(([l,k])=>i[k]?"- **"+l+":** "+i[k]:"").filter(Boolean);if(rows.length)p+=rows.join("\n")+"\n";
   [["Ementa","ementa"],["Objetivo geral","objg"],["Objetivos específicos","obje"],["Metodologia","met"],["Avaliação","aval"]].forEach(([l,k])=>{if(i[k])p+="\n## "+l+"\n\n"+tx(i[k])+"\n"});
   const mods=(i.mods||[]).slice();acts.forEach(n=>{if(n.mod&&!mods.includes(n.mod))mods.push(n.mod)});
@@ -2726,7 +2733,7 @@ function planoDoc(){
   const txt=(t,p)=>t&&t.trim()?md(t.trim()):'<p class="ph">['+p+']</p>';
   const tn=a=>a.type==="caixa"?"a definir":E(T[a.type].n.toLowerCase());
   let h='<div class="doc">'+(i.logo&&/^data:image\//.test(i.logo)?'<div class="dlogo"><img src="'+i.logo+'" alt="'+E(i.inst||"Logo da instituição")+'"></div>':'')+'<div class="dh">'+(i.inst?'<b>'+E(i.inst).toUpperCase()+'</b><br>':'')+(i.curso?E(i.curso):'')+'</div><h1>PLANO DE ENSINO</h1>';
-  h+='<h3>1. IDENTIFICAÇÃO</h3><table class="dt">'+row("Disciplina",i.nome)+row("Código",i.cod)+row("Curso",i.curso)+(i.turno?row("Turno",i.turno.charAt(0).toUpperCase()+i.turno.slice(1)):"")+row("Período letivo",i.ano&&i.semn?i.ano+"/"+i.semn+" ("+i.semn+"º semestre)":i.per)+row("Tipo de disciplina",TIPOD[i.tipo]||"")+row("Classificação",CLSD[i.cls]||"")+row("Professor(es)",i.prof)+row("Carga horária",i.ch?i.ch+" horas/aula":"")+row("Total de aulas",i.total)+row("Aulas por semana",i.sem)+'</table>';
+  h+='<h3>1. IDENTIFICAÇÃO</h3><table class="dt">'+row("Disciplina",i.nome)+row("Código",i.cod)+row("Curso",i.curso)+(i.turno?row("Turno",i.turno.charAt(0).toUpperCase()+i.turno.slice(1)):"")+row("Período letivo",i.ano&&i.semn?i.ano+"/"+i.semn+" ("+i.semn+"º semestre)":i.per)+row("Tipo de disciplina",TIPOD[i.tipo]||"")+row("Classificação",CLSD[i.cls]||"")+row("Professor(es)",profTxt(i))+row("Carga horária",i.ch?i.ch+" horas/aula":"")+row("Total de aulas",i.total)+row("Aulas por semana",i.sem)+'</table>';
   h+='<h3>2. EMENTA</h3>'+txt(i.ementa,"Preencha a ementa na aba Disciplina");
   const ol=(i.obje||"").split("\n").map(x=>x.trim()).filter(Boolean);
   h+='<h3>3. OBJETIVOS</h3><h4>3.1 Objetivo geral</h4>'+txt(i.objg,"Preencha o objetivo geral na aba Disciplina")+'<h4>3.2 Objetivos específicos</h4>'+txt(i.obje,"Preencha os objetivos específicos na aba Disciplina");

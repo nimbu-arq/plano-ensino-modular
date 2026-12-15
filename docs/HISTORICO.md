@@ -687,3 +687,10 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - Novas seções no guia: **escrever e formatar textos** (marcas, recuo, janela de link, botão #) e **PDF, exportar e levar os dados** (roteiros, logo, pasta markdown, baixar meus dados).
 - **Conta e acesso** agora explica professores com conta (lista para escolher) e os níveis de edição da disciplina. A aba *aulas* cita o roteiro em PDF.
+
+## 4.7 — e-mail de contato dos professores (15/12/2026)
+
+- Em *Disciplina*, abaixo de "Professores", aparece uma linha por professor com um campo **e-mail de contato**. Não precisa ser o e-mail da conta nem haver conta: vale para qualquer nome da lista.
+- O e-mail aparece no plano de ensino ao lado do nome ("Ana Lima (ana@exemplo.org)"), no cabeçalho dos roteiros em PDF e na pasta markdown. Em branco ou inválido, não aparece.
+- Fica guardado em `info.pe`, um objeto nome → e-mail. Se o nome for reescrito, o e-mail precisa ser digitado de novo.
+- A ajuda do campo avisa que o plano pode ser público.
