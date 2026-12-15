@@ -4,7 +4,7 @@ Plano de ensino modular, por Erica Mattos e Diego Fagundes. Este quadro resume o
 
 Como ler: **base** quer dizer que o recurso já existia quando o histórico por versão começou (antes da 2.44). O histórico traz cada mudança com número a partir da 2.44; o que veio antes está descrito nele sem número próprio.
 
-Versão atual: **4.4** (13/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
+Versão atual: **4.5** (15/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
 
 ## 1. Montar a disciplina
 
@@ -52,6 +52,7 @@ Versão atual: **4.4** (13/12/2026). "S" marca recursos que só existem na vers�
 | Classificação da disciplina (prática, teórica, teórico-prática) | base |
 | Roteiros de todas as atividades para impressão | base |
 | PDF do bloco individual (botão de impressora na visualização) | 4.0 |
+| PDF dos roteiros redesenhado: cabeçalho com o logo da instituição, rodapé com número de página, sem página em branco com bloco composto | 4.5 |
 | Licença do plano no rodapé do documento | 2.79 |
 | Atividade composta com soma das etapas na tabela de avaliação | 3.3 |
 
@@ -73,7 +74,7 @@ Versão atual: **4.4** (13/12/2026). "S" marca recursos que só existem na vers�
 | Biblioteca: trazer blocos de outro plano | base |
 | Planos agrupados por semestre (atual, em planejamento, anteriores) | 2.68 |
 | QR code de cada plano, com tela cheia e cartão para baixar | 2.67 |
-| Oficina: espaço comum para criar e testar blocos | 2.57 e 2.58 |
+| Laboratório de criação (antes "Oficina"): espaço comum para criar e testar blocos | 2.57 e 2.58; novo nome na 4.5 |
 | Biblioteca em três níveis (este plano, esta instalação, rede) e filtros | 2.82 |
 | Coleções de blocos | 2.91 e 2.92 |
 | Pacotes de blocos (`.json`) para exportar e importar | 2.81 |
@@ -97,6 +98,9 @@ Versão atual: **4.4** (13/12/2026). "S" marca recursos que só existem na vers�
 | Professores com conta, "minhas disciplinas", aviso a quem não é da disciplina, admin que também leciona | 3.7 |
 | Escolher o professor numa lista das contas, sem digitar | 4.2 |
 | Quem pode editar cada disciplina: todas as contas, só professores ou travada | 3.8 |
+
+| Baixar meus dados: perfil e todos os planos de que a pessoa participa (JSON completo e pasta markdown), com os arquivos anexados | 4.5 |
+| Pacote completo para migrar de servidor (banco e arquivos enviados) e restauração que ajusta os links ao novo endereço | 4.5 |
 
 ## 7. Rede de colaboração entre instalações (S)
 

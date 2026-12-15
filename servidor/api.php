@@ -480,6 +480,55 @@ function bak_restore(PDO $p, string $src): void {
     if (!@rename($tmp, DB_FILE)) { $ok = @copy($tmp, DB_FILE); bak_clean($tmp); if (!$ok) fail('backup_failed', 500); }
     @unlink(DB_FILE . '-wal'); @unlink(DB_FILE . '-shm');
 }
+
+// ===== pacote completo (banco + arquivos enviados) em .zip, sem depender da extensão zip do PHP =====
+function zip_crc(string $path): int { return hexdec(hash_file('crc32b', $path)); }
+function zip_send(string $nome, array $it): void {   // $it: [[nome no zip, caminho|null, texto|null]]
+    $dt = getdate(); $tm = ($dt['hours'] << 11) | ($dt['minutes'] << 5) | ($dt['seconds'] >> 1); $dd = (($dt['year'] - 1980) << 9) | ($dt['mon'] << 5) | $dt['mday'];
+    $meta = []; $total = 0;
+    foreach ($it as [$n, $path, $txt]) {
+        $sz = $path !== null ? (int)filesize($path) : strlen((string)$txt);
+        $crc = $path !== null ? zip_crc($path) : hexdec(hash('crc32b', (string)$txt));
+        if ($sz >= 0xFFFFFFFF) fail('too_large', 413);
+        $meta[] = [$n, $path, $txt, $sz, $crc]; $total += $sz + 100 + strlen($n) * 2;
+    }
+    if ($total >= 0xFFFFFFFF) fail('too_large', 413);
+    if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+    @set_time_limit(0);
+    while (ob_get_level()) @ob_end_clean();
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="' . $nome . '"');
+    header('Cache-Control: no-store');
+    $cd = ''; $off = 0;
+    foreach ($meta as [$n, $path, $txt, $sz, $crc]) {
+        $lh = pack('VvvvvvVVVvv', 0x04034b50, 20, 0x0800, 0, $tm, $dd, $crc, $sz, $sz, strlen($n), 0) . $n;
+        echo $lh;
+        if ($path !== null) { $f = fopen($path, 'rb'); while ($f && !feof($f)) { echo fread($f, 1048576); flush(); } if ($f) fclose($f); }
+        else echo $txt;
+        $cd .= pack('VvvvvvvVVVvvvvvVV', 0x02014b50, 20, 20, 0x0800, 0, $tm, $dd, $crc, $sz, $sz, strlen($n), 0, 0, 0, 0, 0, $off) . $n;
+        $off += strlen($lh) + $sz;
+    }
+    echo $cd . pack('VvvvvVVv', 0x06054b50, 0, 0, count($meta), count($meta), strlen($cd), $off, 0);
+    exit;
+}
+// depois de restaurar num servidor novo, os links dos arquivos enviados passam a apontar para este endereço
+function arq_rebase(): void {
+    $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $base = ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? ''))), '/') . '/api.php?a=arq&id=';
+    $esc = str_replace('/', '\\/', $base);
+    try {
+        $q = new PDO('sqlite:' . DB_FILE, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+        foreach ([['docs', 'id', 'json'], ['versions', 'id', 'json'], ['shared', 'id', 'json'], ['plans', 'user_id', 'json'], ['refbase', 'id', 'json'], ['cols', 'id', 'items']] as [$t, $k, $c]) {
+            try { $rows = $q->query("SELECT $k AS k, $c AS v FROM $t WHERE $c LIKE '%a=arq&id=%'")->fetchAll(); } catch (Throwable $e) { continue; }
+            $up = $q->prepare("UPDATE $t SET $c=? WHERE $k=?");
+            foreach ($rows as $r) {
+                $n = preg_replace_callback('~https?://[^"\s\\\\]*?/api\.php\?a=arq&id=~', function () use ($base) { return $base; }, (string)$r['v']);
+                $n = preg_replace_callback('~https?:\\\\/\\\\/[^"\s]*?\\\\/api\.php\?a=arq&id=~', function () use ($esc) { return $esc; }, $n);
+                if ($n !== null && $n !== $r['v']) $up->execute([$n, $r['k']]);
+            }
+        }
+    } catch (Throwable $e) {}
+}
 function ini_bytes(string $k): int {
     $v = trim((string)ini_get($k)); $n = (float)$v; $u = strtolower(substr($v, -1));
     return (int)($n * ($u === 'g' ? 1073741824 : ($u === 'm' ? 1048576 : ($u === 'k' ? 1024 : 1))));
@@ -1047,9 +1096,59 @@ switch ($_GET['a'] ?? '') {
         if ($temp) bak_clean($file);
         exit;
 
+
+    case 'backup_all': { // administração: pacote completo para migrar de servidor (banco + arquivos enviados)
+        admin($p);
+        $tmp = dirname(DB_FILE) . '/pacote-' . bin2hex(random_bytes(4)) . '.sqlite';
+        if (!bak_snap($p, $tmp)) fail('backup_failed', 500);
+        $it = []; $idx = [];
+        $leia = "PACOTE COMPLETO · Plano de ensino modular\r\nGerado em " . date('d/m/Y H:i') . ".\r\n\r\n"
+            . "banco.sqlite  planos, contas (com senhas já embaralhadas), histórico, lixeira, referências, coleções e ajustes da rede.\r\n"
+            . "arquivos/     os arquivos enviados pelas pessoas (o nome de cada um está em arquivos/indice.json).\r\n\r\n"
+            . "Para levar tudo a um servidor novo:\r\n"
+            . "1. Instale a ferramenta no servidor novo (index.html, api.php e o config.js com o seu endereço).\r\n"
+            . "2. Entre com a conta admin e abra: minha conta > instalação > cópias de segurança.\r\n"
+            . "3. Em \"restaurar de um pacote completo\", escolha este .zip e confirme.\r\n"
+            . "Os links dos arquivos são ajustados sozinhos para o endereço novo. O config.js não faz parte do pacote: copie-o à parte.\r\n";
+        $it[] = ['LEIA-ME.txt', null, $leia];
+        $it[] = ['banco.sqlite', $tmp, null];
+        foreach ($p->query('SELECT id,name,size FROM files')->fetchAll() as $r) {
+            $path = arq_path((string)$r['id']);
+            if (!is_file($path)) continue;
+            $it[] = ['arquivos/' . $r['id'], $path, null];
+            $idx[] = ['id' => $r['id'], 'name' => $r['name'], 'size' => (int)filesize($path)];
+        }
+        $it[] = ['arquivos/indice.json', null, json_encode($idx, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)];
+        register_shutdown_function(function () use ($tmp) { bak_clean($tmp); });
+        zip_send('plano-de-ensino-pacote-completo-' . date('Y-m-d-Hi') . '.zip', $it);
+    }
+
+    case 'export_me': { // cada pessoa: seu perfil e os planos de que participa
+        $u = uid(); $m = me($p);
+        $s = $p->prepare('SELECT email,name,mail,inst,role,affs,teach,adm,created_at FROM users WHERE id=?'); $s->execute([$u]); $r = $s->fetch() ?: [];
+        $user = ['usuario' => $r['email'] ?? '', 'nome' => $r['name'] ?? '', 'email_de_recuperacao' => $r['mail'] ?? '', 'instituicao' => $r['inst'] ?? '', 'funcao' => $r['role'] ?? '',
+                 'filiacoes' => json_decode((string)($r['affs'] ?? ''), true) ?: [], 'leciona' => (int)($r['teach'] ?? 0) === 1, 'administracao' => (int)($r['adm'] ?? 0) === 1, 'conta_criada_em' => (int)($r['created_at'] ?? 0) ? date('c', (int)$r['created_at']) : ''];
+        $mail = strtolower((string)($m['email'] ?? '')); $plans = []; $ids = [];
+        $vs = $p->prepare('SELECT 1 FROM versions WHERE doc_id=? AND lower(saved_by)=? LIMIT 1');
+        foreach ($p->query('SELECT id,label,json,updated_at,updated_by FROM docs WHERE deleted_at IS NULL ORDER BY updated_at DESC')->fetchAll() as $d) {
+            $j = json_decode((string)$d['json'], true); $why = '';
+            foreach ((is_array($j['info']['pu'] ?? null) ? $j['info']['pu'] : []) as $x) if (is_array($x) && (int)($x['u'] ?? 0) === $u) $why = 'professor vinculado';
+            if (!$why && strtolower((string)$d['updated_by']) === $mail) $why = 'editou';
+            if (!$why) { $vs->execute([(int)$d['id'], $mail]); if ($vs->fetchColumn()) $why = 'editou'; }
+            if (!$why) continue;
+            $plans[] = ['id' => (int)$d['id'], 'label' => (string)$d['label'], 'why' => $why, 'updated_at' => (int)$d['updated_at'], 'json' => (string)$d['json']];
+            if (preg_match_all('~a=arq&id=([a-f0-9]{32})~', (string)$d['json'], $mm)) foreach ($mm[1] as $i) $ids[$i] = 1;
+        }
+        $files = []; $fs = $p->prepare('SELECT id,name,size FROM files WHERE id=?');
+        foreach (array_keys($ids) as $i) { $fs->execute([$i]); if ($f = $fs->fetch()) $files[] = ['id' => $f['id'], 'name' => $f['name'], 'size' => (int)$f['size']]; }
+        $cs = $p->prepare('SELECT name,descr,color,items,created_at FROM cols WHERE by_id=?'); $cs->execute([$u]);
+        out(['user' => $user, 'plans' => $plans, 'files' => $files, 'cols' => $cs->fetchAll()]);
+    }
+
     case 'backup_list': // administração: cópias guardadas no servidor
         admin($p);
-        out(['copies' => bak_list(), 'size' => (int)@filesize(DB_FILE), 'max' => min(array_filter([ini_bytes('post_max_size'), 1 << 30])), 'keep' => BAK_KEEP]);
+        $fb = (int)$p->query('SELECT COALESCE(SUM(size),0) FROM files')->fetchColumn();
+        out(['copies' => bak_list(), 'pack' => (int)@filesize(DB_FILE) + $fb, 'size' => (int)@filesize(DB_FILE), 'max' => min(array_filter([ini_bytes('post_max_size'), 1 << 30])), 'keep' => BAK_KEEP]);
 
     case 'restore': // administração: troca tudo pelo conteúdo de uma cópia (guardada no servidor ou enviada)
         need_post();
@@ -1069,6 +1168,7 @@ switch ($_GET['a'] ?? '') {
             bak_restore($p, $tmp);
             bak_clean($tmp);
         }
+        arq_rebase();
         // as contas podem ter mudado: todos entram de novo
         $_SESSION = [];
         session_destroy();

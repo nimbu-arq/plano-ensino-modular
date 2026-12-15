@@ -673,3 +673,12 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Na rede, a expressão inteira fica sublinhada e o clique destaca os blocos que a usam, inclusive pelas variações.
 - Nas leituras e no plano de ensino, `#{expressão}` aparece como `#expressão`, sublinhada.
 - Na exportação markdown, `#{corte a laser}` vira a etiqueta `#corte-a-laser`.
+
+## 4.5 — baixar tudo, migração sem perdas, PDF dos roteiros e novo nome (15/12/2026)
+
+- **Baixar meus dados (todas as contas):** em *minha conta › meus dados*, um .zip com o perfil e todos os planos de que a pessoa participa (professora vinculada ou quem já editou). Cada plano vem em `plano.json` (completo, com toda a formatação) e em pasta markdown; os arquivos anexados entram se a caixa estiver marcada (até 400 MB). Nova ação do servidor: `export_me`.
+- **Pacote completo (administração):** em *cópias*, "Baixar pacote completo (.zip)" reúne `banco.sqlite` e todos os arquivos enviados (`arquivos/`), o que a cópia .sqlite sozinha não levava. Nova ação: `backup_all`, que monta o zip sem depender da extensão zip do PHP.
+- **Restaurar de um pacote completo:** envia os arquivos mantendo os mesmos códigos, restaura o banco e **reescreve os links dos anexos** para o endereço do servidor novo (`arq_rebase`). Para migrar: instalar a ferramenta no servidor novo, entrar como admin e restaurar o pacote. O `config.js` não faz parte do pacote.
+- **PDF dos roteiros (aula e bloco):** cabeçalho com o **logo da instituição** (o mesmo da configuração da disciplina) e o nome da instituição, título grande, linha de dados, tabela de horários com cabeçalho que se repete e blocos com barra de cor. Corrigida a **primeira página em branco** com bloco composto: o bloco longo não é mais obrigado a caber inteiro numa página. O rodapé usa a margem da página, com **página X de Y** (Chrome, Edge e Brave; nos outros navegadores o rodapé vai ao fim do documento).
+- **Novo nome:** "Oficina" passou a **Laboratório de criação**. Planos e blocos existentes se adaptam sozinhos; o espaço antigo é renomeado ao abrir.
+- A lista de soberania digital foi atualizada (levar os próprios dados: 100%; backup e restauração: 90%).

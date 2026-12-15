@@ -73,7 +73,7 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 | `or` | de onde o bloco veio quando foi trazido de outro plano: plano, bloco, data e como (`how`: ajuste, variação, recombinação, cópia) |
 | `lin` | chave da **linhagem**: blocos com a mesma chave são versões uns dos outros |
 | `fx` | **compartilhado na rede**: o bloco aparece para as instalações parceiras |
-| `ofs` | estado na Oficina: `r` rascunho, `t` em teste, `p` publicado |
+| `ofs` | estado no Laboratório de criação (antes Oficina): `r` rascunho, `t` em teste, `p` publicado |
 | `fed` | o bloco veio de outra instalação: nome (`n`), endereço (`u`), id na origem (`id`), licença (`lic`), plano de origem (`pl`), data (`d`), retrato da versão trazida (`o`, `h`, `h2`) e versão que você decidiu manter (`sk`) |
 
 ## As ligações (`S.edges`)

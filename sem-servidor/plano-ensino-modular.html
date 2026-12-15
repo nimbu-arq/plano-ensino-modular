@@ -317,7 +317,30 @@ body.ro #chips button{display:none!important}
 .rt .cs{margin:2px 0 8px;color:#555}
 .rt h4{margin:12px 0 4px;font-size:14px}
 .rt p,.rt li{margin:3px 0;text-align:left}
-@media print{@page{size:A4;margin:16mm 15mm 20mm}body.pr-rot>*:not(#proc){display:none!important}body.pr-rot #proc{display:block}.rt{break-inside:avoid}.pfoot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;border-top:.5px solid #999;padding-top:4px;font:10px/1.3 Arial,sans-serif;color:#555}.pfoot b{font-weight:600}.pfi{margin:6px 0 14px}.pfi table{width:100%;border-collapse:collapse;font-size:12px}.pfi th,.pfi td{border:.5px solid #888;padding:3px 6px;text-align:left;vertical-align:top}.pfi th{background:#f1efe8!important;font-weight:600}.pfi tr.iv td{color:#666;font-style:italic}.doc .pfl{font:11px/1.4 Arial,sans-serif;color:#444;margin:2px 0 8px}.doc .rt .dl{display:block}}.pfoot{display:none}@media print{.pfoot{display:flex}}
+@media print{@page{size:A4;margin:16mm 15mm 20mm}body.pr-rot>*:not(#proc){display:none!important}body.pr-rot #proc{display:block}.rt{break-inside:avoid}.pfoot{margin-top:8mm;display:flex;justify-content:space-between;gap:12px;border-top:.5px solid #999;padding-top:4px;font:10px/1.3 Arial,sans-serif;color:#555}.pfoot b{font-weight:600}.pfi{margin:6px 0 14px}.pfi table{width:100%;border-collapse:collapse;font-size:12px}.pfi th,.pfi td{border:.5px solid #888;padding:3px 6px;text-align:left;vertical-align:top}.pfi th{background:#f1efe8!important;font-weight:600}.pfi tr.iv td{color:#666;font-style:italic}.doc .pfl{font:11px/1.4 Arial,sans-serif;color:#444;margin:2px 0 8px}.doc .rt .dl{display:block}}.pfoot{display:none}@media print{.pfoot{display:flex}}
+/* 4.4 diagramação dos roteiros em PDF */
+@media print{body.pr-rot #proc .doc{padding:0;border:0;background:#fff;color:#111;font:10.5pt/1.5 "Archivo",Arial,sans-serif;overflow:visible}
+body.pr-rot #proc .phd{display:flex;align-items:center;gap:4mm;border-bottom:1.6pt solid #111;padding-bottom:3.5mm;margin:0 0 5mm}
+body.pr-rot #proc .phd img{max-height:16mm;max-width:44mm;object-fit:contain;flex:none}
+body.pr-rot #proc .pht{flex:1;min-width:0;font:9.5pt/1.35 Arial,sans-serif;color:#444}
+body.pr-rot #proc .pht b{display:block;font-size:11pt;letter-spacing:.03em;color:#111;text-transform:uppercase}
+body.pr-rot #proc .pkick{margin:0;font:700 8.5pt/1.2 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#666;text-align:left}
+body.pr-rot #proc h1.ptit{margin:1mm 0 2mm;font-size:21pt;line-height:1.12;letter-spacing:0;text-align:left;break-after:avoid}
+body.pr-rot #proc .pmeta{display:flex;flex-wrap:wrap;gap:1mm 6mm;margin:2mm 0 5mm;padding:2mm 0;border-top:.5pt solid #999;border-bottom:.5pt solid #999;font:9.5pt/1.3 Arial,sans-serif;color:#222}
+body.pr-rot #proc .pfi{margin:0 0 6mm}
+body.pr-rot #proc .pfi table{border:0;border-top:1.2pt solid #111;border-bottom:1.2pt solid #111}
+body.pr-rot #proc .pfi th{background:none!important;border:0;border-bottom:.6pt solid #111;font:700 8.5pt Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:2mm 2mm}
+body.pr-rot #proc .pfi td{border:0;border-bottom:.4pt solid #bbb;padding:1.8mm 2mm}
+body.pr-rot #proc .pfi thead{display:table-header-group}body.pr-rot #proc .pfi tr{break-inside:avoid}
+body.pr-rot #proc .rt{break-inside:auto;border-top:0;border-left:2.4pt solid var(--c);padding:0 0 0 4mm;margin:0 0 6mm}
+body.pr-rot #proc .rt .rk{font:700 8.5pt Arial,sans-serif;letter-spacing:.12em;color:#555;break-after:avoid}
+body.pr-rot #proc .rt .ct{font-size:15pt;line-height:1.2;break-after:avoid}
+body.pr-rot #proc .rt h4{font:700 9pt Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#444;margin:4mm 0 1mm;break-after:avoid}
+body.pr-rot #proc .rt li,body.pr-rot #proc .rt .kv>div,body.pr-rot #proc .rt table tr,body.pr-rot #proc .rt img{break-inside:avoid}
+body.pr-rot #proc .rt p{orphans:3;widows:3}
+body.pr-rot #proc h3{break-after:avoid;font:700 9pt Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;border-bottom:.6pt solid #999;margin:6mm 0 2mm}
+body.pr-rot #proc .plk{margin:1mm 0 0;padding:0 0 0 5mm;font:9pt/1.4 Arial,sans-serif;color:#444}body.pr-rot #proc .plk li{text-align:left;word-break:break-all}}
+
 .stc{margin-bottom:18px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0 14px}
 .kp{border:1.5px solid var(--ink);padding:8px 10px}
@@ -1078,7 +1101,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.4 · atualizada em 13/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.5 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1270,7 +1293,7 @@ const KEY="planoEnsinoModular";
    PAINEL DE CONFIGURAÇÃO
    --------------------------------------------------------------------------
    O que dá para ajustar sem saber programar: nomes, cores e durações dos
-   tipos de bloco, relações entre blocos, licenças, estados da Oficina.
+   tipos de bloco, relações entre blocos, licenças, estados do Laboratório de criação.
 
    Como editar com segurança:
    - mude só o que está entre aspas ("...") ou os números;
@@ -1337,7 +1360,7 @@ const LICS={
 /* Nome curto de cada licença, usado nos cartões da Biblioteca. */
 const LICN={by:"CC BY 4.0","by-sa":"CC BY-SA 4.0","by-nc":"CC BY-NC 4.0","by-nc-sa":"CC BY-NC-SA 4.0",cc0:"CC0 1.0"};
 
-/* Estados de um bloco na Oficina. */
+/* Estados de um bloco no Laboratório de criação. */
 const OFS={r:"rascunho",t:"em teste",p:"publicado"};
 
 /* Tipos de mídia: nome e símbolo. */
@@ -2565,26 +2588,32 @@ function printRot(){
   $("#proc").innerHTML=h;document.body.classList.add("pr-rot");
   setTimeout(()=>{try{window.print()}catch(e){document.body.classList.remove("pr-rot")}},60);
 }
-function pFoot(){const i=S.info,v=((document.getElementById("lg")||{}).textContent||"").match(/versão [\d.]+/);return '<div class="pfoot"><span>'+esc(i.prof||"")+(i.inst?' · '+esc(i.inst):'')+'</span><span>'+esc(i.nome||"")+(i.per?' · '+esc(i.per):'')+' · plano de ensino modular'+(v?' · '+esc(v[0]):'')+' · '+new Date().toLocaleDateString("pt-BR")+'</span></div>'}
+function pFoot(){const i=S.info,v=((document.getElementById("lg")||{}).textContent||"").match(/versão [\d.]+/),dt=new Date().toLocaleDateString("pt-BR");
+  const L=[i.prof,i.inst].filter(Boolean).join(" · "),R=[i.nome,i.per,"plano de ensino modular"+(v?" "+v[0].replace("versão ",""):""),dt].filter(Boolean).join(" · ");
+  if(/Chrome|Chromium|Edg\//.test(navigator.userAgent)){const q=t=>'"'+String(t).replace(/[\\"]/g,"\\$&").replace(/\n/g," ")+'"',bx='font:8pt Arial,sans-serif;color:#555;vertical-align:top;padding-top:3mm;border-top:.5pt solid #999';
+    return '<style>@page pr{size:A4;margin:16mm 15mm 20mm;@bottom-left{content:'+q(L)+';'+bx+'}@bottom-right{content:'+q(R)+' " · página " counter(page) " de " counter(pages);'+bx+';text-align:right;width:70%}}body.pr-rot #proc{page:pr}</style>'}
+  return '<div class="pfoot"><span>'+esc(L)+'</span><span>'+esc(R)+'</span></div>'}
 function pLinks(n){const o=[],seen=new Set;const add=(t,u)=>{try{u=new URL(u,location.href).href}catch(e){return}if(u&&/^https?:/i.test(u)&&!seen.has(u)){seen.add(u);o.push([t,u])}};
   [n.desc,n.sint].forEach(x=>String(x||"").replace(/\[([^\]]+)\]\(([^\s)]+)\)/g,(m,t,u)=>add(t,u)));(n.anx||[]).forEach(a=>{if(a&&a.u)add(a.t||a.n||a.u,a.u)});return o}
 function pPrint(h){$("#proc").innerHTML=h+pFoot();document.body.classList.add("pr-rot");setTimeout(()=>{try{window.print()}catch(e){document.body.classList.remove("pr-rot")}},60)}
+function pHead(kick,tit,meta){const i=S.info,E=esc,lg=i.logo&&/^data:image\//.test(i.logo)?'<img src="'+i.logo+'" alt="">':'';
+  return '<div class="phd">'+lg+'<div class="pht">'+(i.inst?'<b>'+E(i.inst)+'</b>':'')+E([i.curso,i.nome,i.per].filter(Boolean).join(" · "))+(i.prof?'<br>'+E(i.prof):'')+'</div></div><p class="pkick">'+E(kick)+'</p>'+(tit?'<h1 class="ptit">'+E(tit)+'</h1>':'')+(meta?'<div class="pmeta">'+meta+'</div>':'')}
 function printCard(id){const n=byId(id);if(!n)return;const i=S.info,dn=n.cp&&cpVar(n)?(cpView(n)||n):n;
   const au=isAct(n)&&(n.aulas||[]).length?'Aula '+fmtA(n.aulas).toLowerCase().replace(/^aulas? /,""):"";
-  let h='<div class="doc"><div class="dh" style="display:flex;justify-content:space-between;border-bottom:1.5px solid #111;padding-bottom:4px"><span>'+esc(i.nome||"")+(i.per?' · '+esc(i.per):'')+'</span><span>'+esc(au)+'</span></div>';
-  h+='<section class="rt" style="--c:'+col(dn.type)+';margin-top:10px"><div class="rk">'+esc(T[dn.type].n)+'</div>'+roteiro(n)+'</section>';
-  const L=isAct(n)?pLinks(dn):[];if(L.length)h+='<h4>Links</h4><ul>'+L.map(x=>'<li>'+esc(x[0])+' — '+esc(x[1])+'</li>').join("")+'</ul>';
+  let h='<div class="doc">'+pHead('Roteiro do bloco',"",au?'<span><b>'+esc(au.replace(/^Aula/,'Aula'))+'</b></span>':'');
+  h+='<section class="rt" style="--c:'+col(dn.type)+'"><div class="rk">'+esc(T[dn.type].n)+'</div>'+roteiro(n)+'</section>';
+  const L=isAct(n)?pLinks(dn):[];if(L.length)h+='<h4>Links</h4><ul class="plk">'+L.map(x=>'<li>'+esc(x[0])+' — '+esc(x[1])+'</li>').join("")+'</ul>';
   pPrint(h+'</div>')}
 function printAula(n){n=+n;const i=S.info,acts=S.nodes.filter(x=>isAct(x)&&live(x)).map(eff),Lz=lesson(n,acts),dts=aulaDates(),dd=dts[n-1];
   const t0=hm(Lz.hi),cap=Lz.du*60,E=esc;
-  let h='<div class="doc"><div class="dh">'+(i.inst?'<b>'+E(i.inst).toUpperCase()+'</b><br>':'')+E(i.curso||"")+'</div><h1>ROTEIRO DA AULA '+n+'</h1><p class="dh">'+E(i.nome||"")+(i.per?' · '+E(i.per):'')+(i.prof?'<br>'+E(i.prof):'')+'</p>';
-  h+='<p class="pfl"><b>'+(dd?dBRs(dd)+' · ':'')+(t0!=null?mh(t0)+'–'+mh(t0+cap)+' · ':'')+fmtMin(cap)+'</b>'+(Lz.items.length?' · '+Lz.items.filter(x=>!x.iv).length+' atividade'+(Lz.items.filter(x=>!x.iv).length===1?'':'s'):'')+'</p>';
+  const na=Lz.items.filter(x=>!x.iv).length;
+  let h='<div class="doc">'+pHead("Roteiro da aula","Aula "+n,(dd?'<span><b>'+E(dBRs(dd))+'</b></span>':'')+(t0!=null?'<span>'+mh(t0)+'–'+mh(t0+cap)+'</span>':'')+'<span>'+fmtMin(cap)+'</span>'+(na?'<span>'+na+' atividade'+(na===1?'':'s')+'</span>':''));
   if(!Lz.items.length&&!Lz.fora.length)h+='<p class="ph">[Nenhuma atividade nesta aula]</p>';
   else{
-    h+='<div class="pfi"><table><tr><th>Horário</th><th>Min</th><th>Atividade</th><th>Local</th></tr>'+Lz.items.map(it=>it.iv?'<tr class="iv"><td>'+(it.s!=null?mh(it.s)+'–'+mh(it.e):'')+'</td><td>'+it.min+'</td><td colspan="2">'+E(it.t||"Intervalo")+'</td></tr>':'<tr><td>'+(it.s!=null?mh(it.s)+'–'+mh(it.e):'')+'</td><td>'+it.min+'</td><td><b>'+E(it.b.title)+'</b>'+(it.cont?' <small>(continuação)</small>':'')+'<br><small>'+E(T[it.b.type].n)+'</small></td><td>'+E(ondeT(it.b))+'</td></tr>').join("")+'</table></div>';
+    h+='<div class="pfi"><table><thead><tr><th>Horário</th><th>Min</th><th>Atividade</th><th>Local</th></tr></thead><tbody>'+Lz.items.map(it=>it.iv?'<tr class="iv"><td>'+(it.s!=null?mh(it.s)+'–'+mh(it.e):'')+'</td><td>'+it.min+'</td><td colspan="2">'+E(it.t||"Intervalo")+'</td></tr>':'<tr><td>'+(it.s!=null?mh(it.s)+'–'+mh(it.e):'')+'</td><td>'+it.min+'</td><td><b>'+E(it.b.title)+'</b>'+(it.cont?' <small>(continuação)</small>':'')+'<br><small>'+E(T[it.b.type].n)+'</small></td><td>'+E(ondeT(it.b))+'</td></tr>').join("")+'</tbody></table></div>';
     const seen=new Set;Lz.items.forEach(it=>{if(it.iv||seen.has(it.b.id))return;seen.add(it.b.id);const nd=byId(it.b.id)||it.b;
       h+='<section class="rt" style="--c:'+col(it.b.type)+'"><div class="rk">'+(it.s!=null?mh(it.s)+' · ':'')+fmtMin(it.min)+' · '+E(T[it.b.type].n)+'</div>'+roteiro(nd)+'</section>';
-      const L=pLinks(nd);if(L.length)h+='<ul class="pfl">'+L.map(x=>'<li>'+E(x[0])+' — '+E(x[1])+'</li>').join("")+'</ul>'});
+      const L=pLinks(nd);if(L.length)h+='<ul class="plk">'+L.map(x=>'<li>'+E(x[0])+' — '+E(x[1])+'</li>').join("")+'</ul>'});
     if(Lz.fora.length)h+='<h3>Fora de aula</h3><ul>'+Lz.fora.map(f=>'<li><b>'+E(f.b.title)+'</b> ('+fmtMin(f.min)+')</li>').join("")+'</ul>'}
   pPrint(h+'</div>')}
 /* 4.3 exportar o plano como pasta de arquivos markdown (zip), compatível com Obsidian */
@@ -2663,7 +2692,7 @@ function zipStore(files){
   const d=new Date(),dt=((d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate())&0xFFFF,tm=(d.getHours()<<11|d.getMinutes()<<5|(d.getSeconds()>>1))&0xFFFF;
   const parts=[],cen=[];let off=0;
   const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
-  files.forEach(([n,t])=>{const nb=enc.encode(n),db=enc.encode(t),c=crc(db);
+  files.forEach(([n,t])=>{const nb=enc.encode(n),db=t instanceof Uint8Array?t:enc.encode(t),c=crc(db);
     const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dt),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
     parts.push(lh,nb,db);
     cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dt),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
@@ -2673,9 +2702,10 @@ function zipStore(files){
   return new Blob(parts.concat(cen,[end]),{type:"application/zip"})}
 function mdExport(){const F=mdBuild(),root=MDX.slug(S.info.apel||S.info.nome||"plano")+"-markdown",z=zipStore(F.map(([n,t])=>[root+"/"+n,t])),a=document.createElement("a");a.href=URL.createObjectURL(z);a.download=root+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return F.length}
 
+window.__zip=zipStore;window.__mdFor=function(json){const keep=S;try{S=typeof json==="string"?JSON.parse(json):json;return{F:mdBuild(),slug:MDX.slug(S.info.apel||S.info.nome||"plano")}}finally{S=keep}};
 $("#dd-md").onclick=()=>{try{const n=mdExport();$("#dd-m").textContent="Pasta gerada: "+n+" arquivos no zip."}catch(e){$("#dd-m").textContent="Não foi possível gerar a pasta: "+e.message}};
 $("#c-pdf").onclick=()=>{const id=$("#cdlg").dataset.id;$("#cdlg").close();printCard(id)};
-window.addEventListener("afterprint",()=>document.body.classList.remove("pr-rot"));
+window.addEventListener("afterprint",()=>{document.body.classList.remove("pr-rot");const x=document.getElementById("proc");if(x)x.innerHTML=""});
 $("#c-x").onclick=()=>$("#cdlg").close();
 $("#c-edit").onclick=()=>{const id=$("#cdlg").dataset.id;$("#cdlg").close();editNode(id)};
 $("#cdlg").addEventListener("click",e=>{if(e.target.id==="cdlg")$("#cdlg").close()});
@@ -2970,7 +3000,7 @@ async function plList(){
   const ro=document.body.classList.contains("ro");$("#pl-new").hidden=ro;
   let l=[];try{l=await PLX.list()}catch(e){$("#pl-msg").textContent="Não foi possível carregar a lista de planos."}
   const ofp=l.find(p=>isOfL(p.label));l=l.filter(p=>!isOfL(p.label));
-  const ofH=(!ofp&&ro)?'':'<p class="ofh">espaço comum</p>'+(ofp?'<div class="mi ofrow"><span class="ofic" aria-hidden="true">⚒</span><span><b>Oficina</b> <small>criar e testar blocos para todas as disciplinas</small></span><span class="ria">'+(String(ofp.id)===String(PLX.cur)?'<small>aberta agora</small>':'<button data-po="'+esc(ofp.id)+'">Abrir</button>')+'</span></div>':(ro?'':'<div class="mi ofrow"><span class="ofic" aria-hidden="true">⚒</span><span><b>Oficina</b> <small>espaço comum para criar e testar blocos</small></span><span class="ria"><button data-ofc>Criar a Oficina</button></span></div>'));
+  const ofH=(!ofp&&ro)?'':'<p class="ofh">espaço comum</p>'+(ofp?'<div class="mi ofrow"><span class="ofic" aria-hidden="true">⚒</span><span><b>Laboratório de criação</b> <small>criar e testar blocos para todas as disciplinas</small></span><span class="ria">'+(String(ofp.id)===String(PLX.cur)?'<small>aberta agora</small>':'<button data-po="'+esc(ofp.id)+'">Abrir</button>')+'</span></div>':(ro?'':'<div class="mi ofrow"><span class="ofic" aria-hidden="true">⚒</span><span><b>Laboratório de criação</b> <small>espaço comum para criar e testar blocos</small></span><span class="ria"><button data-ofc>Criar o Laboratório de criação</button></span></div>'));
   setTimeout(()=>{const c=$("#pl-list [data-ofc]");if(c)c.onclick=()=>ofCreate()},0);
   // grupos: semestre atual, em planejamento (datas futuras ou sem datas) e semestres anteriores
   const hoje=(d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))(new Date());
@@ -3379,7 +3409,7 @@ async function bItems(){const it=[];
   if(libScope==="plano")bCurItems(it);
   else if(libScope==="inst"){const L=await bLoadInst();bPlanMeta={};L.forEach(p=>{bPlanMeta[p.id]=p;const src=libC[p.id],of=isOf(src);
       src.nodes.forEach(n=>{if(!bTypeOk(n)||n.su)return;if(of&&!(n.ofs==="p"||n.ofs==="t"))return;if(!of&&n.on===false&&!n.gh)return;
-        it.push({k:String(p.id),src,n,mk:of?"⚒":"◆",org:of?"Oficina · "+(n.ofs==="p"?"publicado":"em teste"):p.label,ok:String(p.id),sem:of?"":bSemOf(p.ini,p.fim),d:p.ini||"",lin:linKeyIn(src.nodes,n)})})});bCurItems(it)}
+        it.push({k:String(p.id),src,n,mk:of?"⚒":"◆",org:of?"Laboratório de criação · "+(n.ofs==="p"?"publicado":"em teste"):p.label,ok:String(p.id),sem:of?"":bSemOf(p.ini,p.fim),d:p.ini||"",lin:linKeyIn(src.nodes,n)})})});bCurItems(it)}
   else if(libScope==="rede"){const L=await bLoadRede(false);L.forEach(({k,p})=>{const src=libC[k];if(!src||src==="erro")return;
       src.nodes.forEach(n=>{if(!bTypeOk(n)||n.su)return;it.push({k,src,n,mk:"⇄",org:(src.info.fedName||p.n)+(n.src?" · "+n.src:""),ok:k,oname:src.info.fedName||p.n,sem:"",d:"",lic:n.lic||src.info.fedLic,lin:n.lin||("fed:"+(src.info.fedUrl||"")+":"+n.id)})})})}
   else if(libScope==="pk"){const src=libC.pkg;if(src&&src!=="erro")src.nodes.forEach(n=>{if(!bTypeOk(n)||n.su)return;it.push({k:"pkg",src,n,mk:"📦",org:n.src||src.info.fedName||"pacote",ok:"pkg",sem:"",d:"",lic:n.lic||src.info.fedLic,lin:n.lin||("pkg:"+n.id)})})}
@@ -3452,7 +3482,7 @@ function bPaint(){const W=$("#bagg"),E=esc,it=bLast,f=bFilter(it),G=bGroups(f).f
   const tys=[...new Set(it.map(x=>tyS(x.n.type)))],dtc={};it.forEach(x=>x.dts.forEach(d=>dtc[d]=(dtc[d]||0)+1));const dts=Object.entries(dtc).sort((a,b)=>b[1]-a[1]).slice(0,14);
   const orgs=new Map();it.forEach(x=>{const o=orgs.get(x.ok)||{n:sc==="rede"?x.oname:x.org.replace(/ · (publicado|em teste)$/,""),c:0,mk:x.mk};o.c++;orgs.set(x.ok,o)});
   const nf=(BF.col?1:0)+(BF.ty?1:0)+(BF.dt?1:0)+BF.org.size+(BF.sem!=="all"?1:0)+BF.lic.size+(BF.nv?1:0);
-  const where=sc==="plano"?'os blocos deste plano':sc==="inst"?(window.__api?'todos os planos desta instalação e a Oficina':'todos os planos salvos neste navegador'):sc==="rede"?'blocos compartilhados por '+fedParts.length+' instalaç'+(fedParts.length===1?'ão parceira':'ões parceiras')+(bRedeTs?' · atualizado '+bAgo(bRedeTs):''):'o pacote <b>'+E((libC.pkg&&libC.pkg.info.fedName)||"")+'</b>';
+  const where=sc==="plano"?'os blocos deste plano':sc==="inst"?(window.__api?'todos os planos desta instalação e o Laboratório de criação':'todos os planos salvos neste navegador'):sc==="rede"?'blocos compartilhados por '+fedParts.length+' instalaç'+(fedParts.length===1?'ão parceira':'ões parceiras')+(bRedeTs?' · atualizado '+bAgo(bRedeTs):''):'o pacote <b>'+E((libC.pkg&&libC.pkg.info.fedName)||"")+'</b>';
   const ci=sc!=="pk"&&COLS.can(),byc=ci&&BF.by==="col",CA=ci?colAll().filter(c=>!c.ro||it.some(x=>x.cols.includes(c))):[];
   let F='<aside class="bfil'+(BF.fil?' open':'')+'" aria-label="Filtros">'+(ci?'<h4>organizar</h4><div class="btg" role="group" aria-label="Organizar"><button type="button" data-bby="lista" aria-pressed="'+!byc+'">'+(sc==="plano"?'por módulo':'em lista')+'</button><button type="button" data-bby="col" aria-pressed="'+byc+'">por coleção</button></div>'
     +'<h4>coleções</h4><button class="fc'+(BF.col?'':' on')+'" data-bcf="">todas</button>'+CA.map(c=>'<button class="fc'+(BF.col===String(c.id)?' on':'')+'" data-bcf="'+E(c.id)+'" title="'+E(c.descr||c.name)+(c.ro?' · '+E(c.by):'')+'"><i style="background:'+E(c.color)+'"></i>'+E(c.name)+'</button>').join("")
@@ -3518,7 +3548,7 @@ function libOther(){
   const l=src.nodes.filter(n=>n.type!=="param"&&T[n.type]&&(!isOf(src)||(isAct(n)&&!n.su&&(n.ofs==="p"||n.ofs==="t")))&&(!libT||tyS(n.type)===libT)&&(!q||[n.title,n.sint,n.desc,n.mod,n.lugt,T[n.type].n].join(" ").toLowerCase().includes(q))).sort((a,b)=>(a.type==="ref")-(b.type==="ref")||mo(a.mod)-mo(b.mod)||(a.title||"").localeCompare(b.title||"","pt"));
   $("#blk").innerHTML='<div class="impbar"><span class="tot" style="margin:0">'+l.length+' bloco'+(l.length===1?'':'s')+' em '+E(nm)+'.</span><button class="pri" id="imp-sel"'+(libSel.size?'':' disabled')+'>Trazer selecionados ('+libSel.size+')</button></div>'
     +(l.map(n=>{const r=n.type==="ref"?src.refs.find(x=>x.id===n.refId):null,ds=n.type==="ref"?(r?refShort(r):""):plain(n.sint||n.desc);
-      return '<section class="card" style="--c:'+col(n.type)+'"><h3><label class="sel"><input type="checkbox" data-is="'+E(n.id)+'"'+(libSel.has(n.id)?' checked':'')+' aria-label="Selecionar '+E(n.title)+'"><span>'+E(n.title)+'</span></label><span class="mute">'+E(T[n.type].n)+'</span></h3><p class="mute" style="margin:0 0 6px">'+(n.mod?E(n.mod)+' · ':'')+(n.type==="ref"?"referência":E(hTag(n)))+(mine.has(n.type+"|"+(n.title||"").trim().toLowerCase())?' · <b>já há um bloco igual aqui</b>':'')+'</p>'+(ds?'<p class="sn">'+E(ds)+'</p>':'')+(rvSum(n.rv)?'<p class="mute" style="margin:0 0 4px;font-size:13px">Registro: '+E(rvSum(n.rv))+'</p>':'')+(()=>{const o=src.edges.filter(e=>e.from===n.id||e.to===n.id).map(e=>src.nodes.find(x=>x.id===(e.from===n.id?e.to:e.from))).filter(x=>x&&isAct(x));return o.length?'<p class="mute" style="margin:0 0 6px;font-size:13px">Combina com: '+E(o.slice(0,4).map(x=>x.title).join(", "))+(o.length>4?'…':'')+'</p>':''})()+(isOf(src)?'<p class="mute" style="margin:0 0 6px;font-size:12.5px">'+(n.ofs==="p"?'<b>publicado</b> na Oficina':'<b>em teste</b> na Oficina')+'</p>':'')+(fx?'<p class="mute" style="margin:0 0 6px;font-size:12.5px">'+(n.src?'de <b>'+E(n.src)+'</b> · ':'')+((n.lic||FI.fedLic)&&LICN[n.lic||FI.fedLic]?LICN[n.lic||FI.fedLic]:'sem licença')+(fedMine(src,n)?' · '+fedMine(src,n):'')+'</p>':'')+'<button data-ib="'+E(n.id)+'">Trazer para este plano</button></section>'}).join("")||'<p class="tot">Nenhum bloco encontrado.</p>');
+      return '<section class="card" style="--c:'+col(n.type)+'"><h3><label class="sel"><input type="checkbox" data-is="'+E(n.id)+'"'+(libSel.has(n.id)?' checked':'')+' aria-label="Selecionar '+E(n.title)+'"><span>'+E(n.title)+'</span></label><span class="mute">'+E(T[n.type].n)+'</span></h3><p class="mute" style="margin:0 0 6px">'+(n.mod?E(n.mod)+' · ':'')+(n.type==="ref"?"referência":E(hTag(n)))+(mine.has(n.type+"|"+(n.title||"").trim().toLowerCase())?' · <b>já há um bloco igual aqui</b>':'')+'</p>'+(ds?'<p class="sn">'+E(ds)+'</p>':'')+(rvSum(n.rv)?'<p class="mute" style="margin:0 0 4px;font-size:13px">Registro: '+E(rvSum(n.rv))+'</p>':'')+(()=>{const o=src.edges.filter(e=>e.from===n.id||e.to===n.id).map(e=>src.nodes.find(x=>x.id===(e.from===n.id?e.to:e.from))).filter(x=>x&&isAct(x));return o.length?'<p class="mute" style="margin:0 0 6px;font-size:13px">Combina com: '+E(o.slice(0,4).map(x=>x.title).join(", "))+(o.length>4?'…':'')+'</p>':''})()+(isOf(src)?'<p class="mute" style="margin:0 0 6px;font-size:12.5px">'+(n.ofs==="p"?'<b>publicado</b> no Laboratório de criação':'<b>em teste</b> no Laboratório de criação')+'</p>':'')+(fx?'<p class="mute" style="margin:0 0 6px;font-size:12.5px">'+(n.src?'de <b>'+E(n.src)+'</b> · ':'')+((n.lic||FI.fedLic)&&LICN[n.lic||FI.fedLic]?LICN[n.lic||FI.fedLic]:'sem licença')+(fedMine(src,n)?' · '+fedMine(src,n):'')+'</p>':'')+'<button data-ib="'+E(n.id)+'">Trazer para este plano</button></section>'}).join("")||'<p class="tot">Nenhum bloco encontrado.</p>');
   $("#brefs").innerHTML='<h2>referências de '+E(nm)+'</h2>'+(src.refs.slice().sort(cmp).map(r=>{const has=S.refs.some(x=>x.id===r.id||rkey(x)===rkey(r));
     return '<section class="card"><h3><span>'+E(r.titulo)+'</span><span class="mute">'+E(RT[r.tipo]?RT[r.tipo].n:"")+'</span></h3><p class="mute" style="margin:0 0 8px">'+E(refShort(r))+'</p>'+(has?'<small class="mute">já está neste plano</small>':'<button data-ir="'+E(r.id)+'">Trazer referência</button>')+'</section>'}).join("")||'<p class="tot">Esse plano não tem referências.</p>')}
 function compOf(src,ids){const s=new Set(ids),q=[...ids];while(q.length){const x=q.pop();src.edges.forEach(e=>{const o=e.from===x?e.to:e.to===x?e.from:null;if(o&&!s.has(o)&&src.nodes.some(n=>n.id===o&&T[n.type])){s.add(o);q.push(o)}})}return s}
@@ -4475,7 +4505,7 @@ DT.addEventListener("click",e=>{const b=e.target.closest("[data-dt]");if(!b)retu
 $("#p-rede").appendChild($("#vazio"));
 function startDraw(){const v=$("#vazio");if(v.hidden)return;if(isRO()){v.innerHTML='<p class="vz0">'+(window.__semPub?'Nenhuma disciplina aberta ao público. Entre com sua conta para ver os planos.':'Nenhum bloco publicado ainda.')+'</p>';return}
   const d1=!!(S.info.nome||"").trim(),d2=!!(S.info.cal&&S.info.cal.ini),st=(ok,n,t,s,a)=>'<button type="button" class="vst'+(ok?' ok':'')+'" data-sg="'+a+'"><span class="vn">'+(ok?'✓':n)+'</span><span><b>'+t+'</b><small>'+s+'</small></span></button>';
-  if(isOf(S)){v.innerHTML='<div class="vbx"><h3>Oficina</h3><p>Espaço comum para criar e testar blocos. Eles nascem como rascunho; quando estiverem prontos, use “Publicar” para que apareçam em todas as disciplinas.</p>'+st(false,1,"Primeiro bloco","ou dê dois cliques no fundo","blk")+'</div>';return}
+  if(isOf(S)){v.innerHTML='<div class="vbx"><h3>Laboratório de criação</h3><p>Espaço comum para criar e testar blocos. Eles nascem como rascunho; quando estiverem prontos, use “Publicar” para que apareçam em todas as disciplinas.</p>'+st(false,1,"Primeiro bloco","ou dê dois cliques no fundo","blk")+'</div>';return}
   v.innerHTML='<div class="vbx"><h3>Comece seu plano</h3><p>Três passos montam uma disciplina utilizável. Dá para pular qualquer um.</p>'+st(d1,1,"Dados da disciplina","nome, carga horária, professores","disc")+st(d2,2,"Calendário das aulas","datas, horários e intervalos; define quantas aulas existem","cal")+st(false,3,"Primeiro bloco","ou dê dois cliques no fundo da rede","blk")+'<p class="vex">Já tem blocos em outro plano? <button type="button" class="lnk" data-sg="lib">Trazer da biblioteca</button></p></div>'}
 $("#vazio").addEventListener("click",e=>{const b=e.target.closest("[data-sg]");if(!b)return;const g=b.dataset.sg;
   if(g==="blk"){pend=null;openDlg(null);return}const t=g==="lib"?"mods":"disc";$('nav [data-tab="'+t+'"]').click();
@@ -4603,10 +4633,10 @@ FET.addEventListener("change",e=>{const m=e.target.closest("[data-smod]");if(!m|
 FET.addEventListener("click",e=>{const b=e.target.closest("[data-sdist]");if(!b||isRO())return;const h=byId(editId);if(!h)return;const a0=+(FET.querySelector("[data-sa0]")||{}).value||0;if(a0>0)h.ha0=[a0];stDist(h);stSync();save();render();etDraw()});
 
 /* ===== 2.57 Oficina: espaço comum para criar e testar blocos ===== */
-const OFL="⚒ Oficina",isOf=st=>!!(st&&st.info&&st.info.oficina),isOfL=l=>String(l||"").startsWith(OFL);
+const OFL="⚒ Laboratório de criação",isOf=st=>!!(st&&st.info&&st.info.oficina),isOfL=l=>{l=String(l||"");return l.startsWith(OFL)||l.startsWith("⚒ Laboratório de criação")};
 
-function ofApply(){const on=isOf(S);document.body.classList.toggle("ofi",on);let b=$("#ofban");
-  if(on&&!b){b=document.createElement("div");b.id="ofban";b.innerHTML='<span><b>⚒ Oficina</b> · espaço comum da instalação para criar e testar blocos. Blocos incluídos na biblioteca aparecem em todas as disciplinas.</span><button type="button" class="lnk" data-ofx>voltar a um plano ↩</button>';document.body.appendChild(b);b.querySelector("[data-ofx]").onclick=()=>$("#planos").click()}
+function ofApply(){const on=isOf(S);if(on&&S.info&&(S.info.nome==="Oficina"||S.info.apel==="⚒ Oficina")){S.info.nome="Laboratório de criação";S.info.apel=OFL}document.body.classList.toggle("ofi",on);let b=$("#ofban");
+  if(on&&!b){b=document.createElement("div");b.id="ofban";b.innerHTML='<span><b>⚒ Laboratório de criação</b> · espaço comum da instalação para criar e testar blocos. Blocos incluídos na biblioteca aparecem em todas as disciplinas.</span><button type="button" class="lnk" data-ofx>voltar a um plano ↩</button>';document.body.appendChild(b);b.querySelector("[data-ofx]").onclick=()=>$("#planos").click()}
   if(b)b.hidden=!on||$("#p-rede").hidden&&$("#p-mods").hidden;if(on&&$("#p-rede").hidden&&$("#p-mods").hidden)setTimeout(()=>{try{tab("rede")}catch(e){}},0)}
 function ofPaint(){if(!isOf(S))return;S.nodes.forEach(n=>{if(!isAct(n)||n.su)return;if(!n.ofs)n.ofs="r";const el=nodeEl(n.id);if(!el)return;el.querySelectorAll(".ofst").forEach(x=>x.remove());const s=document.createElement("span");s.className="ofst ofs-"+n.ofs;s.textContent=OFS[n.ofs]+(n.ofs!=="r"&&ofUses(n).length?" · "+ofUses(n).length+" plano"+(ofUses(n).length>1?"s":""):"");el.appendChild(s)})}
 function ofUses(n){const out=[];(plAll||[]).forEach(p=>p.st.nodes.forEach(x=>{if(x.or&&String(x.or.mp)===String(PLX.cur)&&x.or.m===n.id)out.push({p,x})}));return out}
@@ -4614,18 +4644,18 @@ function ofSet(id,v){const n=byId(id);if(!n)return;n.ofs=v;save();render();insDr
 function ofIns(n){if(!isOf(S)||!isAct(n)||n.su)return"";const E=esc,st=n.ofs||"r",U=ofUses(n);if(!plAll)plLoad().then(()=>{if(insId===n.id)insDraw();ofPaint()});
   let h='<div class="ofbx"><div class="ofsteps">'+["r","t","p"].map(k=>'<button type="button" data-ofs="'+k+'"'+(k===st?' class="on"':'')+'>'+OFS[k]+'</button>').join("")+'</div>';
   h+=st==="p"?'<p class="mute">Publicado: aparece na Biblioteca de todas as disciplinas desta instalação e nas propostas da caixa preta.</p><button type="button" data-ofs="t">Despublicar</button>'
-    :'<p class="mute">'+(st==="r"?'Só existe na Oficina. ':'Visível na biblioteca das disciplinas como “em teste”, para quem quiser experimentar. ')+'Para que apareça de vez em todas as disciplinas, publique-o.</p><button type="button" class="pri" data-ofs="p">Publicar</button>';
+    :'<p class="mute">'+(st==="r"?'Só existe no Laboratório de criação. ':'Visível na biblioteca das disciplinas como “em teste”, para quem quiser experimentar. ')+'Para que apareça de vez em todas as disciplinas, publique-o.</p><button type="button" class="pri" data-ofs="p">Publicar</button>';
   h+=' <button type="button" data-oft>Testar num plano…</button>';
-  const R=[].concat((n.rv||[]).map(r=>({r,lb:"Oficina"})),...U.map(u=>(u.x.rv||[]).map(r=>({r,lb:u.p.label}))));
+  const R=[].concat((n.rv||[]).map(r=>({r,lb:"Laboratório de criação"})),...U.map(u=>(u.x.rv||[]).map(r=>({r,lb:u.p.label}))));
   if(U.length)h+='<p class="mute" style="margin-top:8px">Usado em: '+E([...new Set(U.map(u=>u.p.label))].join(", "))+'</p>';
   if(R.length)h+='<div class="ofrv">'+R.slice(-6).reverse().map(o=>'<div><b>'+({ok:"✓ funcionou",aj:"~ ajustar",sub:"↻ substituir"}[o.r.s]||"registro")+'</b> · '+E(o.lb)+(o.r.t?' · “'+E(o.r.t)+'”':'')+'</div>').join("")+'</div>';
   return h+'</div>'}
 function ofNew(n){if(isOf(S)||!n||!n.or||!n.or.mp)return"";const p=(plAll||[]).find(q=>String(q.id)===String(n.or.mp));if(!p){if(!plAll)plLoad().then(()=>{if(insId===n.id)insDraw()});return""}
-  if(!isOf(p.st))return"";const nv=p.st.nodes.filter(x=>x.or&&x.or.m===n.or.m&&x.ofs==="p");return nv.length?'<p class="ofnew">Há versão nova na Oficina: <b>'+esc(nv[nv.length-1].title)+'</b>. Traga pela Biblioteca, em “nesta instalação”.</p>':""}
+  if(!isOf(p.st))return"";const nv=p.st.nodes.filter(x=>x.or&&x.or.m===n.or.m&&x.ofs==="p");return nv.length?'<p class="ofnew">Há versão nova no Laboratório de criação: <b>'+esc(nv[nv.length-1].title)+'</b>. Traga pela Biblioteca, em “nesta instalação”.</p>':""}
 document.addEventListener("click",e=>{const b=e.target.closest("#ins [data-ofs],#ins [data-oft]");if(!b||isRO())return;
-  if(b.dataset.ofs)ofSet(insId,b.dataset.ofs);else{const n=byId(insId);if(n&&n.ofs==="r")ofSet(insId,"t");$("#planos").click();setTimeout(()=>{$("#pl-msg").textContent="Abra a disciplina onde quer testar e, na Biblioteca, escolha “Mostrar blocos de ⚒ Oficina”."},50)}});
-async function ofCreate(){$("#pl-msg").textContent="Criando a Oficina…";try{if(window.__flush)await window.__flush()}catch(x){}
-  await PLX.create({info:{nome:"Oficina",apel:OFL,oficina:1,total:0,sem:0,mods:[],tags:[]},cores:JSON.parse(JSON.stringify(S.cores||{})),refs:[],nodes:[],edges:[],draw:[]})}
+  if(b.dataset.ofs)ofSet(insId,b.dataset.ofs);else{const n=byId(insId);if(n&&n.ofs==="r")ofSet(insId,"t");$("#planos").click();setTimeout(()=>{$("#pl-msg").textContent="Abra a disciplina onde quer testar e, na Biblioteca, escolha “Mostrar blocos de ⚒ Laboratório de criação”."},50)}});
+async function ofCreate(){$("#pl-msg").textContent="Criando o Laboratório de criação…";try{if(window.__flush)await window.__flush()}catch(x){}
+  await PLX.create({info:{nome:"Laboratório de criação",apel:OFL,oficina:1,total:0,sem:0,mods:[],tags:[]},cores:JSON.parse(JSON.stringify(S.cores||{})),refs:[],nodes:[],edges:[],draw:[]})}
 
 /* 2.62 seções do plano de ensino */
 const PSEC=[["id","Identificação"],["em","Ementa"],["ob","Objetivos"],["cp","Conteúdo programático"],["me","Metodologia"],["cr","Cronograma"],["av","Avaliação"],["bi","Bibliografia"]];
