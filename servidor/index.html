@@ -1162,7 +1162,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.5 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.6 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1307,10 +1307,27 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <dt>rede</dt><dd>O plano desenhado como rede de blocos e ligações. É onde se planeja. Tem várias vistas: <i>blocos</i>, <i>relações</i>, <i>grupos</i>, <i>linha do tempo</i> e <i>apresentação</i>.</dd>
 <dt>biblioteca</dt><dd>Blocos de outros planos e os publicados pelo Laboratório de criação, para trazer para este plano.</dd>
 <dt>agenda</dt><dd>O semestre em calendário, com as aulas, os blocos de cada dia e as horas.</dd>
-<dt>aulas</dt><dd>Aula por aula: arraste as atividades para definir a ordem, ajuste os minutos, acrescente intervalos e, depois da aula, faça o registro.</dd>
+<dt>aulas</dt><dd>Aula por aula: arraste as atividades para definir a ordem, ajuste os minutos, acrescente intervalos e, depois da aula, faça o registro. O botão <i>Roteiro em PDF</i> de cada aula gera o roteiro para imprimir.</dd>
 <dt>resumo</dt><dd>Somas do plano: horas por tipo de atividade e por módulo, atividades avaliativas e pontos.</dd>
 <dt>plano de ensino</dt><dd>O documento oficial, montado a partir da disciplina e da rede, pronto para imprimir ou salvar em PDF.</dd>
 </dl>
+</details>
+
+<details><summary>escrever e formatar textos</summary>
+<p>As caixas de texto dos blocos têm uma barra de formatação (os atalhos Ctrl+B, Ctrl+I, Ctrl+U e Ctrl+K funcionam). Por baixo, o texto usa marcas simples, que você também pode digitar:</p>
+<ul><li><b>**negrito**</b>, <i>*itálico*</i>, <b>++sublinhado++</b>, <b>==destaque==</b>, <b>^^sobrescrito^^</b> (x²) e <b>~~subscrito~~</b> (H₂O).</li>
+<li><b>Recuo</b>: os botões de recuo põem um <code>&gt;</code> no começo da linha, até 4 níveis. Funciona também dentro de listas.</li>
+<li><b>Link</b>: selecione o texto e clique em <i>Link</i> (ou Ctrl+K). A janela pede o texto que aparece e o endereço; serve para criar, editar e remover. Aceita http, https e e-mail.</li>
+<li><b>Distinção</b>: o botão <b>#</b> transforma o trecho em <code>#palavra</code> ou <code>#{expressão com várias palavras}</code>.</li>
+<li><b>Limpar formatação</b> tira as marcas do trecho selecionado ou da caixa inteira.</li></ul>
+</details>
+
+<details><summary>PDF, exportar e levar os dados</summary>
+<ul><li><b>Roteiro de um bloco</b>: na visualização do bloco, o botão de impressora gera o roteiro em PDF.</li>
+<li><b>Roteiro de uma aula</b>: na aba <i>Aulas</i>, <i>Roteiro em PDF</i>. Traz o horário de cada atividade e o roteiro completo de cada bloco, inclusive as etapas de blocos compostos.</li>
+<li>O cabeçalho dos PDFs usa o <b>logo e o nome da instituição</b> cadastrados em <i>Disciplina</i>. Sem logo, sai só o texto. No Chrome e no Edge o rodapé traz o número da página.</li>
+<li><b>Exportar / importar</b> (botão no topo): JSON do plano inteiro e uma <b>pasta markdown (.zip)</b>, com um arquivo por atividade, para abrir no Obsidian ou em qualquer editor de texto.</li>
+<li><b>Baixar meus dados</b> (<i>minha conta › meus dados</i>): um .zip com o seu perfil e todos os planos de que você participa, em JSON e markdown, com os anexos.</li></ul>
 </details>
 
 <details><summary>trabalhando na rede</summary>
@@ -1469,6 +1486,8 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <details><summary>conta e acesso</summary>
 <ul>
 <li>Em <i>meus dados</i>: nome, e-mail para recuperar a senha e <b>filiações</b>, cada uma com instituição, função, site e e-mail.</li>
+<li><b>Professores com conta</b>: em <i>Disciplina</i>, a lista mostra as contas disponíveis; basta clicar para vincular (o campo só filtra). Quem não tem conta continua podendo constar como professor, só pelo nome. Cada pessoa vê as disciplinas em que está vinculada em <i>minhas disciplinas</i>.</li>
+<li><b>Quem pode editar</b> (só a administração muda, em <i>Disciplina › Edição</i> ou na lista de disciplinas): <i>todas as contas</i>, <i>só professores</i> vinculados (e a administração) ou <i>travada</i>, só a administração. Quem não pode editar vê um aviso e o plano fica só para leitura.</li>
 <li>Troque a senha quando quiser; <i>Sair dos outros aparelhos</i> encerra as sessões abertas em outros computadores e celulares.</li>
 <li>Quem é administrador gerencia usuários, a lixeira e o histórico de versões dos planos, e decide se novas pessoas podem criar conta pela tela de entrada.</li>
 </ul>

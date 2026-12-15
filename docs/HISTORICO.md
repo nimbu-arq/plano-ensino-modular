@@ -682,3 +682,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **PDF dos roteiros (aula e bloco):** cabeçalho com o **logo da instituição** (o mesmo da configuração da disciplina) e o nome da instituição, título grande, linha de dados, tabela de horários com cabeçalho que se repete e blocos com barra de cor. Corrigida a **primeira página em branco** com bloco composto: o bloco longo não é mais obrigado a caber inteiro numa página. O rodapé usa a margem da página, com **página X de Y** (Chrome, Edge e Brave; nos outros navegadores o rodapé vai ao fim do documento).
 - **Novo nome:** "Oficina" passou a **Laboratório de criação**. Planos e blocos existentes se adaptam sozinhos; o espaço antigo é renomeado ao abrir.
 - A lista de soberania digital foi atualizada (levar os próprios dados: 100%; backup e restauração: 90%).
+
+## 4.6 — guia de instruções atualizado (15/12/2026)
+
+- Novas seções no guia: **escrever e formatar textos** (marcas, recuo, janela de link, botão #) e **PDF, exportar e levar os dados** (roteiros, logo, pasta markdown, baixar meus dados).
+- **Conta e acesso** agora explica professores com conta (lista para escolher) e os níveis de edição da disciplina. A aba *aulas* cita o roteiro em PDF.
