@@ -694,3 +694,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - O e-mail aparece no plano de ensino ao lado do nome ("Ana Lima (ana@exemplo.org)"), no cabeçalho dos roteiros em PDF e na pasta markdown. Em branco ou inválido, não aparece.
 - Fica guardado em `info.pe`, um objeto nome → e-mail. Se o nome for reescrito, o e-mail precisa ser digitado de novo.
 - A ajuda do campo avisa que o plano pode ser público.
+
+## 4.8 — ajustar links após mudar de pasta ou de endereço (15/12/2026)
+
+- Em *cópias* (administração), o botão **Ajustar links dos arquivos** aponta os links dos arquivos enviados, gravados nos planos, no histórico e nas coleções, para o endereço atual. Serve depois de mover a ferramenta de pasta ou de domínio. Nova ação do servidor: `arq_rebase` (a mesma rotina que a restauração do pacote completo já usava).
+- O guia recomenda deixar também um redirecionamento do endereço antigo para o novo, para os QR codes e links já enviados.

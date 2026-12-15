@@ -512,7 +512,8 @@ function zip_send(string $nome, array $it): void {   // $it: [[nome no zip, cami
     exit;
 }
 // depois de restaurar num servidor novo, os links dos arquivos enviados passam a apontar para este endereço
-function arq_rebase(): void {
+function arq_rebase(): int {
+    $n_mud = 0;
     $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
     $base = ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? ''))), '/') . '/api.php?a=arq&id=';
     $esc = str_replace('/', '\\/', $base);
@@ -524,10 +525,11 @@ function arq_rebase(): void {
             foreach ($rows as $r) {
                 $n = preg_replace_callback('~https?://[^"\s\\\\]*?/api\.php\?a=arq&id=~', function () use ($base) { return $base; }, (string)$r['v']);
                 $n = preg_replace_callback('~https?:\\\\/\\\\/[^"\s]*?\\\\/api\.php\?a=arq&id=~', function () use ($esc) { return $esc; }, $n);
-                if ($n !== null && $n !== $r['v']) $up->execute([$n, $r['k']]);
+                if ($n !== null && $n !== $r['v']) { $up->execute([$n, $r['k']]); $n_mud++; }
             }
         }
     } catch (Throwable $e) {}
+    return $n_mud;
 }
 function ini_bytes(string $k): int {
     $v = trim((string)ini_get($k)); $n = (float)$v; $u = strtolower(substr($v, -1));
@@ -704,6 +706,10 @@ switch ($_GET['a'] ?? '') {
         foreach ($rows as &$r) { $r['root'] = $r['login'] === ADMIN_LOGIN; $r['id'] = (int)$r['id']; $r['adm'] = (int)$r['adm'] === 1; $r['created_at'] = (int)$r['created_at']; }
         unset($r);
         out(['users' => $rows, 'me' => (int)$_SESSION['uid']]);
+
+    case 'arq_rebase': // administração: depois de mudar a ferramenta de pasta ou de endereço, ajusta os links dos arquivos enviados
+        need_post(); admin($p);
+        out(['ok' => true, 'changed' => arq_rebase()]);
 
     case 'plan_mode': // administração: muda quem pode editar um plano (all, prof ou lock)
         need_post(); admin($p);

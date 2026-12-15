@@ -1163,7 +1163,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.7 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.8 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1453,6 +1453,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <details><summary>cópias de segurança (para quem administra)</summary>
 <p>Em <i>minha conta › administração › Cópias</i>:</p>
 <ul><li><b>Baixar cópia completa agora</b> gera um arquivo <code>.sqlite</code> com <b>tudo</b>: planos, contas, histórico, lixeira, referências e ajustes da rede. Guarde fora do servidor, de preferência em dois lugares.</li>
+<li>Se mudar a ferramenta de pasta ou de domínio, abra <b>Ajustar links após mudar de pasta ou de endereço</b>, aqui nas cópias, para que os anexos continuem abrindo. Deixe também um redirecionamento do endereço antigo para o novo, para os QR codes e links já enviados.</li>
 <li><b>Baixar pacote completo</b> (.zip) leva o banco <b>e os arquivos enviados</b>: é o que se usa para migrar de servidor. No servidor novo, entre como admin e use <b>Restaurar de um pacote completo</b>; os links dos arquivos se ajustam ao novo endereço. Cada pessoa também pode baixar os próprios dados em <i>minha conta › meus dados</i>.</li>
 <li>O servidor faz sozinho <b>uma cópia por dia</b>, na primeira visita do dia, e guarda as dos últimos 7 dias. Elas aparecem na lista e podem ser baixadas.</li>
 <li><b>Restaurar</b>, de uma cópia da lista ou de um arquivo, troca tudo pelo conteúdo da cópia. Antes, o servidor guarda o estado atual como “antes da restauração”, que também aparece na lista: dá para voltar atrás. Depois, todos entram de novo.</li></ul>
@@ -1521,6 +1522,9 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
     <h3 class="bkh">arquivos enviados</h3>
     <p class="tot" id="ad-aq">…</p><p class="mute bkn">Os arquivos arrastados para a rede ficam na pasta <code>data/arquivos</code> do servidor. Eles <b>não entram</b> na cópia .sqlite, mas entram no <b>pacote completo</b> acima.</p>
     <div class="bkd"><button type="button" id="ad-agc" hidden>Apagar os arquivos que nenhum plano usa</button></div>
+    <h3 class="bkh">ajustar links após mudar de pasta ou de endereço</h3>
+    <p class="tot">Se você mudou a ferramenta de pasta ou de domínio no servidor, os arquivos enviados continuam no lugar, mas os links gravados nos planos ainda apontam para o endereço antigo. Este botão aponta todos para o endereço atual.</p>
+    <div class="bkup"><button type="button" id="ad-rb">Ajustar links dos arquivos</button></div>
     <h3 class="bkh">restaurar de um pacote completo</h3>
     <p class="tot">Envia os arquivos e depois troca tudo pelo banco do pacote (.zip baixado acima). O servidor guarda antes o estado atual. Todos precisam entrar de novo.</p>
     <div class="bkup"><input type="file" id="ad-pf" accept=".zip,application/zip" aria-label="Pacote completo (.zip)"><button type="button" id="ad-pup">Restaurar deste pacote</button></div>
@@ -5284,6 +5288,7 @@ $("#ad-bl").onclick=async e=>{const b=e.target.closest("[data-br]");if(!b)return
   um($("#ad-bmsg"),"Restaurando…");const j=await api("restore",{f});if(j.error){um($("#ad-bmsg"),MSG[j.error]||"Erro: "+j.error,false);bList();return}bDone()};
 async function zRead(f){const out=[],td=new TextDecoder();let o=0;while(o+30<=f.size){const h=new DataView(await f.slice(o,o+30).arrayBuffer());if(h.getUint32(0,true)!==0x04034b50)break;
   if(h.getUint16(8,true)!==0)throw new Error("pacote_comprimido");const cs=h.getUint32(18,true),nl=h.getUint16(26,true),el=h.getUint16(28,true),nm=td.decode(await f.slice(o+30,o+30+nl).arrayBuffer());out.push({n:nm,o:o+30+nl+el,s:cs});o+=30+nl+el+cs}return out}
+$("#ad-rb").onclick=async()=>{const B=$("#ad-rb");B.disabled=true;const j=await api("arq_rebase",{});B.disabled=false;um($("#ad-bmsg"),j.error?(MSG[j.error]||"Erro: "+j.error):(j.changed?"Pronto: os links foram ajustados em "+j.changed+" registro"+(j.changed===1?"":"s")+" (planos, histórico e coleções). Recarregue a página.":"Nada a ajustar: os links já apontam para este endereço."),!j.error)};
 $("#ad-pf").onchange=()=>{bArm=null;$("#ad-pup").textContent="Restaurar deste pacote";$("#ad-pup").className="";um($("#ad-bmsg"),"")};
 $("#ad-pup").onclick=async()=>{const f=$("#ad-pf").files[0],B=$("#ad-pup");if(!f){um($("#ad-bmsg"),"Escolha antes o pacote (.zip).",false);return}
   if(bArm!=="pacote"){bArm="pacote";B.textContent="confirmar: substituir tudo";B.className="dng";return}bArm=null;B.disabled=true;
