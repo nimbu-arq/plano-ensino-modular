@@ -719,3 +719,10 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - Corrigido: ao editar uma etapa de bloco composto pelo próprio bloco e salvar, as aulas escolhidas eram apagadas e o cabeçalho não as mostrava.
 - Agora as aulas da etapa são mantidas e o cabeçalho as incorpora automaticamente.
+
+## Versão 4.13 · 15/12/2026 — conferência dos cálculos de horas e etapas que sumiam
+
+- **Rateio exato de minutos:** um bloco de 100 min em 3 aulas virava 33+33+33 = 99 min. Agora o resto vai para as primeiras aulas (34+33+33). Vale para blocos comuns, etapas de blocos compostos, tempo fora de aula, agenda e redistribuição na aba Aulas.
+- **Tempo por aula no formulário:** os minutos sugeridos por aula eram arredondados de 5 em 5 e a soma mudava o tempo total (1 h 40 virava 1 h 45). Agora a última aula recebe o resto e o total é preservado.
+- **Etapas sumindo na rede:** se o plano era atualizado com outra aba aberta (Aulas, Disciplina…), o desenho empilhado das etapas era calculado com a rede escondida e as etapas ficavam sobrepostas ou invisíveis até recarregar. Agora o desenho espera a rede ficar visível.
+- Ainda vale saber: etapa sem aula em um cabeçalho sem aula inicial conta nas horas totais, mas não aparece em nenhuma aula.

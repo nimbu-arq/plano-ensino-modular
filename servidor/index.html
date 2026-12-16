@@ -1164,7 +1164,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.12 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.13 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1889,6 +1889,8 @@ function eff(n){const o=Object.assign({},n);if(n.cp&&!o.cp)o.cp=n.cp;
   S.edges.forEach(e=>{if(e.to===n.id){const p=byId(e.from);if(p&&p.type==="param"&&live(p)&&p.pval!=null)o[p.pf]=p.pf==="dur"?+p.pval:p.pval}});return o}
 function fmtTag(n){if(n.type!=="pratica")return"";return(n.fmt==="grupo"?"Em grupo ("+(n.gsz||"?")+" pessoas)":"Individual")+" · "+(n.av?"Avaliativa ("+(+n.pts||0)+" pts)":"Não avaliativa")}
 const nn=x=>String(+(+x).toFixed(2)).replace(".",",");
+/* rateio exato: reparte tot minutos em k aulas; o resto vai para as primeiras (100 min em 3 = 34+33+33) */
+function shMin(tot,al,n){al=(al&&al.length?al:[n]).slice().sort((a,b)=>a-b);const k=al.length,t=Math.round(tot),i=Math.max(0,al.indexOf(n));return Math.floor(t/k)+(i<t%k?1:0)}
 function hrs(l){let em=0,fo=0;l.forEach(a=>{const d=+a.dur||0,f=+a.dfo||0;if(a.local==="fora")fo+=d+f;else{em+=d;fo+=f}});return{em,fo}}
 function fmtH(h){const m=Math.round((+h||0)*60),H=Math.floor(m/60),r=m%60;return(H?H+" h":"")+(H&&r?" ":"")+(r||!H?r+" min":"")}
 function HA(){return +S.info.hamin||50}
@@ -2675,7 +2677,7 @@ $("#frm").addEventListener("submit",()=>{
   else if(cpNew){const C=byId(cpNew.c),sl=C&&cpSlot(C,cpNew.s);if(sl){const nn=Object.assign({id:cpNid(),aulas:[],local:"em"},v);sl.v.push(nn);if(!sl.sel&&!sl.off)sl.sel=nn.id}cpNew=null;nestNew=true}
   else{const sc=$("#p-rede"),k=S.nodes.length%6;S.nodes.push(Object.assign({id:"b"+Date.now().toString(36)+Math.floor(Math.random()*99),x:pend?pend.x:(sc.scrollLeft+60)/Z+k*34,y:pend?pend.y:(sc.scrollTop+60)/Z+k*34,aulas:[],local:"em"},v));pend=null}
   {const nd=o||(nestNew?null:S.nodes[S.nodes.length-1]);if(nd&&isAct(nd)&&!nestP){const sel=nd.aulas||[];Object.values(S.info.aulas||{}).forEach(A=>{if(A&&A.ov)delete A.ov[nd.id]});
-    if(sel.length>1)sel.forEach(a=>{const A=auW(a);A.ov=A.ov||{};A.ov[nd.id]=paMin[a]!=null?paMin[a]:Math.round(nd.dur*60/sel.length)})}}
+    if(sel.length>1)sel.forEach(a=>{const A=auW(a);A.ov=A.ov||{};A.ov[nd.id]=paMin[a]!=null?paMin[a]:shMin(nd.dur*60,sel,a)})}}
   S.edges=S.edges.filter(e=>{const a=byId(e.from),b=byId(e.to);return a&&b&&isAct(b)});
   save();render()});
 world.addEventListener("click",ev=>{const gb=ev.target.closest("[data-act=ghost]");if(gb){if(isRO())return;const m=byId(gb.closest(".node").dataset.id);if(m){if(m.gh)delete m.gh;else m.gh=true;save();render()}return}
@@ -3305,7 +3307,7 @@ function agenda(){
   $$("[data-agv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.agv===agV));
   $("#ag-prev").hidden=$("#ag-next").hidden=agV!=="mes";$("#ag-nota").textContent="";
   if(!c.ini){$("#ag-tit").textContent="agenda";el.innerHTML='<p class="tot">O calendário ainda não foi definido. Na aba Disciplina, em "calendário de aulas", escolha o início, os dias da semana com aula, os feriados e os dias sem aula.</p>';return}
-  const minIn=(a,k)=>{const H=byId(a.id);if(H&&stIsHead(H))return stMinIn(H,k);const ov=au(k).ov;return ov&&ov[a.id]!=null?+ov[a.id]:Math.round(hrs([a]).em*60/((a.aulas||[]).length||1))};
+  const minIn=(a,k)=>{const H=byId(a.id);if(H&&stIsHead(H))return stMinIn(H,k);const ov=au(k).ov;return ov&&ov[a.id]!=null?+ov[a.id]:shMin(hrs([a]).em*60,a.aulas,k)};
   const chip=(a,k,full)=>{const H=byId(a.id),hd=!!(H&&stIsHead(H)),m=k?minIn(a,k):0,tt=hrs([a]).em*60,EA=hd?stEA(H):null,ne=hd?(k?stCh(H).filter(c=>(EA.get(c.id)||[]).includes(k)).length:stSlots(H).length):0,etp=ne+(ne===1?' etapa':' etapas');
     return '<button class="ev'+(hd?' evh':'')+'" data-ev="'+E(a.id)+'" style="--c:'+col(a.type)+';--t:'+(lum(col(a.type))>.55?"#14161a":"#fff")+'" title="'+E(a.title+" · "+T[a.type].n+" · "+(hd&&k?fmtMin(m)+" nesta aula · "+etp:hTag(a)+(hd?" · "+etp:"")))+'">'+(!hrs([a]).em?'<i class="fo"></i>':'')+E(a.title)
       +(hd?' <small>'+(k?fmtMin(m)+(full?' · '+etp:''):fmtMin(tt)+(full?' · '+etp:''))+'</small>':full&&m?' <small>'+fmtMin(m)+'</small>':'')+'</button>'};
@@ -4039,9 +4041,9 @@ function npAll(b){const l=b.aulas||[];return l.length>0&&l.every(n=>npIn(n,b.id)
 function ordAula(n,l){const ord=au(n).ord||[],pos=k=>{const i=ord.indexOf(k);return i<0?1e6:i};return l.slice().sort((p,q)=>pos(p.id)-pos(q.id)||(p.x||0)-(q.x||0)||(p.y||0)-(q.y||0))}
 function lesson(n,acts){
   const a=au(n),d=auDef(),items=[],fora=[];
-  ordAula(n,acts.filter(x=>(x.aulas||[]).includes(n))).forEach(x=>{const h=hrs([x]),k=(x.aulas||[]).length||1,hd=stIsHead(byId(x.id)),df=hd?stMinIn(byId(x.id),n):Math.round(h.em*60/k);
+  ordAula(n,acts.filter(x=>(x.aulas||[]).includes(n))).forEach(x=>{const h=hrs([x]),k=(x.aulas||[]).length||1,hd=stIsHead(byId(x.id)),df=hd?stMinIn(byId(x.id),n):shMin(h.em*60,x.aulas,n);
     if(h.em>0)items.push({k:x.id,b:x,def:df,min:a.ov&&a.ov[x.id]!=null?+a.ov[x.id]:df});
-    if(h.fo>0)fora.push({b:x,min:Math.round(h.fo*60/k)})});
+    if(h.fo>0)fora.push({b:x,min:shMin(h.fo*60,x.aulas,n)})});
   Object.keys(a.iv||{}).forEach(id=>items.push({k:id,iv:true,min:+a.iv[id].min||0,t:a.iv[id].t||"Intervalo"}));
   const ord=a.ord||[],pos=k=>{const i=ord.indexOf(k);return i<0?1e6:i},seq=items.map(x=>x.k);
   items.sort((p,q)=>pos(p.k)-pos(q.k)||seq.indexOf(p.k)-seq.indexOf(q.k));
@@ -4123,8 +4125,8 @@ $("#aulas").addEventListener("change",e=>{
     if(A0.iv&&A0.iv[k]){auW(n).iv[k].min=Math.max(0,+v||0);done();return}
     const b=byId(k);if(!b)return;const al=(b.aulas||[]).slice(),aus=S.info.aulas||{};
     if(v===""){al.forEach(x=>{if(aus[x]&&aus[x].ov)delete aus[x].ov[k]});done();return}
-    const share=Math.round(hrs([eff(b)]).em*60/(al.length||1));let tot=0;
-    al.forEach(x=>{const a=auW(x);a.ov=a.ov||{};const m=x===n?Math.max(0,+v):(a.ov[k]!=null?+a.ov[k]:share);a.ov[k]=m;tot+=m});
+    const emb=hrs([eff(b)]).em*60;let tot=0;
+    al.forEach(x=>{const a=auW(x);a.ov=a.ov||{};const m=x===n?Math.max(0,+v):(a.ov[k]!=null?+a.ov[k]:shMin(emb,al,x));a.ov[k]=m;tot+=m});
     if(al.length===1)delete auW(n).ov[k];
     b.dur=tot/60;done()}});
 $("#aulas").addEventListener("focusout",e=>{const w=e.target.closest(".hmi");if(w&&w.dataset.dirty&&!w.contains(e.relatedTarget)){delete w.dataset.dirty;setTimeout(render,0)}});
@@ -4167,7 +4169,7 @@ function paRender(){
   box.hidden=!on;document.querySelectorAll('.hmi[data-for="f-dur"] input').forEach(x=>{x.disabled=on||hdl||!!x.closest("[hidden]")});
   $("#l-dur-n").hidden=!(on||hdl);$("#l-dur-n").textContent=hdl?" (soma das etapas)":" (soma das aulas)";if(!on)return;
   const tot=Math.round((+$("#f-dur").value||0)*60),miss=sel.filter(a=>paMin[a]==null),known=sel.filter(a=>paMin[a]!=null).reduce((s,a)=>s+paMin[a],0);
-  miss.forEach(a=>{paMin[a]=Math.max(0,Math.round((known?Math.max(0,tot-known)/miss.length:tot/sel.length)/5)*5)});
+  {const rest=known?Math.max(0,tot-known):tot,per=rest/(known?miss.length:sel.length);let left=rest;miss.forEach((a,i)=>{const v=i===miss.length-1?Math.max(0,left):Math.max(0,Math.min(left,Math.round(per/5)*5));paMin[a]=v;left-=v})}
   const AQ=aulaDates();
   box.innerHTML='<label>Tempo em cada aula</label>'+sel.map(a=>'<div class="par"><span>Aula '+a+(AQ[a-1]?' <small class="mute">'+dBRs(AQ[a-1])+'</small>':'')+'</span><span class="hmi hmx" data-pa="'+a+'"><input type="number" min="0" step="1" aria-label="Horas na aula '+a+'"><span class="u1">h</span><input type="number" min="0" max="59" step="5" aria-label="Minutos na aula '+a+'"><span class="u2">min</span></span></div>').join("");
   box.querySelectorAll("[data-pa]").forEach(w=>setW(w,paMin[w.dataset.pa]));
@@ -4176,7 +4178,7 @@ $("#g-pa").addEventListener("input",e=>{const w=e.target.closest("[data-pa]");if
 $$("[data-um]").forEach(b=>b.onclick=()=>{UM=b.dataset.um;umBtns();hmShow("f-dur");paRender()});
 $("#ag").addEventListener("change",paRender);
 function paOf(n){const al=(n.aulas||[]).slice().sort((a,b)=>a-b);if(al.length<2)return"";const em=hrs([eff(n)]).em*60;
-  return al.map(a=>{const A=(S.info.aulas||{})[a];return"aula "+a+": "+fmtMin(A&&A.ov&&A.ov[n.id]!=null?+A.ov[n.id]:em/al.length)}).join("; ")}
+  return al.map(a=>{const A=(S.info.aulas||{})[a];return"aula "+a+": "+fmtMin(A&&A.ov&&A.ov[n.id]!=null?+A.ov[n.id]:shMin(em,al,a))}).join("; ")}
 
 /* formulário do bloco: aulas por texto ("1-3, 7") e resumos das seções */
 function parseAulas(t){const N=+S.info.total||200,o=new Set();String(t||"").split(/[,;\s]+/).forEach(p=>{const m=/^(\d+)(?:\s*[-–a]\s*(\d+))?$/.exec(p.trim());if(!m)return;let a=+m[1],b=m[2]?+m[2]:a;if(a>b)[a,b]=[b,a];for(let i=Math.max(1,a);i<=Math.min(N,b);i++)o.add(i)});return[...o].sort((x,y)=>x-y)}
@@ -4796,8 +4798,8 @@ const auC=new Set();
 function auMove(k,from,to,toKeys){
   const A0=auW(from),A1=auW(to);
   if(A0.iv&&A0.iv[k]){A1.iv=A1.iv||{};A1.iv[k]=A0.iv[k];delete A0.iv[k]}
-  else{const b=byId(k);if(!b)return;const al=(b.aulas||[]).slice(),share=Math.round(hrs([eff(b)]).em*60/(al.length||1)),M={};
-    al.forEach(x=>{const A=(S.info.aulas||{})[x];M[x]=A&&A.ov&&A.ov[k]!=null?+A.ov[k]:share});
+  else{const b=byId(k);if(!b)return;const al=(b.aulas||[]).slice(),emb=hrs([eff(b)]).em*60,M={};
+    al.forEach(x=>{const A=(S.info.aulas||{})[x];M[x]=A&&A.ov&&A.ov[k]!=null?+A.ov[k]:shMin(emb,al,x)});
     M[to]=(M[to]||0)+(M[from]||0);delete M[from];
     const nl=Object.keys(M).map(Number).sort((a,b)=>a-b);
     al.forEach(x=>{const A=(S.info.aulas||{})[x];if(A&&A.ov)delete A.ov[k]});
@@ -4806,7 +4808,7 @@ function auMove(k,from,to,toKeys){
   A0.ord=(A0.ord||[]).filter(x=>x!==k);A1.ord=toKeys.filter((x,i,a)=>a.indexOf(x)===i)}
 $("#au-all").onclick=()=>{const N=+S.info.total||0,open=auC.size>0;auC.clear();if(!open)for(let n=1;n<=N;n++)auC.add(n);aulasTab()};
 
-function tab(k){try{insClose()}catch(e){}if(isOf(S)&&["disc","agenda","aulas","res","plano"].includes(k))k="rede";setTimeout(()=>{try{ofApply()}catch(e){}},0);try{kv.hidden=k!=="rede"||KV.v==="livre";setTimeout(()=>{kBar();if(k==="rede"&&KV.v!=="livre")kDraw(true)},0)}catch(e){}try{flyClose();if(k!=="rede"&&dT)dTool(null);dSel=null;setTimeout(()=>{dBar();palPos()},0)}catch(e){}
+function tab(k){try{insClose()}catch(e){}if(k==="rede")setTimeout(()=>{try{if(stPend){stPend=0;stLayout();edges()}}catch(e){}},30);if(isOf(S)&&["disc","agenda","aulas","res","plano"].includes(k))k="rede";setTimeout(()=>{try{ofApply()}catch(e){}},0);try{kv.hidden=k!=="rede"||KV.v==="livre";setTimeout(()=>{kBar();if(k==="rede"&&KV.v!=="livre")kDraw(true)},0)}catch(e){}try{flyClose();if(k!=="rede"&&dT)dTool(null);dSel=null;setTimeout(()=>{dBar();palPos()},0)}catch(e){}
 
   ["rede","agenda","aulas","disc","mods","res","plano"].forEach(x=>{$("#p-"+x).hidden=x!==k});
   $$("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===k));
@@ -4961,7 +4963,7 @@ function stSync(){try{stMig();
 /* aulas efetivas de cada etapa: as próprias ou a última da etapa anterior */
 function stEA(h){const M=new Map();let last=(h.ha0&&h.ha0.length)?[h.ha0[0]]:[];stSlots(h).forEach(g=>{const c=g.find(m=>m.id===g[0].vs)||g[0],a=(c.aulas&&c.aulas.length)?c.aulas.slice():(last.length?[last[last.length-1]]:[]);M.set(c.id,a);g.forEach(m=>{if(m!==c)M.set(m.id,(m.aulas&&m.aulas.length)?m.aulas.slice():a)});last=a});return M}
 const stCh=h=>stSlots(h).map(g=>g.find(m=>m.id===g[0].vs)||g[0]);
-function stMinOf(c,ea,n){const so=(au(n).so||{})[c.id];return so!=null?+so:Math.round((+c.dur||0)*60/(ea.length||1))}
+function stMinOf(c,ea,n){const so=(au(n).so||{})[c.id];return so!=null?+so:shMin((+c.dur||0)*60,ea,n)}
 function stMinIn(h,n){const EA=stEA(h);return stCh(h).reduce((q,c)=>{const ea=EA.get(c.id)||[];return q+(ea.includes(n)?stMinOf(c,ea,n):0)},0)}
 function stAulTxt(m){const h=stHeadOf(m),ea=stEA(h).get(m.id)||[];if(!ea.length)return"";return m.aulas&&m.aulas.length?' · '+fmtA(ea).toLowerCase():' · <span class="stsg">segue aula '+ea[ea.length-1]+'</span>'}
 function stTimes(h){const EA=stEA(h),out=new Map(),acts=S.nodes.filter(x=>isAct(x)&&live(x)).map(eff);
@@ -4986,7 +4988,8 @@ function stHeadCard(n,e){const sl=stSlots(n),ch=cpChosen(n),nv=sl.reduce((q,g)=>
    +'<div class="stbar">'+ch.map(x=>'<i style="flex:'+((+x.v.dur||0)/tot+.02)+';background:'+col(x.v.type)+'" title="'+esc(x.v.title)+'"></i>').join("")+'</div>'+stSumHTML(n)
    +'<div class="nm">'+hTag(e)+(n.aulas&&n.aulas.length?' · '+fmtA(n.aulas).toLowerCase():'')+(av?' · avaliativa':'')+'</div>'+((n.aulas||[]).length?'<div class="stdays">'+(()=>{const AQ=aulaDates();return n.aulas.map(a=>'<span>'+a+(AQ[a-1]?' · '+dBR(AQ[a-1]).slice(0,5):'')+' · '+fmtMin(stMinIn(n,a))+'</span>').join("")})()+'</div>':'')+'<div class="nm">'+(nv?nv+' variaç'+(nv>1?'ões':'ão'):'')+'</div>'+((n.sint||n.desc)?'<p class="nd">'+esc(plain(n.sint||n.desc))+'</p>':'')}
 function stCurve(W,wave){const A=7,P=[];if(wave){const k=Math.max(2,Math.round(W/38)),L=W/k;for(let x=0;x<=W+0.1;x+=3){const xx=Math.min(x,W);P.push([xx,A/2*(1-Math.cos(2*Math.PI*xx/L))])}}else{const N=Math.max(4,Math.round(W/18));for(let i=0;i<=2*N;i++)P.push([i*W/(2*N),i%2?A:0])}return P}
-function stLayout(){world.querySelectorAll(".sts,.stj,.stv").forEach(x=>x.remove());$$(".node.stl,.node.stu,.node.sth,.node.stoff").forEach(x=>{x.classList.remove("stl","stu","sth","stoff");x.style.clipPath="";if(!byId(x.dataset.id)||!byId(x.dataset.id).w)x.style.width=""});
+let stPend=0;
+function stLayout(){{const pr=$("#p-rede");if(pr&&pr.hidden){stPend=1;return}}world.querySelectorAll(".sts,.stj,.stv").forEach(x=>x.remove());$$(".node.stl,.node.stu,.node.sth,.node.stoff").forEach(x=>{x.classList.remove("stl","stu","sth","stoff");x.style.clipPath="";if(!byId(x.dataset.id)||!byId(x.dataset.id).w)x.style.width=""});
   S.nodes.filter(n=>n.on!==false&&stIsHead(n)).forEach(h=>{const he=nodeEl(h.id);if(!he)return;he.classList.add("sth");const W=he.offsetWidth;let prev=h,pe=he;
     const sl=stSlots(h),chosen=new Set(sl.map(g=>g[0].vs));
     stChain(h).forEach((m,i)=>{const me=nodeEl(m.id);if(!me)return;pe.classList.add("stu");me.classList.add("stl");me.style.width=W+"px";
