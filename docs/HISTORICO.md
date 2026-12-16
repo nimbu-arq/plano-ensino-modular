@@ -766,3 +766,13 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Servidor:** tabela `presence` (usuário, plano, bloco, editando, hora); sinal a cada 20 s (e logo que começa/termina uma edição); o servidor esquece em ~70 s e limpa linhas com mais de 24 h. Ações novas em `api.php`: `presence`, `presence_pref`, `presence_all` (só admin); `profile` devolve `presHide`.
 - Atualização: enviar `index.html` **e** `api.php` (a tabela é criada sozinha) e Ctrl+F5.
 - Nenhuma outra funcionalidade foi alterada; testes de horas/etapas repetidos sem diferença.
+
+## 4.20 · Novo tipo de bloco: Margem
+
+- **O que é:** um bloco só com tempo em aula, para preencher o que sobra numa aula ou reservar uma folga de segurança. Cinza-claro na rede, sem ligações obrigatórias.
+- **Uma aula só:** a margem pertence a uma única aula (se digitar "1-3" nas aulas, fica a primeira). Para mais folgas, acrescente mais blocos Margem.
+- **Contas:** conta no tempo em aula, nas horas/aula e na ocupação de cada aula (e no aviso de aula que passa da duração).
+- **Onde NÃO aparece:** plano de ensino (cronograma), exportação em markdown, roteiro por módulo, linha do tempo e apresentação; também não gera pendências de "sem módulo", "sem objetivo" ou "aula sem atividade". No resumo, aparece só na frase de totais ("Margem … já incluída no tempo em aula").
+- **Aba Aulas:** quando sobra tempo, a linha "Sobram X min" ganha o botão **+ Margem de X min**: cria o bloco já na aula, com o tempo exato, ao lado do primeiro bloco da aula na rede, e no fim da ordem da aula.
+- **Janela do bloco (Margem):** só título, tempo em aula e aula; sem descrição, objetivos, anexos, pessoas, módulo nem local.
+- Nada mais foi alterado; testes de horas e etapas repetidos sem diferença. Vale nas duas versões (com e sem servidor); `api.php` não mudou.

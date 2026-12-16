@@ -118,3 +118,5 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 | `fed_*` | funções da **rede de instalações** (federação) |
 
 - **Presença** (4.19): sinal de que outra pessoa está com o mesmo plano aberto (`presence` no servidor; `presPing`, `presBar`, `presTag`, `presDlg` no código).
+
+- **Margem** (4.20): tipo de bloco (`margem` em `T`) que reserva tempo numa aula; conta nas somas mas é filtrado do plano de ensino, markdown, linha do tempo e apresentação (`n.type!=="margem"`).

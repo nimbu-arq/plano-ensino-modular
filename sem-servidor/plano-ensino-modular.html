@@ -49,6 +49,9 @@ nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-co
 .g{display:inline-block;width:12px;height:12px;background:currentColor;margin-right:7px;vertical-align:-1px}
 .g-expositiva{border-radius:50%}
 .g-caixa{box-shadow:0 0 0 1px var(--bd)}
+[data-mg]{display:none!important}
+.g-margem{background:transparent;box-shadow:inset 0 0 0 2px currentColor;border-style:dashed}
+.aui[style*="d9d4c4"] .aulk{font-style:italic}
 .cxp{margin-left:6px;font-weight:600;opacity:.65;text-transform:none;letter-spacing:0}
 .cxq{font-size:28px;font-weight:800;letter-spacing:.14em;margin:6px 0 0;line-height:1.1}
 .cxb{display:inline-block;margin-top:8px;background:var(--t);color:var(--c);border:0;border-radius:12px;font-size:12px;font-weight:700;padding:4px 12px;min-height:0;cursor:pointer}
@@ -1124,7 +1127,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <dialog id="udlg">  minha conta e administração (só na versão do servidor)
   Para achar o código de uma janela ou aba, pesquise o id (ex.: "p-aulas") no 1º script. -->
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.19 · atualizada em 16/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.20 · atualizada em 16/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1405,6 +1408,7 @@ const T={
   evento:{n:"Evento",c:"#7d5a44",d:2,l:"em",s:"Evento"},
   sintegracao:{n:"Sintegração",c:"#7a52c7",d:3,l:"em",s:"Sintegração"},
   caixa:{n:"Caixa preta",c:"#111111",d:2,l:"em",s:"Caixa preta"},
+  margem:{n:"Margem",c:"#d9d4c4",d:0.25,l:"em",s:"Margem"},
   cxok:{n:"Caixa preta (resolvida)",c:"#111111",s:"Caixa preta"},
   ref:{n:"Referência",c:"#aebdb4",s:"Referência"},
   param:{n:"Parâmetro",c:"#1c1c1c",s:"Parâmetro"},
@@ -1562,7 +1566,7 @@ const col=t=>S.cores[t]||T[t].c, byId=id=>S.nodes.find(n=>n.id===id)||(typeof cp
 const lum=h=>{const m=/^#(..)(..)(..)$/.exec(h);return m?(.299*parseInt(m[1],16)+.587*parseInt(m[2],16)+.114*parseInt(m[3],16))/255:1};
 const live=n=>!!n&&n.on!==false&&!n.gh&&!n.su;
 const SXURL="https://nimbu.com.br/ferramentas/sintegracao/";
-const isAct=n=>["pratica","leitura","expositiva","drops","visita","orientacao","discussao","evento","sintegracao","caixa"].includes(n.type);
+const isAct=n=>["pratica","leitura","expositiva","drops","visita","orientacao","discussao","evento","sintegracao","caixa","margem"].includes(n.type);
 const world=$("#world"), svg=$("#links"), nodeEl=id=>world.querySelector('.node[data-id="'+id+'"]');
 
 /* ======================================================================
@@ -2343,6 +2347,7 @@ function sync(){
   $("#g-act").hidden=!isAct({type:t});$("#l-lugt").hidden=$("#f-lug").value!=="ext";$("#l-sint").hidden=!isAct({type:t});$("#g-par").hidden=t!=="param";$("#g-rng").hidden=$("#f-pf").value!=="dur";
   $("#g-pr").hidden=t!=="pratica";$("#l-surl").hidden=t!=="sintegracao";{const cx=t==="caixa";$("#fs-bx").hidden=!cx;["#l-desc","#fs-ax","#fs-tg"].forEach(q=>{const x=$(q);if(x)x.hidden=cx});$("#fs-rv").hidden=cx||!editId;if(cx)$("#l-sint").hidden=true;if(cx)bxDraw()}$("#f-surl").disabled=t!=="sintegracao";$("#g-resp").hidden=!["expositiva","drops","visita","orientacao","discussao","evento","sintegracao"].includes(t);
   $("#l-gsz").hidden=$("#f-fmt").value!=="grupo";$("#l-pts").hidden=$("#f-av").value!=="sim";
+  {const mg=t==="margem";const dv=$("#f-dfo").closest("div");if(dv)dv.toggleAttribute("data-mg",mg);["#fs-or","#fs-tg","#fs-rv","#fs-ax","#fs-dt","#l-desc","#l-sint","#f-mod","#f-lug","#f-dch","#f-colw",".rcs"].forEach(q=>{const x=$(q);if(!x)return;const w=q==="#f-mod"?x.closest("label"):q==="#f-lug"?x.closest(".row"):x;if(w)w.toggleAttribute("data-mg",mg)});$("#f-aulas").placeholder=mg?"uma aula, ex.: 3":"ex.: 1-3, 7"}
   setTimeout(()=>{paRender();agDates();fsSum()},0);
   ["#g-act","#g-pr","#g-resp","#l-lugt","#l-sint","#g-par","#g-rng","#l-gsz","#l-pts"].forEach(q=>{const el=$(q),off=!!el.closest("[hidden]");el.querySelectorAll("input,select,textarea").forEach(x=>{x.disabled=off})});
   $("#g-mid").hidden=t!=="midia";if(t==="midia")setTimeout(miShow,0);$("#l-sint").hidden=$("#l-sint").hidden||t==="midia"||t==="caixa";{const dd=t==="dist";$("#g-dt").hidden=!dd;$("#f-titulo").required=!dd;$("#f-titulo").closest("label").hidden=dd;if(dd){$("#fs-rv").hidden=true;["#fs-tg","#fs-ax"].forEach(q=>{const x=$(q);if(x)x.hidden=true})}}{const fw=$("#f-fxw");if(fw)fw.hidden=!window.__api||!(isAct({type:t})||t==="dist")}distChips();$("#l-desc").firstChild.nodeValue=t==="dist"?"Definição":t==="midia"?"Legenda ou comentário":t==="ref"?"Referência (autor, título, ano, link)":t==="param"?"Observação":t==="comentario"?"Anotação":"Descrição da atividade";
@@ -2408,6 +2413,7 @@ $("#frm").addEventListener("submit",()=>{
     else pv=pv||"em";
     v.pval=pv}
   if(o&&isAct(o)&&(o.dur!==v.dur||JSON.stringify(o.aulas||[])!==JSON.stringify(v.aulas||[]))&&S.info.aulas)Object.values(S.info.aulas).forEach(A=>{if(A&&A.ov)delete A.ov[o.id]});
+  if(t==="margem"){v.dfo=0;v.aulas=(v.aulas||[]).slice(0,1);v.mod="";v.desc="";v.sint=""}
   const nestP=o?cpParentOf(o.id):null;let nestNew=false;if((nestP||(!o&&cpNew))&&isAct({type:t})&&!(o&&o.su)){v.aulas=[];delete v.mod}
   if(o)Object.assign(o,v);
   else if(cpNew){const C=byId(cpNew.c),sl=C&&cpSlot(C,cpNew.s);if(sl){const nn=Object.assign({id:cpNid(),aulas:[],local:"em"},v);sl.v.push(nn);if(!sl.sel&&!sl.off)sl.sel=nn.id}cpNew=null;nestNew=true}
@@ -2736,7 +2742,7 @@ function showCard(id){
 }
 function printRot(){
   const i=S.info,md=i.mods,mo=m=>{const k=md.indexOf(m||"");return k<0?999:k};
-  const acts=S.nodes.filter(n=>isAct(n)&&live(n)).sort((a,b)=>mo(a.mod)-mo(b.mod)||a.x-b.x||a.y-b.y);
+  const acts=S.nodes.filter(n=>isAct(n)&&live(n)&&n.type!=="margem").sort((a,b)=>mo(a.mod)-mo(b.mod)||a.x-b.x||a.y-b.y);
   let h='<div class="doc"><div class="dh">'+(i.inst?'<b>'+esc(i.inst).toUpperCase()+'</b><br>':'')+esc(i.curso||"")+'</div><h1>ROTEIROS DAS ATIVIDADES</h1><p class="dh">'+esc(i.nome||"")+(i.per?' · '+esc(i.per):'')+(i.prof?'<br>'+esc(i.prof):'')+'</p>';
   if(!acts.length)h+='<p class="ph">[Não há atividades na rede]</p>';
   let last=null;
@@ -2789,7 +2795,7 @@ const MDX={
 /* Gera os arquivos markdown da exportação (uma nota por bloco, para o Obsidian). */
 function mdBuild(){
   const i=S.info||{},F=[],nm=i.nome||"Plano de ensino",Y=MDX.y,tx=MDX.txt;
-  const nodes=S.nodes||[],acts=nodes.filter(n=>isAct(n)&&live(n)&&!n.gh&&!n.su);
+  const nodes=S.nodes||[],acts=nodes.filter(n=>isAct(n)&&live(n)&&!n.gh&&!n.su&&n.type!=="margem");
   const used=new Set(),file={};
   const mk=(n,k)=>{let b=String(k).padStart(2,"0")+"-"+MDX.slug(n.title||T[n.type].n),u=b,j=2;while(used.has(u))u=b+"-"+j++;used.add(u);return u};
   acts.slice().sort((a,b)=>((a.aulas||[])[0]||999)-((b.aulas||[])[0]||999)||(a.title||"").localeCompare(b.title||"","pt")).forEach((n,k)=>{file[n.id]=mk(n,k+1)});
@@ -2887,7 +2893,7 @@ $("#refs").onclick=e=>{
    ====================================================================== */
 /* Monta o HTML do documento do plano de ensino. */
 function planoDoc(){
-  const i=S.info,acts=S.nodes.filter(n=>isAct(n)&&live(n)).map(eff).sort((a,b)=>a.x-b.x||a.y-b.y);
+  const i=S.info,acts=S.nodes.filter(n=>isAct(n)&&live(n)&&n.type!=="margem").map(eff).sort((a,b)=>a.x-b.x||a.y-b.y);
   const E=esc,nl=t=>E(t).replace(/\n/g,"<br>"),num=n=>String(+(+n).toFixed(2)).replace(".",",");
   const sum=l=>l.reduce((s,a)=>s+(+a.dur||0),0),tot=sum(acts),sem=i.total&&i.sem?Math.ceil(i.total/i.sem):"";
   const row=(a,b)=>b===""||b==null?"":'<tr><th>'+a+'</th><td>'+E(b)+'</td></tr>';
@@ -2972,11 +2978,11 @@ function pages(){try{pubSync()}catch(e){}
   $("#mods").innerHTML=(S.info.mods.length?'':'<p class="tot">Nenhum módulo ainda. Crie os módulos na aba Disciplina.</p>')+
     S.info.mods.map((m,i)=>{const l=acts.filter(a=>a.mod===m),al=S.nodes.filter(n=>isAct(n)&&n.mod===m),h=hTxt(l);
       return '<details class="card mdc" data-mk="t:'+esc(m)+'"'+(openMods.has("t:"+m)?' open':'')+'><summary><h3><span>'+(i+1)+'. '+esc(m)+'</span><span>'+al.length+' bloco'+(al.length===1?'':'s')+(l.length?' · '+h:'')+'</span></h3></summary><ul>'+(al.map(a=>'<li'+(a.on===false?' class="mute"':'')+'>'+esc(a.title)+' <small>'+esc(T[a.type].s)+(a.on===false?' · fora da rede':'')+'</small></li>').join("")||'<li class="mute">Sem blocos</li>')+'</ul><button class="pri" data-ins="'+i+'">Inserir bloco na rede</button></details>'}).join("");$("#brefs").innerHTML='<h2>referências</h2>'+(S.refs.slice().sort(cmp).map(r=>{const nd=S.nodes.find(n=>n.refId===r.id),sh=refShort(r);return '<section class="card"><h3><span>'+esc(r.titulo)+'</span><span class="mute">'+RT[r.tipo].n+'</span></h3><p class="mute" style="margin:0 0 8px">'+esc(sh)+(sh?', ':'')+(nd?(nd.on!==false?'na rede':'fora da rede'):'sem bloco')+'</p>'+(nd&&nd.on!==false?'':'<button class="pri" data-insr="'+r.id+'">Inserir bloco na rede</button> ')+'<button data-edr="'+r.id+'">Editar</button></section>'}).join("")||'<p class="tot">Nenhuma referência. Adicione na aba Disciplina.</p>');$("#blk").innerHTML=blocksList();}
-  const tot=hrs(acts),pts=acts.reduce((s,a)=>s+(a.type==="pratica"&&a.av?+a.pts||0:0),0),used=new Set();acts.forEach(a=>(a.aulas||[]).forEach(x=>used.add(x)));
+  const tot=hrs(acts),mgT=hrs(acts.filter(a=>a.type==="margem")).em,pts=acts.reduce((s,a)=>s+(a.type==="pratica"&&a.av?+a.pts||0:0),0),used=new Set();acts.forEach(a=>(a.aulas||[]).forEach(x=>used.add(x)));
   const i=S.info,names=[...S.info.mods];acts.forEach(a=>{if(a.mod&&!names.includes(a.mod))names.push(a.mod)});
-  let h='<h2 style="margin-top:0">'+esc(i.nome||"Plano de ensino")+'</h2><p class="tot">'+(i.prof?esc(i.prof)+'. ':'')+(i.ch?i.ch+' horas/aula. ':'')+'Tempo dedicado em aula: '+fmtH(tot.em)+' ('+ha(tot.em)+' horas/aula'+(i.ch?' de '+i.ch+' previstas':'')+'); tempo dedicado fora de aula: '+fmtH(tot.fo)+' (não contam na carga horária). '+used.size+' de '+(i.total||0)+' aulas associadas a atividades.'+(pts?' Atividades avaliativas somam '+pts+' pontos.':'')+'</p>';
+  let h='<h2 style="margin-top:0">'+esc(i.nome||"Plano de ensino")+'</h2><p class="tot">'+(i.prof?esc(i.prof)+'. ':'')+(i.ch?i.ch+' horas/aula. ':'')+'Tempo dedicado em aula: '+fmtH(tot.em)+' ('+ha(tot.em)+' horas/aula'+(i.ch?' de '+i.ch+' previstas':'')+'); tempo dedicado fora de aula: '+fmtH(tot.fo)+' (não contam na carga horária). '+used.size+' de '+(i.total||0)+' aulas associadas a atividades.'+(mgT>0?' Margem (folga planejada, já incluída no tempo em aula): '+fmtH(mgT)+'.':'')+(pts?' Atividades avaliativas somam '+pts+' pontos.':'')+'</p>';
   h+=statsHTML(acts,names);
-  [...names,""].forEach(m=>{const l=acts.filter(a=>(a.mod||"")===m);if(!l.length)return;
+  [...names,""].forEach(m=>{const l=acts.filter(a=>(a.mod||"")===m&&a.type!=="margem");if(!l.length)return;
     h+='<section class="card"><h3><span>'+(m?(names.indexOf(m)+1)+'. ':'')+esc(m||"Sem módulo")+'</span><span>'+hTxt(l)+'</span></h3><ul>'+l.map(a=>{
       const nx=S.edges.filter(e=>e.from===a.id).map(e=>byId(e.to)).filter(x=>live(x)&&isAct(x)).map(x=>x.title),
         rf=[...new Set(S.edges.filter(e=>e.to===a.id||e.from===a.id).map(e=>byId(e.to===a.id?e.from:e.to)).filter(x=>live(x)&&x.type==="ref"))].map(x=>x.title);
@@ -3885,7 +3891,7 @@ function aulasTab(){
     h+='<section class="au'+(auC.has(n)?' col':'')+'" data-au="'+n+'"><div class="auh"><h3><button class="auc" data-auc aria-expanded="'+!auC.has(n)+'" aria-label="Recolher ou expandir a aula '+n+'"></button>aula '+n+(AQ[n-1]?'<small>'+dBRs(AQ[n-1])+'</small>':'')+'</h3><span class="aut">'+(t0!=null?mh(t0)+'–'+mh(t0+cap):fmtMin(cap))+' · '+ha(Math.max(0,cap-L.items.filter(x=>x.iv).reduce((q,x)=>q+x.min,0))/60)+' h/a'+(L.items.some(x=>x.iv)?' <small class="mute">(sem intervalos)</small>':'')+'</span><button type="button" class="auiv aupdf" data-aupdf="'+n+'" title="Gerar o roteiro desta aula em PDF para impressão">Roteiro em PDF</button>'
       +(ro?'':'<label>Início'+(!A.hi&&d.hi?' (padrão '+d.hi+')':'')+'<input type="time" data-auhi value="'+E(A.hi||"")+'"></label><label>Duração<span class="hmi"><input type="number" min="0" step="1" data-audh value="'+(A.du!=null&&A.du!==""?dH(A.du):"")+'" placeholder="'+dH(d.du)+'" aria-label="Horas"> h <input type="number" min="0" max="59" step="5" data-audm value="'+(A.du!=null&&A.du!==""?dM(A.du):"")+'" placeholder="'+dM(d.du)+'" aria-label="Minutos"> min</span></label>')+'</div>'
       +'<div class="aubar" role="img" aria-label="Ocupação da aula">'+L.items.map(it=>'<i style="width:'+(it.min/tot*100)+'%;background:'+(it.iv?'repeating-linear-gradient(135deg,var(--bd) 0 4px,transparent 4px 8px)':col(it.b.type))+'" title="'+E((it.iv?it.t:it.b.title)+" · "+fmtMin(it.min))+'"></i>').join("")+'</div>'
-      +'<p class="mute aurest">'+(L.items.length?(rest>0?'Sobram '+fmtMin(rest)+' de '+fmtMin(cap)+'.':rest<0?'<b class="exc">Passa '+fmtMin(-rest)+' da duração da aula ('+fmtMin(cap)+').</b>':'Aula completa ('+fmtMin(cap)+').'):'Nenhuma atividade em aula.')+'</p>'
+      +'<p class="mute aurest">'+(L.items.length?(rest>0?'Sobram '+fmtMin(rest)+' de '+fmtMin(cap)+'.'+(ro?'':' <button type="button" class="auiv" data-aumg="'+Math.round(rest)+'" title="Cria um bloco Margem nesta aula com o tempo que sobra">+ Margem de '+fmtMin(Math.round(rest))+'</button>'):rest<0?'<b class="exc">Passa '+fmtMin(-rest)+' da duração da aula ('+fmtMin(cap)+').</b>':'Aula completa ('+fmtMin(cap)+').'):'Nenhuma atividade em aula.')+'</p>'
       +'<ol class="aul">'+L.items.map(it=>'<li class="aui'+(it.iv?' iv':'')+(it.fx?' fx':'')+(it.anc?' anc':'')+(it.cont?' cont':'')+(!it.iv&&npIn(n,it.b.id)?' np':'')+'" data-k="'+E(it.k)+'" style="--c:'+(it.iv?'var(--bd)':col(it.b.type))+'">'
         +(ro||it.fx||it.anc||it.cont?(ro?'':'<span class="hdl" style="visibility:hidden">⋮⋮</span>'):'<span class="hdl" title="Arraste para mudar a ordem">⋮⋮</span>')
         +'<span class="aurt">'+(it.s!=null?mh(it.s)+'–'+mh(it.e):fmtMin(it.min))+'</span>'
@@ -3944,6 +3950,7 @@ $("#aulas").addEventListener("click",e=>{
   const ev=e.target.closest("[data-ev]");if(ev){showCard(ev.dataset.ev);return}
   const cb=e.target.closest("[data-auc]");if(cb){const n=+cb.closest("[data-au]").dataset.au;if(auC.has(n))auC.delete(n);else auC.add(n);aulasTab();return}
   const sec=e.target.closest("[data-au]");if(!sec)return;const n=+sec.dataset.au,li=e.target.closest(".aui"),ks=auKeys(sec);
+  {const mg=e.target.closest("[data-aumg]");if(mg){const m=+mg.dataset.aumg||0;if(m>0){addBlock("margem");const nn=S.nodes[S.nodes.length-1];if(nn&&nn.type==="margem"){nn.aulas=[n];nn.dur=m/60;{const A=auW(n);A.ord=ks.concat(nn.id)}{const ref=S.nodes.filter(x=>x!==nn&&x.type!=="margem"&&(x.aulas||[]).includes(n)&&x.on!==false).sort((p,q)=>p.x-q.x||p.y-q.y)[0];if(ref){const e=nodeEl(ref.id);nn.x=ref.x;nn.y=ref.y+((e&&e.offsetHeight)||112)+24}}save();render()}}return}}
   if(e.target.closest("[data-aup],[data-aud]")){const i=ks.indexOf(li.dataset.k),j=e.target.closest("[data-aup]")?i-1:i+1;if(j<0||j>=ks.length)return;[ks[i],ks[j]]=[ks[j],ks[i]];auSet(n,a=>{a.ord=ks});return}
   const np=e.target.closest("[data-aunp]");if(np){const k=np.dataset.aunp;auSet(n,a=>{a.np=a.np||{};if(a.np[k])delete a.np[k];else a.np[k]=1;if(!Object.keys(a.np).length)delete a.np});return}
   if(e.target.closest("[data-ivc]")){const k=li.dataset.k;auSet(n,a=>{const o=a.iv&&a.iv[k];if(o)o.cut=o.cut===false});return}
@@ -4026,9 +4033,9 @@ function checks(){
   if(fx.length)add(2,"Aula"+(fx.length>1?"s ":" ")+rangeTxt(fx)+" além do total de "+N+" aulas","aumente o total na aba Disciplina ou mude as aulas dos blocos","tab:disc");
   if(c.ini){const sd=ua.filter(k=>(!N||k<=N)&&!AQ[k-1]);if(sd.length)add(2,"Aulas sem data no calendário: "+rangeTxt(sd),"o calendário acaba antes dessas aulas (fim do período, dias ou feriados)","tab:disc")}
   else if(acts.some(a=>(a.aulas||[]).length))add(1,"Calendário não definido","defina o início e os dias de aula para ter as datas","tab:disc");
-  if(N){const u=new Set(acts.flatMap(a=>a.aulas||[])),em=[];for(let k=1;k<=N;k++)if(!u.has(k))em.push(k);if(em.length&&em.length<N)add(1,em.length+" aula"+(em.length>1?"s":"")+" sem atividade",rangeTxt(em),"aulas")}
-  grp(1,acts.filter(a=>!a.mod),"sem módulo","sem módulo");
-  {const ob=TGS().filter(t=>t.k==="obj");if(ob.length){ob.filter(t=>!acts.some(a=>tgIds(a).includes(t.id))).forEach(t=>add(2,"Objetivo sem atividade",t.n,"tab:disc"));grp(1,acts.filter(a=>!tgIds(a).some(id=>(tgBy(id)||{}).k==="obj")),"sem objetivo marcado","sem objetivo marcado")}}
+  if(N){const u=new Set(acts.filter(a=>a.type!=="margem").flatMap(a=>a.aulas||[])),em=[];for(let k=1;k<=N;k++)if(!u.has(k))em.push(k);if(em.length&&em.length<N)add(1,em.length+" aula"+(em.length>1?"s":"")+" sem atividade",rangeTxt(em),"aulas")}
+  grp(1,acts.filter(a=>!a.mod&&a.type!=="margem"),"sem módulo","sem módulo");
+  {const ob=TGS().filter(t=>t.k==="obj");if(ob.length){ob.filter(t=>!acts.some(a=>tgIds(a).includes(t.id))).forEach(t=>add(2,"Objetivo sem atividade",t.n,"tab:disc"));grp(1,acts.filter(a=>a.type!=="margem"&&!tgIds(a).some(id=>(tgBy(id)||{}).k==="obj")),"sem objetivo marcado","sem objetivo marcado")}}
   /* sem marcação = todos os professores: não é aviso */
   acts.filter(a=>a.type==="caixa").forEach(a=>add(2,"Caixa preta não resolvida",((a.aulas||[]).length?fmtA(a.aulas)+" · ":"")+"abra a caixa e adote uma sugestão","b:"+a.id));
   acts.filter(a=>a.cp).forEach(a=>{const d=cpMin(a)-a.dur*60;if(d>0.5)add(2,'"'+a.title+'" passa '+fmtMin(d)+' da interface',"a configuração escolhida soma "+fmtMin(cpMin(a))+" e a interface prevê "+fmtMin(a.dur*60),"b:"+a.id);const vz=a.cp.sl.filter(s=>!s.opt&&!(s.v||[]).length);if(vz.length)add(1,'"'+a.title+'": etapa sem atividade',vz.map(s=>s.n).join(", "),"b:"+a.id)});
@@ -4452,7 +4459,7 @@ function kPlace(){const r=pr.getBoundingClientRect();if(!r.width)return;const mo
   kpan.style.top=(r.top+12+(mob?44:0))+"px";
   Object.assign(kv.style,{top:r.top+"px",left:r.left+"px",width:r.width+"px",height:r.height+"px"})}
 /* dados para as vistas */
-function kData(){const ok=n=>n&&n.on!==false&&!n.gh&&(isAct(n)||n.type==="ref");
+function kData(){const ok=n=>n&&n.on!==false&&!n.gh&&n.type!=="margem"&&(isAct(n)||n.type==="ref");
   let N=S.nodes.filter(ok).map(n=>({n,e:isAct(n)?eff(n):n,id:n.id,ref:n.type==="ref"}));
   if(KV.filt==="atv")N=N.filter(o=>!o.ref);
   const ids=new Set(N.map(o=>o.id));let E=S.edges.filter(e=>ids.has(e.from)&&ids.has(e.to)).map(e=>({a:N.find(o=>o.id===e.from),b:N.find(o=>o.id===e.to),lb:e.lb,e}));
@@ -4757,7 +4764,7 @@ const DTN={"fs-bx":"caixa preta","fs-cp":"composto","fs-et":"etapas","fs-qo":"qu
 const DT=document.createElement("div");DT.id="dtabs";DT.setAttribute("role","tablist");DT.setAttribute("aria-label","Seções do bloco");$("#fs-bx").before(DT);
 const RCS=document.createElement("div");RCS.className="rcs";RCS.innerHTML='<span>+ recurso</span>';$("#frm .acts").before(RCS);RCS.append($("#b-cp"),$("#b-ng"));RCS.appendChild(hlpBtn("Nova geração: cria um bloco filho deste, e este fica na biblioteca como histórico. Para compor etapas ou variações, encaixe blocos um embaixo do outro na rede."));
 let dtCur=null,dtWant=null,dtT0=0;
-const dtVis=d=>d&&!d.hidden&&d.id!=="fs-cp"&&!(d.id==="fs-or"&&!rxOn("lin"))&&!(d.id==="fs-rv"&&!rxOn("rv"));
+const dtVis=d=>d&&!d.hidden&&!d.hasAttribute("data-mg")&&d.id!=="fs-cp"&&!(d.id==="fs-or"&&!rxOn("lin"))&&!(d.id==="fs-rv"&&!rxOn("rv"));
 function dtDraw(){const V=DTO.map(id=>$("#"+id)).filter(dtVis);DT.hidden=V.length<2;
   if(!V.some(d=>d.id===dtCur))dtCur=V.length?V[0].id:null;
   DTO.forEach(id=>{const d=$("#"+id);if(!d)return;d.classList.add("dtp");const on=V.length<2||id===dtCur;d.classList.toggle("dth",!on);if(on&&!d.open)d.open=true});
