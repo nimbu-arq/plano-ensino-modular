@@ -726,3 +726,10 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Tempo por aula no formulário:** os minutos sugeridos por aula eram arredondados de 5 em 5 e a soma mudava o tempo total (1 h 40 virava 1 h 45). Agora a última aula recebe o resto e o total é preservado.
 - **Etapas sumindo na rede:** se o plano era atualizado com outra aba aberta (Aulas, Disciplina…), o desenho empilhado das etapas era calculado com a rede escondida e as etapas ficavam sobrepostas ou invisíveis até recarregar. Agora o desenho espera a rede ficar visível.
 - Ainda vale saber: etapa sem aula em um cabeçalho sem aula inicial conta nas horas totais, mas não aparece em nenhuma aula.
+
+## Versão 4.14 · 15/12/2026 — duração da etapa é manual; cabeçalho é só a soma
+
+- Na aba Aulas, o bloco cabeçalho deixou de ter campo próprio de duração: mostra "soma das etapas" (somente leitura). Antes havia dois campos (o do cabeçalho e o de cada etapa) que podiam não coincidir.
+- O tempo que se digita para uma etapa na aula passa a ser a duração da etapa: se a etapa está em uma aula, a duração da etapa é esse valor; se está em várias, é a soma dos tempos por aula.
+- Mudar o tempo da etapa na tabela do cabeçalho apaga os ajustes por aula dessa etapa e vale exatamente o que foi digitado.
+- O cabeçalho continua somando as durações das etapas.
