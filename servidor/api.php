@@ -87,6 +87,18 @@ function db(): PDO {
     // presença: quem está em qual plano agora (uma linha por pessoa; dados efêmeros, sem histórico)
     $pdo->exec('CREATE TABLE IF NOT EXISTS presence(user_id INTEGER PRIMARY KEY, doc_id INTEGER NOT NULL, block TEXT, editing INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, name TEXT NOT NULL, size INTEGER NOT NULL, by_id INTEGER, at INTEGER NOT NULL)');
+    // 4.27: o espaço comum passou de "Oficina" para "Laboratório de criação" (nome e rótulo já gravados nos planos); roda uma vez
+    try {
+        if (cfg_get($pdo, 'mig_lab', '') !== '1') {
+            $sel = $pdo->query("SELECT id, json, label FROM docs WHERE json LIKE '%\"oficina\"%'")->fetchAll();
+            foreach ($sel as $r) {
+                $j = str_replace(['"nome":"Oficina"', '"apel":"⚒ Oficina"', '"apel":"\u2692 Oficina"'], ['"nome":"Laboratório de criação"', '"apel":"⚒ Laboratório de criação"', '"apel":"\u2692 Laboratório de criação"'], (string)$r['json']);
+                $lb = str_replace('Oficina', 'Laboratório de criação', (string)$r['label']);
+                if ($j !== (string)$r['json'] || $lb !== (string)$r['label']) $pdo->prepare('UPDATE docs SET json=?, label=? WHERE id=?')->execute([$j, $lb, $r['id']]);
+            }
+            cfg_set($pdo, 'mig_lab', '1');
+        }
+    } catch (Throwable $e) { error_log('plano migração lab: ' . $e->getMessage()); }
     // a conta admin é fixa: sempre existe e sempre é administradora
     $s = $pdo->prepare('SELECT id FROM users WHERE email=?');
     $s->execute([ADMIN_LOGIN]);
@@ -385,7 +397,7 @@ function fed_feed(PDO $p): array {
             $n['id'] = $pre . $id;
             if (!empty($n['su'])) $n['su'] = $pre . $n['su'];
             if (!empty($n['refId'])) { foreach (($d['refs'] ?? []) as $r) if (($r['id'] ?? '') === $n['refId']) { $r['id'] = $pre . $r['id']; $refs[] = $r; } $n['refId'] = $pre . $n['refId']; }
-            $n['lic'] = $bl; $n['src'] = $of ? 'Oficina' : $plan;
+            $n['lic'] = $bl; $n['src'] = $of ? 'Laboratório de criação' : $plan;
             $nodes[] = $n;
             if (empty($n['su'])) $top[$n['id']] = 1;
             if (!empty($n['mod'])) $mods[$n['mod']] = 1;

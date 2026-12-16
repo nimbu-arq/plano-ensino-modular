@@ -807,3 +807,10 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 4.26 · Separadores no cabeçalho da aula
 
 - Na aba Aulas, o cabeçalho de cada aula ganhou barras verticais entre os grupos: **aula e data | horário de início e fim | h/a (com a nota de que o intervalo não entra na conta)**.
+
+## 4.27 · "Oficina" some de vez: fica só "Laboratório de criação"
+
+- **Causa:** o plano do espaço comum criado como "Oficina" guardava esse nome no rótulo da lista; o rótulo só mudava quando o plano era aberto e salvo de novo, e a lista não o reconhecia como o Laboratório, mostrando-o como plano comum com o nome antigo.
+- **Servidor (`api.php`):** uma migração, que roda uma vez por instalação (marca `mig_lab` em `cfg`), troca "Oficina" por "Laboratório de criação" no nome, apelido e rótulo dos planos do espaço comum. Blocos trazidos de uma instalação parceira passam a indicar "Laboratório de criação" como origem.
+- **Navegador:** a lista de planos também reconhece o rótulo antigo, por segurança.
+- Atualização: enviar `index.html` **e** `api.php`.

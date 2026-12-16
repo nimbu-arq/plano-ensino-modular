@@ -46,7 +46,7 @@ window.PEM_CONFIG = {
     // "ufmg-int": ["Uso interno UFMG", "Uso restrito à comunidade UFMG", ""],
   },
 
-  /* Nomes dos estados de um bloco na Oficina. */
+  /* Nomes dos estados de um bloco no Laboratório de criação. */
   estadosOficina: {
     // r: "rascunho", t: "em teste", p: "publicado",
   },
