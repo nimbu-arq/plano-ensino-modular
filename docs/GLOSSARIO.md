@@ -116,3 +116,5 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 | `a=…` | a ação pedida, por exemplo `a=load`, `a=save`, `a=feed` |
 | `feed` | o endereço público com os blocos compartilhados na rede |
 | `fed_*` | funções da **rede de instalações** (federação) |
+
+- **Presença** (4.19): sinal de que outra pessoa está com o mesmo plano aberto (`presence` no servidor; `presPing`, `presBar`, `presTag`, `presDlg` no código).

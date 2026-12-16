@@ -1167,6 +1167,15 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 #dlg .fsd.dtp:not(.dth){border-top:1.5px solid var(--bd)!important;padding-top:10px!important}
 .ev small{color:inherit!important;font-weight:400;opacity:.9;font-size:.88em;margin-left:3px}.ev.evh{box-shadow:inset 0 0 0 2px var(--t)}
 #psec{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px}#psec .psk{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:14px;margin:0}#psec .psk input{width:auto!important;min-height:0!important;margin:0!important}
+/* 4.19 presença: quem mais está no plano */
+.pres{display:inline-flex;align-items:center;padding-left:3px}
+.pr1{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 3px;margin-left:-3px;border:1.5px solid #f3f0e6;background:#111;color:#f3f0e6;font-weight:700;font-size:10px;line-height:1;cursor:default}
+.pr1.ed{background:#f7d92b;color:#111;border-color:#111;box-shadow:0 0 0 1.5px #f3f0e6}
+.ptag{position:absolute;top:-12px;right:-2px;background:#111;color:#f7d92b;font-weight:700;font-size:10px;line-height:1;padding:4px 7px;white-space:nowrap;z-index:3;pointer-events:none}
+.node.pres{outline:2px solid #111;outline-offset:3px}
+.pdlg{margin:0 0 10px;padding:7px 10px;background:#f7d92b;color:#111;border:1.5px solid #111;font-weight:700;font-size:12px}
+.pst{font-size:12px}.pst i{display:inline-block;width:8px;height:8px;margin-right:5px;background:#111}.pst i.v{background:transparent;box-shadow:inset 0 0 0 1.5px #111}
+@media (max-width:480px){.pres{display:none}}
 </style>
 </head>
 <body>
@@ -1186,7 +1195,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <dialog id="udlg">  minha conta e administração (só na versão do servidor)
   Para achar o código de uma janela ou aba, pesquise o id (ex.: "p-aulas") no 1º script. -->
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.18 · atualizada em 16/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.19 · atualizada em 16/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1198,7 +1207,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
     <span class="ng" aria-hidden="true">entregar</span><button class="hi" data-tab="plano" aria-selected="false" title="Plano de ensino" aria-label="Plano de ensino"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 1.8h6l3 3v9.4h-9z"/><path d="M9.5 1.8v3h3M5.8 8.2h4.4M5.8 11h4.4"/></svg><span class="tl">plano de ensino</span></button>
   </nav>
   <button class="hi" id="vchk" title="Verificações" aria-label="Verificações"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2L14.6 13.6H1.4Z"/><path d="M8 6.6v3.3M8 11.7v.1"/></svg><span class="vb" id="vbn"></span></button>
-  <span id="sync"></span><button class="hi" id="entrar" hidden title="Entrar para editar" aria-label="Entrar para editar"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v11h-4M2.5 8h7.3M6.8 5l3 3-3 3"/></svg></button><button class="hi" id="conta" hidden title="Minha conta" aria-label="Minha conta"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.4" r="2.9"/><path d="M2.6 14c.6-2.9 2.8-4.4 5.4-4.4s4.8 1.5 5.4 4.4"/></svg></button><button class="hi" id="sair" hidden title="Sair" aria-label="Sair"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2.5h-4v11h4M10 5l3 3-3 3M13 8H6.2"/></svg></button><button class="hi pri" id="novo" title="Novo bloco" aria-label="Novo bloco"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v10.4M2.8 8h10.4"/></svg></button>
+  <span id="pres" class="pres" hidden></span><span id="sync"></span><button class="hi" id="entrar" hidden title="Entrar para editar" aria-label="Entrar para editar"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v11h-4M2.5 8h7.3M6.8 5l3 3-3 3"/></svg></button><button class="hi" id="conta" hidden title="Minha conta" aria-label="Minha conta"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.4" r="2.9"/><path d="M2.6 14c.6-2.9 2.8-4.4 5.4-4.4s4.8 1.5 5.4 4.4"/></svg></button><button class="hi" id="sair" hidden title="Sair" aria-label="Sair"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2.5h-4v11h4M10 5l3 3-3 3M13 8H6.2"/></svg></button><button class="hi pri" id="novo" title="Novo bloco" aria-label="Novo bloco"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.8v10.4M2.8 8h10.4"/></svg></button>
 </header>
 
 <div class="pg" id="p-rede"><div id="world"><svg id="draw" aria-hidden="true"></svg><svg id="links"></svg>
@@ -1289,6 +1298,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <h3 class="u-h">filiações</h3><p class="tot">Instituições, grupos e laboratórios a que você está ligado, com o site e o e-mail de cada um.</p>
   <div id="u-affs"></div><button type="button" id="u-aff-add">+ filiação</button>
   <label class="chk" data-uadm hidden><input type="checkbox" id="u-teach"><span>também leciono: posso ser vinculado como professor de disciplinas <button type="button" class="hlp" data-h="Contas de administração não entram na lista de professores. Marque esta opção se você administra e também dá aulas." aria-label="Ajuda: também leciono">?</button></span></label>
+  <label class="chk"><input type="checkbox" id="u-pres"><span>não mostrar para as outras pessoas que estou neste plano</span></label>
   <p id="u-msg" class="mute" role="status"></p>
   <div class="acts"><button class="pri" id="u-save" type="submit">Salvar dados</button></div>
   <h3 class="u-h">alterar senha</h3>
@@ -1624,7 +1634,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <div id="bsc" hidden><input id="bq2" type="search" placeholder="Buscar bloco na rede" aria-label="Buscar bloco na rede" autocomplete="off"><div id="bres"></div></div>
 <canvas id="minimap" width="200" height="130" aria-label="Minimapa da rede" hidden></canvas>
 <div id="pal" role="toolbar" aria-label="Inserir bloco"></div>
-<dialog id="dlg"><form method="dialog" id="frm" style="margin:0">
+<dialog id="dlg"><form method="dialog" id="frm" style="margin:0"><p id="pres-dlg" class="pdlg" role="status" hidden></p>
   <h2 id="dtit"></h2>
   <div class="row"><label>Tipo de bloco <span id="f-xc" class="xc" hidden></span><select id="f-tipo"></select></label><label>Título<input id="f-titulo" required maxlength="80"></label></div>
   <label id="l-sint">Síntese <button type="button" class="hlp" data-h="Texto curto que aparece no bloco da rede e no plano de ensino. Se ficar vazio, usa a descrição." aria-label="Ajuda: Texto curto que aparece no bloco da rede e no plano de ensino. Se ficar vazio, usa a descrição.">?</button><textarea id="f-sint" maxlength="300" style="min-height:56px" placeholder="opcional; se ficar vazio, o bloco mostra a descrição"></textarea></label>
@@ -1835,6 +1845,27 @@ async function poll(){
     setSync(l.by?"atualizado por "+l.by:"atualizado");
   }catch(e){}
 }
+/* ======================================================================
+   PRESENÇA (4.19): quem mais está neste plano e quem está editando qual bloco.
+   Sinal a cada 20 s (e quando começa/termina uma edição); o servidor guarda só
+   "quem, onde, editando ou vendo, quando" e esquece em ~70 s. Cada pessoa pode
+   escolher não aparecer (minha conta). Funções: presPing, presBar, presTag, presDlg.
+   ====================================================================== */
+let PRES=[],presAct=0,presSig="",presWas=false;
+const presDlgOpen=()=>{const d=$("#dlg");return !!(d&&d.open&&editId!=null)};
+function presState(){const dlg=presDlgOpen();if(dlg&&!presWas)presAct=Date.now();presWas=dlg;const live=Date.now()-presAct<120000;return{ed:live?1:0,bl:dlg&&live?String(editId):""}}
+async function presPing(){if(!window.__uid||RO||document.hidden)return;const st=presState();presSig=st.ed+"|"+st.bl;
+  try{const r=await window.__api("presence",{ed:st.ed,bl:st.bl});if(r&&Array.isArray(r.others)){PRES=r.others;presDraw()}}catch(e){}}
+function presDraw(){try{presBar();presTag();presDlg()}catch(e){}}
+function presBar(){const el=$("#pres");if(!el)return;const o=PRES;el.hidden=!o.length;if(!o.length){el.innerHTML="";return}
+  const sh=o.slice(0,3);el.innerHTML=sh.map(x=>'<span class="pr1'+(x.ed?' ed':'')+'" title="'+esc(x.n+" · "+(x.ed?"editando":"vendo"))+'">'+esc(x.i)+'</span>').join("")+(o.length>3?'<span class="pr1" title="'+esc(o.slice(3).map(x=>x.n).join(", "))+'">+'+(o.length-3)+'</span>':"");
+  el.setAttribute("aria-label",o.length+(o.length>1?" pessoas":" pessoa")+" neste plano")}
+function presTag(){document.querySelectorAll(".ptag").forEach(e=>e.remove());document.querySelectorAll(".node.pres").forEach(e=>e.classList.remove("pres"));
+  const by={};PRES.forEach(x=>{if(x.ed&&x.bl)(by[x.bl]=by[x.bl]||[]).push(x)});
+  Object.keys(by).forEach(id=>{const el=nodeEl(id);if(!el)return;el.classList.add("pres");const t=document.createElement("span");t.className="ptag";t.textContent=by[id].map(x=>x.i).join(", ")+" editando";t.title=by[id].map(x=>x.n).join(", ")+" editando este bloco";el.appendChild(t)})}
+function presDlg(){const el=$("#pres-dlg");if(!el)return;const o=presDlgOpen()?PRES.filter(x=>x.ed&&x.bl===String(editId)):[];el.hidden=!o.length;
+  if(o.length)el.textContent=o.length>1?o.map(x=>x.n).join(" e ")+" estão editando este bloco":o[0].n+" está editando este bloco"}
+$("#dlg").addEventListener("input",()=>{presAct=Date.now()},true);$("#dlg").addEventListener("keydown",()=>{presAct=Date.now()},true);
 const setSync=t=>{const e=document.getElementById("sync");if(e)e.textContent=t};
 async function push(keep){
   clearTimeout(st);if(!dirty)return;if(document.body.classList.contains("ro")){dirty=false;return}dirty=false;
@@ -1850,7 +1881,7 @@ async function push(keep){
     else{dirty=true;setSync("erro ao salvar")}
   }catch(e){dirty=true;setSync("sem conexão")}
 }
-const save0=RO?()=>{}:()=>{dirty=true;setSync("salvando…");clearTimeout(st);st=setTimeout(push,700)};
+const save0=RO?()=>{}:()=>{presAct=Date.now();dirty=true;setSync("salvando…");clearTimeout(st);st=setTimeout(push,700)};
 
 /* desfazer e refazer: guarda o estado antes de cada passo; mudanças em menos de 1 s formam um passo só */
 let UND=[],RED=[],uSnap=null,uT=0;
@@ -2040,7 +2071,7 @@ function dtFill(cur){const L=distincoes();const opts=L.map(o=>o.w);if(cur&&!opts
 function render(){parMig();stSync();try{pwDraw()}catch(e){}
   fitWorld();L=lay();$$(".node").forEach(e=>e.remove());
   S.nodes.forEach(n=>{if(n.on===false||((n.gh||n.type==="comentario"||(n.type==="midia"&&n.pub===false))&&isRO()))return;const d=document.createElement("div");d.className="node";d.dataset.id=n.id;d.style.left=n.x+"px";d.style.top=n.y+"px";fill(d,n);d.querySelectorAll(".nt,.nd").forEach(hashText);if(+n.fx===1&&window.__api&&!isRO()){const x=document.createElement("div");x.className="fedo fxo";x.title="Compartilhado na rede de colaboração";x.textContent="⇄ colaboração";d.appendChild(x)}if(n.fed){const x=document.createElement("div");x.className="fedo";x.title="Origem: "+(n.fed.n||"")+(n.fed.lic&&LICN[n.fed.lic]?" · "+LICN[n.fed.lic]:"");x.textContent=(n.fed.k==="pkg"?"📦 ":"⇄ ")+(n.fed.n||"de fora");d.appendChild(x)}world.appendChild(d)});try{distMark()}catch(e){}
-  $("#vazio").hidden=S.nodes.some(n=>n.on!==false&&!((n.gh||n.type==="comentario")&&isRO()));stLayout();rxApply();ofApply();ofPaint();try{psDraw()}catch(e){}startDraw();insSync(); edges(); pages();selPaint();mmQ();try{dRender()}catch(e){}try{kLens();if(KV.v!=="livre"&&!kv.hidden)kDraw(false)}catch(e){}
+  $("#vazio").hidden=S.nodes.some(n=>n.on!==false&&!((n.gh||n.type==="comentario")&&isRO()));stLayout();try{presTag()}catch(e){}rxApply();ofApply();ofPaint();try{psDraw()}catch(e){}startDraw();insSync(); edges(); pages();selPaint();mmQ();try{dRender()}catch(e){}try{kLens();if(KV.v!=="livre"&&!kv.hidden)kDraw(false)}catch(e){}
 }
 const HXF={f1:[.75,.125,[.6,-.8]],f2:[1,.5,[1,0]],f3:[.75,.875,[.6,.8]],f4:[.25,.875,[-.6,.8]],f5:[0,.5,[-1,0]],f6:[.25,.125,[-.6,-.8]]},HXO=["f1","f3","f5"],HXI=["f6","f2","f4"];
 const ctrN=n=>{const el=nodeEl(n.id);return[n.x+el.offsetWidth/2,n.y+el.offsetHeight/2]};
@@ -5328,7 +5359,7 @@ function psFilter(h){if(!(S.info.psx||[]).length)return h;const fi=h.indexOf('<p
   return head+kept.join("")+foot}
 psDraw();
 hdr();chips();refsList();render();baseSync().then(()=>{uSnap=JSON.stringify(S);UND=[];RED=[];uBtns()});uSnap=JSON.stringify(S);uBtns();
-baseSnap=JSON.stringify(S);setInterval(poll,6000);
+baseSnap=JSON.stringify(S);setInterval(poll,6000);setInterval(presPing,20000);setInterval(()=>{const s=presState();if(s.ed+"|"+s.bl!==presSig)presPing()},3000);setTimeout(presPing,1500);
 {let tries=0;const f0=()=>{if(!S.nodes.some(n=>n.on!==false))return;if(pr.clientWidth<80&&tries++<25){setTimeout(f0,200);return}fit(1);uSnap=JSON.stringify(S);UND=[];uBtns()};requestAnimationFrame(f0)}
 };
 </script>
@@ -5460,11 +5491,12 @@ $("#sair").onclick=async()=>{try{if(window.__flush)await window.__flush()}catch(
 const ud=$("#udlg"),um=(el,t,ok)=>{el.textContent=t;el.className=ok===true?"ok":ok===false?"er":"mute"};
 $("#conta").onclick=async()=>{um($("#u-msg"),"");um($("#u-pmsg"),"");["u-cur","u-new","u-new2"].forEach(i=>{$("#"+i).value=""});
   $("#u-dpass").value="";um($("#u-dmsg"),"");$("#u-dme").textContent="excluir minha conta";delete $("#u-dme").dataset.arm;
-  const j=await api("profile");if(!j.profile){um($("#u-msg"),"Entre novamente para ver seus dados.",false)}else{const f=j.profile;document.querySelectorAll("#udlg [data-uadm]").forEach(e=>e.hidden=!+f.adm);window.__adm=!!+f.adm;$("#u-teach").checked=!!+f.teach;if(+f.adm)fedAdm();document.querySelector(".u-del").hidden=!!f.root;$("#u-reg").checked=!!f.allowRegister;um($("#u-rmsg"),"");{const em=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.login||"");$("#u-same-l").hidden=!em;$("#u-same-t").textContent=f.login||"";$("#u-same").checked=em&&(f.mail||"")===f.login;$("#u-mail").disabled=$("#u-same").checked}$("#u-login").textContent=f.login||"";$("#u-name").value=f.name||"";$("#u-mail").value=f.mail||"";affDraw(f.affs||[])}{const nt=window.__uNext;window.__uNext="";uTab(nt&&window.__adm?nt:"d")}
+  const j=await api("profile");if(!j.profile){um($("#u-msg"),"Entre novamente para ver seus dados.",false)}else{const f=j.profile;$("#u-pres").checked=!!f.presHide;document.querySelectorAll("#udlg [data-uadm]").forEach(e=>e.hidden=!+f.adm);window.__adm=!!+f.adm;$("#u-teach").checked=!!+f.teach;if(+f.adm)fedAdm();document.querySelector(".u-del").hidden=!!f.root;$("#u-reg").checked=!!f.allowRegister;um($("#u-rmsg"),"");{const em=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.login||"");$("#u-same-l").hidden=!em;$("#u-same-t").textContent=f.login||"";$("#u-same").checked=em&&(f.mail||"")===f.login;$("#u-mail").disabled=$("#u-same").checked}$("#u-login").textContent=f.login||"";$("#u-name").value=f.name||"";$("#u-mail").value=f.mail||"";affDraw(f.affs||[])}{const nt=window.__uNext;window.__uNext="";uTab(nt&&window.__adm?nt:"d")}
   ud.showModal()};
 $("#u-reg").onchange=async e=>{const c=e.target,on=c.checked;c.disabled=true;const j=await api("cfg_register",{on});c.disabled=false;if(j.error){c.checked=!on;um($("#u-rmsg"),MSG[j.error]||"Erro: "+j.error,false);return}allow=!!j.allowRegister;um($("#u-rmsg"),allow?"Criação de contas aberta: o botão “criar conta” aparece na tela de entrada.":"Criação de contas fechada: só a administração cria contas.",true)};
 $("#u-same").onchange=e=>{const on=e.target.checked;$("#u-mail").disabled=on;if(on)$("#u-mail").value=$("#u-same-t").textContent;else{$("#u-mail").value="";$("#u-mail").focus()}};
 $("#u-x").onclick=()=>ud.close();ud.addEventListener("click",e=>{if(e.target===ud)ud.close()});
+$("#u-pres").addEventListener("change",()=>{api("presence_pref",{hide:$("#u-pres").checked})});
 $("#uf").addEventListener("submit",async e=>{e.preventDefault();const affs=affGet();const j=await api("profile_save",{name:$("#u-name").value,mail:$("#u-mail").value,affs,teach:$("#u-teach").checked});
   if(j.error){const c=document.querySelectorAll("#u-affs .aff")[j.i];if(c){const x=c.querySelector(j.error==="aff_site"?"[data-af=site]":"[data-af=mail]");if(x)x.focus()}
     um($("#u-msg"),j.error==="aff_site"?"Site inválido na filiação "+(j.i+1)+": use um endereço completo, como https://exemplo.org.":j.error==="aff_mail"?"E-mail inválido na filiação "+(j.i+1)+".":MSG[j.error]||"Erro: "+j.error,false)}
@@ -5550,8 +5582,10 @@ $("#u-dme").onclick=async function(){const b=this;if(!$("#u-dpass").value){um($(
   location.href=location.pathname+(window.__pid?"?p="+window.__pid:"")};
 /* administração de usuários */
 let adArm=null,adPw=null;const E=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-async function adList(){const j=await api("users");if(j.error){um($("#ad-msg"),MSG[j.error]||"Erro: "+j.error,false);return}
-  $("#ad-list").innerHTML=j.users.map(u=>{const me=u.id===j.me;return '<div class="adu" data-u="'+u.id+'"><div><b>'+E(u.login)+'</b>'+(u.adm?'<span class="bdg">admin</span>':'')+(u.root?' <small>(fixa)</small>':'')+(me?' <small>(você)</small>':'')+'<br><small>'+E(u.name||"")+(u.mail?' · '+E(u.mail):' · sem e-mail de recuperação')+(u.inst?' · '+E(u.inst):'')+(u.role?' · '+E(u.role):'')+'</small></div>'
+async function adList(){const [j,pa]=await Promise.all([api("users"),api("presence_all")]);const PM={};((pa&&pa.rows)||[]).forEach(r=>{if(!PM[r.id])PM[r.id]=r});
+  const pst=id=>{const r=PM[id];if(!r)return"";return '<br><small class="pst">'+(r.age<=70?'<i class="'+(r.ed?"":"v")+'"></i>'+(r.ed?"editando":"vendo")+" · "+E(r.lb):"visto há "+Math.max(1,Math.round(r.age/60))+" min")+"</small>"};
+  if(j.error){um($("#ad-msg"),MSG[j.error]||"Erro: "+j.error,false);return}
+  $("#ad-list").innerHTML=j.users.map(u=>{const me=u.id===j.me;return '<div class="adu" data-u="'+u.id+'"><div><b>'+E(u.login)+'</b>'+(u.adm?'<span class="bdg">admin</span>':'')+(u.root?' <small>(fixa)</small>':'')+(me?' <small>(você)</small>':'')+'<br><small>'+E(u.name||"")+(u.mail?' · '+E(u.mail):' · sem e-mail de recuperação')+(u.inst?' · '+E(u.inst):'')+(u.role?' · '+E(u.role):'')+'</small>'+pst(u.id)+'</div>'
     +'<div class="ra"><button data-ap="'+u.id+'">Redefinir senha</button>'+(u.root?'':'<button data-aa="'+u.id+'" data-on="'+(u.adm?0:1)+'">'+(u.adm?'tirar admin':'tornar admin')+'</button>')+(me||u.root?'':'<button class="dang" data-ad="'+u.id+'">'+(adArm===u.id?'Confirmar exclusão':'Excluir')+'</button>')+'</div>'
     +(adPw===u.id?'<div class="rp"><input type="text" minlength="8" placeholder="senha nova (8+ caracteres)" data-pin><button class="pri" data-pok="'+u.id+'">Salvar</button><button data-pno>Cancelar</button></div>':'')+'</div>'}).join("");
   const pi=$("#ad-list [data-pin]");if(pi)pi.focus()}

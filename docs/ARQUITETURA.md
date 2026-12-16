@@ -84,3 +84,7 @@ Cada ação que altera dados usa `need_post()` (só aceita POST com a chave CSRF
 - Depois de mudar o formato de um dado guardado em `S`, planos antigos continuam existindo. Trate o dado ausente (`n.campo||valor`) em vez de supor que existe.
 - Ao editar texto do guia dentro do `index.html`, mantenha as etiquetas HTML fechadas.
 - Mantenha as duas versões (servidor e sem servidor) iguais nas partes comuns.
+
+## Presença (4.19)
+
+Tabela `presence` em `api.php` (uma linha por usuário). O código do navegador está na seção "PRESENÇA" do script principal: `presPing` envia o sinal, `presBar` desenha as iniciais no topo, `presTag` marca o bloco na rede, `presDlg` avisa na janela do bloco. A opção de não aparecer fica em `cfg` (`nopres_<id>`).

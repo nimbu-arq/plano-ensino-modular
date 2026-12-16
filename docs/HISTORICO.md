@@ -755,3 +755,14 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - No `index.html`: um **mapa do código** no começo do script, **seções numeradas** (pesquise `SEÇÃO`), comentários de uma linha nas funções principais, um mapa das telas e janelas depois de `<body>` e uma explicação do CSS.
 - Novos guias em `docs/`: `ARQUITETURA.md` (como as partes se ligam, o modelo de tempo, o servidor), `RECEITAS.md` (mudanças comuns passo a passo), `TESTES.md` (como conferir antes de enviar, com lista de conferência) e `DICIONARIO-CODIGO.md` (prefixos de funções, campos de tempo, ids e classes).
 - `EDITAR-SEM-PROGRAMAR.md` aponta para os novos guias.
+
+## 4.19 · Presença: quem mais está no plano (só na versão com servidor)
+
+- **Barra de cima:** pequenos quadrados com as iniciais de quem está com o mesmo plano aberto. Branco = só vendo; amarelo = editando. Passando o mouse aparece nome e estado. Mostra até 3 e "+N". Some em telas estreitas.
+- **Na rede:** o bloco que outra pessoa está editando ganha um contorno e uma etiqueta preta "AL editando". Se a pessoa para de mexer por 2 minutos, a marca some.
+- **Na janela do bloco:** faixa amarela "Fulana está editando este bloco" quando outra pessoa está com o mesmo bloco aberto.
+- **Minha conta:** caixa "não mostrar para as outras pessoas que estou neste plano".
+- **Administração:** em cada usuário, "editando/vendo · plano" ou "visto há N min".
+- **Servidor:** tabela `presence` (usuário, plano, bloco, editando, hora); sinal a cada 20 s (e logo que começa/termina uma edição); o servidor esquece em ~70 s e limpa linhas com mais de 24 h. Ações novas em `api.php`: `presence`, `presence_pref`, `presence_all` (só admin); `profile` devolve `presHide`.
+- Atualização: enviar `index.html` **e** `api.php` (a tabela é criada sozinha) e Ctrl+F5.
+- Nenhuma outra funcionalidade foi alterada; testes de horas/etapas repetidos sem diferença.

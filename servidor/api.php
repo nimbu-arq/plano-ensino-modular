@@ -84,6 +84,8 @@ function db(): PDO {
     $pdo->exec('CREATE INDEX IF NOT EXISTS versions_doc ON versions(doc_id, saved_at)');
     // ajustes do site, alterados pela administração sem mexer nos arquivos
     $pdo->exec('CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    // presença: quem está em qual plano agora (uma linha por pessoa; dados efêmeros, sem histórico)
+    $pdo->exec('CREATE TABLE IF NOT EXISTS presence(user_id INTEGER PRIMARY KEY, doc_id INTEGER NOT NULL, block TEXT, editing INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, name TEXT NOT NULL, size INTEGER NOT NULL, by_id INTEGER, at INTEGER NOT NULL)');
     // a conta admin é fixa: sempre existe e sempre é administradora
     $s = $pdo->prepare('SELECT id FROM users WHERE email=?');
@@ -637,6 +639,7 @@ switch ($_GET['a'] ?? '') {
         $f['affs'] = $af;
         if ((int)$f['adm'] === 1) $f['allowRegister'] = reg_open($p);
         $f['root'] = $f['login'] === ADMIN_LOGIN;
+        $f['presHide'] = cfg_get($p, 'nopres_' . $u, '0') === '1';
         out(['profile' => $f]);
 
     case 'profile_save':
@@ -959,6 +962,56 @@ switch ($_GET['a'] ?? '') {
 
     case 'public': // leitura sem login
         shared_out($p, !me($p));
+
+    case 'presence': // sinal de presença (a cada ~20 s): grava onde a pessoa está e devolve quem mais está no mesmo plano
+        need_post();
+        $u = uid();
+        if (!me($p)) fail('unauthorized', 401);
+        $b = body();
+        $doc = pid($p, false);
+        $hide = cfg_get($p, 'nopres_' . $u, '0') === '1';
+        $now = time();
+        if ($hide || $doc <= 0) {
+            $p->prepare('DELETE FROM presence WHERE user_id=?')->execute([$u]);
+        } else {
+            $bl = substr(preg_replace('/[^A-Za-z0-9_-]/', '', (string)($b['bl'] ?? '')), 0, 64);
+            $p->prepare('INSERT INTO presence(user_id,doc_id,block,editing,at) VALUES(?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET doc_id=excluded.doc_id, block=excluded.block, editing=excluded.editing, at=excluded.at')
+              ->execute([$u, $doc, $bl === '' ? null : $bl, !empty($b['ed']) ? 1 : 0, $now]);
+        }
+        if (mt_rand(1, 50) === 1) $p->prepare('DELETE FROM presence WHERE at<?')->execute([$now - 86400]);
+        $s = $p->prepare('SELECT u.id, u.name, u.email, r.block, r.editing FROM presence r JOIN users u ON u.id=r.user_id WHERE r.doc_id=? AND r.user_id<>? AND r.at>=? ORDER BY r.editing DESC, u.name');
+        $s->execute([$doc, $u, $now - 70]);
+        $o = [];
+        foreach ($s->fetchAll() as $r) {
+            $n = trim((string)$r['name']) !== '' ? (string)$r['name'] : (string)strstr((string)$r['email'] . '@', '@', true);
+            $w = preg_split('/\s+/u', trim($n)) ?: [$n];
+            $ini = mb_strtoupper(mb_substr($w[0], 0, 1) . (count($w) > 1 ? mb_substr($w[count($w) - 1], 0, 1) : mb_substr($w[0], 1, 1)));
+            $o[] = ['id' => (int)$r['id'], 'n' => $n, 'i' => $ini, 'ed' => (int)$r['editing'] === 1, 'bl' => $r['block']];
+        }
+        out(['others' => $o]);
+
+    case 'presence_pref': // a pessoa escolhe não aparecer para os outros
+        need_post();
+        $u = uid();
+        if (!me($p)) fail('unauthorized', 401);
+        $b = body();
+        $h = !empty($b['hide']);
+        cfg_set($p, 'nopres_' . $u, $h ? '1' : '0');
+        if ($h) $p->prepare('DELETE FROM presence WHERE user_id=?')->execute([$u]);
+        out(['hide' => $h]);
+
+    case 'presence_all': // administração: quem está ativo agora (ou esteve na última hora) e em qual plano
+        admin($p);
+        $now = time();
+        $s = $p->prepare('SELECT u.id, u.name, u.email, r.doc_id, r.editing, r.at, d.label, d.json FROM presence r JOIN users u ON u.id=r.user_id LEFT JOIN docs d ON d.id=r.doc_id WHERE r.at>=? ORDER BY r.at DESC');
+        $s->execute([$now - 3600]);
+        $o = [];
+        foreach ($s->fetchAll() as $r) {
+            $lb = trim((string)$r['label']);
+            if ($lb === '') $lb = plabel(json_decode((string)$r['json'], true));
+            $o[] = ['id' => (int)$r['id'], 'doc' => (int)$r['doc_id'], 'lb' => $lb, 'ed' => (int)$r['editing'] === 1, 'age' => $now - (int)$r['at']];
+        }
+        out(['rows' => $o]);
 
     case 'version': // consulta leve, usada para saber se alguém alterou o plano
         $s = $p->prepare('SELECT version, updated_by FROM docs WHERE id=?');
