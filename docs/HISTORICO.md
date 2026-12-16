@@ -788,3 +788,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Novo guia `docs/DADOS-E-API.md`:** formato do plano (JSON: `info`, blocos, ligações), tabelas do banco, protocolo do servidor (CSRF, sessão, conflito de versões, códigos de erro) e a lista das 61 ações com método, quem pode chamar, parâmetros e o que fazem.
 - **Painel de soberania digital:** "Documentação técnica" sobe de 50% para 80%.
 - Nenhuma funcionalidade alterada.
+
+## 4.23 · Zoom da rede não desloca mais a tela
+
+- **Causa:** a rede é ampliada por `transform: scale`, e a área de rolagem não acompanhava o tamanho ampliado. Com zoom alto a rolagem acabava antes do ponto sob o cursor, e a tela "pulava".
+- **Correção:** um bloco invisível (`#wsz`, função `szSync`) tem sempre o tamanho ampliado, e a rolagem passa a alcançar todo o plano. O ponto sob o cursor fica parado ao dar zoom (medido de 65% a 250%).
+- **Ao afastar muito (abaixo de ~50%)** num plano pequeno, o ponto ainda pode se mover um pouco, porque não dá para rolar além da borda esquerda/superior.

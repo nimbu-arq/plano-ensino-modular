@@ -1198,7 +1198,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <dialog id="udlg">  minha conta e administração (só na versão do servidor)
   Para achar o código de uma janela ou aba, pesquise o id (ex.: "p-aulas") no 1º script. -->
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.22 · atualizada em 16/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.23 · atualizada em 16/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -2091,9 +2091,14 @@ function epIn(n,e,t){if(hxOn(n))return hxFace(n,hxPick(n,HXI,t||ctrN(n)));const 
 const bez2=(a,da,b,db)=>{const k=Math.max(50,Math.hypot(b[0]-a[0],b[1]-a[1])/2.5);return"M"+a[0]+","+a[1]+" C"+(a[0]+da[0]*k)+","+(a[1]+da[1]*k)+" "+(b[0]+db[0]*k)+","+(b[1]+db[1]*k)+" "+b[0]+","+b[1]};
 const pos=(n,side,i)=>{const el=nodeEl(n.id),c=side==="out"?(L.oc[n.id]||0)+1:(L.ic[n.id]||0);return[n.x+(side==="out"?el.offsetWidth:0),n.y+el.offsetHeight*(i+1)/(c+1)]};
 const bez=(a,b)=>{const dx=Math.max(50,Math.abs(b[0]-a[0])/2);return"M"+a[0]+","+a[1]+" C"+(a[0]+dx)+","+a[1]+" "+(b[0]-dx)+","+b[1]+" "+b[0]+","+b[1]};
+/* Área de rolagem acompanha o zoom: o "world" é escalado por transform e a rolagem não via o tamanho ampliado
+   (com zoom grande a tela não chegava ao ponto sob o cursor e "deslocava"). Este bloco invisível tem o tamanho já ampliado. */
+function szSync(){const r=document.getElementById("p-rede"),w=document.getElementById("world");if(!r||!w)return;let s=document.getElementById("wsz");
+  if(!s){s=document.createElement("div");s.id="wsz";s.setAttribute("aria-hidden","true");s.style.cssText="position:absolute;left:0;top:0;visibility:hidden;pointer-events:none";r.appendChild(s)}
+  s.style.width=Math.round((parseFloat(w.style.width)||3200)*Z)+"px";s.style.height=Math.round((parseFloat(w.style.height)||2200)*Z)+"px"}
 function fitWorld(){
   let mx=0,my=0;S.nodes.forEach(n=>{mx=Math.max(mx,n.x+(n.w||260));my=Math.max(my,n.y+(n.h||260))});try{(S.draw||[]).forEach(d=>{const b=dBox(d);mx=Math.max(mx,b.x+b.w);my=Math.max(my,b.y+b.h)})}catch(e){}
-  world.style.width=Math.max(3200,mx+1200)+"px";world.style.height=Math.max(2200,my+1200)+"px"}
+  world.style.width=Math.max(3200,mx+1200)+"px";world.style.height=Math.max(2200,my+1200)+"px";szSync()}
 function rebase(dx,dy){
   S.nodes.forEach(n=>{n.x+=dx;n.y+=dy;const e=nodeEl(n.id);if(e){e.style.left=n.x+"px";e.style.top=n.y+"px"}});
   try{(S.draw||[]).forEach(d=>dMove(d,dx,dy));dRender()}catch(e){}
@@ -2636,7 +2641,7 @@ function setZ(z,cx,cy){
   z=Math.min(2.5,Math.max(0.05,z));
   const r=pr.getBoundingClientRect(); if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}
   const wx=(pr.scrollLeft+cx-r.left)/Z, wy=(pr.scrollTop+cy-r.top)/Z;
-  Z=z; world.style.transform="scale("+Z+")"; pr.style.setProperty("--z",Z);mmQ();pr.classList.toggle("lz",Z<0.3);pr.classList.toggle("lz6",Z<0.55); zl.textContent=Math.round(Z*100)+"%";
+  Z=z; world.style.transform="scale("+Z+")";szSync(); pr.style.setProperty("--z",Z);mmQ();pr.classList.toggle("lz",Z<0.3);pr.classList.toggle("lz6",Z<0.55); zl.textContent=Math.round(Z*100)+"%";
   pr.scrollLeft=wx*Z-(cx-r.left); pr.scrollTop=wy*Z-(cy-r.top); edges();try{if(dSel)dRender()}catch(e){}
 }
 function fit(mx){
