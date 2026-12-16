@@ -4,7 +4,7 @@ Plano de ensino modular, por Erica Mattos e Diego Fagundes. Este quadro resume o
 
 Como ler: **base** quer dizer que o recurso já existia quando o histórico por versão começou (antes da 2.44). O histórico traz cada mudança com número a partir da 2.44; o que veio antes está descrito nele sem número próprio.
 
-Versão atual: **4.10** (15/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
+Versão atual: **4.11** (15/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
 
 ## 1. Montar a disciplina
 
@@ -105,6 +105,7 @@ Versão atual: **4.10** (15/12/2026). "S" marca recursos que só existem na vers
 | Ajustar links dos arquivos depois de mudar de pasta ou de endereço | 4.8 |
 | Nome da instalação definido pela administração, usado como título da aba do navegador | 4.9 |
 | Agenda mostra, em bloco composto, só as horas das etapas de cada aula | 4.10 |
+| Cabeçalho do bloco composto: tempo e aulas bloqueados, vindos das etapas | 4.11 |
 
 ## 7. Rede de colaboração entre instalações (S)
 

@@ -1164,7 +1164,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.10 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.11 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1362,7 +1362,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <li><b>zigue-zague = etapa</b>: um depois do outro, em sequência (proposição, protótipo, montagem, entrega).</li>
 <li><b>onda = variação</b>: caminhos alternativos para a mesma posição, e você escolhe qual usar. Um clique na costura troca etapa por variação.</li>
 </ul>
-<p>No cabeçalho, a aba <i>etapas</i> define tempo, aulas, datas e horário de cada etapa; <i>Distribuir pelas aulas</i> reparte as etapas pelas aulas a partir de uma aula escolhida, usando o tempo livre de cada uma. Separar a pilha leva junto os blocos de baixo, e o de cima volta a ser um bloco comum. A lógica segue a matriz de dependências (DSM) de Baldwin e Clark.</p>
+<p>No cabeçalho, a aba <i>etapas</i> define tempo, aulas, datas e horário de cada etapa. Os campos de tempo e de aulas do próprio cabeçalho ficam bloqueados: eles mostram a soma das etapas e se atualizam sozinhos; <i>Distribuir pelas aulas</i> reparte as etapas pelas aulas a partir de uma aula escolhida, usando o tempo livre de cada uma. Separar a pilha leva junto os blocos de baixo, e o de cima volta a ser um bloco comum. A lógica segue a matriz de dependências (DSM) de Baldwin e Clark.</p>
 </details>
 
 <details><summary>conceitos: caixa preta</summary>
@@ -1610,12 +1610,12 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <p id="sthn" hidden>Este bloco é o cabeçalho de uma atividade composta: tempo e aulas vêm das etapas. Programe as etapas na aba “etapas” abaixo, na rede ou na aba Aulas.</p>
   <div id="g-act">
     <div class="umt" role="group" aria-label="Preencher o tempo em aula em"><button type="button" data-um="hm" aria-pressed="true">horas e minutos</button><button type="button" data-um="ha" aria-pressed="false">horas/aula</button></div>
-    <div class="row"><div><label>Tempo em aula<small id="l-dur-n" class="mute" hidden> (soma das aulas)</small><span class="hmi hmx" data-for="f-dur"><input type="number" min="0" step="1" aria-label="Horas"><span class="u1">h</span><input type="number" min="0" max="59" step="5" aria-label="Minutos"><span class="u2">min</span></span><small class="cv" data-cv="f-dur"></small></label><input type="hidden" id="f-dur"></div><div><label>Tempo fora de aula <button type="button" class="hlp" data-h="Leituras, visitas e trabalhos fora da sala. Não conta na carga horária nem nas horas/aula." aria-label="Ajuda: Leituras, visitas e trabalhos fora da sala. Não conta na carga horária nem nas horas/aula.">?</button><span class="hmi" data-for="f-dfo"><input type="number" min="0" step="1" aria-label="Horas"> h <input type="number" min="0" max="59" step="5" aria-label="Minutos"> min</span></label><input type="hidden" id="f-dfo"></div></div>
+    <div class="row"><div><label>Tempo em aula<small id="l-dur-n" class="mute" hidden> (soma das aulas)</small><span class="hmi hmx" data-for="f-dur"><input type="number" min="0" step="1" aria-label="Horas"><span class="u1">h</span><input type="number" min="0" max="59" step="5" aria-label="Minutos"><span class="u2">min</span></span><small class="cv" data-cv="f-dur"></small></label><input type="hidden" id="f-dur"></div><div><label>Tempo fora de aula <button type="button" class="hlp" data-h="Leituras, visitas e trabalhos fora da sala. Não conta na carga horária nem nas horas/aula." aria-label="Ajuda: Leituras, visitas e trabalhos fora da sala. Não conta na carga horária nem nas horas/aula.">?</button><small id="l-dfo-n" class="mute" hidden> (soma das etapas)</small><span class="hmi" data-for="f-dfo"><input type="number" min="0" step="1" aria-label="Horas"> h <input type="number" min="0" max="59" step="5" aria-label="Minutos"> min</span></label><input type="hidden" id="f-dfo"></div></div>
     <details class="fsd" id="fs-bx" open hidden><summary><span>caixa preta: princípio de funcionamento</span></summary><div id="bx-b"></div></details>
     <details class="fsd" id="fs-cp" open hidden><summary><span>bloco composto</span><small id="sm-cp"></small></summary><div id="cp-b"></div></details>
     <details class="fsd" id="fs-or"><summary><span>origem e geração</span><small id="sm-or"></small></summary><div id="or-b"></div></details>
     <details class="fsd" id="fs-qo" open><summary><span>quando e onde</span><small id="sm-qo"></small></summary>
-    <label>Aulas correspondentes<input id="f-aulas" autocomplete="off" spellcheck="false" placeholder="ex.: 1-3, 7"></label><div class="agl"><small class="cv" id="ag-dt"></small><button type="button" class="lnk" id="ag-tg" aria-expanded="false">ver todas as aulas</button></div>
+    <label>Aulas correspondentes<small id="l-au-n" class="mute" hidden> (vêm das etapas)</small><input id="f-aulas" autocomplete="off" spellcheck="false" placeholder="ex.: 1-3, 7"></label><div class="agl"><small class="cv" id="ag-dt"></small><button type="button" class="lnk" id="ag-tg" aria-expanded="false">ver todas as aulas</button></div>
     <div class="ag" id="ag" hidden></div>
     <div id="g-pa" hidden></div>
     <label>Módulo pedagógico<select id="f-mod"></select></label>
@@ -4163,9 +4163,9 @@ let paMin={};
 function paSel(){return $$("#ag input:checked").map(c=>+c.value).sort((a,b)=>a-b)}
 function paSum(){const m=paSel().reduce((s,a)=>s+(paMin[a]||0),0);$("#f-dur").value=String(m/60);hmShow("f-dur")}
 function paRender(){
-  const sel=paSel(),box=$("#g-pa"),on=isAct({type:$("#f-tipo").value})&&sel.length>1;
-  box.hidden=!on;document.querySelectorAll('.hmi[data-for="f-dur"] input').forEach(x=>{x.disabled=on||!!x.closest("[hidden]")});
-  $("#l-dur-n").hidden=!on;if(!on)return;
+  const sel=paSel(),hdl=hdOn(),box=$("#g-pa"),on=isAct({type:$("#f-tipo").value})&&sel.length>1&&!hdl;
+  box.hidden=!on;document.querySelectorAll('.hmi[data-for="f-dur"] input').forEach(x=>{x.disabled=on||hdl||!!x.closest("[hidden]")});
+  $("#l-dur-n").hidden=!(on||hdl);$("#l-dur-n").textContent=hdl?" (soma das etapas)":" (soma das aulas)";if(!on)return;
   const tot=Math.round((+$("#f-dur").value||0)*60),miss=sel.filter(a=>paMin[a]==null),known=sel.filter(a=>paMin[a]!=null).reduce((s,a)=>s+paMin[a],0);
   miss.forEach(a=>{paMin[a]=Math.max(0,Math.round((known?Math.max(0,tot-known)/miss.length:tot/sel.length)/5)*5)});
   const AQ=aulaDates();
@@ -5028,7 +5028,12 @@ function stAulaList(h,n,it){const ro=isRO(),E=esc,EA=stEA(h),sl=stSlots(h),hA=h.
 $("#aulas").addEventListener("change",e=>{const i=e.target.closest("[data-sa]");if(!i)return;e.stopImmediatePropagation();if(isRO())return;const W=auW(+i.dataset.an);W.so=W.so||{};W.so[i.dataset.sa]=Math.max(0,+i.value||0);stSync();save();render();aulasTab()},true);
 /* aba "etapas" na edição do cabeçalho */
 const FET=document.createElement("details");FET.className="fsd";FET.id="fs-et";FET.open=true;FET.hidden=true;FET.innerHTML='<summary><span>etapas</span><small id="sm-et"></small></summary><div id="et-b"></div>';$("#fs-qo").before(FET);
-function etDraw(){const h=editId&&byId(editId),on=!!(h&&stIsHead(h));FET.hidden=!on;$("#sthn").hidden=!on;try{$("#f-aulas").disabled=on;if(on)$("#f-aulas").title="As aulas do cabeçalho vêm das etapas"}catch(e){}if(!on)return;
+function hdOn(){const h=editId&&byId(editId);return !!(h&&stIsHead(h))}
+function etDraw(){const h=editId&&byId(editId),on=!!(h&&stIsHead(h));FET.hidden=!on;$("#sthn").hidden=!on;
+  try{$("#f-aulas").disabled=on;$("#l-au-n").hidden=!on;$("#l-dfo-n").hidden=!on;document.querySelectorAll('.hmi[data-for="f-dfo"] input').forEach(x=>x.disabled=on);
+    if(on){$("#f-aulas").title="As aulas do cabeçalho vêm das etapas";$("#f-dur").value=String(+h.dur||0);$("#f-dfo").value=String(+h.dfo||0);hmShow("f-dur");hmShow("f-dfo");$("#f-aulas").value=rangeTxt(h.aulas||[]);
+      document.querySelectorAll('.hmi[data-for="f-dur"] input').forEach(x=>x.disabled=true);$("#g-pa").hidden=true;$("#l-dur-n").hidden=false;$("#l-dur-n").textContent=" (soma das etapas)";
+      document.querySelectorAll("#ag input").forEach(x=>{x.checked=(h.aulas||[]).includes(+x.value);x.disabled=true})}}catch(e){}if(!on)return;
   const E=esc,ro=isRO(),EA=stEA(h),TM=stTimes(h),AQ=aulaDates(),sl=stSlots(h);let k=0,h2='<table class="ett"><tr><th>etapa</th><th>tempo</th><th>aulas</th><th>datas</th><th>horário</th><th></th></tr>';
   sl.forEach(g=>{k++;const c=g.find(m=>m.id===g[0].vs)||g[0],ea=EA.get(c.id)||[],tl=TM.get(c.id)||[],own=c.aulas&&c.aulas.length;
     h2+='<tr><td><i class="c" style="background:'+col(c.type)+'"></i>'+k+'. '+E(c.type==="caixa"&&!c.title?"atividade a definir":c.title)+'</td>'

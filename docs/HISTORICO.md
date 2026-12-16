@@ -708,3 +708,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 4.10 — horas por aula nos blocos compostos (15/12/2026)
 
 - Na **agenda** (vistas mês e lista), um bloco composto que se estende por várias aulas mostrava em cada dia o total do bloco. Agora mostra só as horas das etapas daquela aula ("1 h · 1 etapa") e a dica do botão traz "1 h nesta aula". O total do bloco continua na rede e no resumo.
+
+## Versão 4.11 · 15/12/2026 — cabeçalho do bloco composto bloqueado
+
+- No cabeçalho de um bloco composto, os campos **Tempo em aula**, **Tempo fora de aula** e **Aulas correspondentes** (com as caixas de seleção das aulas) ficam bloqueados.
+- Eles mostram automaticamente a soma e a união dos dados das etapas e se atualizam quando uma etapa muda de tempo ou de aulas.
+- Avaliação e pontos não foram alterados.
