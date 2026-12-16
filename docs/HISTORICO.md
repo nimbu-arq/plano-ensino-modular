@@ -803,3 +803,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 4.25 · Texto do cabeçalho da aula
 
 - Na aba Aulas, o aviso "(sem intervalos)" ao lado das horas/aula passou a "(não contabiliza intervalo do cálculo de h/a)".
+
+## 4.26 · Separadores no cabeçalho da aula
+
+- Na aba Aulas, o cabeçalho de cada aula ganhou barras verticais entre os grupos: **aula e data | horário de início e fim | h/a (com a nota de que o intervalo não entra na conta)**.
