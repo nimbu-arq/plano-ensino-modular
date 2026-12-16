@@ -714,3 +714,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - No cabeçalho de um bloco composto, os campos **Tempo em aula**, **Tempo fora de aula** e **Aulas correspondentes** (com as caixas de seleção das aulas) ficam bloqueados.
 - Eles mostram automaticamente a soma e a união dos dados das etapas e se atualizam quando uma etapa muda de tempo ou de aulas.
 - Avaliação e pontos não foram alterados.
+
+## Versão 4.12 · 15/12/2026 — aulas da etapa não se perdem mais
+
+- Corrigido: ao editar uma etapa de bloco composto pelo próprio bloco e salvar, as aulas escolhidas eram apagadas e o cabeçalho não as mostrava.
+- Agora as aulas da etapa são mantidas e o cabeçalho as incorpora automaticamente.

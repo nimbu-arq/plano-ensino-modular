@@ -1164,7 +1164,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.11 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.12 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -2670,7 +2670,7 @@ $("#frm").addEventListener("submit",()=>{
     else pv=pv||"em";
     v.pval=pv}
   if(o&&isAct(o)&&(o.dur!==v.dur||JSON.stringify(o.aulas||[])!==JSON.stringify(v.aulas||[]))&&S.info.aulas)Object.values(S.info.aulas).forEach(A=>{if(A&&A.ov)delete A.ov[o.id]});
-  const nestP=o?cpParentOf(o.id):null;let nestNew=false;if((nestP||(!o&&cpNew))&&isAct({type:t})){v.aulas=[];delete v.mod}
+  const nestP=o?cpParentOf(o.id):null;let nestNew=false;if((nestP||(!o&&cpNew))&&isAct({type:t})&&!(o&&o.su)){v.aulas=[];delete v.mod}
   if(o)Object.assign(o,v);
   else if(cpNew){const C=byId(cpNew.c),sl=C&&cpSlot(C,cpNew.s);if(sl){const nn=Object.assign({id:cpNid(),aulas:[],local:"em"},v);sl.v.push(nn);if(!sl.sel&&!sl.off)sl.sel=nn.id}cpNew=null;nestNew=true}
   else{const sc=$("#p-rede"),k=S.nodes.length%6;S.nodes.push(Object.assign({id:"b"+Date.now().toString(36)+Math.floor(Math.random()*99),x:pend?pend.x:(sc.scrollLeft+60)/Z+k*34,y:pend?pend.y:(sc.scrollTop+60)/Z+k*34,aulas:[],local:"em"},v));pend=null}
