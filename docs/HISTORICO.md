@@ -829,3 +829,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - Na aba Resumo, cada bloco listado nos módulos mostra título e dados em uma linha, e a **descrição** fica recolhida (clique em "descrição" para abrir). Blocos sem descrição não mostram nada.
 - O que foi aberto continua aberto quando o resumo se redesenha (ao editar, por exemplo).
+
+## 4.31 · Totais iguais às aulas nos blocos compostos
+
+- **Problema:** o tempo digitado de uma etapa dentro de uma aula (campo "h min" da etapa na aba Aulas) podia ficar diferente da duração da própria etapa. O cabeçalho do composto e os totais da disciplina somavam a duração da etapa; a aula mostrava o tempo digitado. Resultado: aulas fechadas em 150 h/a e resumo em 150,8 h/a.
+- **Correção:** quando uma etapa tem tempo digitado em todas as aulas em que aparece, esse tempo passa a ser a duração dela (e o cabeçalho, a soma das etapas). Vale para etapas de uma aula e de várias aulas. Roda a cada desenho da rede, então planos antigos se corrigem ao abrir.
+- Testado com os dois casos reais (etapa de 1 h com 1 h 10 digitada; etapa de 2 h com 1 h digitada) e com as regressões de etapas.
