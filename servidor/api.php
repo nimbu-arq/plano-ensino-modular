@@ -588,7 +588,7 @@ switch ($_GET['a'] ?? '') {
     case 'me':
         $u = me($p); $weak = false;
         if ($u) { $s = $p->prepare('SELECT email, pass FROM users WHERE id=?'); $s->execute([uid()]); $r = $s->fetch(); $weak = $r && $r['email'] === ADMIN_LOGIN && password_verify(ADMIN_INICIAL, (string)$r['pass']); }
-        out(['user' => $u, 'csrf' => $_SESSION['csrf'], 'allowRegister' => reg_open($p), 'privacy' => PRIVACY_CONTACT, 'weakAdmin' => $weak, 'fedOn' => $u ? cfg_get($p, 'fed_on', '0') === '1' : false, 'maxFile' => MAX_ARQUIVO_MB * 1048576]
+        out(['user' => $u, 'csrf' => $_SESSION['csrf'], 'allowRegister' => reg_open($p), 'site' => cfg_get($p, 'fed_name', ''), 'privacy' => PRIVACY_CONTACT, 'weakAdmin' => $weak, 'fedOn' => $u ? cfg_get($p, 'fed_on', '0') === '1' : false, 'maxFile' => MAX_ARQUIVO_MB * 1048576]
             + ($u && !empty($u['adm']) ? ['fedPend' => count(array_filter(fed_in($p), fn($x) => ($x['st'] ?? '') === 'pend'))] : []));
 
     case 'register':

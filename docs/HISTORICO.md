@@ -699,3 +699,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - Em *cópias* (administração), o botão **Ajustar links dos arquivos** aponta os links dos arquivos enviados, gravados nos planos, no histórico e nas coleções, para o endereço atual. Serve depois de mover a ferramenta de pasta ou de domínio. Nova ação do servidor: `arq_rebase` (a mesma rotina que a restauração do pacote completo já usava).
 - O guia recomenda deixar também um redirecionamento do endereço antigo para o novo, para os QR codes e links já enviados.
+
+## 4.9 — nome da instalação no título da aba (15/12/2026)
+
+- O campo **Nome desta instalação** (administração › Rede), que já identificava a instalação na rede de colaboração, passa a definir também o `<title>` da página. Antes todas mostravam "Plano de ensino modular".
+- O servidor informa o nome na resposta pública `me` (campo `site`); o `index.html` troca o título ao carregar e guarda o nome no navegador, para que as visitas seguintes já abram com ele. Em branco, volta ao título padrão. Não é preciso editar o `index.html` em cada instalação.
