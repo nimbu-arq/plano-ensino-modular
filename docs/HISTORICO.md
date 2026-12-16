@@ -799,3 +799,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - **Aba Aulas:** o nome de cada etapa (e das variações) dentro de um bloco composto agora é um botão, como nos outros blocos: abre o cartão de leitura do bloco.
 - **Cartão do bloco (qualquer bloco):** novo botão "ver na rede" (mira, ao lado do lápis): fecha o cartão, abre a rede, centraliza o bloco, o pisca e o deixa selecionado.
+
+## 4.25 · Texto do cabeçalho da aula
+
+- Na aba Aulas, o aviso "(sem intervalos)" ao lado das horas/aula passou a "(não contabiliza intervalo do cálculo de h/a)".
