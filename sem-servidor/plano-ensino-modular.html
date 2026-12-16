@@ -1102,7 +1102,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.9 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.10 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -2907,9 +2907,9 @@ function agenda(){
   $("#ag-prev").hidden=$("#ag-next").hidden=agV!=="mes";$("#ag-nota").textContent="";
   if(!c.ini){$("#ag-tit").textContent="agenda";el.innerHTML='<p class="tot">O calendário ainda não foi definido. Na aba Disciplina, em "calendário de aulas", escolha o início, os dias da semana com aula, os feriados e os dias sem aula.</p>';return}
   const minIn=(a,k)=>{const H=byId(a.id);if(H&&stIsHead(H))return stMinIn(H,k);const ov=au(k).ov;return ov&&ov[a.id]!=null?+ov[a.id]:Math.round(hrs([a]).em*60/((a.aulas||[]).length||1))};
-  const chip=(a,k,full)=>{const H=byId(a.id),hd=!!(H&&stIsHead(H)),m=k?minIn(a,k):0,tt=hrs([a]).em*60,ne=hd?stSlots(H).length:0;
-    return '<button class="ev'+(hd?' evh':'')+'" data-ev="'+E(a.id)+'" style="--c:'+col(a.type)+';--t:'+(lum(col(a.type))>.55?"#14161a":"#fff")+'" title="'+E(a.title+" · "+T[a.type].n+" · "+hTag(a)+(hd?" · "+ne+" etapas":""))+'">'+(!hrs([a]).em?'<i class="fo"></i>':'')+E(a.title)
-      +(hd?' <small>'+(full?fmtMin(m)+(Math.round(tt)!==m?' de '+fmtMin(tt):'')+' · '+ne+' etapas':fmtMin(tt))+'</small>':full&&m?' <small>'+fmtMin(m)+'</small>':'')+'</button>'};
+  const chip=(a,k,full)=>{const H=byId(a.id),hd=!!(H&&stIsHead(H)),m=k?minIn(a,k):0,tt=hrs([a]).em*60,EA=hd?stEA(H):null,ne=hd?(k?stCh(H).filter(c=>(EA.get(c.id)||[]).includes(k)).length:stSlots(H).length):0,etp=ne+(ne===1?' etapa':' etapas');
+    return '<button class="ev'+(hd?' evh':'')+'" data-ev="'+E(a.id)+'" style="--c:'+col(a.type)+';--t:'+(lum(col(a.type))>.55?"#14161a":"#fff")+'" title="'+E(a.title+" · "+T[a.type].n+" · "+(hd&&k?fmtMin(m)+" nesta aula · "+etp:hTag(a)+(hd?" · "+etp:"")))+'">'+(!hrs([a]).em?'<i class="fo"></i>':'')+E(a.title)
+      +(hd?' <small>'+(k?fmtMin(m)+(full?' · '+etp:''):fmtMin(tt)+(full?' · '+etp:''))+'</small>':full&&m?' <small>'+fmtMin(m)+'</small>':'')+'</button>'};
   const hr=c.hora?'<span class="hr"> · '+E(c.hora)+'</span>':"",day=s=>{const m=c.marks[s];return{m:m&&m.t!=="aula"?m:null,ns:A.m[s]||[]}},hrk=k=>{const a=(S.info.aulas||{})[k];return a&&a.hi?'<span class="hr"> · '+E(a.hi)+'</span>':hr};
   if(agV==="mes"){
     if(!agM){const b=pd(A.a.find(s=>s>=today)||A.a[0]||c.ini);agM=new Date(b.getFullYear(),b.getMonth(),1)}
