@@ -1164,7 +1164,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.15 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.16 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1362,7 +1362,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 <li><b>zigue-zague = etapa</b>: um depois do outro, em sequência (proposição, protótipo, montagem, entrega).</li>
 <li><b>onda = variação</b>: caminhos alternativos para a mesma posição, e você escolhe qual usar. Um clique na costura troca etapa por variação.</li>
 </ul>
-<p>No cabeçalho, a aba <i>etapas</i> define tempo, aulas, datas e horário de cada etapa. Os campos de tempo e de aulas do próprio cabeçalho ficam bloqueados: eles mostram a soma das etapas e se atualizam sozinhos; <i>Distribuir pelas aulas</i> reparte as etapas pelas aulas a partir de uma aula escolhida, usando o tempo livre de cada uma. Separar a pilha leva junto os blocos de baixo, e o de cima volta a ser um bloco comum. A lógica segue a matriz de dependências (DSM) de Baldwin e Clark.</p>
+<p>No cabeçalho, a aba <i>etapas</i> define tempo, aulas, datas e horário de cada etapa. Os campos de tempo e de aulas do próprio cabeçalho ficam bloqueados: eles mostram a soma das etapas e se atualizam sozinhos. Separar a pilha leva junto os blocos de baixo, e o de cima volta a ser um bloco comum. A lógica segue a matriz de dependências (DSM) de Baldwin e Clark.</p>
 </details>
 
 <details><summary>conceitos: caixa preta</summary>
@@ -5053,7 +5053,7 @@ function etDraw(){const h=editId&&byId(editId),on=!!(h&&stIsHead(h));FET.hidden=
     g.filter(m=>m!==c).forEach(m=>{h2+='<tr class="etv"><td colspan="6">ou: <b>'+E(m.title)+'</b> <span class="mute">(variação, não usada)</span>'+(ro?'':' · <button type="button" class="lnk" data-svs="'+E(m.id)+'">usar esta</button>')+'</td></tr>'})});
   h2+='<tr class="ettot"><td><b>total</b></td><td><b>'+fmtMin((+h.dur||0)*60)+'</b></td><td><b>'+E(rangeTxt(h.aulas||[]))+'</b></td><td class="mute">'+(h.aulas||[]).length+' aula'+((h.aulas||[]).length===1?'':'s')+'</td><td></td><td></td></tr></table>';
   if(!ro)h2='<p class="etb"><label style="display:flex;gap:6px;align-items:center;margin:0">Módulo da atividade<select data-smod><option value="">Sem módulo</option>'+(S.info.mods||[]).map(m=>'<option'+(m===h.mod?' selected':'')+'>'+E(m)+'</option>').join("")+'</select></label></p>'+h2
-    +'<div class="etd"><b>Distribuir pelas aulas</b><span>a partir da aula <input type="number" min="1" max="'+(+S.info.total||200)+'" data-sa0 value="'+((h.ha0&&h.ha0[0])||(h.aulas&&h.aulas[0])||stFree())+'"></span><button type="button" data-sdist>Distribuir</button><small class="mute">Põe as etapas em sequência a partir dessa aula. Cada aula recebe até o tempo livre dela (duração da aula menos o que outros blocos já ocupam); o que não cabe continua na aula seguinte. Depois dá para ajustar à mão na coluna “aulas” ou na aba Aulas.</small></div>';
+    ;
   h2+='<p class="mute" style="font-size:12px;margin:6px 0 0">Etapa sem aula marcada segue a aula da etapa anterior. Datas e horários vêm do calendário e da ordem dentro de cada aula (aba Aulas).</p>';
   $("#et-b").innerHTML=h2;$("#sm-et").textContent=sl.length+" etapas"}
 FET.addEventListener("change",e=>{const a=e.target.closest("[data-sd],[data-sau]");if(!a||isRO())return;e.stopPropagation();

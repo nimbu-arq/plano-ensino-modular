@@ -4,7 +4,7 @@ Plano de ensino modular, por Erica Mattos e Diego Fagundes. Este quadro resume o
 
 Como ler: **base** quer dizer que o recurso já existia quando o histórico por versão começou (antes da 2.44). O histórico traz cada mudança com número a partir da 2.44; o que veio antes está descrito nele sem número próprio.
 
-Versão atual: **4.15** (15/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
+Versão atual: **4.16** (15/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
 
 ## 1. Montar a disciplina
 
@@ -110,6 +110,7 @@ Versão atual: **4.15** (15/12/2026). "S" marca recursos que só existem na vers
 | Rateio exato de minutos entre aulas; etapas não somem mais ao atualizar com outra aba aberta | 4.13 |
 | Duração da etapa é manual; na aba Aulas o cabeçalho mostra só a soma das etapas | 4.14 |
 | Duração das etapas em horas e minutos | 4.15 |
+| Removido "Distribuir pelas aulas" do cabeçalho | 4.16 |
 
 ## 7. Rede de colaboração entre instalações (S)
 

@@ -738,3 +738,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - A duração de cada etapa passa a ser digitada em **h** e **min**, tanto na tabela de etapas do cabeçalho quanto na aba Aulas.
 - A tela só é redesenhada quando o cursor sai do par h/min, para dar tempo de preencher os dois campos.
+
+## Versão 4.16 · 15/12/2026 — removido "Distribuir pelas aulas"
+
+- O botão "Distribuir pelas aulas" do bloco cabeçalho foi removido: ele reorganizava as aulas e as durações das etapas atribuídas diretamente nos blocos de etapa.
+- As aulas e a duração de cada etapa são definidas só nos próprios blocos, na tabela de etapas do cabeçalho ou na aba Aulas.
