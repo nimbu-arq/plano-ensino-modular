@@ -794,3 +794,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Causa:** a rede é ampliada por `transform: scale`, e a área de rolagem não acompanhava o tamanho ampliado. Com zoom alto a rolagem acabava antes do ponto sob o cursor, e a tela "pulava".
 - **Correção:** um bloco invisível (`#wsz`, função `szSync`) tem sempre o tamanho ampliado, e a rolagem passa a alcançar todo o plano. O ponto sob o cursor fica parado ao dar zoom (medido de 65% a 250%).
 - **Ao afastar muito (abaixo de ~50%)** num plano pequeno, o ponto ainda pode se mover um pouco, porque não dá para rolar além da borda esquerda/superior.
+
+## 4.24 · Etapas na aba Aulas abrem o cartão e levam à rede
+
+- **Aba Aulas:** o nome de cada etapa (e das variações) dentro de um bloco composto agora é um botão, como nos outros blocos: abre o cartão de leitura do bloco.
+- **Cartão do bloco (qualquer bloco):** novo botão "ver na rede" (mira, ao lado do lápis): fecha o cartão, abre a rede, centraliza o bloco, o pisca e o deixa selecionado.
