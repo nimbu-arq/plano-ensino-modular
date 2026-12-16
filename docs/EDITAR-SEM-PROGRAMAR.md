@@ -143,6 +143,7 @@ Se o ajuste que você quer não está no painel de configuração, os guias abai
 - `ARQUITETURA.md`: como as partes se ligam e como o tempo dos blocos funciona.
 - `RECEITAS.md`: passo a passo de mudanças comuns (novo tipo de bloco, novo campo, PDF, nova aba, nova ação no servidor).
 - `DICIONARIO-CODIGO.md`: o que significam os nomes e prefixos das funções e campos.
+- `DADOS-E-API.md`: o formato do plano (JSON), as tabelas do banco e todas as ações do servidor.
 - `TESTES.md`: como conferir uma mudança antes de enviar.
 
 No `index.html`, um mapa no começo do `<script>` lista as seções; pesquise `SEÇÃO` para pular de uma à outra.

@@ -1,6 +1,6 @@
 # Arquitetura: como as partes se ligam
 
-Este guia é para quem vai abrir o código e editar sem ajuda de IA. Leia na ordem. Para o significado de cada nome, veja `GLOSSARIO.md` (dados do plano) e `DICIONARIO-CODIGO.md` (funções e prefixos). Para mudanças comuns, veja `RECEITAS.md`. Para conferir antes de enviar, veja `TESTES.md`.
+Este guia é para quem vai abrir o código e editar sem ajuda de IA. Leia na ordem. Para o significado de cada nome, veja `GLOSSARIO.md` (dados do plano) e `DICIONARIO-CODIGO.md` (funções e prefixos). Para mudanças comuns, veja `RECEITAS.md`. Para conferir antes de enviar, veja `TESTES.md`. Para o formato exato do plano, o banco e a lista completa de ações do servidor, veja `DADOS-E-API.md`.
 
 ## 1. Os arquivos
 

@@ -781,3 +781,10 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - Quem abre o plano sem login (visualização pública) não vê os blocos Margem na rede. Quem está logado vê normalmente.
 - As somas de horas e a aba Aulas não mudam para ninguém: a margem continua contando no tempo em aula.
+
+## 4.22 · Privacidade da presença e documentação de dados e API
+
+- **Aviso de privacidade:** passa a citar a presença (o que é guardado, para quem aparece, quanto tempo dura e como optar por não aparecer).
+- **Novo guia `docs/DADOS-E-API.md`:** formato do plano (JSON: `info`, blocos, ligações), tabelas do banco, protocolo do servidor (CSRF, sessão, conflito de versões, códigos de erro) e a lista das 61 ações com método, quem pode chamar, parâmetros e o que fazem.
+- **Painel de soberania digital:** "Documentação técnica" sobe de 50% para 80%.
+- Nenhuma funcionalidade alterada.
