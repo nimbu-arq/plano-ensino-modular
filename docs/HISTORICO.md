@@ -818,3 +818,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 4.28 · Aviso de h/a vira "?" com popup
 
 - No cabeçalho da aula (aba Aulas), o texto "(não contabiliza intervalo do cálculo de h/a)" foi trocado por um botão **?** que abre o mesmo popup de ajuda do "Intervalo fixo", com a explicação do cálculo.
+
+## 4.29 · h/a do cabeçalho da aula soma só os blocos
+
+- **Antes:** o h/a do cabeçalho de cada aula era a *capacidade* (duração menos intervalos, dividida pela hora/aula). Ao tirar um intervalo, o número subia, mesmo com tempo ainda por preencher.
+- **Agora:** o h/a soma apenas o tempo dos blocos planejados na aula (a margem entra). Intervalos e tempo livre não contam, e tirar ou pôr um intervalo não muda o número. O que falta continua em "Sobram X min".
+- O popup "?" foi reescrito para explicar essa regra. Os totais da disciplina não mudaram.
