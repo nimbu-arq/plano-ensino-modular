@@ -136,6 +136,17 @@ Para **mudar de servidor**, instale a ferramenta no servidor novo e restaure a c
 
 Abra o `plano-ensino-modular.html` num editor de texto e procure **PAINEL DE CONFIGURAÇÃO**. Os ajustes são os mesmos das receitas 2 a 4, só que feitos direto ali, com os mesmos nomes de campo. Guarde uma cópia do arquivo antes de mexer.
 
+## Para ir além: mexer no código
+
+Se o ajuste que você quer não está no painel de configuração, os guias abaixo explicam o código com calma:
+
+- `ARQUITETURA.md`: como as partes se ligam e como o tempo dos blocos funciona.
+- `RECEITAS.md`: passo a passo de mudanças comuns (novo tipo de bloco, novo campo, PDF, nova aba, nova ação no servidor).
+- `DICIONARIO-CODIGO.md`: o que significam os nomes e prefixos das funções e campos.
+- `TESTES.md`: como conferir uma mudança antes de enviar.
+
+No `index.html`, um mapa no começo do `<script>` lista as seções; pesquise `SEÇÃO` para pular de uma à outra.
+
 ## Se algo der errado
 
 - **A página ficou em branco:** volte a cópia do arquivo ou desfaça a última mudança.

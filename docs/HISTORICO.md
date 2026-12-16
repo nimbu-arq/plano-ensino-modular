@@ -748,3 +748,10 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - Corrigido: ao digitar, no bloco de uma etapa, tempos diferentes para cada aula (ex.: 3 h 20, 3 h 20, 3 h 20 e 2 h 20), a aba Aulas mostrava o total dividido por igual (3 h 05 em cada).
 - Os tempos por aula da etapa agora são gravados e lidos corretamente, no bloco e na aba Aulas.
+
+## Versão 4.18 · 16/12/2026 — código organizado e documentado para edição sem IA
+
+- **Nenhuma funcionalidade mudou.** O código executável é idêntico ao da 4.17; foram acrescentados apenas comentários (conferido comparando os arquivos sem comentários).
+- No `index.html`: um **mapa do código** no começo do script, **seções numeradas** (pesquise `SEÇÃO`), comentários de uma linha nas funções principais, um mapa das telas e janelas depois de `<body>` e uma explicação do CSS.
+- Novos guias em `docs/`: `ARQUITETURA.md` (como as partes se ligam, o modelo de tempo, o servidor), `RECEITAS.md` (mudanças comuns passo a passo), `TESTES.md` (como conferir antes de enviar, com lista de conferência) e `DICIONARIO-CODIGO.md` (prefixos de funções, campos de tempo, ids e classes).
+- `EDITAR-SEM-PROGRAMAR.md` aponta para os novos guias.
