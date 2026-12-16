@@ -814,3 +814,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Servidor (`api.php`):** uma migração, que roda uma vez por instalação (marca `mig_lab` em `cfg`), troca "Oficina" por "Laboratório de criação" no nome, apelido e rótulo dos planos do espaço comum. Blocos trazidos de uma instalação parceira passam a indicar "Laboratório de criação" como origem.
 - **Navegador:** a lista de planos também reconhece o rótulo antigo, por segurança.
 - Atualização: enviar `index.html` **e** `api.php`.
+
+## 4.28 · Aviso de h/a vira "?" com popup
+
+- No cabeçalho da aula (aba Aulas), o texto "(não contabiliza intervalo do cálculo de h/a)" foi trocado por um botão **?** que abre o mesmo popup de ajuda do "Intervalo fixo", com a explicação do cálculo.
