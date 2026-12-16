@@ -776,3 +776,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Aba Aulas:** quando sobra tempo, a linha "Sobram X min" ganha o botão **+ Margem de X min**: cria o bloco já na aula, com o tempo exato, ao lado do primeiro bloco da aula na rede, e no fim da ordem da aula.
 - **Janela do bloco (Margem):** só título, tempo em aula e aula; sem descrição, objetivos, anexos, pessoas, módulo nem local.
 - Nada mais foi alterado; testes de horas e etapas repetidos sem diferença. Vale nas duas versões (com e sem servidor); `api.php` não mudou.
+
+## 4.21 · Margem escondida de quem não está logado
+
+- Quem abre o plano sem login (visualização pública) não vê os blocos Margem na rede. Quem está logado vê normalmente.
+- As somas de horas e a aba Aulas não mudam para ninguém: a margem continua contando no tempo em aula.
