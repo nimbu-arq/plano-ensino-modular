@@ -743,3 +743,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 
 - O botão "Distribuir pelas aulas" do bloco cabeçalho foi removido: ele reorganizava as aulas e as durações das etapas atribuídas diretamente nos blocos de etapa.
 - As aulas e a duração de cada etapa são definidas só nos próprios blocos, na tabela de etapas do cabeçalho ou na aba Aulas.
+
+## Versão 4.17 · 15/12/2026 — tempo por aula digitado na etapa
+
+- Corrigido: ao digitar, no bloco de uma etapa, tempos diferentes para cada aula (ex.: 3 h 20, 3 h 20, 3 h 20 e 2 h 20), a aba Aulas mostrava o total dividido por igual (3 h 05 em cada).
+- Os tempos por aula da etapa agora são gravados e lidos corretamente, no bloco e na aba Aulas.

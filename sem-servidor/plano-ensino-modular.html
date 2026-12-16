@@ -1102,7 +1102,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.16 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.17 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -2231,7 +2231,7 @@ function openDlg(id,pre){
   
   let g="";const AQ=aulaDates();for(let i=1;i<=(S.info.total||0);i++)g+='<label class="ck" title="Aula '+i+(AQ[i-1]?': '+dBRs(AQ[i-1]):'')+'"><input type="checkbox" value="'+i+'"'+((n.aulas||[]).includes(i)?" checked":"")+'><span>'+i+'</span></label>';
   $("#ag").innerHTML=g||'<small>Defina o total de aulas na aba Disciplina.</small>';
-  UM=n.um||(id?"hm":S.info.um)||"hm";umBtns();$("#f-aulas").value=rangeTxt(n.aulas||[]);$("#f-aulas").placeholder="ex.: 1-3, 7"+(S.info.total?" (de 1 a "+S.info.total+")":"");$("#ag").hidden=true;$("#ag-tg").textContent="ver todas as aulas";$("#ag-tg").setAttribute("aria-expanded",false);$("#fs-dt").open=false;paMin={};if(id&&n.aulas)n.aulas.forEach(a=>{const A=(S.info.aulas||{})[a];if(A&&A.ov&&A.ov[id]!=null)paMin[a]=+A.ov[id]});
+  UM=n.um||(id?"hm":S.info.um)||"hm";umBtns();$("#f-aulas").value=rangeTxt(n.aulas||[]);$("#f-aulas").placeholder="ex.: 1-3, 7"+(S.info.total?" (de 1 a "+S.info.total+")":"");$("#ag").hidden=true;$("#ag-tg").textContent="ver todas as aulas";$("#ag-tg").setAttribute("aria-expanded",false);$("#fs-dt").open=false;paMin={};if(id&&n.aulas)n.aulas.forEach(a=>{const A=(S.info.aulas||{})[a],m=A&&(n.su?(A.so||{}):(A.ov||{}));if(m&&m[id]!=null)paMin[a]=+m[id]});
   $("#f-mk").value=n.mk||"img";mkTouched=!!id;$("#f-url").value=n.url||"";$("#f-vis").value=n.pub===false?"team":"all";miImg=n.img||"";mxTmp=JSON.parse(JSON.stringify(n.mx||[]));mxDraw();$("#mx-auto").checked=n.mauto!==false;axTmp=JSON.parse(JSON.stringify(n.anx||[]));$("#ax-t").value="";$("#ax-u").value="";axDraw();$("#fs-ax").open=!!axTmp.length;
   const b=$("#b-del");b.hidden=!id;b.textContent="Excluir";
   {const P=id&&!(byId(id)||{}).su?cpParentOf(id):null,nest=!!(P||cpNew);$("#fs-qo").hidden=nest;if(nest){const PC=P?P.c:byId(cpNew.c),lb=PC&&PC.cp&&!cpVar(PC)?"etapa":"variação";$("#dtit").textContent=(id?"Editar "+lb:(lb==="etapa"?"Nova etapa":"Nova variação"))+" · "+((PC||{}).title||"")}
@@ -2277,7 +2277,8 @@ $("#frm").addEventListener("submit",()=>{
   if(o)Object.assign(o,v);
   else if(cpNew){const C=byId(cpNew.c),sl=C&&cpSlot(C,cpNew.s);if(sl){const nn=Object.assign({id:cpNid(),aulas:[],local:"em"},v);sl.v.push(nn);if(!sl.sel&&!sl.off)sl.sel=nn.id}cpNew=null;nestNew=true}
   else{const sc=$("#p-rede"),k=S.nodes.length%6;S.nodes.push(Object.assign({id:"b"+Date.now().toString(36)+Math.floor(Math.random()*99),x:pend?pend.x:(sc.scrollLeft+60)/Z+k*34,y:pend?pend.y:(sc.scrollTop+60)/Z+k*34,aulas:[],local:"em"},v));pend=null}
-  {const nd=o||(nestNew?null:S.nodes[S.nodes.length-1]);if(nd&&isAct(nd)&&!nestP){const sel=nd.aulas||[];Object.values(S.info.aulas||{}).forEach(A=>{if(A&&A.ov)delete A.ov[nd.id]});
+  {const nd=o||(nestNew?null:S.nodes[S.nodes.length-1]);if(nd&&nd.su&&isAct(nd)){const sel=nd.aulas||[];Object.values(S.info.aulas||{}).forEach(A=>{if(A&&A.so){delete A.so[nd.id];if(!Object.keys(A.so).length)delete A.so}});if(sel.length>1)sel.forEach(a=>{const A=auW(a);A.so=A.so||{};A.so[nd.id]=paMin[a]!=null?paMin[a]:shMin(nd.dur*60,sel,a)})}
+  else if(nd&&isAct(nd)&&!nestP){const sel=nd.aulas||[];Object.values(S.info.aulas||{}).forEach(A=>{if(A&&A.ov)delete A.ov[nd.id]});
     if(sel.length>1)sel.forEach(a=>{const A=auW(a);A.ov=A.ov||{};A.ov[nd.id]=paMin[a]!=null?paMin[a]:shMin(nd.dur*60,sel,a)})}}
   S.edges=S.edges.filter(e=>{const a=byId(e.from),b=byId(e.to);return a&&b&&isAct(b)});
   save();render()});
