@@ -824,3 +824,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Antes:** o h/a do cabeçalho de cada aula era a *capacidade* (duração menos intervalos, dividida pela hora/aula). Ao tirar um intervalo, o número subia, mesmo com tempo ainda por preencher.
 - **Agora:** o h/a soma apenas o tempo dos blocos planejados na aula (a margem entra). Intervalos e tempo livre não contam, e tirar ou pôr um intervalo não muda o número. O que falta continua em "Sobram X min".
 - O popup "?" foi reescrito para explicar essa regra. Os totais da disciplina não mudaram.
+
+## 4.30 · Resumo: descrições recolhíveis
+
+- Na aba Resumo, cada bloco listado nos módulos mostra título e dados em uma linha, e a **descrição** fica recolhida (clique em "descrição" para abrir). Blocos sem descrição não mostram nada.
+- O que foi aberto continua aberto quando o resumo se redesenha (ao editar, por exemplo).
