@@ -733,3 +733,8 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - O tempo que se digita para uma etapa na aula passa a ser a duração da etapa: se a etapa está em uma aula, a duração da etapa é esse valor; se está em várias, é a soma dos tempos por aula.
 - Mudar o tempo da etapa na tabela do cabeçalho apaga os ajustes por aula dessa etapa e vale exatamente o que foi digitado.
 - O cabeçalho continua somando as durações das etapas.
+
+## Versão 4.15 · 15/12/2026 — duração das etapas em horas e minutos
+
+- A duração de cada etapa passa a ser digitada em **h** e **min**, tanto na tabela de etapas do cabeçalho quanto na aba Aulas.
+- A tela só é redesenhada quando o cursor sai do par h/min, para dar tempo de preencher os dois campos.

@@ -1164,7 +1164,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 </head>
 <body>
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.14 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.15 · atualizada em 15/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -5022,17 +5022,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-sjt],[data
 world.addEventListener("pointerdown",e=>{if(e.target.closest(".stj,.stv"))e.stopImmediatePropagation()},true);
 function stAulaList(h,n,it){const ro=isRO(),E=esc,EA=stEA(h),sl=stSlots(h),hA=h.aulas||[],ix=hA.indexOf(n);let t=it&&it.s!=null?it.s:null,k=0;
   const row=(m,kk,mins,tm,pt,g,on)=>'<li class="'+(on?'':'alt off')+'" style="--c:'+col(m.type)+'"><span class="aust-t">'+(tm||'')+'</span><i></i><span class="ausn">'+(on?kk+'. ':'ou: ')+E(m.type==="caixa"&&!m.title?"atividade a definir":m.title)+(pt?' <small class="mute">('+pt+')</small>':'')+'</span>'
-    +(on?(ro?'<span>'+fmtMin(mins)+'</span>':'<span class="hmi"><input type="number" min="0" step="5" data-sa="'+E(m.id)+'" data-an="'+n+'" value="'+mins+'" aria-label="Minutos de '+E(m.title)+' nesta aula"> min</span>'):'<span></span>')
+    +(on?(ro?'<span>'+fmtMin(mins)+'</span>':'<span class="hmi"><input type="number" min="0" step="1" data-sa="'+E(m.id)+'" data-an="'+n+'" value="'+Math.floor(mins/60)+'" aria-label="Horas de '+E(m.title)+' nesta aula"> h <input type="number" min="0" max="59" step="5" data-sa="'+E(m.id)+'" data-an="'+n+'" value="'+(mins%60)+'" aria-label="Minutos de '+E(m.title)+' nesta aula"> min</span>'):'<span></span>')
     +(ro?'':(g.length>1?'<button type="button" data-svs="'+E(m.id)+'" title="'+(on?'Variação usada':'Usar esta variação')+'">'+(on?'●':'○')+'</button>':'<span></span>')+(on?'<button type="button" data-smv="'+E(m.id)+'" data-d="-1" title="Subir" aria-label="Subir">↑</button><button type="button" data-smv="'+E(m.id)+'" data-d="1" title="Descer" aria-label="Descer">↓</button>':'<span></span><span></span>'))+'</li>';
   let out=(hA.length>1?' <small class="mute">('+(ix+1)+' de '+hA.length+' aulas)</small>':'')+'<ol class="aust">';
   sl.forEach(g=>{k++;const c=g.find(m=>m.id===g[0].vs)||g[0],ea=EA.get(c.id)||[];if(!ea.includes(n))return;const mm=stMinOf(c,ea,n),tm=t!=null?mh(t)+'–'+mh(t+mm):'';if(t!=null)t+=mm;
     out+=row(c,k,mm,tm,ea.length>1?'parte '+(ea.indexOf(n)+1)+' de '+ea.length:'',g,true);g.filter(m=>m!==c).forEach(m=>{out+=row(m,k,0,'','',g,false)})});
   return out+'</ol>'}
-$("#aulas").addEventListener("change",e=>{const i=e.target.closest("[data-sa]");if(!i)return;e.stopImmediatePropagation();if(isRO())return;{const m=byId(i.dataset.sa),n=+i.dataset.an,H=m&&stHeadOf(m),v=Math.max(0,+i.value||0);
+$("#aulas").addEventListener("change",e=>{const i=e.target.closest("[data-sa]");if(!i)return;e.stopImmediatePropagation();if(isRO())return;{const m=byId(i.dataset.sa),n=+i.dataset.an,H=m&&stHeadOf(m),qq=i.closest(".hmi").querySelectorAll("[data-sa]"),v=Math.max(0,(+qq[0].value||0)*60+(+(qq[1]||{}).value||0));
     if(m&&H){const ea=(stEA(H).get(m.id)||[]).slice().sort((a,b)=>a-b);
       if(ea.length<2){m.dur=v/60;ea.forEach(a=>{const W=auW(a);if(W.so){delete W.so[m.id];if(!Object.keys(W.so).length)delete W.so}})}
       else{const cur={};ea.forEach(a=>{cur[a]=stMinOf(m,ea,a)});cur[n]=v;let t=0;ea.forEach(a=>{const W=auW(a);W.so=W.so||{};W.so[m.id]=cur[a];t+=cur[a]});m.dur=t/60}}}
-  stSync();save();render();aulasTab()},true);
+  stSync();save();setTimeout(()=>{const ae=document.activeElement;if(ae&&ae.dataset&&ae.dataset.sa===i.dataset.sa&&ae.dataset.an===i.dataset.an&&document.contains(ae))return;render();aulasTab()},0)},true);
+$("#aulas").addEventListener("focusout",e=>{const w=e.target.closest&&e.target.closest(".hmi");if(w&&w.querySelector("[data-sa]")&&!w.contains(e.relatedTarget))setTimeout(()=>{render();aulasTab()},0)});
 /* aba "etapas" na edição do cabeçalho */
 const FET=document.createElement("details");FET.className="fsd";FET.id="fs-et";FET.open=true;FET.hidden=true;FET.innerHTML='<summary><span>etapas</span><small id="sm-et"></small></summary><div id="et-b"></div>';$("#fs-qo").before(FET);
 function hdOn(){const h=editId&&byId(editId);return !!(h&&stIsHead(h))}
@@ -5044,7 +5045,7 @@ function etDraw(){const h=editId&&byId(editId),on=!!(h&&stIsHead(h));FET.hidden=
   const E=esc,ro=isRO(),EA=stEA(h),TM=stTimes(h),AQ=aulaDates(),sl=stSlots(h);let k=0,h2='<table class="ett"><tr><th>etapa</th><th>tempo</th><th>aulas</th><th>datas</th><th>horário</th><th></th></tr>';
   sl.forEach(g=>{k++;const c=g.find(m=>m.id===g[0].vs)||g[0],ea=EA.get(c.id)||[],tl=TM.get(c.id)||[],own=c.aulas&&c.aulas.length;
     h2+='<tr><td><i class="c" style="background:'+col(c.type)+'"></i>'+k+'. '+E(c.type==="caixa"&&!c.title?"atividade a definir":c.title)+'</td>'
-      +'<td>'+(ro?fmtMin((+c.dur||0)*60):'<input type="number" min="0" step="5" data-sd="'+E(c.id)+'" value="'+Math.round((+c.dur||0)*60)+'" aria-label="Minutos"> min')+'</td>'
+      +'<td>'+(ro?fmtMin((+c.dur||0)*60):'<span class="hmi"><input type="number" min="0" step="1" data-sd="'+E(c.id)+'" value="'+Math.floor(Math.round((+c.dur||0)*60)/60)+'" aria-label="Horas"> h <input type="number" min="0" max="59" step="5" data-sd="'+E(c.id)+'" value="'+Math.round((+c.dur||0)*60)%60+'" aria-label="Minutos"> min</span>')+'</td>'
       +'<td>'+(ro?E(rangeTxt(ea)):'<input data-sau="'+E(c.id)+'" value="'+(own?E(rangeTxt(c.aulas)):'')+'" placeholder="'+(ea.length?'segue '+ea[ea.length-1]:'ex.: 3-4')+'" aria-label="Aulas da etapa">')+'</td>'
       +'<td class="mute">'+ea.map(a=>AQ[a-1]?dBRs(AQ[a-1]):'aula '+a).join(" · ")+'</td>'
       +'<td class="mute">'+tl.map(x=>x.s!=null?mh(x.s)+'–'+mh(x.e):fmtMin(x.m)).join(" · ")+'</td>'
@@ -5056,8 +5057,9 @@ function etDraw(){const h=editId&&byId(editId),on=!!(h&&stIsHead(h));FET.hidden=
   h2+='<p class="mute" style="font-size:12px;margin:6px 0 0">Etapa sem aula marcada segue a aula da etapa anterior. Datas e horários vêm do calendário e da ordem dentro de cada aula (aba Aulas).</p>';
   $("#et-b").innerHTML=h2;$("#sm-et").textContent=sl.length+" etapas"}
 FET.addEventListener("change",e=>{const a=e.target.closest("[data-sd],[data-sau]");if(!a||isRO())return;e.stopPropagation();
-  if(a.dataset.sd){const m=byId(a.dataset.sd);if(m){m.dur=Math.max(0,+a.value||0)/60;Object.values(S.info.aulas||{}).forEach(W=>{if(W&&W.so&&W.so[m.id]!=null){delete W.so[m.id];if(!Object.keys(W.so).length)delete W.so}})}}else{const m=byId(a.dataset.sau);if(m)m.aulas=a.value.trim()?parseAulas(a.value):[]}
-  stSync();save();render();etDraw()});
+  if(a.dataset.sd){const m=byId(a.dataset.sd);if(m){const q=[...FET.querySelectorAll("[data-sd]")].filter(x=>x.dataset.sd===a.dataset.sd);m.dur=Math.max(0,(+q[0].value||0)*60+(+(q[1]||{}).value||0))/60;Object.values(S.info.aulas||{}).forEach(W=>{if(W&&W.so&&W.so[m.id]!=null){delete W.so[m.id];if(!Object.keys(W.so).length)delete W.so}})}}else{const m=byId(a.dataset.sau);if(m)m.aulas=a.value.trim()?parseAulas(a.value):[]}
+  stSync();save();render();setTimeout(()=>{const ae=document.activeElement;if(a.dataset.sd&&ae&&ae.dataset&&ae.dataset.sd===a.dataset.sd&&document.contains(ae))return;etDraw()},0)});
+FET.addEventListener("focusout",e=>{const w=e.target.closest&&e.target.closest(".hmi");if(w&&w.querySelector("[data-sd]")&&!w.contains(e.relatedTarget))setTimeout(etDraw,0)});
 FET.addEventListener("change",e=>{const m=e.target.closest("[data-smod]");if(!m||isRO())return;e.stopPropagation();const h=byId(editId);if(!h)return;h.mod=m.value;try{$("#f-mod").value=m.value}catch(x){}save();render()},true);
 FET.addEventListener("click",e=>{const b=e.target.closest("[data-sdist]");if(!b||isRO())return;const h=byId(editId);if(!h)return;const a0=+(FET.querySelector("[data-sa0]")||{}).value||0;if(a0>0)h.ha0=[a0];stDist(h);stSync();save();render();etDraw()});
 
