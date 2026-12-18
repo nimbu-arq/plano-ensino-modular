@@ -862,3 +862,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **No bloco:** campos novos `np` (nota do professor) e `ev` (visões dos estudantes incorporadas, com semestre, n, média, carga, texto e peso), separados de `rv`, que continua igual. Aparecem na edição completa (seção do registro) e no painel lateral. Viajam com o bloco entre planos; não saem na visão pública nem na rede entre instalações.
 - **Servidor:** tabelas `aval` (configuração, itens, peso, decisões) e `aval_r` (respostas); ações `aval_state`, `aval_form`, `aval_send` (públicas), `aval_get`, `aval_cfg`, `aval_dec`, `aval_rdel` (equipe do plano e administração). Aviso de privacidade atualizado.
 - **Testado:** fluxo completo com três respostas de aparelhos diferentes, reenvio, incorporação com nota e peso, persistência no servidor, visão pública sem `ev`/`np`/respostas, fechamento (ícone some e envio recusado), permissões (anônimo 401/403, plano travado 403), QR decodificado por leitor de QR, disciplina "só com login" e regressões de horas e etapas.
+
+## 4.36 (18/12/2026) — marca de Spencer-Brown e vista "distinções"
+
+- As distinções (`#palavra`, `#{várias palavras}`) agora aparecem nas visualizações com a marca de distinção de Spencer-Brown: um traço em cima e um gancho à direita, na cor do texto (não prejudica a leitura em blocos coloridos nem no modo escuro). Continuam em itálico e viram link quando existe o bloco Distinção.
+- Nova vista da rede **distinções**, entre "linha do tempo" e "linhagem": distinções à esquerda (ordenadas por uso, com a marca desenhada), blocos que as usam à direita. Clicar numa distinção destaca seus blocos; clicar de novo solta; clicar num bloco abre o cartão.
+- Não muda o `api.php`: basta enviar o `index.html`.
