@@ -841,3 +841,7 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - **Distinções:** fora da edição, `#palavra` e `#{várias palavras}` aparecem sem o `#` e sem chaves, em itálico. Se o plano tem o bloco Distinção correspondente na rede, o termo vira link e leva até esse bloco (a janela de leitura fecha e a rede centraliza nele). Sem o bloco, fica só em itálico, sem link. Vale para a rede, a janela de leitura do bloco, aulas, agenda, biblioteca, resumo, plano de ensino e vistas da rede. Na edição o texto continua com `#`. Dentro de botões (por exemplo o título do bloco na aba Aulas) fica em itálico, sem link. Os filtros por distinção da biblioteca e os botões de inserir continuam com `#`.
 - **Atenção:** clicar na distinção no texto da rede não destaca mais os blocos que a usam (antes fazia isso); agora leva ao bloco da distinção.
 - **Modo escuro:** revisão com medição de contraste em todas as abas e janelas. Corrigidos botões selecionados com texto branco sobre fundo claro (visibilidade, edição, filtros, abas), o botão "trocar a senha" do aviso, o texto de marca-texto, etiquetas de etapas, caixa do logo e contagens da biblioteca. Nova variável `--on` (cor do texto sobre fundo de destaque).
+
+## 4.33 · Cartão do bloco Distinção
+
+- No cartão de leitura (e no roteiro em PDF) do bloco Distinção não aparecem mais tempo em aula, local nem os demais dados de planejamento. O título "roteiro" passa a "definição". O título do cartão sai sem o `#`.

@@ -1201,7 +1201,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <dialog id="udlg">  minha conta e administração (só na versão do servidor)
   Para achar o código de uma janela ou aba, pesquise o id (ex.: "p-aulas") no 1º script. -->
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.32 · atualizada em 18/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.33 · atualizada em 18/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -3098,16 +3098,16 @@ function roteiro(n){
   const id=n.id,e=eff(n),E=esc,nl=t=>E(t).replace(/\n/g,"<br>");
   const ins=S.edges.filter(x=>x.to===id).map(x=>byId(x.from)).filter(x=>live(x)),outs=S.edges.filter(x=>x.from===id).map(x=>byId(x.to)).filter(x=>live(x));
   const li=l=>'<ul>'+l.map(x=>'<li>'+E(x.title)+'</li>').join("")+'</ul>';
-  let h='<h2 class="ct">'+E(n.title)+'</h2>';
+  const dd=n.type==="dist";let h='<h2 class="ct">'+E(dd?String(n.title||"").replace(/^#\{?|\}$/g,""):n.title)+'</h2>';
   if(n.type==="ref"){
     const r=S.refs.find(x=>x.id===n.refId);
     if(r)h+='<p class="cs">'+E(RT[r.tipo].n)+(r.classe?' · bibliografia '+E(r.classe.toLowerCase()):'')+'</p><p class="bibi">'+cite(r)+'</p>'+(r.nota?'<h4>Observações</h4>'+md(r.nota):'');
     const us=outs.filter(x=>isAct(x));if(us.length)h+='<h4>Usada em</h4>'+li(us);
   }else{
     const kv=(k,v)=>v?'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>':"";
-    h+='<p class="cs">'+E(e.mod||"Sem módulo")+(n.gh?' · <b>bloco fantasma: não entra nas contas</b>':'')+'</p><dl class="kv">'+kv("Tempo em aula",fmtH(hrs([e]).em)+" ("+ha(hrs([e]).em)+" h/a)")+kv("Tempo fora de aula",hrs([e]).fo?fmtH(hrs([e]).fo):"")+kv("Aulas",E(fmtA(n.aulas)+aDates(n.aulas)))+kv("Tempo por aula",E(paOf(n)))+kv("Local",E(ondeT(n)))+(n.type==="sintegracao"?kv("Sintegração",'<a href="'+E(n.surl||SXURL)+'" target="_blank" rel="noopener">abrir a ferramenta ↗</a>'):"")+kv("Responsável",E(respTxt(n)))
-      +(n.type==="pratica"?kv("Formato",n.fmt==="grupo"?"Em grupo ("+(n.gsz||"?")+" pessoas)":"Individual")+kv("Avaliação",n.av?"Avaliativa, vale "+nn(n.pts||0)+" pontos":"Não avaliativa"):"")+'</dl>';
-    if(n.sint&&!n.desc)h+='<h4>Síntese</h4>'+md(n.sint);if(n.desc){const ls=n.desc.split("\n").map(x=>x.trim()).filter(Boolean);h+=(n.sint?'<h4>Síntese</h4>'+md(n.sint):'')+'<h4>Roteiro</h4>'+md(n.desc)}
+    h+='<p class="cs">'+E(e.mod||"Sem módulo")+(n.gh?' · <b>bloco fantasma: não entra nas contas</b>':'')+'</p>'+(dd?'':'<dl class="kv">')+(dd?'':kv("Tempo em aula",fmtH(hrs([e]).em)+" ("+ha(hrs([e]).em)+" h/a)")+kv("Tempo fora de aula",hrs([e]).fo?fmtH(hrs([e]).fo):"")+kv("Aulas",E(fmtA(n.aulas)+aDates(n.aulas)))+kv("Tempo por aula",E(paOf(n)))+kv("Local",E(ondeT(n)))+(n.type==="sintegracao"?kv("Sintegração",'<a href="'+E(n.surl||SXURL)+'" target="_blank" rel="noopener">abrir a ferramenta ↗</a>'):"")+kv("Responsável",E(respTxt(n)))
+      +(n.type==="pratica"?kv("Formato",n.fmt==="grupo"?"Em grupo ("+(n.gsz||"?")+" pessoas)":"Individual")+kv("Avaliação",n.av?"Avaliativa, vale "+nn(n.pts||0)+" pontos":"Não avaliativa"):"")+'</dl>');
+    if(n.sint&&!n.desc)h+='<h4>Síntese</h4>'+md(n.sint);if(n.desc){const ls=n.desc.split("\n").map(x=>x.trim()).filter(Boolean);h+=(n.sint?'<h4>Síntese</h4>'+md(n.sint):'')+'<h4>'+(dd?'Definição':'Roteiro')+'</h4>'+md(n.desc)}
     if(n.cp){const ch=cpChosen(n),vr=cpVar(n);if(ch.length)h+='<h4>Etapas</h4>'+(stIsHead(n)?stSumHTML(n,"stcd"):'');ch.forEach(x=>{const v=x.v,l2=(v.desc||"").split("\n").map(q=>q.trim()).filter(Boolean),vt=ntags(v);
       h+='<section class="cvr" style="--c:'+col(v.type)+'"><h4>'+E(v.title)+' <small class="mute">· '+fmtMin((+v.dur||0)*60)+(stIsHead(n)?' · '+(v.type==="pratica"&&v.av?'avaliativa, '+nn(+v.pts||0)+' pts':'não avaliativa'):'')+'</small></h4>'
         +(v.sint?md(v.sint):'')+(v.desc?(v.sint?'<p class="cs" style="margin:8px 0 2px">Roteiro</p>':'')+md(v.desc):'')
