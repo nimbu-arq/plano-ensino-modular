@@ -845,3 +845,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 ## 4.33 · Cartão do bloco Distinção
 
 - No cartão de leitura (e no roteiro em PDF) do bloco Distinção não aparecem mais tempo em aula, local nem os demais dados de planejamento. O título "roteiro" passa a "definição". O título do cartão sai sem o `#`.
+
+## 4.34 · Distinções em títulos de blocos
+
+- Distinções (`#palavra`, `#{várias palavras}`) em **títulos** de blocos são reconhecidas e contadas como nas descrições, e aparecem em itálico (com link, quando há o bloco Distinção) na rede, no cartão, em aulas, resumo, plano de ensino, biblioteca, no painel do bloco selecionado, nas verificações e em "trazer blocos". Na edição do título, os botões "distinções do plano" inserem o termo no campo em foco.
+- Nas vistas desenhadas em SVG (linha do tempo, apresentação, grupos) o termo aparece sem `#` e sem chaves, sem link.
+- O bloco Distinção não vira link para si mesmo (no título dele, em itálico apenas).
