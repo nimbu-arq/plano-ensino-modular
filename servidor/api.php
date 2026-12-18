@@ -86,6 +86,9 @@ function db(): PDO {
     $pdo->exec('CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT NOT NULL)');
     // presença: quem está em qual plano agora (uma linha por pessoa; dados efêmeros, sem histórico)
     $pdo->exec('CREATE TABLE IF NOT EXISTS presence(user_id INTEGER PRIMARY KEY, doc_id INTEGER NOT NULL, block TEXT, editing INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL)');
+    // 4.35 avaliação do semestre: um formulário por plano; respostas anônimas (uma por aparelho); decisões por bloco
+    $pdo->exec('CREATE TABLE IF NOT EXISTS aval(doc_id INTEGER PRIMARY KEY, open INTEGER NOT NULL DEFAULT 0, w INTEGER NOT NULL DEFAULT 25, items TEXT NOT NULL DEFAULT \'[]\', intro TEXT NOT NULL DEFAULT \'\', dec TEXT NOT NULL DEFAULT \'{}\', opened_at INTEGER, updated_at INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS aval_r(id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id INTEGER NOT NULL, tok TEXT NOT NULL, at INTEGER NOT NULL, ans TEXT NOT NULL, UNIQUE(doc_id, tok))');
     $pdo->exec('CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY, name TEXT NOT NULL, size INTEGER NOT NULL, by_id INTEGER, at INTEGER NOT NULL)');
     // 4.27: o espaço comum passou de "Oficina" para "Laboratório de criação" (nome e rótulo já gravados nos planos); roda uma vez
     try {
@@ -392,7 +395,7 @@ function fed_feed(PDO $p): array {
         foreach ($keep as $id => $_) {
             $n = $all[$id];
             if (($n['type'] ?? '') === 'midia' && ($n['pub'] ?? true) === false) continue;
-            foreach (['rv', 'resp', 'conv', 'or', 'gx', 'gm', 'x0', 'y0', 'aulas', 'ofs', 'fx'] as $k) unset($n[$k]);
+            foreach (['rv', 'ev', 'np', 'resp', 'conv', 'or', 'gx', 'gm', 'x0', 'y0', 'aulas', 'ofs', 'fx'] as $k) unset($n[$k]);
             if (isset($n['anx']) && is_array($n['anx'])) $n['anx'] = array_values(array_filter($n['anx'], fn($a) => is_array($a) && empty($a['priv'])));
             $n['id'] = $pre . $id;
             if (!empty($n['su'])) $n['su'] = $pre . $n['su'];
@@ -425,7 +428,7 @@ function strip_private(string $json): string {
     }));
     if (isset($d->info) && is_object($d->info)) unset($d->info->pu);   // vínculos com contas não saem para quem não entrou
     // registros após a aula são da equipe: não saem para quem não entrou
-    foreach ($d->nodes as $n) if (is_object($n) && isset($n->rv)) unset($n->rv);
+    foreach ($d->nodes as $n) if (is_object($n)) { unset($n->rv, $n->ev, $n->np); }
     foreach ($d->nodes as $n) if (is_object($n) && isset($n->anx) && is_array($n->anx)) $n->anx = array_values(array_filter($n->anx, fn($a) => !(is_object($a) && !empty($a->priv))));
     if (isset($d->edges) && is_array($d->edges)) $d->edges = array_values(array_filter($d->edges, fn($e) => !(is_object($e) && (isset($gone[$e->from ?? '']) || isset($gone[$e->to ?? ''])))));
     return json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -573,6 +576,46 @@ function col_item($x): ?array {
     if (!is_array($x)) return null;
     $d = cut((string)($x['d'] ?? ''), 40); $n = cut((string)($x['n'] ?? ''), 80);
     return ($d === '' || $n === '') ? null : ['d' => $d, 'n' => $n];
+}
+
+// ===== avaliação do semestre (4.35) =====
+// Um formulário por plano. Quem responde não tem conta: a resposta é anônima e fica ligada só a um código do aparelho.
+// Só professores do plano e a administração veem as respostas; nada disso sai na visão pública nem na troca entre instalações.
+function av_can(PDO $p, int $doc): bool {
+    $m = me($p);
+    if (!$m) return false;
+    if (!empty($m['adm'])) return true;
+    $s = $p->prepare('SELECT json FROM docs WHERE id=? AND deleted_at IS NULL'); $s->execute([$doc]);
+    $j = $s->fetchColumn();
+    if ($j === false) return false;
+    return can_edit($p, (string)$j) || in_array((int)$m['id'], edit_pu((string)$j), true);
+}
+// plano do formulário para quem pode ser anônimo: só vale se o plano pedido é visível sem login (aberto a todos); senão, fechado
+function av_pub_id(PDO $p): int {
+    $req = (int)($_GET['p'] ?? 0);
+    $id = pid($p, !me($p));
+    if (!me($p) && $req > 0 && $id !== $req) return 0;
+    return $id;
+}
+function av_row(PDO $p, int $doc): array {
+    $s = $p->prepare('SELECT * FROM aval WHERE doc_id=?'); $s->execute([$doc]);
+    $r = $s->fetch();
+    if (!$r) return ['open' => 0, 'w' => 25, 'items' => [], 'intro' => '', 'dec' => new stdClass(), 'opened_at' => null];
+    return ['open' => (int)$r['open'], 'w' => (int)$r['w'], 'items' => json_decode((string)$r['items'], true) ?: [], 'intro' => (string)$r['intro'],
+            'dec' => json_decode((string)$r['dec'], true) ?: new stdClass(), 'opened_at' => $r['opened_at'] === null ? null : (int)$r['opened_at']];
+}
+function av_items($in): array {
+    $o = []; $seen = [];
+    if (!is_array($in)) return $o;
+    foreach ($in as $x) {
+        if (!is_array($x)) continue;
+        $k = substr(preg_replace('/[^A-Za-z0-9_-]/', '', (string)($x['k'] ?? '')), 0, 64);
+        if ($k === '' || isset($seen[$k])) continue;
+        $seen[$k] = 1;
+        $o[] = ['k' => $k, 't' => cut((string)($x['t'] ?? ''), 160), 'g' => substr(preg_replace('/[^A-Za-z0-9_-]/', '', (string)($x['g'] ?? '')), 0, 30), 'gl' => cut((string)($x['gl'] ?? ''), 40), 'comp' => !empty($x['comp'])];
+        if (count($o) >= 300) break;
+    }
+    return $o;
 }
 
 // ===== agenda em .ics (assinatura no calendário) =====
@@ -975,6 +1018,94 @@ switch ($_GET['a'] ?? '') {
     case 'public': // leitura sem login
         shared_out($p, !me($p));
 
+    case 'aval_state': // público: só diz se o formulário deste plano está aberto (para o ícone do menu)
+        $id = av_pub_id($p);
+        $r = $id ? av_row($p, $id) : ['open' => 0];
+        out(['open' => (int)$r['open'] === 1 && count($r['items'] ?? []) > 0, 'id' => $id]);
+
+    case 'aval_form': // público: o formulário, se estiver aberto
+        $id = av_pub_id($p);
+        $r = $id ? av_row($p, $id) : ['open' => 0];
+        if ((int)$r['open'] !== 1 || !$r['items']) out(['open' => false]);
+        $s = $p->prepare('SELECT label FROM docs WHERE id=?'); $s->execute([$id]);
+        out(['open' => true, 'id' => $id, 'label' => (string)$s->fetchColumn(), 'intro' => $r['intro'], 'items' => $r['items']]);
+
+    case 'aval_send': // público: uma resposta por aparelho (reenviar substitui a anterior, enquanto o formulário estiver aberto)
+        need_post();
+        $id = av_pub_id($p);
+        $r = $id ? av_row($p, $id) : ['open' => 0];
+        if ((int)$r['open'] !== 1 || !$r['items']) fail('closed', 403);
+        $b = body();
+        $tok = (string)($b['tok'] ?? '');
+        if (!preg_match('/^[A-Za-z0-9_-]{16,64}$/', $tok)) fail('bad_request', 422);
+        $ok = []; foreach ($r['items'] as $it) $ok[$it['k']] = 1;
+        $in = is_array($b['ans'] ?? null) ? $b['ans'] : [];
+        $ans = [];
+        foreach ($in as $k => $a) {
+            if (!isset($ok[(string)$k]) || !is_array($a)) continue;
+            $v = (int)($a['a'] ?? 0); if ($v < 0 || $v > 5) $v = 0;
+            $c = (string)($a['c'] ?? ''); if (!in_array($c, ['l', 'a', 'p'], true)) $c = '';
+            $t = cut((string)($a['t'] ?? ''), 400);
+            if ($v || $c !== '' || $t !== '') $ans[(string)$k] = ['a' => $v, 'c' => $c, 't' => $t];
+        }
+        if (!$ans) fail('empty', 422);
+        $n = $p->prepare('SELECT COUNT(*) FROM aval_r WHERE doc_id=?'); $n->execute([$id]);
+        $ex = $p->prepare('SELECT id FROM aval_r WHERE doc_id=? AND tok=?'); $ex->execute([$id, $tok]);
+        $eid = $ex->fetchColumn();
+        if ($eid === false && (int)$n->fetchColumn() >= 3000) fail('too_many', 429);
+        $js = json_encode($ans, JSON_UNESCAPED_UNICODE);
+        if ($eid !== false) $p->prepare('UPDATE aval_r SET ans=?, at=? WHERE id=?')->execute([$js, time(), $eid]);
+        else $p->prepare('INSERT INTO aval_r(doc_id,tok,at,ans) VALUES(?,?,?,?)')->execute([$id, $tok, time(), $js]);
+        out(['ok' => true, 'replaced' => $eid !== false]);
+
+    case 'aval_get': // professores do plano e administração: configuração, respostas e decisões
+        $id = pid($p, false);
+        if (!$id || !av_can($p, $id)) fail(me($p) ? 'forbidden' : 'unauthorized', me($p) ? 403 : 401);
+        $r = av_row($p, $id);
+        $s = $p->prepare('SELECT id, at, ans FROM aval_r WHERE doc_id=? ORDER BY id'); $s->execute([$id]);
+        $rs = array_map(fn($x) => ['id' => (int)$x['id'], 'at' => (int)$x['at'], 'ans' => json_decode((string)$x['ans'], true) ?: new stdClass()], $s->fetchAll());
+        out(['open' => (int)$r['open'] === 1, 'w' => $r['w'], 'items' => $r['items'], 'intro' => $r['intro'], 'dec' => $r['dec'], 'opened_at' => $r['opened_at'], 'rs' => $rs, 'id' => $id]);
+
+    case 'aval_cfg': // professores do plano e administração: itens, peso, texto de abertura e abrir/fechar
+        need_post();
+        $b = body();
+        $id = pid($p, false);
+        if (!$id || !av_can($p, $id)) fail('forbidden', 403);
+        $r = av_row($p, $id);
+        $items = array_key_exists('items', $b) ? av_items($b['items']) : $r['items'];
+        $w = array_key_exists('w', $b) ? max(0, min(100, (int)$b['w'])) : $r['w'];
+        $intro = array_key_exists('intro', $b) ? cut((string)$b['intro'], 600) : $r['intro'];
+        $open = array_key_exists('open', $b) ? (empty($b['open']) ? 0 : 1) : $r['open'];
+        if ($open === 1 && !$items) fail('no_items', 422);
+        $oa = $open === 1 && (int)$r['open'] !== 1 ? time() : $r['opened_at'];
+        $p->prepare('INSERT INTO aval(doc_id,open,w,items,intro,dec,opened_at,updated_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(doc_id) DO UPDATE SET open=excluded.open, w=excluded.w, items=excluded.items, intro=excluded.intro, opened_at=excluded.opened_at, updated_at=excluded.updated_at')
+          ->execute([$id, $open, $w, json_encode($items, JSON_UNESCAPED_UNICODE), $intro, json_encode($r['dec'], JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT), $oa, time()]);
+        out(['ok' => true, 'open' => $open === 1, 'w' => $w, 'items' => $items, 'intro' => $intro]);
+
+    case 'aval_dec': // decisão sobre um bloco: pend (volta à fila), guard, inc ou nao
+        need_post();
+        $b = body();
+        $id = pid($p, false);
+        if (!$id || !av_can($p, $id)) fail('forbidden', 403);
+        $k = substr(preg_replace('/[^A-Za-z0-9_-]/', '', (string)($b['k'] ?? '')), 0, 64);
+        $st = (string)($b['st'] ?? '');
+        if ($k === '' || !in_array($st, ['pend', 'guard', 'inc', 'nao'], true)) fail('bad_request', 422);
+        $r = av_row($p, $id);
+        $d = is_array($r['dec']) ? $r['dec'] : [];
+        if ($st === 'pend') unset($d[$k]);
+        else $d[$k] = ['st' => $st, 'w' => max(0, min(100, (int)($b['w'] ?? $r['w']))), 'at' => time()];
+        $p->prepare('INSERT INTO aval(doc_id,open,w,items,intro,dec,opened_at,updated_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(doc_id) DO UPDATE SET dec=excluded.dec, updated_at=excluded.updated_at')
+          ->execute([$id, $r['open'], $r['w'], json_encode($r['items'], JSON_UNESCAPED_UNICODE), $r['intro'], json_encode($d, JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT), $r['opened_at'], time()]);
+        out(['ok' => true, 'dec' => $d ?: new stdClass()]);
+
+    case 'aval_rdel': // apaga uma resposta (abuso ou engano)
+        need_post();
+        $b = body();
+        $id = pid($p, false);
+        if (!$id || !av_can($p, $id)) fail('forbidden', 403);
+        $p->prepare('DELETE FROM aval_r WHERE id=? AND doc_id=?')->execute([(int)($b['id'] ?? 0), $id]);
+        out(['ok' => true]);
+
     case 'presence': // sinal de presença (a cada ~20 s): grava onde a pessoa está e devolve quem mais está no mesmo plano
         need_post();
         $u = uid();
@@ -1144,6 +1275,7 @@ switch ($_GET['a'] ?? '') {
         foreach ($ids as $i) {
             $p->prepare('DELETE FROM versions WHERE doc_id=?')->execute([(int)$i]);
             $p->prepare('DELETE FROM docs WHERE id=? AND deleted_at IS NOT NULL')->execute([(int)$i]);
+            if (!$p->query('SELECT 1 FROM docs WHERE id=' . (int)$i)->fetchColumn()) { $p->prepare('DELETE FROM aval WHERE doc_id=?')->execute([(int)$i]); $p->prepare('DELETE FROM aval_r WHERE doc_id=?')->execute([(int)$i]); }
         }
         $p->exec('COMMIT');
         out(['ok' => true, 'n' => count($ids)]);

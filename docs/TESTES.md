@@ -52,6 +52,13 @@ Marque o que a sua mudança pode ter afetado. Para mudanças em horas, faça sem
 - [ ] Aba Aulas, botão "Roteiro em PDF": abre a impressão com cabeçalho, logo (se houver) e "página X de Y".
 - [ ] Um bloco composto longo não deixa a primeira página em branco.
 
+**D2. Avaliação do semestre (quando mexer nela)**
+- [ ] Logado, o ícone discreto do menu abre o painel; escolher itens, salvar, abrir: aparecem o link e o QR code (leia o QR com o celular).
+- [ ] Sem login (janela anônima): o ícone aparece enquanto está aberto, o formulário lista os itens, o envio funciona e reenviar substitui.
+- [ ] Respostas: a tabela mostra qualquer n; decidir "incorporar" cria a seção "Visão dos estudantes" no bloco (edição completa) e o indicador combinado usa o peso.
+- [ ] Fechar o formulário: o ícone some para quem não entrou e o envio é recusado.
+- [ ] Sem login, a leitura pública do plano não traz `ev`, `np` nem respostas.
+
 **D. Servidor (quando mexer no `api.php`)**
 - [ ] `php -l api.php` sem erros.
 - [ ] Entrar, criar plano, salvar, recarregar.

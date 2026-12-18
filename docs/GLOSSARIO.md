@@ -52,6 +52,7 @@ O plano é guardado como um objeto JSON. No código ele se chama **`S`** (de *st
 | `dt` | no bloco Distinção, a palavra da distinção (sem o `#`) |
 | `refId` | no bloco Referência, qual referência de `S.refs` ele mostra |
 | `rv` | **registros** após a aula (não saem para quem não entrou nem para a rede) |
+| `np`, `ev` | **nota do professor** (1 a 5) e **visões dos estudantes** incorporadas da avaliação do semestre (não saem para quem não entrou nem para a rede) |
 | `resp`, `conv` | responsáveis e professor convidado |
 | `tg` | marcadores ligados ao bloco |
 

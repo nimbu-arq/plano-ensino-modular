@@ -65,6 +65,8 @@ Campos dos blocos de atividade (os tipos de `isAct`: todos os de aula, mais `cai
 | `fmt`, `gsz`, `av`, `pts` | Só prática: individual ou grupo, tamanho do grupo, avaliativa, pontos |
 | `tg` | Etiquetas e objetivos marcados (ids de `info.tags`) |
 | `rv` | Registros após a aula |
+| `np` | Nota do professor (1 a 5) para o aprendizado, usada no indicador combinado da avaliação do semestre (não sai na visão pública) |
+| `ev` | Visões dos estudantes incorporadas pela equipe: lista de `{s semestre, n respostas, ap média, c {l,a,p}, w peso %, t texto, d data, f formulário}` (não sai na visão pública nem na rede) |
 | `anx` | Anexos (`k` tipo, `t` título, `u` endereço, `priv` privado) |
 | `su`, `sj` | Etapa de um bloco composto: `su` = id do cabeçalho; `sj` = grupo |
 | `cp` | Bloco composto antigo (variações e etapas internas) |
@@ -92,6 +94,8 @@ Arquivo `data/plano.sqlite`, criado sozinho (`db()` em `api.php`). Todas as tabe
 | `cols` | Coleções de blocos | `id`, `name`, `descr`, `color`, `items` (JSON: `{d: plano, n: bloco}`), `by_id`, `shared` |
 | `refbase` | Base comum de referências | `id`, `json`, `updated_at`, `updated_by` |
 | `cfg` | Ajustes do sistema | `k`, `v` (cadastro livre, rede de instalações, `nopres_<id>`, chaves) |
+| `aval` | Avaliação do semestre, um formulário por plano | `doc_id`, `open`, `w` (peso padrão, %), `items` (JSON: `{k bloco, t título, g, gl, comp}`), `intro`, `dec` (JSON: decisão por bloco `{st: guard/inc/nao, w, at}`), `opened_at`, `updated_at` |
+| `aval_r` | Respostas da turma (anônimas) | `id`, `doc_id`, `tok` (código aleatório do aparelho; uma resposta por aparelho), `at`, `ans` (JSON por bloco: `a` 1–5, `c` l/a/p, `t` comentário) |
 | `presence` | Quem está em qual plano agora | `user_id`, `doc_id`, `block`, `editing`, `at` (efêmero; linhas com mais de 24 h são apagadas) |
 | `resets` | Links de redefinição de senha | `h` (hash do código), `uid`, `exp` |
 | `attempts` | Tentativas de entrada por IP | `ip`, `at` (limpa a cada 15 min) |
@@ -162,6 +166,13 @@ Arquivo `data/plano.sqlite`, criado sozinho (`db()` em `api.php`). Todas as tabe
 | `logout` | POST | livre | — | Sai. |
 | `load` | GET | login | p (na URL) | Plano completo (estado + versão + id). |
 | `public` | GET | livre | p (na URL) | Leitura sem login: o mesmo plano, sem registros após a aula, mídias/anexos privados nem o usuário que editou (`strip_private`). Sem login, a Oficina e planos marcados como ocultos ficam de fora. |
+| `aval_state` | GET | livre | p (na URL) | Só diz se o formulário da avaliação está aberto (para o ícone do menu). Plano que não é visível sem login: sempre fechado. |
+| `aval_form` | GET | livre | p (na URL) | O formulário aberto: título do plano, texto de abertura e itens (id, título, tipo). |
+| `aval_send` | POST | livre | tok, ans, p (na URL) | Grava a resposta anônima do aparelho (reenviar substitui). Recusa se o formulário estiver fechado; no máximo 3000 respostas por plano. |
+| `aval_get` | GET | equipe do plano | p (na URL) | Configuração, respostas (sem o código do aparelho) e decisões. Equipe = administração e quem pode editar o plano. |
+| `aval_cfg` | POST | equipe do plano | items, w, intro, open | Salva a escolha dos itens, o peso padrão, o texto e abre ou fecha o formulário. |
+| `aval_dec` | POST | equipe do plano | k, st (`pend`, `guard`, `inc`, `nao`), w | Decisão sobre um bloco. A incorporação ao registro é feita no navegador, com o salvamento normal do plano. |
+| `aval_rdel` | POST | equipe do plano | id | Apaga uma resposta. |
 | `presence` | POST | login | ed, bl, p (na URL) | Sinal de presença (a cada ~20 s). Devolve quem mais está no mesmo plano. |
 | `presence_pref` | POST | login | hide | A pessoa escolhe não aparecer para as outras. |
 | `presence_all` | GET | admin | — | Quem esteve ativo na última hora e em qual plano. |
@@ -196,4 +207,4 @@ Arquivo `data/plano.sqlite`, criado sozinho (`db()` em `api.php`). Todas as tabe
 
 ## 5. O que sai para quem não entrou
 
-`public`, `list`, `version`, `refs`, `arq` e `ics` respondem sem login. Em `public`, `strip_private` retira registros após a aula, mídias e anexos privados e o usuário que editou por último; a Oficina e as disciplinas ocultas (`info.priv`) ficam de fora. **Blocos Margem continuam no dado** e são escondidos só na tela (rede) para quem não entrou.
+`public`, `list`, `version`, `refs`, `arq`, `ics`, `aval_state`, `aval_form` e `aval_send` respondem sem login (a avaliação só dá acesso ao formulário, nunca às respostas). Em `public`, `strip_private` retira registros após a aula, mídias e anexos privados e o usuário que editou por último; a Oficina e as disciplinas ocultas (`info.priv`) ficam de fora. **Blocos Margem continuam no dado** e são escondidos só na tela (rede) para quem não entrou.
