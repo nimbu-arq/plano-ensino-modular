@@ -74,6 +74,8 @@ function db(): PDO {
     foreach (['mail' => 'TEXT', 'inst' => 'TEXT', 'role' => 'TEXT', 'affs' => 'TEXT', 'pv' => 'INTEGER NOT NULL DEFAULT 0', 'adm' => 'INTEGER NOT NULL DEFAULT 0', 'teach' => 'INTEGER NOT NULL DEFAULT 0'] as $c => $t)
         if (!in_array($c, $cols, true)) $pdo->exec("ALTER TABLE users ADD COLUMN $c $t");
     $pdo->exec('CREATE TABLE IF NOT EXISTS resets(h TEXT PRIMARY KEY, uid INTEGER NOT NULL, exp INTEGER NOT NULL)');
+    $ac = array_column($pdo->query('PRAGMA table_info(aval_r)')->fetchAll(), 'name');
+    if ($ac && !in_array('ign', $ac, true)) $pdo->exec('ALTER TABLE aval_r ADD COLUMN ign INTEGER NOT NULL DEFAULT 0');   // resposta marcada como "não considerar"
     // lixeira de planos e histórico de versões
     $cc = array_column($pdo->query('PRAGMA table_info(cols)')->fetchAll(), 'name');
     if ($cc && !in_array('shared', $cc, true)) $pdo->exec('ALTER TABLE cols ADD COLUMN shared INTEGER NOT NULL DEFAULT 0');
@@ -1062,8 +1064,8 @@ switch ($_GET['a'] ?? '') {
         $id = pid($p, false);
         if (!$id || !av_can($p, $id)) fail(me($p) ? 'forbidden' : 'unauthorized', me($p) ? 403 : 401);
         $r = av_row($p, $id);
-        $s = $p->prepare('SELECT id, at, ans FROM aval_r WHERE doc_id=? ORDER BY id'); $s->execute([$id]);
-        $rs = array_map(fn($x) => ['id' => (int)$x['id'], 'at' => (int)$x['at'], 'ans' => json_decode((string)$x['ans'], true) ?: new stdClass()], $s->fetchAll());
+        $s = $p->prepare('SELECT id, at, ans, ign FROM aval_r WHERE doc_id=? ORDER BY id'); $s->execute([$id]);
+        $rs = array_map(fn($x) => ['id' => (int)$x['id'], 'at' => (int)$x['at'], 'ign' => (int)$x['ign'] === 1, 'ans' => json_decode((string)$x['ans'], true) ?: new stdClass()], $s->fetchAll());
         out(['open' => (int)$r['open'] === 1, 'w' => $r['w'], 'items' => $r['items'], 'intro' => $r['intro'], 'dec' => $r['dec'], 'opened_at' => $r['opened_at'], 'rs' => $rs, 'id' => $id]);
 
     case 'aval_cfg': // professores do plano e administração: itens, peso, texto de abertura e abrir/fechar
@@ -1097,6 +1099,14 @@ switch ($_GET['a'] ?? '') {
         $p->prepare('INSERT INTO aval(doc_id,open,w,items,intro,dec,opened_at,updated_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(doc_id) DO UPDATE SET dec=excluded.dec, updated_at=excluded.updated_at')
           ->execute([$id, $r['open'], $r['w'], json_encode($r['items'], JSON_UNESCAPED_UNICODE), $r['intro'], json_encode($d, JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT), $r['opened_at'], time()]);
         out(['ok' => true, 'dec' => $d ?: new stdClass()]);
+
+    case 'aval_rign': // marca ou desmarca uma resposta como "não considerar" (testes)
+        need_post();
+        $b = body();
+        $id = pid($p, false);
+        if (!$id || !av_can($p, $id)) fail('forbidden', 403);
+        $p->prepare('UPDATE aval_r SET ign=? WHERE id=? AND doc_id=?')->execute([!empty($b['ign']) ? 1 : 0, (int)($b['id'] ?? 0), $id]);
+        out(['ok' => true]);
 
     case 'aval_rdel': // apaga uma resposta (abuso ou engano)
         need_post();

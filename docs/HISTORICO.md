@@ -868,3 +868,9 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - As distinções (`#palavra`, `#{várias palavras}`) agora aparecem nas visualizações com a marca de distinção de Spencer-Brown: um traço em cima e um gancho à direita, na cor do texto (não prejudica a leitura em blocos coloridos nem no modo escuro). Continuam em itálico e viram link quando existe o bloco Distinção.
 - Nova vista da rede **distinções**, entre "linha do tempo" e "linhagem": distinções à esquerda (ordenadas por uso, com a marca desenhada), blocos que as usam à direita. Clicar numa distinção destaca seus blocos; clicar de novo solta; clicar num bloco abre o cartão.
 - Não muda o `api.php`: basta enviar o `index.html`.
+
+## 4.37 (18/12/2026) — "não considerar" e apagar respostas do formulário
+
+- Na avaliação do semestre, cada resposta individual ganhou o botão **não considerar** (e **considerar**, para desfazer). A resposta ignorada fica riscada e some das médias, tabelas, análise por tópico e indicador; o contador mostra "N respostas (M ignoradas)". Serve para testes.
+- **Apagar** (já existia) continua para envios por engano; agora a lista de respostas individuais fica aberta depois de cada ação.
+- Servidor: nova coluna `ign` em `aval_r` (criada sozinha) e ação `aval_rign`. **Envie `index.html` e `api.php`.**

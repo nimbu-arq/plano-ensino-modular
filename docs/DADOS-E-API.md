@@ -173,6 +173,7 @@ Arquivo `data/plano.sqlite`, criado sozinho (`db()` em `api.php`). Todas as tabe
 | `aval_cfg` | POST | equipe do plano | items, w, intro, open | Salva a escolha dos itens, o peso padrão, o texto e abre ou fecha o formulário. |
 | `aval_dec` | POST | equipe do plano | k, st (`pend`, `guard`, `inc`, `nao`), w | Decisão sobre um bloco. A incorporação ao registro é feita no navegador, com o salvamento normal do plano. |
 | `aval_rdel` | POST | equipe do plano | id | Apaga uma resposta. |
+| `aval_rign` | POST | equipe do plano | id, ign (0/1) | Marca ou desmarca a resposta como "não considerar" (coluna `ign`); ignoradas ficam fora das estatísticas. |
 | `presence` | POST | login | ed, bl, p (na URL) | Sinal de presença (a cada ~20 s). Devolve quem mais está no mesmo plano. |
 | `presence_pref` | POST | login | hide | A pessoa escolhe não aparecer para as outras. |
 | `presence_all` | GET | admin | — | Quem esteve ativo na última hora e em qual plano. |
