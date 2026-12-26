@@ -1114,6 +1114,16 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
 .ev small{color:inherit!important;font-weight:400;opacity:.9;font-size:.88em;margin-left:3px}.ev.evh{box-shadow:inset 0 0 0 2px var(--t)}
 #psec{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px}#psec .psk{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:14px;margin:0}#psec .psk input{width:auto!important;min-height:0!important;margin:0!important}
 #kvs .kdt{font:italic 600 15px "Archivo",Arial,sans-serif;fill:var(--ink)}#kvs .kdt.h{font-weight:800}#kvs .kdm{fill:none;stroke:var(--ink);stroke-width:2}#kvs .kdn{cursor:pointer}#kvs .kdn.sel .kdm{stroke-width:3.4}#kvs .kdn2{font:600 11px "Archivo",Arial,sans-serif;fill:var(--mute)}
+/* 4.42 cabeçalho compacto: texto menor e sem quebrar a linha */
+header{gap:6px 10px;padding:8px 12px}
+header .hi{min-height:32px}
+#ht{font-size:19px;flex:1 1 150px;min-width:110px;white-space:nowrap;overflow:hidden}
+#ht .hsb{font-size:11px}
+header #planos,nav .hi,nav .hi[aria-selected="true"]{font-size:13.5px}
+header nav{gap:4px}
+@media (min-width:1100px){nav .hi,nav .hi[aria-selected="true"]{padding:0 8px}}
+@media (min-width:1480px) and (max-width:1819px){nav .ng{display:none}}
+@media (min-width:1820px){nav .ng{display:inline-block;margin-left:10px}}
 </style>
 </head>
 <body>
@@ -1133,7 +1143,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <dialog id="udlg">  minha conta e administração (só na versão do servidor)
   Para achar o código de uma janela ou aba, pesquise o id (ex.: "p-aulas") no 1º script. -->
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.41 · atualizada em 26/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.42 · atualizada em 26/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>

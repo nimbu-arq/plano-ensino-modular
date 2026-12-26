@@ -80,6 +80,10 @@ Marque o que a sua mudança pode ter afetado. Para mudanças em horas, faça sem
 - [ ] O registro, as notas e as respostas do formulário não aparecem nessa aba.
 - [ ] A aba original continua logada; "fechar esta aba" fecha a visão.
 
+**C5. Menu superior (4.42)**
+- [ ] Em telas de 1280 px ou mais o menu cabe em uma linha, sem o "+" cair para baixo; o título aparece com reticências se for longo.
+- [ ] Em telas menores o menu passa para duas linhas sem cobrir a rede nem a paleta de ferramentas.
+
 **D. Servidor (quando mexer no `api.php`)**
 - [ ] `php -l api.php` sem erros.
 - [ ] Entrar, criar plano, salvar, recarregar.

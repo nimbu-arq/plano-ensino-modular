@@ -910,3 +910,9 @@ Ajuste da 4.38 na vista **linha do tempo**:
 - Quem está logado ganhou um botão de **olho** no menu superior (ao lado de "minha conta"): **Ver como estudante**. Ele abre **uma nova aba** com a disciplina exatamente como uma pessoa não logada a vê: só a versão pública, sem o que é privado (registro, avaliação dos estudantes, notas), sem editar e com o ícone do formulário só quando ele estiver aberto. A conta continua logada na aba original.
 - A nova aba mostra uma faixa na base ("Visão do estudante") com o botão **fechar esta aba**. O endereço é o da disciplina com `&est=1`, e esse endereço serve também para testar como estudante em qualquer navegador.
 - Servidor: a ação `public` aceita `est=1` e, nesse caso, devolve sempre a versão pública mesmo com sessão ativa. **Envie `index.html` e `api.php`.**
+
+## 4.42 (26/12/2026) — menu superior compacto
+
+- O menu superior estourava e o botão "+" caía para a segunda linha, ficando sobre a paleta de ferramentas da rede. Agora o texto do menu é menor (13,5 px), com menos espaço entre os botões, e o título da disciplina fica numa linha só, com reticências quando não cabe.
+- Os rótulos "montar", "ver" e "entregar" só aparecem em telas bem largas (a partir de 1820 px de largura); entre 1480 e 1819 px somem para dar lugar ao título.
+- Em larguras de 1280 px ou mais o menu cabe em uma linha. Abaixo disso os botões passam para uma segunda linha, sem sobrepor a rede. Só CSS, `api.php` não muda.
