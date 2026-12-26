@@ -895,3 +895,12 @@ Só a vista **linha do tempo** da rede mudou; as outras vistas e os dados do pla
 - **Agenda** (mês e lista): chip em negrito com contorno "entrega: título", também em dias sem aula.
 - **Arquivo .ics** (assinatura de calendário): cada entrega vira um evento de dia inteiro "Entrega · título".
 - Cartões dos blocos e janela do bloco mostram "Entrega: dd/mm/aaaa". O campo é guardado como `ent` (texto AAAA-MM-DD) no bloco; o `api.php` não muda, basta enviar o `index.html`.
+
+## 4.40 (26/12/2026) — linha do tempo: barras só para o que dura, pontos para o que é pontual
+
+Ajuste da 4.38 na vista **linha do tempo**:
+
+- Blocos com **mais de uma aula** viram uma **barra colorida** que percorre da primeira à última aula, com a ponta arredondada e um ponto claro em cada aula em que o bloco de fato acontece (útil quando as aulas não são seguidas). O título fica à direita da barra.
+- Blocos com **uma aula** (ou sem aula) voltam a ser um **ponto** colorido na coluna da aula, com o título ao lado.
+- As setas das relações saem e chegam nas pontas das barras ou nos pontos; o destaque ao clicar acompanha a forma (anel redondo no ponto, anel em pílula na barra).
+- Datas, meses, carga por aula, "hoje" e a escala "legível / ver tudo" da 4.38 continuam iguais. Não muda o `api.php`.
