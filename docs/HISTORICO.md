@@ -887,3 +887,11 @@ Só a vista **linha do tempo** da rede mudou; as outras vistas e os dados do pla
 - **Setas** das relações saem da ponta de uma barra e chegam na outra; quando as barras se sobrepõem na horizontal, a seta vai por cima ou por baixo.
 - **Escala** nos ajustes da vista: "legível" (padrão, abre no início do semestre com texto de tamanho confortável; arraste ou use a roda para andar) e "ver tudo" (cabe o semestre inteiro na tela).
 - Não muda o `api.php`: basta enviar o `index.html`.
+
+## 4.39 (26/12/2026) — data de entrega nas atividades
+
+- Cada atividade ganhou o campo opcional **Data de entrega** (em "quando e onde" do bloco). A data é livre: vale para atividades sem tempo em aula e para datas depois do fim das aulas ou da duração da atividade.
+- **Cronograma do plano de ensino**: a entrega aparece em **negrito** ("Entrega: título"). Se a data é de uma aula, entra na linha dessa aula; se cai em outro dia, ganha uma linha própria na ordem das datas, com leve destaque.
+- **Agenda** (mês e lista): chip em negrito com contorno "entrega: título", também em dias sem aula.
+- **Arquivo .ics** (assinatura de calendário): cada entrega vira um evento de dia inteiro "Entrega · título".
+- Cartões dos blocos e janela do bloco mostram "Entrega: dd/mm/aaaa". O campo é guardado como `ent` (texto AAAA-MM-DD) no bloco; o `api.php` não muda, basta enviar o `index.html`.

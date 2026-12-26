@@ -68,6 +68,12 @@ Marque o que a sua mudança pode ter afetado. Para mudanças em horas, faça sem
 - [ ] Nos textos (aulas, resumo, plano, cartões) as distinções aparecem em itálico, com traço em cima e gancho à direita; no modo escuro e na impressão continuam legíveis.
 - [ ] Avaliação do semestre → respostas individuais: "não considerar" tira a resposta das médias e "considerar" devolve; "apagar" remove.
 
+**C3. Data de entrega (4.39)**
+- [ ] Na janela do bloco, "Data de entrega" salva e, ao apagar a data, o campo fica vazio.
+- [ ] Plano de ensino → cronograma: entrega numa data de aula aparece em negrito na linha da aula; em outro dia, em linha própria.
+- [ ] Uma atividade sem aula e com entrega aparece no cronograma e na agenda (mês e lista).
+- [ ] O .ics traz um evento "Entrega · título" por entrega.
+
 **D. Servidor (quando mexer no `api.php`)**
 - [ ] `php -l api.php` sem erros.
 - [ ] Entrar, criar plano, salvar, recarregar.

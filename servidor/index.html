@@ -710,6 +710,7 @@ h2 .hlp,h3 .hlp{vertical-align:4px}
 .agh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .agh h2{margin:0 8px;flex:1;min-width:150px}
 .agv{display:inline-flex}
+#agenda .ev.ent{font-weight:800;box-shadow:inset 0 0 0 2px var(--ink)}.nme{color:var(--ink)}.dt tr.en td{background:rgba(230,59,39,.07)}
 #agenda .cg{gap:0;border-left:1px solid var(--bd);border-top:1px solid var(--bd)}
 #agenda .cw{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);text-align:center;padding:4px}
 .ac{min-height:118px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:4px;display:flex;flex-direction:column;gap:2px;background:var(--panel);min-width:0}
@@ -1232,7 +1233,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <dialog id="udlg">  minha conta e administração (só na versão do servidor)
   Para achar o código de uma janela ou aba, pesquise o id (ex.: "p-aulas") no 1º script. -->
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.38 · atualizada em 26/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.39 · atualizada em 26/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1693,6 +1694,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
     <div class="ag" id="ag" hidden></div>
     <div id="g-pa" hidden></div>
     <label>Módulo pedagógico<select id="f-mod"></select></label>
+    <label id="l-ent">Data de entrega <small class="mute">(opcional; vale mesmo sem tempo em aula ou depois das aulas)</small><input type="date" id="f-ent"></label>
     <div class="row"><label>Local<select id="f-lug"><option value="sala">Em sala</option><option value="ext">Externo</option></select></label><label id="l-lugt">Onde<input id="f-lugt" maxlength="80" placeholder="ex.: Museu de Arte da Pampulha"></label></div>
     </details>
     <details class="fsd" id="fs-tg"><summary><span>objetivos e etiquetas</span><small id="sm-tg"></small></summary><div id="tg-l" class="tgl"></div><input id="tg-n" maxlength="120" placeholder="nova etiqueta (Enter para criar e marcar)" aria-label="Nova etiqueta"></details>
@@ -2057,7 +2059,7 @@ function fill(el,n0){let n=n0;const cvw=n0.cp?cpView(n0):null;if(cvw)n=cvw;
     else if(n.type==="comentario")h+=n.desc?'<div class="nd cmx">'+md(n.desc)+'</div>':'<p class="nd cmx mute">Toque no lápis para escrever.</p>';
     else if(n.type==="dist"){const o=distincoes().find(x=>x.w===(n.dt||"").toLowerCase()),u=o?o.n:0;h+=(n.desc?'<p class="nd dfx">'+esc(plain(n.desc))+'</p>':'<p class="nd dfx mute">Sem definição ainda.</p>')+'<div class="nm">'+(u?'usada '+u+'×':'ainda não usada nos textos')+'</div>'}
     else if(n.type==="ref"){const r=S.refs.find(x=>x.id===n.refId);h+=r?'<div class="nm">'+esc(RT[r.tipo].n)+'</div><p class="nd">'+esc(refShort(r))+'</p>':(n.desc?'<p class="nd">'+esc(n.desc)+'</p>':'')}
-    else h+=(n.lug==="ext"?'<div class="nm">'+esc(ondeT(n))+'</div>':'')+'<div class="nm nmo">'+esc(e.mod||"Sem módulo")+'</div><div class="nm">'+hTag(e)+(n0.su?stAulTxt(n0):(n.aulas.length?' · '+fmtA(n.aulas).toLowerCase():''))+(n.type==="pratica"&&n.av?'<span class="kav"> · avaliativa</span>':'')+'</div>'+(fmtTag(n)?'<div class="nm ntx">'+esc(fmtTag(n).toLowerCase())+'</div>':'')+(respTxt(n)?'<div class="nm nrs">Resp.: '+esc(respTxt(n))+'</div>':'')+genLine(n0)+(n.cp?(n.__k?'':'<div class="nm">'+esc(cpChosen(n).map(x=>x.v.type==="caixa"?"? ? ?":x.v.title).join(" → "))+'</div>')+(cpMin(n)>n.dur*60+0.5?'<div class="nm"><b>⚠ passa '+fmtMin(cpMin(n)-n.dur*60)+' da interface</b></div>':''):'')+(n.type==="sintegracao"?'<a class="sxl" href="'+esc(n.surl||SXURL)+'" target="_blank" rel="noopener" title="Abrir a ferramenta de sintegração">abrir a sintegração ↗</a>':'')+(ntags(n).length?'<div class="ntg">'+ntags(n).map(t=>'<span'+(t.k==="obj"?' class="tgo"':'')+'>'+esc(t.n.length>34?t.n.slice(0,32)+"…":t.n)+'</span>').join("")+'</div>':'')+((n.sint||n.desc)?'<p class="nd">'+esc(plain(n.sint||n.desc))+'</p>':'')+((n.anx||[]).filter(a=>!(isRO()&&a.priv)).length?'<div class="att">'+n.anx.map((a,i)=>isRO()&&a.priv?'':'<button type="button" data-ax="'+esc(n.id)+'#'+i+'" title="'+esc((a.t||'')+(a.priv?' · só para quem está logado':''))+'">'+MK[a.k].i+' '+esc(a.t||MK[a.k].n)+(a.priv?' <i class="lk">●</i>':'')+'</button>').join('')+'</div>':'');
+    else h+=(n.lug==="ext"?'<div class="nm">'+esc(ondeT(n))+'</div>':'')+(n.ent&&n.type!=="margem"?'<div class="nm nme"><b>Entrega: '+esc(n.ent.slice(8,10)+"/"+n.ent.slice(5,7)+"/"+n.ent.slice(0,4))+'</b></div>':'')+'<div class="nm nmo">'+esc(e.mod||"Sem módulo")+'</div><div class="nm">'+hTag(e)+(n0.su?stAulTxt(n0):(n.aulas.length?' · '+fmtA(n.aulas).toLowerCase():''))+(n.type==="pratica"&&n.av?'<span class="kav"> · avaliativa</span>':'')+'</div>'+(fmtTag(n)?'<div class="nm ntx">'+esc(fmtTag(n).toLowerCase())+'</div>':'')+(respTxt(n)?'<div class="nm nrs">Resp.: '+esc(respTxt(n))+'</div>':'')+genLine(n0)+(n.cp?(n.__k?'':'<div class="nm">'+esc(cpChosen(n).map(x=>x.v.type==="caixa"?"? ? ?":x.v.title).join(" → "))+'</div>')+(cpMin(n)>n.dur*60+0.5?'<div class="nm"><b>⚠ passa '+fmtMin(cpMin(n)-n.dur*60)+' da interface</b></div>':''):'')+(n.type==="sintegracao"?'<a class="sxl" href="'+esc(n.surl||SXURL)+'" target="_blank" rel="noopener" title="Abrir a ferramenta de sintegração">abrir a sintegração ↗</a>':'')+(ntags(n).length?'<div class="ntg">'+ntags(n).map(t=>'<span'+(t.k==="obj"?' class="tgo"':'')+'>'+esc(t.n.length>34?t.n.slice(0,32)+"…":t.n)+'</span>').join("")+'</div>':'')+((n.sint||n.desc)?'<p class="nd">'+esc(plain(n.sint||n.desc))+'</p>':'')+((n.anx||[]).filter(a=>!(isRO()&&a.priv)).length?'<div class="att">'+n.anx.map((a,i)=>isRO()&&a.priv?'':'<button type="button" data-ax="'+esc(n.id)+'#'+i+'" title="'+esc((a.t||'')+(a.priv?' · só para quem está logado':''))+'">'+MK[a.k].i+' '+esc(a.t||MK[a.k].n)+(a.priv?' <i class="lk">●</i>':'')+'</button>').join('')+'</div>':'');
   }
   el.classList.toggle("p",n.type==="param");el.classList.toggle("cpx",!!n.cp);el.classList.toggle("hx",hxOn(n0));el.classList.toggle("cxk",n.type==="cxok");el.classList.toggle("cm",n.type==="comentario");el.classList.toggle("md",n.type==="midia");el.classList.toggle("gh",!!n.gh);
   el.style.width=n.w?n.w+"px":"";el.style.height=n.h?n.h+"px":"";el.style.minHeight="";
@@ -2793,12 +2795,12 @@ document.querySelectorAll(".hmi[data-for]").forEach(w=>w.addEventListener("input
 function sync(){
   hmShow("f-dur");hmShow("f-dfo");hmShow("f-min");hmShow("f-max");hmShow("f-step");
   const t=$("#f-tipo").value;
-  $("#g-act").hidden=!isAct({type:t});$("#l-lugt").hidden=$("#f-lug").value!=="ext";$("#l-sint").hidden=!isAct({type:t});$("#g-par").hidden=t!=="param";$("#g-rng").hidden=$("#f-pf").value!=="dur";
+  $("#g-act").hidden=!isAct({type:t});$("#l-lugt").hidden=$("#f-lug").value!=="ext";$("#l-ent").hidden=!isAct({type:t})||t==="margem";$("#l-sint").hidden=!isAct({type:t});$("#g-par").hidden=t!=="param";$("#g-rng").hidden=$("#f-pf").value!=="dur";
   $("#g-pr").hidden=t!=="pratica";$("#l-surl").hidden=t!=="sintegracao";{const cx=t==="caixa";$("#fs-bx").hidden=!cx;["#l-desc","#fs-ax","#fs-tg"].forEach(q=>{const x=$(q);if(x)x.hidden=cx});$("#fs-rv").hidden=cx||!editId;if(cx)$("#l-sint").hidden=true;if(cx)bxDraw()}$("#f-surl").disabled=t!=="sintegracao";$("#g-resp").hidden=!["expositiva","drops","visita","orientacao","discussao","evento","sintegracao"].includes(t);
   $("#l-gsz").hidden=$("#f-fmt").value!=="grupo";$("#l-pts").hidden=$("#f-av").value!=="sim";
   {const mg=t==="margem";const dv=$("#f-dfo").closest("div");if(dv)dv.toggleAttribute("data-mg",mg);["#fs-or","#fs-tg","#fs-rv","#fs-ax","#fs-dt","#l-desc","#l-sint","#f-mod","#f-lug","#f-dch","#f-colw",".rcs"].forEach(q=>{const x=$(q);if(!x)return;const w=q==="#f-mod"?x.closest("label"):q==="#f-lug"?x.closest(".row"):x;if(w)w.toggleAttribute("data-mg",mg)});$("#f-aulas").placeholder=mg?"uma aula, ex.: 3":"ex.: 1-3, 7"}
   setTimeout(()=>{paRender();agDates();fsSum()},0);
-  ["#g-act","#g-pr","#g-resp","#l-lugt","#l-sint","#g-par","#g-rng","#l-gsz","#l-pts"].forEach(q=>{const el=$(q),off=!!el.closest("[hidden]");el.querySelectorAll("input,select,textarea").forEach(x=>{x.disabled=off})});
+  ["#g-act","#g-pr","#g-resp","#l-lugt","#l-ent","#l-sint","#g-par","#g-rng","#l-gsz","#l-pts"].forEach(q=>{const el=$(q),off=!!el.closest("[hidden]");el.querySelectorAll("input,select,textarea").forEach(x=>{x.disabled=off})});
   $("#g-mid").hidden=t!=="midia";if(t==="midia")setTimeout(miShow,0);$("#l-sint").hidden=$("#l-sint").hidden||t==="midia"||t==="caixa";{const dd=t==="dist";$("#g-dt").hidden=!dd;$("#f-titulo").required=!dd;$("#f-titulo").closest("label").hidden=dd;if(dd){$("#fs-rv").hidden=true;["#fs-tg","#fs-ax"].forEach(q=>{const x=$(q);if(x)x.hidden=true})}}{const fw=$("#f-fxw");if(fw)fw.hidden=!window.__api||!window.__fedOn||!(isAct({type:t})||t==="dist")}distChips();$("#l-desc").firstChild.nodeValue=t==="dist"?"Definição":t==="midia"?"Legenda ou comentário":t==="ref"?"Referência (autor, título, ano, link)":t==="param"?"Observação":t==="comentario"?"Anotação":"Descrição da atividade";
 }
 $("#f-tipo").innerHTML=Object.keys(T).filter(k=>k!=="ref"&&k!=="drops"&&k!=="cxok"&&k!=="param").map(k=>'<option value="'+k+'">'+T[k].n+'</option>').join("");
@@ -2811,7 +2813,7 @@ function openDlg(id,pre){
   editId=id;armDel=false;
   const n=id?byId(id):Object.assign({type:"expositiva",title:"",desc:"",dur:2,dfo:0,mod:"",local:"em",aulas:[],pf:"dur",pmin:0.5,pmax:8,pstep:0.5,ni:1,no:1},pre||{});
   $("#dtit").textContent=id?"Editar bloco":"Novo bloco";
-  $("#f-tipo").value=tyS(n.type);$("#f-surl").value=n.surl||SXURL;bxTmp=JSON.parse(JSON.stringify(n.bx||{pr:"lac"}));$("#f-titulo").value=n.title;$("#f-desc").value=n.desc||"";$("#f-lug").value=n.lug||(n.dest?"ext":"sala");$("#f-lugt").value=n.lugt||n.dest||"";$("#f-sint").value=n.sint||"";$("#f-fmt").value=n.fmt||"ind";$("#f-gsz").value=n.gsz||3;$("#f-av").value=n.av?"sim":"nao";$("#f-pts").value=n.pts==null?1:n.pts;
+  $("#f-tipo").value=tyS(n.type);$("#f-surl").value=n.surl||SXURL;bxTmp=JSON.parse(JSON.stringify(n.bx||{pr:"lac"}));$("#f-titulo").value=n.title;$("#f-desc").value=n.desc||"";$("#f-lug").value=n.lug||(n.dest?"ext":"sala");$("#f-lugt").value=n.lugt||n.dest||"";$("#f-ent").value=n.ent||"";$("#f-sint").value=n.sint||"";$("#f-fmt").value=n.fmt||"ind";$("#f-gsz").value=n.gsz||3;$("#f-av").value=n.av?"sim":"nao";$("#f-pts").value=n.pts==null?1:n.pts;
   {const pl=profs(),sel=n.resp||[];$("#rs").innerHTML=(pl.length?'':'<small class="mute">Cadastre os professores na aba Disciplina.</small>')+pl.concat(sel.filter(x=>!pl.includes(x))).map(p=>'<label class="ck"><input type="checkbox" data-r value="'+esc(p)+'"'+(sel.includes(p)?' checked':'')+'><span>'+esc(p)+'</span></label>').join("");$("#f-conv").value=n.conv||""}$("#f-dur").value=n.dur==null?2:n.dur;$("#f-dfo").value=n.dfo||0;
   tgTmp=new Set((n.tg||[]).filter(x=>tgBy(x)));tgDraw();$("#tg-n").value="";rvTmp=(n.rv||[]).slice();rvSel=null;$("#rv-t").value="";rvDraw();evTmp=(n.ev||[]).map(x=>Object.assign({},x));npTmp=+n.np||0;try{evDraw()}catch(e){}$("#fs-rv").hidden=!id;
   $("#f-mod").innerHTML='<option value="">Sem módulo</option>'+S.info.mods.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join("");
@@ -2846,7 +2848,7 @@ $("#frm").addEventListener("submit",()=>{
   if(!$("#f-fxw").hidden)v.fx=$("#f-fx").checked?1:0;
   if(!v.title)return;
   const o=editId?byId(editId):null;
-  if(isAct({type:t})){v.um=UM;S.info.um=UM;v.local="em";v.dfo=Math.max(0,+$("#f-dfo").value||0);v.lug=$("#f-lug").value;v.lugt=v.lug==="ext"?$("#f-lugt").value.trim():"";v.dest=undefined;v.sint=$("#f-sint").value.trim();if(t==="pratica"){v.fmt=$("#f-fmt").value;v.gsz=v.fmt==="grupo"?Math.max(2,+$("#f-gsz").value||2):0;v.av=$("#f-av").value==="sim";v.pts=v.av?Math.max(0,+$("#f-pts").value||0):0}else{v.fmt=v.gsz=v.av=v.pts=undefined}
+  if(isAct({type:t})){v.um=UM;S.info.um=UM;v.local="em";v.dfo=Math.max(0,+$("#f-dfo").value||0);v.ent=t==="margem"?"":($("#f-ent").value||"");v.lug=$("#f-lug").value;v.lugt=v.lug==="ext"?$("#f-lugt").value.trim():"";v.dest=undefined;v.sint=$("#f-sint").value.trim();if(t==="pratica"){v.fmt=$("#f-fmt").value;v.gsz=v.fmt==="grupo"?Math.max(2,+$("#f-gsz").value||2):0;v.av=$("#f-av").value==="sim";v.pts=v.av?Math.max(0,+$("#f-pts").value||0):0}else{v.fmt=v.gsz=v.av=v.pts=undefined}
     if(["expositiva","drops","visita","orientacao","discussao","evento","sintegracao"].includes(t)){v.resp=$$("#rs input[data-r]:checked").map(c=>c.value);{const pl=profs();if(pl.length&&pl.every(x=>v.resp.includes(x))&&v.resp.every(x=>pl.includes(x)))v.resp=[]}v.conv=$("#f-conv").value.trim()}else{v.resp=v.conv=undefined}v.dur=Math.max(0,+$("#f-dur").value||0);v.mod=$("#f-mod").value;v.aulas=$$("#ag input:checked").map(c=>+c.value)}
   if(t==="caixa"){v.bx=Object.assign({},(o&&o.bx)||{},{pr:bxTmp.pr||"lac",or:bxTmp.or||"tudo",ts:!!bxTmp.ts,ty:bxTmp.ty||[],tg:bxTmp.tg||[],w:bxTmp.w,nty:bxTmp.nty,nok:bxTmp.nok});v.title=v.title||"Caixa preta"}
   if(t==="sintegracao"){const u=$("#f-surl").value.trim();v.surl=okUrl(u)?u:SXURL}else if(o&&o.surl)v.surl=undefined;
@@ -3160,7 +3162,7 @@ function roteiro(n){
     const us=outs.filter(x=>isAct(x));if(us.length)h+='<h4>Usada em</h4>'+li(us);
   }else{
     const kv=(k,v)=>v?'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>':"";
-    h+='<p class="cs">'+E(e.mod||"Sem módulo")+(n.gh?' · <b>bloco fantasma: não entra nas contas</b>':'')+'</p>'+(dd?'':'<dl class="kv">')+(dd?'':kv("Tempo em aula",fmtH(hrs([e]).em)+" ("+ha(hrs([e]).em)+" h/a)")+kv("Tempo fora de aula",hrs([e]).fo?fmtH(hrs([e]).fo):"")+kv("Aulas",E(fmtA(n.aulas)+aDates(n.aulas)))+kv("Tempo por aula",E(paOf(n)))+kv("Local",E(ondeT(n)))+(n.type==="sintegracao"?kv("Sintegração",'<a href="'+E(n.surl||SXURL)+'" target="_blank" rel="noopener">abrir a ferramenta ↗</a>'):"")+kv("Responsável",E(respTxt(n)))
+    h+='<p class="cs">'+E(e.mod||"Sem módulo")+(n.gh?' · <b>bloco fantasma: não entra nas contas</b>':'')+'</p>'+(dd?'':'<dl class="kv">')+(dd?'':kv("Tempo em aula",fmtH(hrs([e]).em)+" ("+ha(hrs([e]).em)+" h/a)")+kv("Tempo fora de aula",hrs([e]).fo?fmtH(hrs([e]).fo):"")+kv("Aulas",E(fmtA(n.aulas)+aDates(n.aulas)))+kv("Tempo por aula",E(paOf(n)))+kv("Local",E(ondeT(n)))+(n.ent?kv("Entrega","<b>"+E(dBR(n.ent))+"</b>"):"")+(n.type==="sintegracao"?kv("Sintegração",'<a href="'+E(n.surl||SXURL)+'" target="_blank" rel="noopener">abrir a ferramenta ↗</a>'):"")+kv("Responsável",E(respTxt(n)))
       +(n.type==="pratica"?kv("Formato",n.fmt==="grupo"?"Em grupo ("+(n.gsz||"?")+" pessoas)":"Individual")+kv("Avaliação",n.av?"Avaliativa, vale "+nn(n.pts||0)+" pontos":"Não avaliativa"):"")+'</dl>');
     if(n.sint&&!n.desc)h+='<h4>Síntese</h4>'+md(n.sint);if(n.desc){const ls=n.desc.split("\n").map(x=>x.trim()).filter(Boolean);h+=(n.sint?'<h4>Síntese</h4>'+md(n.sint):'')+'<h4>'+(dd?'Definição':'Roteiro')+'</h4>'+md(n.desc)}
     if(n.cp){const ch=cpChosen(n),vr=cpVar(n);if(ch.length)h+='<h4>Etapas</h4>'+(stIsHead(n)?stSumHTML(n,"stcd"):'');ch.forEach(x=>{const v=x.v,l2=(v.desc||"").split("\n").map(q=>q.trim()).filter(Boolean),vt=ntags(v);
@@ -3367,10 +3369,12 @@ function planoDoc(){
   h+='<h3>6. CRONOGRAMA</h3>';
   const N=+i.total||0,AQ=aulaDates();
   if(N){
-    let r="";const cc=cal(),fimC=cc.fim||AQ[AQ.length-1]||"",hit=x=>{const d=pd(x.a);while(ds(d)<=x.z){if(cc.dias.includes(d.getDay()))return true;d.setDate(d.getDate()+1)}return false},gq=AQ.length?gMarks().filter(x=>x.t!=="aula"&&x.z>=cc.ini&&x.a<=fimC&&hit(x)):[],frow=x=>'<tr class="fr"><td>—</td><td style="white-space:nowrap">'+(x.a===x.z?dBRs(x.a):dBR(x.a).slice(0,5)+' a '+dBR(x.z).slice(0,5))+'</td><td><b>'+LBL[x.t]+'</b>'+(x.n?': '+E(x.n):'')+'</td></tr>';
-    for(let n=1;n<=N;n++){if(AQ[n-1])while(gq.length&&gq[0].a<AQ[n-1])r+=frow(gq.shift());const l=ordAula(n,acts.filter(a=>(a.aulas||[]).includes(n)&&!npIn(n,a.id)));
-      r+='<tr><td>'+n+'</td>'+(AQ.length?'<td style="white-space:nowrap">'+(AQ[n-1]?dBRs(AQ[n-1]):'—')+'</td>':'')+'<td>'+(l.map(a=>E(cpPT(a))).join("<br>")||"—")+'</td></tr>'}
-    while(gq.length)r+=frow(gq.shift());
+    let r="";const EN=acts.filter(a=>a.ent&&a.type!=="margem"&&!npAll(a)),eq=[...new Set(EN.map(a=>a.ent).filter(q=>!AQ.includes(q)))].sort().map(q=>({s:q,L:EN.filter(a=>a.ent===q)})),
+      entTx=L=>"Entrega: "+L.map(a=>E(cpPT(a))).join("; "),entRow=x=>'<tr class="en"><td>—</td>'+(AQ.length?'<td style="white-space:nowrap"><b>'+dBRs(x.s)+'</b></td>':'')+'<td><b>'+entTx(x.L)+(AQ.length?'':' ('+dBR(x.s)+')')+'</b></td></tr>';
+    const cc=cal(),fimC=cc.fim||AQ[AQ.length-1]||"",hit=x=>{const d=pd(x.a);while(ds(d)<=x.z){if(cc.dias.includes(d.getDay()))return true;d.setDate(d.getDate()+1)}return false},gq=AQ.length?gMarks().filter(x=>x.t!=="aula"&&x.z>=cc.ini&&x.a<=fimC&&hit(x)):[],frow=x=>'<tr class="fr"><td>—</td><td style="white-space:nowrap">'+(x.a===x.z?dBRs(x.a):dBR(x.a).slice(0,5)+' a '+dBR(x.z).slice(0,5))+'</td><td><b>'+LBL[x.t]+'</b>'+(x.n?': '+E(x.n):'')+'</td></tr>';
+    for(let n=1;n<=N;n++){if(AQ[n-1]){while(gq.length&&gq[0].a<AQ[n-1])r+=frow(gq.shift());while(eq.length&&eq[0].s<AQ[n-1])r+=entRow(eq.shift())}const l=ordAula(n,acts.filter(a=>(a.aulas||[]).includes(n)&&!npIn(n,a.id)));
+      r+='<tr><td>'+n+'</td>'+(AQ.length?'<td style="white-space:nowrap">'+(AQ[n-1]?dBRs(AQ[n-1]):'—')+'</td>':'')+'<td>'+(()=>{const en=AQ[n-1]&&AQ.indexOf(AQ[n-1])===n-1?EN.filter(a=>a.ent===AQ[n-1]):[],t=l.map(a=>E(cpPT(a))).join("<br>");return (t||(en.length?"":"—"))+(en.length?(t?"<br>":"")+"<b>"+entTx(en)+"</b>":"")})()+'</td></tr>'}
+    while(gq.length)r+=frow(gq.shift());while(eq.length)r+=entRow(eq.shift());
     h+='<div class="tw"><table class="dt cr"><tr><th>Aula</th>'+(AQ.length?'<th>Data</th>':'')+'<th>Atividades</th></tr>'+r+'</table></div>';
   }else h+='<p class="ph">[Defina o total de aulas na aba Disciplina]</p>';
   const sd=acts.filter(a=>!(a.aulas||[]).length);
@@ -3529,6 +3533,7 @@ function agenda(){
   const el=$("#agenda"),c=cal(),A=AD(),E=esc,today=ds(new Date());
   const acts=S.nodes.filter(n=>isAct(n)&&live(n)).map(eff),byA={};
   acts.forEach(a=>(a.aulas||[]).forEach(x=>{(byA[x]=byA[x]||[]).push(a)}));
+  const ENT={};acts.forEach(a=>{if(a.ent&&a.type!=="margem")(ENT[a.ent]=ENT[a.ent]||[]).push(a)});const entChip=a=>'<button class="ev ent" data-ev="'+E(a.id)+'" style="--c:'+col(a.type)+';--t:'+(lum(col(a.type))>.55?"#14161a":"#fff")+'" title="'+E("Entrega · "+a.title)+'">entrega: '+E(a.title)+'</button>';
   $$("[data-agv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.agv===agV));
   $("#ag-prev").hidden=$("#ag-next").hidden=agV!=="mes";$("#ag-nota").textContent="";
   if(!c.ini){$("#ag-tit").textContent="agenda";el.innerHTML='<p class="tot">O calendário ainda não foi definido. Na aba Disciplina, em "calendário de aulas", escolha o início, os dias da semana com aula, os feriados e os dias sem aula.</p>';return}
@@ -3543,19 +3548,19 @@ function agenda(){
     el.innerHTML=monthGrid(agM,(d,inm)=>{const s=ds(d),x=day(s),mx=3;
       return '<div class="ac'+(inm?'':' fo')+(x.m?' x-'+x.m.t:'')+'"><span class="an'+(s===today?' hj':'')+'">'+d.getDate()+'</span>'
         +(x.m?'<span class="al m-'+x.m.t+'" title="'+E(LBL[x.m.t]+(x.m.n?": "+x.m.n:""))+'">'+E(x.m.n||LBL[x.m.t])+'</span>':'')
-        +x.ns.map(k=>{const l=ordAula(k,byA[k]||[]),q=x.ns.length>1?2:mx;return '<button class="aa" data-goau="'+k+'" title="Abrir a aula '+k+' na aba Aulas">aula '+k+hrk(k)+'</button>'+l.slice(0,q).map(a=>chip(a,k,false)).join("")+(l.length>q?'<button class="mais" data-dia="'+s+'">+'+(l.length-q)+' mais</button>':'')}).join("")+'</div>'});
+        +(ENT[s]||[]).map(entChip).join("")+x.ns.map(k=>{const l=ordAula(k,byA[k]||[]),q=x.ns.length>1?2:mx;return '<button class="aa" data-goau="'+k+'" title="Abrir a aula '+k+' na aba Aulas">aula '+k+hrk(k)+'</button>'+l.slice(0,q).map(a=>chip(a,k,false)).join("")+(l.length>q?'<button class="mais" data-dia="'+s+'">+'+(l.length-q)+' mais</button>':'')}).join("")+'</div>'});
   }else{
     $("#ag-tit").textContent="agenda do período";
-    const fimL=c.fim||A.a[A.a.length-1]||c.ini,ks=[...new Set(A.a.concat(Object.keys(c.marks).filter(s=>c.marks[s].t!=="aula"&&s>=c.ini&&s<=fimL)))].sort();
+    const fimL=c.fim||A.a[A.a.length-1]||c.ini,ks=[...new Set(A.a.concat(Object.keys(c.marks).filter(s=>c.marks[s].t!=="aula"&&s>=c.ini&&s<=fimL)).concat(Object.keys(ENT).filter(s=>s>=c.ini)))].sort();
     let h="",lm="";
     ks.forEach(s=>{const d=pd(s),x=day(s),mk=MN[d.getMonth()]+" de "+d.getFullYear();
       if(mk!==lm){lm=mk;h+='<h3 class="lm">'+mk+'</h3>'}
       h+='<div class="lr'+(s<today?' pas':'')+'" id="ag-'+s+'"><div class="ld'+(s===today?' hj':'')+'"><b>'+d.getDate()+'</b><span>'+WD[d.getDay()]+'</span></div><div class="lb">'
         +(x.m?'<span class="al m-'+x.m.t+'">'+E(LBL[x.m.t]+(x.m.n?": "+x.m.n:""))+'</span>':'')
-        +x.ns.map(k=>{const l=ordAula(k,byA[k]||[]);return '<button class="aa" data-goau="'+k+'" title="Abrir a aula '+k+' na aba Aulas">aula '+k+hrk(k)+'</button>'+(l.map(a=>chip(a,k,true)).join("")||'<span class="mute">Nenhuma atividade ligada a esta aula.</span>')}).join("")+'</div></div>'});
+        +(ENT[s]||[]).map(entChip).join("")+x.ns.map(k=>{const l=ordAula(k,byA[k]||[]);return '<button class="aa" data-goau="'+k+'" title="Abrir a aula '+k+' na aba Aulas">aula '+k+hrk(k)+'</button>'+(l.map(a=>chip(a,k,true)).join("")||'<span class="mute">Nenhuma atividade ligada a esta aula.</span>')}).join("")+'</div></div>'});
     el.innerHTML=h||'<p class="tot">Nenhuma data no período.</p>';
   }
-  const sd=Object.keys(byA).map(Number).filter(k=>!A.a[k-1]).sort((a,b)=>a-b),sa=acts.filter(a=>!(a.aulas||[]).length).length;
+  const sd=Object.keys(byA).map(Number).filter(k=>!A.a[k-1]).sort((a,b)=>a-b),sa=acts.filter(a=>!(a.aulas||[]).length&&!(a.ent&&a.type!=="margem")).length;
   $("#ag-nota").textContent=(sd.length?"Aulas com atividades, mas sem data no calendário: "+sd.join(", ")+". ":"")+(sa?sa+" atividade"+(sa>1?"s":"")+" sem aula definida não aparece"+(sa>1?"m":"")+" na agenda.":"");
 }
 $("#agenda").onclick=e=>{
@@ -4015,6 +4020,7 @@ function icsBuild(stamp){const{c,A,d}=icsInfo(),E=icsEsc,nm=S.info.apel||S.info.
   const st=stamp||new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),url=window.__api?location.origin+location.pathname+"?p="+encodeURIComponent(pid):"";
   const acts=S.nodes.filter(n=>isAct(n)&&live(n)).map(eff),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Plano de ensino modular//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH",
     "X-WR-CALNAME:"+E(nm+(S.info.per?" · "+S.info.per:"")),"X-WR-TIMEZONE:"+tz,"X-PUBLISHED-TTL:PT6H","REFRESH-INTERVAL;VALUE=DURATION:PT6H"];
+  acts.filter(a=>a.ent&&a.type!=="margem").forEach(a=>{const nx=pd(a.ent);nx.setDate(nx.getDate()+1);L.push("BEGIN:VEVENT","UID:pem-"+pid+"-ent-"+E(a.id)+"@"+host,"DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+icsD(a.ent),"DTEND;VALUE=DATE:"+icsD(ds(nx)),"SUMMARY:"+E("Entrega · "+a.title+" · "+nm),"END:VEVENT")});
   A.forEach((day,i)=>{const n=i+1,a=au(n),hi=a.hi||d.hi,du=a.du!=null&&a.du!==""?+a.du:d.du,bl=ordAula(n,acts.filter(x=>(x.aulas||[]).includes(n)));
     const em=bl.filter(x=>x.local!=="fora"),fo=bl.filter(x=>x.local==="fora"),ext=bl.find(x=>x.lug==="ext"&&x.lugt);
     const desc=(em.length?em.map(x=>"• "+x.title+(x.av==="sim"?" (avaliativa"+(x.pts!=null&&x.pts!==""?", "+x.pts+" ponto"+(+x.pts===1?"":"s"):"")+")":"")).join("\n"):"")
@@ -4460,7 +4466,7 @@ function rangeTxt(a){a=a.slice().sort((x,y)=>x-y);const o=[];let i=0;while(i<a.l
 function agDates(){const sel=paSel(),AQ=aulaDates(),d=sel.filter(a=>AQ[a-1]).map(a=>dBRs(AQ[a-1]));$("#ag-dt").textContent=d.length?(d.slice(0,4).join(" · ")+(d.length>4?" · +"+(d.length-4):"")):sel.length?"":"nenhuma aula marcada"}
 function fsSum(){
   const t=$("#f-tipo").value,sel=paSel(),lug=$("#f-lug").value;
-  $("#sm-qo").textContent=[sel.length?(sel.length>1?"aulas ":"aula ")+rangeTxt(sel):"sem aula",$("#f-mod").value||"sem módulo",lug==="ext"?"externo"+($("#f-lugt").value.trim()?": "+$("#f-lugt").value.trim():""):"em sala"].join(" · ");
+  $("#sm-qo").textContent=[sel.length?(sel.length>1?"aulas ":"aula ")+rangeTxt(sel):"sem aula",$("#f-mod").value||"sem módulo",lug==="ext"?"externo"+($("#f-lugt").value.trim()?": "+$("#f-lugt").value.trim():""):"em sala",$("#f-ent").value&&!$("#l-ent").hidden?"entrega "+$("#f-ent").value.slice(8,10)+"/"+$("#f-ent").value.slice(5,7):""].filter(Boolean).join(" · ");
   const rs=$$("#rs input[data-r]:checked").map(c=>c.value).concat($("#f-conv").value.trim()?[$("#f-conv").value.trim()]:[]),p=[];
   if(!$("#g-resp").hidden)p.push(rs.length?rs.join(", "):"todos os professores");
   if(t==="pratica")p.push(($("#f-fmt").value==="grupo"?"em grupo":"individual")+", "+($("#f-av").value==="sim"?"vale "+($("#f-pts").value||0)+" pts":"não avaliativa"));

@@ -61,6 +61,7 @@ Campos dos blocos de atividade (os tipos de `isAct`: todos os de aula, mais `cai
 | `aulas` | Lista de aulas (números) em que acontece |
 | `mod` | Módulo pedagógico |
 | `lug`, `lugt` | Local: `sala` ou `ext` (externo) e onde |
+| `ent` | Data de entrega da atividade (AAAA-MM-DD, opcional; independe das aulas) |
 | `resp` | Responsáveis |
 | `fmt`, `gsz`, `av`, `pts` | Só prática: individual ou grupo, tamanho do grupo, avaliativa, pontos |
 | `tg` | Etiquetas e objetivos marcados (ids de `info.tags`) |
