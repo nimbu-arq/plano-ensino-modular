@@ -1018,7 +1018,7 @@ switch ($_GET['a'] ?? '') {
         shared_out($p);
 
     case 'public': // leitura sem login
-        shared_out($p, !me($p));
+        shared_out($p, !me($p) || !empty($_GET['est']));   // est=1: "ver como estudante" (sempre a versão pública)
 
     case 'aval_state': // público: só diz se o formulário deste plano está aberto (para o ícone do menu)
         $id = av_pub_id($p);

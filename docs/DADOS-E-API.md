@@ -166,7 +166,7 @@ Arquivo `data/plano.sqlite`, criado sozinho (`db()` em `api.php`). Todas as tabe
 | `reset` | POST | livre | token, pass | Define a senha nova a partir do link. |
 | `logout` | POST | livre | — | Sai. |
 | `load` | GET | login | p (na URL) | Plano completo (estado + versão + id). |
-| `public` | GET | livre | p (na URL) | Leitura sem login: o mesmo plano, sem registros após a aula, mídias/anexos privados nem o usuário que editou (`strip_private`). Sem login, a Oficina e planos marcados como ocultos ficam de fora. |
+| `public` | GET | livre | p (na URL) | Leitura sem login: o mesmo plano, sem registros após a aula, mídias/anexos privados nem o usuário que editou (`strip_private`). Sem login, a Oficina e planos marcados como ocultos ficam de fora. Com `est=1` devolve sempre a versão pública, mesmo com sessão (4.41). |
 | `aval_state` | GET | livre | p (na URL) | Só diz se o formulário da avaliação está aberto (para o ícone do menu). Plano que não é visível sem login: sempre fechado. |
 | `aval_form` | GET | livre | p (na URL) | O formulário aberto: título do plano, texto de abertura e itens (id, título, tipo). |
 | `aval_send` | POST | livre | tok, ans, p (na URL) | Grava a resposta anônima do aparelho (reenviar substitui). Recusa se o formulário estiver fechado; no máximo 3000 respostas por plano. |

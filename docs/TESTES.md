@@ -75,6 +75,11 @@ Marque o que a sua mudança pode ter afetado. Para mudanças em horas, faça sem
 - [ ] Uma atividade sem aula e com entrega aparece no cronograma e na agenda (mês e lista).
 - [ ] O .ics traz um evento "Entrega · título" por entrega.
 
+**C4. Ver como estudante (4.41)**
+- [ ] Logado, o botão de olho abre uma nova aba com a faixa "Visão do estudante"; não há botões de editar, entrar nem conta.
+- [ ] O registro, as notas e as respostas do formulário não aparecem nessa aba.
+- [ ] A aba original continua logada; "fechar esta aba" fecha a visão.
+
 **D. Servidor (quando mexer no `api.php`)**
 - [ ] `php -l api.php` sem erros.
 - [ ] Entrar, criar plano, salvar, recarregar.

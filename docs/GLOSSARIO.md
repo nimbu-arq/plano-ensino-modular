@@ -127,3 +127,5 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 - **Distinções, vista** (4.36, `KV.v==="dist"`): `kDistDraw` liga cada distinção aos blocos que a usam; clicar numa distinção (`data-kd`) destaca seus blocos.
 
 - **Data de entrega** (4.39): campo `ent` do bloco (texto AAAA-MM-DD, vazio = sem entrega), editado em `#f-ent` na janela do bloco. Aparece em negrito no cronograma do plano (`entRow`, `entTx`), na agenda (`ENT`, `entChip`), no `.ics` (`Entrega ·`) e nos cartões. Independe de `aulas` e das horas do bloco; o bloco Margem não usa.
+
+- **Ver como estudante** (4.41): botão `#estbtn` abre `?p=ID&est=1`. Com `EST` verdadeiro o cliente não usa a sessão: chama `public&est=1` (o servidor devolve a versão pública via `strip_private`), mostra a faixa `#estbar` e esconde entrar/conta.

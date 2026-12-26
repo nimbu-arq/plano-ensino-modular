@@ -904,3 +904,9 @@ Ajuste da 4.38 na vista **linha do tempo**:
 - Blocos com **uma aula** (ou sem aula) voltam a ser um **ponto** colorido na coluna da aula, com o título ao lado.
 - As setas das relações saem e chegam nas pontas das barras ou nos pontos; o destaque ao clicar acompanha a forma (anel redondo no ponto, anel em pílula na barra).
 - Datas, meses, carga por aula, "hoje" e a escala "legível / ver tudo" da 4.38 continuam iguais. Não muda o `api.php`.
+
+## 4.41 (26/12/2026) — ver como estudante, sem sair da conta
+
+- Quem está logado ganhou um botão de **olho** no menu superior (ao lado de "minha conta"): **Ver como estudante**. Ele abre **uma nova aba** com a disciplina exatamente como uma pessoa não logada a vê: só a versão pública, sem o que é privado (registro, avaliação dos estudantes, notas), sem editar e com o ícone do formulário só quando ele estiver aberto. A conta continua logada na aba original.
+- A nova aba mostra uma faixa na base ("Visão do estudante") com o botão **fechar esta aba**. O endereço é o da disciplina com `&est=1`, e esse endereço serve também para testar como estudante em qualquer navegador.
+- Servidor: a ação `public` aceita `est=1` e, nesse caso, devolve sempre a versão pública mesmo com sessão ativa. **Envie `index.html` e `api.php`.**
