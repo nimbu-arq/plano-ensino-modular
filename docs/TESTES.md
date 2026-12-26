@@ -59,6 +59,15 @@ Marque o que a sua mudança pode ter afetado. Para mudanças em horas, faça sem
 - [ ] Fechar o formulário: o ícone some para quem não entrou e o envio é recusado.
 - [ ] Sem login, a leitura pública do plano não traz `ev`, `np` nem respostas.
 
+**C2. Vistas da rede (4.36 e 4.38)**
+- [ ] Rede → "linha do tempo": blocos aparecem como barras com o título dentro, datas e meses no alto, e a carga por aula embaixo.
+- [ ] Um bloco com 2 aulas ocupa 2 colunas; clicar numa barra abre o cartão; as setas ligam as barras.
+- [ ] Ajustes da vista → Escala: "ver tudo" cabe o semestre inteiro, "legível" volta ao início com texto maior.
+- [ ] Uma aula com mais horas que a capacidade fica com a barra de carga vermelha.
+- [ ] Rede → "distinções": cada `#palavra` aparece com a marca de Spencer-Brown; clicar nela destaca os blocos que a usam.
+- [ ] Nos textos (aulas, resumo, plano, cartões) as distinções aparecem em itálico, com traço em cima e gancho à direita; no modo escuro e na impressão continuam legíveis.
+- [ ] Avaliação do semestre → respostas individuais: "não considerar" tira a resposta das médias e "considerar" devolve; "apagar" remove.
+
 **D. Servidor (quando mexer no `api.php`)**
 - [ ] `php -l api.php` sem erros.
 - [ ] Entrar, criar plano, salvar, recarregar.

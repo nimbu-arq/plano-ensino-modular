@@ -121,3 +121,7 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 - **Presença** (4.19): sinal de que outra pessoa está com o mesmo plano aberto (`presence` no servidor; `presPing`, `presBar`, `presTag`, `presDlg` no código).
 
 - **Margem** (4.20): tipo de bloco (`margem` em `T`) que reserva tempo numa aula; conta nas somas mas é filtrado do plano de ensino, markdown, linha do tempo e apresentação (`n.type!=="margem"`).
+
+- **Linha do tempo** (vista da rede, `KV.v==="tempo"`; barras desde a 4.38): `kLayout` calcula `meta.B[id]={bx,bw}` (início e largura da barra pela primeira e última aula do bloco) e `kDraw` desenha o cabeçalho (meses, número e data da aula), as faixas, as setas e o gráfico de carga. `kWrap` quebra o título em até duas linhas dentro da barra; `kInk` escolhe texto claro ou escuro pela cor da barra. `KV.ttudo` guarda a escala ("ver tudo").
+- **Carga em aula** (4.38): horas em aula do bloco divididas igualmente pelas suas aulas, somadas por aula; a capacidade é 5 × `S.info.hamin` minutos (250 min com 50 min por hora/aula).
+- **Distinções, vista** (4.36, `KV.v==="dist"`): `kDistDraw` liga cada distinção aos blocos que a usam; clicar numa distinção (`data-kd`) destaca seus blocos.

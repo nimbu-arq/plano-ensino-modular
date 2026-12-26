@@ -874,3 +874,16 @@ Textos, formas, linhas e regiões desenhados na rede podem ser ligados aos bloco
 - Na avaliação do semestre, cada resposta individual ganhou o botão **não considerar** (e **considerar**, para desfazer). A resposta ignorada fica riscada e some das médias, tabelas, análise por tópico e indicador; o contador mostra "N respostas (M ignoradas)". Serve para testes.
 - **Apagar** (já existia) continua para envios por engano; agora a lista de respostas individuais fica aberta depois de cada ação.
 - Servidor: nova coluna `ign` em `aval_r` (criada sozinha) e ação `aval_rign`. **Envie `index.html` e `api.php`.**
+
+## 4.38 (26/12/2026) — linha do tempo mais legível
+
+Só a vista **linha do tempo** da rede mudou; as outras vistas e os dados do plano ficam como estavam.
+
+- **Blocos viram barras** que ocupam as aulas em que acontecem (um bloco de 2 aulas ocupa 2 colunas), com o título escrito dentro, em até duas linhas. Antes eram bolinhas com o texto miúdo ao lado. O texto troca de cor (claro ou escuro) conforme a cor da barra.
+- **Datas e meses**: cada coluna mostra o número da aula e a data do calendário (dd/mm); uma faixa por cima marca os meses. Os números se repetem embaixo para não se perder ao rolar.
+- **Faixas por módulo** com fundo alternado e uma barra na cor do módulo; as barras de blocos não se sobrepõem.
+- **Carga em aula por aula**: gráfico de barras embaixo, com uma linha tracejada na capacidade da aula (horas/aula × tamanho da hora/aula). A barra fica vermelha quando passa da capacidade.
+- **Hoje**: linha tracejada vermelha na data atual, quando ela cai dentro do calendário.
+- **Setas** das relações saem da ponta de uma barra e chegam na outra; quando as barras se sobrepõem na horizontal, a seta vai por cima ou por baixo.
+- **Escala** nos ajustes da vista: "legível" (padrão, abre no início do semestre com texto de tamanho confortável; arraste ou use a roda para andar) e "ver tudo" (cabe o semestre inteiro na tela).
+- Não muda o `api.php`: basta enviar o `index.html`.

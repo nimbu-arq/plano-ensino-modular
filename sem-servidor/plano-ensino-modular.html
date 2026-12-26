@@ -818,6 +818,7 @@ body.ro .lgbt{display:none}
 #kvs .kah{fill:var(--mute)}
 #kvs .d{opacity:.13}#kvs .ked.d{opacity:.08}
 #kvs .kcl circle{fill-opacity:.08;stroke-opacity:.45;stroke-dasharray:6 6}#kvs .kcl text{font:700 15px "Archivo",Arial,sans-serif;text-anchor:middle}#kvs .kcl.d{opacity:.35}
+#kvs .ktl{fill:var(--ink);opacity:.045}#kvs .kmo{fill:var(--ink);opacity:.07}#kvs .kmo.o{opacity:.13}#kvs .kmt{font:700 11px "Archivo",Arial,sans-serif;fill:var(--ink);text-transform:uppercase;letter-spacing:.04em}#kvs .kan{font-weight:700;fill:var(--ink)}#kvs .kad{font-size:10px}#kvs .kto{stroke:#e63b27;stroke-width:2;stroke-dasharray:5 4}#kvs .kto2{font:700 11px "Archivo",Arial,sans-serif;fill:#e63b27}#kvs .kld{fill:#6f8fb0}#kvs .kld.x{fill:#e63b27}#kvs .klc{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}#kvs .kls2{font-size:10.5px}#kvs .kbar{stroke:var(--bg);stroke-width:1}#kvs .klb.kbt{stroke:none;paint-order:normal;font-size:12px;pointer-events:none}#kvs rect.kring{fill:none;stroke:var(--ink);stroke-width:2.5}
 #kvs .kgr{stroke:var(--bd);stroke-width:1;opacity:.45}#kvs .kgr.o{opacity:.25}
 #kvs .kax{font:11px "Archivo",Arial,sans-serif;fill:var(--mute);text-anchor:middle}
 #kvs .kln{stroke:var(--bd)}#kvs .klt{font:700 13px "Archivo",Arial,sans-serif}
@@ -1131,7 +1132,7 @@ body.ofi nav [data-tab="disc"],body.ofi nav [data-tab="agenda"],body.ofi nav [da
   <dialog id="udlg">  minha conta e administração (só na versão do servidor)
   Para achar o código de uma janela ou aba, pesquise o id (ex.: "p-aulas") no 1º script. -->
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.37 · atualizada em 18/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.38 · atualizada em 26/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -4484,6 +4485,7 @@ function kOpts(){const m=S.info.mods||[],o=(v,t,cur)=>'<option value="'+esc(v)+'
   h+='<label>Cor por<select data-k="cor">'+o("tipo","tipo",KV.cor)+o("modulo","módulo",KV.cor)+o("aval","avaliativa",KV.cor)+o("local","local",KV.cor)+o("resp","responsável",KV.cor)+'</select></label>';
   if(!L)h+='<label>Tamanho por<select data-k="tam">'+o("em","horas em aula",KV.tam)+o("fo","horas fora de aula",KV.tam)+o("pts","pontos",KV.tam)+o("lig","número de ligações",KV.tam)+o("igual","igual para todos",KV.tam)+'</select></label>';
   if(!L&&KV.v!=="mapa")h+='<label>'+(T?'Faixas por':'Agrupar por')+'<select data-k="grp">'+o("modulo","módulo",KV.grp)+o("tipo","tipo",KV.grp)+o("resp","responsável",KV.grp)+o("tag","etiqueta",KV.grp)+(T?o("","sem faixas",KV.grp):"")+'</select></label>';
+  if(T)h+='<div class="kfl"><span>Escala</span><button data-kt="0" aria-pressed="'+!KV.ttudo+'">legível</button><button data-kt="1" aria-pressed="'+!!KV.ttudo+'">ver tudo</button></div>';
   h+='<label>Foco <small>no bloco selecionado</small><select data-k="foco">'+o("0","—",String(KV.foco))+o("1","1 passo",String(KV.foco))+o("2","2 passos",String(KV.foco))+o("3","3 passos",String(KV.foco))+'</select></label>';
   if(+KV.foco)h+='<p class="kfm">'+(kFoc&&byId(kFoc)?'Foco em <b>'+esc(byId(kFoc).title)+'</b>':'Selecione um bloco para focar.')+'</p>';
   h+='<label>Destacar<select data-k="dest">'+o("","—",KV.dest)+o("aval","avaliativas",KV.dest)+o("ext","atividades externas",KV.dest)+o("semaula","sem aula marcada",KV.dest)+m.map((x,i)=>o("m:"+x,"módulo "+(i+1)+": "+x,KV.dest)).join("")+'</select></label>';
@@ -4509,6 +4511,9 @@ function kData(){const ok=n=>n&&n.on!==false&&!n.gh&&n.type!=="margem"&&(isAct(n
 const kDeg=(id,E)=>E.filter(e=>e.a.id===id||e.b.id===id).length;
 function kGrpOf(o,g){const n=o.n;if(o.ref)return"Referências";if(g==="tipo")return T[n.type].n;if(g==="resp")return(n.resp&&n.resp[0])||(n.conv?n.conv+" (convidado)":"Todos os professores");if(g==="tag"){const t=ntags(n);return t.length?t[0].n:"Sem etiqueta"}return n.mod||"Sem módulo"}
 function kGrpList(N,g){const out=[];if(g==="modulo")(S.info.mods||[]).forEach(m=>out.push(m));N.forEach(o=>{const k=kGrpOf(o,g);if(!out.includes(k))out.push(k)});return out.filter(k=>N.some(o=>kGrpOf(o,g)===k))}
+function kInk(c){const m=/^#([0-9a-f]{6})$/i.exec(c||"");if(!m)return"#fff";const v=parseInt(m[1],16),L=(0.299*(v>>16)+0.587*(v>>8&255)+0.114*(v&255))/255;return L>0.62?"#111":"#fff"}
+function kWrap(t,w){t=String(t);const n=Math.max(4,Math.floor(w/6.2)),L=[];let cur="";t.split(/\s+/).forEach(p=>{if(!p)return;if(p.length>n)p=p.slice(0,n-1)+"…";if((cur+" "+p).trim().length<=n)cur=(cur+" "+p).trim();else{if(cur)L.push(cur);cur=p}});if(cur)L.push(cur);if(L.length>2){const rest=L.slice(1).join(" ");L.length=2;L[1]=rest.length>n?rest.slice(0,n-1).trimEnd()+"…":rest}return L.length?L:[""]}
+function kCut(t,w){t=String(t);const n=Math.max(3,Math.floor(w/6.9));return t.length>n?t.slice(0,n-1).trimEnd()+"…":t}
 function kColor(n){if(n.type==="ref")return"#a9b6ae";const c=KV.cor;
   if(c==="modulo"){const i=(S.info.mods||[]).indexOf(n.mod);return i<0?"#9a9a9a":KPAL[i%KPAL.length]}
   if(c==="aval")return n.type==="pratica"&&n.av?"#e63b27":"#b9b4aa";
@@ -4543,13 +4548,13 @@ function kRad(o,E){const t=KV.tam;let v;if(o.ref)return 8;
   if(t==="igual")return 15;if(t==="lig")v=kDeg(o.id,E);else if(t==="pts")v=o.n.type==="pratica"&&o.n.av?+o.n.pts||0:0;else{const h=hrs([o.e]);v=t==="fo"?h.fo:h.em}
   return 9+Math.sqrt(Math.max(0,v))*(t==="lig"?5:t==="pts"?2.4:5.5)}
 function kLayout(N,E){const V=KV.v,P={};N.forEach(o=>{o.r=kRad(o,E)});
-  if(V==="tempo"){const tot=Math.max(1,+S.info.total||1),X=74,x0=180;const g=KV.grp;const lanes=g?kGrpList(N.filter(o=>!o.ref),g):["Atividades"];let y=60;const meta=[];
-    const lw=o=>o.r*2+String(o.n.title).length*6.6+22;
-    lanes.forEach(L=>{const gs=N.filter(o=>!o.ref&&(g?kGrpOf(o,g)===L:true)).sort((a,b)=>Math.min(...(a.n.aulas.length?a.n.aulas:[0]))-Math.min(...(b.n.aulas.length?b.n.aulas:[0])));const rows=[];
-      gs.forEach(o=>{const a=o.n.aulas.length?Math.min(...o.n.aulas):0;const x=a?x0+(a-1)*X:x0-110;let r=0;while(rows[r]!=null&&rows[r]>x-o.r)r++;rows[r]=x-o.r+lw(o);P[o.id]=[x,y+46+r*40]});
-      meta.push({t:L,y});y+=Math.max(1,rows.length)*40+40});
-    const refs=N.filter(o=>o.ref);if(refs.length){meta.push({t:"Referências",y});const rows=[];refs.forEach(o=>{const t=E.filter(e=>e.a===o&&P[e.b.id]).map(e=>P[e.b.id][0]);let x=t.length?Math.min(...t):x0;let r=0;while(rows[r]!=null&&rows[r]>x-10)r++;rows[r]=x+String(o.n.title).length*6+30;P[o.id]=[x,y+46+r*36]});y+=Math.max(1,rows.length)*36+40}
-    return{P,meta:{lanes:meta,x0,X,tot,h:y}}}
+  if(V==="tempo"){const tot=Math.max(1,+S.info.total||1),X=92,x0=190,RH=50,BH=40;const g=KV.grp;const lanes=g?kGrpList(N.filter(o=>!o.ref),g):["Atividades"];let y=84;const meta=[],B={};
+    N.forEach(o=>{if(!o.ref)o.r=BH/2});
+    lanes.forEach(L=>{const gs=N.filter(o=>!o.ref&&(g?kGrpOf(o,g)===L:true)).sort((a,b)=>Math.min(...(a.n.aulas.length?a.n.aulas:[0]))-Math.min(...(b.n.aulas.length?b.n.aulas:[0])));const rows=[],y0=y;
+      gs.forEach(o=>{const au=o.n.aulas||[],a0=au.length?Math.min(...au):0,a1=au.length?Math.max(...au):0;const bx=a0?x0+(a0-1)*X-X/2+3:x0-X/2-140,bw=a0?(a1-a0+1)*X-6:130;let r=0;while(rows[r]!=null&&rows[r]>bx-4)r++;rows[r]=bx+bw;B[o.id]={bx,bw};P[o.id]=[bx+bw/2,y+58+r*RH]});
+      const h=Math.max(1,rows.length)*RH+40;meta.push({t:L,y,h});y+=h});
+    const refs=N.filter(o=>o.ref);if(refs.length){const y0=y,rows=[];refs.forEach(o=>{const t=E.filter(e=>e.a===o&&P[e.b.id]).map(e=>B[e.b.id]?B[e.b.id].bx:P[e.b.id][0]);let x=t.length?Math.min(...t):x0;let r=0;while(rows[r]!=null&&rows[r]>x-10)r++;rows[r]=x+String(o.n.title).length*6+30;P[o.id]=[x,y+46+r*30]});const h=Math.max(1,rows.length)*30+46;meta.push({t:"Referências",y,h});y+=h}
+    return{P,meta:{lanes:meta,x0,X,tot,h:y,B,full:y+114}}}
   // força (Mapa, Grupos, Apresentação)
   const grp=V==="mapa"?"":(KV.grp||"modulo"),G=grp?kGrpList(N,grp):[],C={};
   G.forEach((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(1,G.length),R=G.length>1?120+G.length*70:0;C[k]=[Math.cos(a)*R,Math.sin(a)*R]});
@@ -4570,24 +4575,35 @@ function kDraw(refit){if(KV.v==="livre")return;if(KV.v==="linh"){kLinDraw(refit)
   const P=kPos;N.forEach(o=>{if(!P[o.id])P[o.id]=[0,0]});
   const step=KV.v==="apres"?kSteps(N)[kStep]:null;
   if(refit||step){const list=step&&step.ids?N.filter(o=>step.ids.has(o.id)):N.filter(vis);kFit(kBox(list.length?list:N,P),kLay.meta.grp&&KV.v!=="mapa"?110:step&&step.ids?60:40)}
+  if(refit&&KV.v==="tempo"&&kLay.meta.B){const M0=kLay.meta,W=kv.clientWidth,Hh=kv.clientHeight,pw=KV.pan&&innerWidth>900?290:0,bx=M0.x0-190,full=(M0.full||M0.h)+30,bw=(M0.x0+(M0.tot-1)*M0.X+M0.X/2+20)-bx;
+    if(KV.ttudo){kFit({x:bx,y:0,w:bw,h:full},20)}else{const sc=Math.max(0.9,Math.min(1.15,full/Math.max(200,Hh-70)));kVB={x:bx,y:-54*sc,w:Math.max(200,W)*sc,h:Math.max(200,Hh)*sc}}}
   const fade=o=>!vis(o)?"h":(step&&step.ids&&!step.ids.has(o.id))||(KV.dest&&!kDestOk(o.n))?"d":"";
   let s='<defs>'+RELS().map(r=>'<marker id="kar-'+r.k+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1L9,5L0,9z" fill="'+r.c+'"/></marker><marker id="kas-'+r.k+'" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1L9,5L0,9z" fill="'+r.c+'"/></marker>').join("")+'</defs>';
   const M=kLay.meta;
-  if(KV.v==="tempo"){const x0=M.x0,X=M.X;for(let a=1;a<=M.tot;a++){const x=x0+(a-1)*X;s+='<line class="kgr'+(a%2?'':' o')+'" x1="'+x+'" x2="'+x+'" y1="30" y2="'+M.h+'"/>'+(M.tot<=40||a%2?'<text class="kax" x="'+x+'" y="22">'+a+'</text>':'')}
-    s+='<text class="kax" x="'+(x0-110)+'" y="22">sem aula</text><text class="kax" x="'+(x0-40)+'" y="22" text-anchor="end">aula</text>';
-    M.lanes.forEach((l,i)=>{const c=KV.grp==="modulo"&&l.t!=="Referências"?KPAL[(S.info.mods||[]).indexOf(l.t)%KPAL.length]||"var(--mute)":"var(--mute)";s+='<line class="kln" x1="'+(x0-170)+'" x2="'+(x0+(M.tot-1)*X+60)+'" y1="'+(l.y+6)+'" y2="'+(l.y+6)+'"/><text class="klt" x="'+(x0-168)+'" y="'+(l.y+26)+'" fill="'+c+'">'+esc(l.t)+'</text>'})}
+  if(KV.v==="tempo"){const x0=M.x0,X=M.X,AD0=aulaDates(),MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],xr=x0+(M.tot-1)*X+X/2,H2=M.h+8;
+    M.lanes.forEach((l,i)=>{if(i%2===0)s+='<rect class="ktl" x="'+(x0-180)+'" y="'+(l.y+4)+'" width="'+(xr-x0+180)+'" height="'+(l.h-4)+'"/>'});
+    let m0=0;for(let a=1;a<=M.tot+1;a++){const mm=a<=M.tot&&AD0[a-1]?AD0[a-1].slice(0,7):null,pm=a>1&&AD0[a-2]?AD0[a-2].slice(0,7):null;if(a>M.tot||mm!==pm){if(a>1&&pm){const xa=x0+(m0-1)*X-X/2,xb=x0+(a-2)*X+X/2;s+='<rect class="kmo'+(+pm.slice(5)%2?'':' o')+'" x="'+xa+'" y="4" width="'+(xb-xa)+'" height="14"/><text class="kmt" x="'+(xa+6)+'" y="15">'+MES[+pm.slice(5)-1]+(pm.slice(2,4)!==(AD0[0]||"").slice(2,4)?" "+pm.slice(2,4):"")+'</text>'}m0=a}}
+    for(let a=1;a<=M.tot;a++){const x=x0+(a-1)*X;s+='<line class="kgr'+(a%2?'':' o')+'" x1="'+x+'" x2="'+x+'" y1="24" y2="'+H2+'"/>';if(M.tot<=40||a%2){s+='<text class="kax kan" x="'+x+'" y="38">'+a+'</text>'+(AD0[a-1]?'<text class="kax kad" x="'+x+'" y="52">'+AD0[a-1].slice(8,10)+'/'+AD0[a-1].slice(5,7)+'</text>':'')+'<text class="kax kan" x="'+x+'" y="'+(H2+14)+'">'+a+'</text>'}}
+    s+='<text class="kax" x="'+(x0-X/2-75)+'" y="38">sem aula</text><text class="kax" x="'+(x0-X/2-4)+'" y="38" text-anchor="end">aula</text>';
+    const td=ds(new Date());let ti=AD0.findIndex(q=>q>=td);if(ti>=0&&AD0.length&&td>=AD0[0]){const tx=x0+ti*X-(AD0[ti]===td?0:X/2);s+='<line class="kto" x1="'+tx+'" x2="'+tx+'" y1="24" y2="'+H2+'"/><text class="kto2" x="'+tx+'" y="'+(H2+28)+'" text-anchor="middle">hoje</text>'}
+    M.lanes.forEach((l,i)=>{const c=KV.grp==="modulo"&&l.t!=="Referências"?KPAL[(S.info.mods||[]).indexOf(l.t)%KPAL.length]||"var(--mute)":"var(--mute)";s+='<rect x="'+(x0-180)+'" y="'+(l.y+4)+'" width="4" height="'+(l.h-4)+'" fill="'+c+'"/><text class="klt" x="'+(x0-170)+'" y="'+(l.y+24)+'" fill="'+c+'">'+esc(l.t)+'</text>'});
+    /* carga em aula por aula, contra a capacidade */
+    const cap=5*(+S.info.hamin||50)/60,ld=new Array(M.tot+1).fill(0),by=H2+46;N.forEach(o=>{if(o.ref)return;const au=o.n.aulas||[];if(!au.length)return;const h=hrs([o.e]).em/au.length;au.forEach(k=>{if(k>=1&&k<=M.tot)ld[k]+=h})});
+    const sc=36/Math.max(cap,...ld.slice(1),0.01);s+='<text class="klt kls" x="'+(x0-170)+'" y="'+(by+14)+'">carga em aula</text><text class="kax kls2" x="'+(x0-170)+'" y="'+(by+30)+'" style="text-anchor:start">linha = '+fmtH(cap)+' por aula</text>';
+    for(let a=1;a<=M.tot;a++){const v=ld[a];if(!v)continue;const hh=v*sc;s+='<rect class="kld'+(v>cap+0.01?' x':'')+'" x="'+(x0+(a-1)*X-X/2+10)+'" y="'+(by+40-hh)+'" width="'+(X-20)+'" height="'+hh+'"><title>aula '+a+': '+fmtH(v)+' em aula</title></rect>'}
+    s+='<line class="klc" x1="'+(x0-X/2)+'" x2="'+xr+'" y1="'+(by+40-cap*sc)+'" y2="'+(by+40-cap*sc)+'"/>';M.full=by+60}
   if(M.grp&&KV.v!=="mapa"){M.G.forEach((g,i)=>{const L=N.filter(o=>kGrpOf(o,M.grp)===g&&vis(o));if(!L.length)return;const cx=L.reduce((q,o)=>q+P[o.id][0],0)/L.length,cy=L.reduce((q,o)=>q+P[o.id][1],0)/L.length,R=Math.max(...L.map(o=>Math.hypot(P[o.id][0]-cx,P[o.id][1]-cy)+o.r))+38;
     const c=M.grp==="modulo"?(KPAL[(S.info.mods||[]).indexOf(g)%KPAL.length]||"#9a9a9a"):g==="Referências"?"#a9b6ae":KPAL[i%KPAL.length],dd=step&&step.g&&step.g!==g;
     s+='<g class="kcl'+(dd?' d':'')+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+c+'" stroke="'+c+'"/><text x="'+cx+'" y="'+(cy-R-10)+'" fill="'+c+'">'+esc(g)+'</text></g>'})}
   E.forEach(e=>{const fa=fade(e.a),fb=fade(e.b);if(fa==="h"||fb==="h")return;const a=P[e.a.id],b=P[e.b.id],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
-    const x1=a[0]+ux*e.a.r,y1=a[1]+uy*e.a.r,x2=b[0]-ux*(e.b.r+3),y2=b[1]-uy*(e.b.r+3),k=KV.v==="tempo"?0.18:0.12,mx=(x1+x2)/2-uy*d*k,my=(y1+y2)/2+ux*d*k;
+    let x1=a[0]+ux*e.a.r,y1=a[1]+uy*e.a.r,x2=b[0]-ux*(e.b.r+3),y2=b[1]-uy*(e.b.r+3);if(KV.v==="tempo"&&M.B&&M.B[e.a.id]&&M.B[e.b.id]){const A1=M.B[e.a.id],B1=M.B[e.b.id];if(A1.bx+A1.bw<=B1.bx+2){x1=A1.bx+A1.bw;y1=a[1];x2=B1.bx-3;y2=b[1]}else if(B1.bx+B1.bw<=A1.bx+2){x1=A1.bx;y1=a[1];x2=B1.bx+B1.bw+3;y2=b[1]}else{y1=a[1]+(b[1]>a[1]?20:-20);y2=b[1]+(b[1]>a[1]?-23:23);x1=a[0];x2=b[0]}}const k=KV.v==="tempo"?0.18:0.12,mx=(x1+x2)/2-uy*d*k,my=(y1+y2)/2+ux*d*k;
     const rr=relOf(e.e),rdr=relDir(e.e),rdim=KV.rel&&rr.k!==KV.rel;
     s+='<path class="ked'+(fa||fb||rdim?' d':'')+'" style="stroke:'+rr.c+';stroke-width:'+[0,1,1.6,2.8][+e.e.st||2]+(rr.s?';stroke-dasharray:'+rr.s:'')+'"'+(rdr==="-"?'':' marker-end="url(#kar-'+rr.k+')"')+(rdr==="<>"?' marker-start="url(#kas-'+rr.k+')"':'')+' d="M'+x1.toFixed(1)+','+y1.toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+x2.toFixed(1)+','+y2.toFixed(1)+'"/>'});
   N.forEach(o=>{const f=fade(o);if(f==="h")return;const p=P[o.id],r=o.r,c=kColor(o.n),sel=o.id===kFoc,T2=KV.v==="tempo";
     const h=hrs([o.e]);const tip=esc(o.n.title)+(o.ref?"":" · "+esc(T[o.n.type].n)+" · "+fmtH(h.em)+" em aula"+(h.fo?", "+fmtH(h.fo)+" fora":"")+((o.n.aulas||[]).length?" · "+esc(fmtA(o.n.aulas)):""));
-    s+='<g class="kn'+(f?' d':'')+(sel?' s':'')+'" data-kn="'+esc(o.id)+'" transform="translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')"><title>'+tip+'</title>'+(sel?'<circle class="kring" r="'+(r+6)+'"/>':'')
-      +(o.ref?'<path d="M0,'+(-r-1)+' L'+(r+1)+','+(r*.85)+' L'+(-r-1)+','+(r*.85)+'Z" fill="'+c+'"/>':'<circle r="'+r+'" fill="'+c+'" class="kc"/>')
-      +'<text class="klb'+(o.ref?' r':'')+'" '+(T2?'x="'+(r+6)+'" y="4.5"':'y="'+(r+15)+'" text-anchor="middle"')+'>'+esc(o.n.title)+'</text></g>'});
+    s+='<g class="kn'+(f?' d':'')+(sel?' s':'')+'" data-kn="'+esc(o.id)+'" transform="translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')"><title>'+tip+'</title>'+(sel?(T2&&M.B&&M.B[o.id]&&!o.ref?'<rect class="kring" x="'+(-M.B[o.id].bw/2-4)+'" y="-24" width="'+(M.B[o.id].bw+8)+'" height="48"/>':'<circle class="kring" r="'+(r+6)+'"/>'):'')
+      +(o.ref?'<path d="M0,'+(-r-1)+' L'+(r+1)+','+(r*.85)+' L'+(-r-1)+','+(r*.85)+'Z" fill="'+c+'"/>':(T2&&M.B&&M.B[o.id]?'<rect class="kc kbar" x="'+(-M.B[o.id].bw/2)+'" y="-20" width="'+M.B[o.id].bw+'" height="40" fill="'+c+'"/>':'<circle r="'+r+'" fill="'+c+'" class="kc"/>'))
+      +(T2&&M.B&&M.B[o.id]&&!o.ref?'<text class="klb kbt" fill="'+kInk(c)+'" x="'+(-M.B[o.id].bw/2+8)+'" y="'+(kWrap(o.n.title,M.B[o.id].bw-14).length>1?-3:4.5)+'">'+kWrap(o.n.title,M.B[o.id].bw-14).map((q,i)=>'<tspan x="'+(-M.B[o.id].bw/2+8)+'" dy="'+(i?14:0)+'">'+esc(q)+'</tspan>').join("")+'</text>':'<text class="klb'+(o.ref?' r':'')+'" '+(T2?'x="'+(r+6)+'" y="4.5"':'y="'+(r+15)+'" text-anchor="middle"')+'>'+esc(o.n.title)+'</text>')+'</g>'});
   ksvg.innerHTML=s;kVBset();
   const cap=$("#kcap");if(step){cap.hidden=false;cap.innerHTML='<div><b>'+esc(step.t)+'</b><small>'+esc(step.d)+'</small></div><span class="knav"><button data-ks="-1" aria-label="Anterior" '+(kStep?'':'disabled')+'>‹</button>'+(kStep+1)+'/'+kSteps(N).length+'<button data-ks="1" aria-label="Próximo" '+(kStep<kSteps(N).length-1?'':'disabled')+'>›</button></span>'}else cap.hidden=true}
 function kVBset(){if(kVB)ksvg.setAttribute("viewBox",kVB.x+" "+kVB.y+" "+kVB.w+" "+kVB.h)}
@@ -4605,6 +4621,7 @@ kbar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 kpan.addEventListener("change",e=>{const rx=e.target.closest("[data-rx]");if(rx){S.info.rx=Object.assign({},S.info.rx||{},{[rx.dataset.rx]:rx.checked,u:1});save();render();kOpts();return}const s=e.target.closest("[data-k]");if(!s)return;const k=s.dataset.k;if(k==="card"){KV.card=s.value;kSave();kCard();render();kOpts();return}KV[k]=k==="foco"?+s.value:s.value;
   if(k==="foco"&&+s.value&&!kFoc&&SEL.size)kFoc=[...SEL][0];kSave();kOpts();if(KV.v==="livre")kLens();else kDraw(k!=="cor"&&k!=="dest"&&k!=="rel")});
 kpan.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if("kx" in b.dataset){KV.pan=false;kSave();kBar();return}
+  if("kt" in b.dataset){KV.ttudo=b.dataset.kt==="1";kSave();kOpts();kDraw(true);return}
   if("kf" in b.dataset){KV.filt=b.dataset.kf;kSave();kOpts();if(KV.v==="livre")kLens();else kDraw(true)}});
 /* interação nas vistas: zoom, arrastar, selecionar */
 const kpt=e=>{const r=ksvg.getBoundingClientRect();return[kVB.x+(e.clientX-r.left)/r.width*kVB.w,kVB.y+(e.clientY-r.top)/r.height*kVB.h]};
