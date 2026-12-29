@@ -1100,6 +1100,32 @@ switch ($_GET['a'] ?? '') {
           ->execute([$id, $r['open'], $r['w'], json_encode($r['items'], JSON_UNESCAPED_UNICODE), $r['intro'], json_encode($d, JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT), $r['opened_at'], time()]);
         out(['ok' => true, 'dec' => $d ?: new stdClass()]);
 
+    case 'refproxy': // consulta de ISBN/DOI feita pelo servidor, para o navegador não falar com serviços externos
+        need_post();
+        if (!me($p)) fail('login', 401);
+        $b = body();
+        $u = (string)($b['url'] ?? '');
+        $pu = parse_url($u);
+        $ok = ['api.crossref.org', 'doi.org', 'brasilapi.com.br', 'openlibrary.org', 'www.googleapis.com'];
+        if (!$pu || ($pu['scheme'] ?? '') !== 'https' || !in_array($pu['host'] ?? '', $ok, true) || isset($pu['port']) || isset($pu['user']) || strlen($u) > 400) fail('host', 400);
+        $acc = ($b['accept'] ?? '') === 'application/vnd.citationstyles.csl+json' ? 'application/vnd.citationstyles.csl+json' : 'application/json';
+        $rp = array_filter($_SESSION['rp'] ?? [], function ($t) { return $t > time() - 600; });   // 120 consultas por 10 minutos por sessão
+        if (count($rp) >= 120) fail('too_many', 429);
+        $rp[] = time(); $_SESSION['rp'] = array_values($rp);
+        $txt = null; $code = 0;
+        if (function_exists('curl_init')) {
+            $c = curl_init($u);
+            curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 4, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 4,
+                CURLOPT_HTTPHEADER => ['Accept: ' . $acc, 'User-Agent: plano-ensino-modular (consulta bibliografica)'], CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS]);
+            $txt = curl_exec($c); $code = (int)curl_getinfo($c, CURLINFO_HTTP_CODE); curl_close($c);
+        } elseif (ini_get('allow_url_fopen')) {
+            $ctx = stream_context_create(['http' => ['timeout' => 8, 'ignore_errors' => true, 'header' => "Accept: $acc\r\nUser-Agent: plano-ensino-modular\r\n"]]);
+            $txt = @file_get_contents($u, false, $ctx);
+            $code = ($txt !== false && isset($http_response_header[0]) && preg_match('~ (\d{3}) ~', $http_response_header[0], $m)) ? (int)$m[1] : 0;
+        }
+        $d = ($txt && $code >= 200 && $code < 300 && strlen($txt) < 1500000) ? json_decode($txt, true) : null;
+        out(['ok' => $d !== null, 'data' => $d]);
+
     case 'aval_rign': // marca ou desmarca uma resposta como "não considerar" (testes)
         need_post();
         $b = body();

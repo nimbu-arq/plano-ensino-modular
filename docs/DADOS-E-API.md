@@ -210,3 +210,7 @@ Arquivo `data/plano.sqlite`, criado sozinho (`db()` em `api.php`). Todas as tabe
 ## 5. O que sai para quem não entrou
 
 `public`, `list`, `version`, `refs`, `arq`, `ics`, `aval_state`, `aval_form` e `aval_send` respondem sem login (a avaliação só dá acesso ao formulário, nunca às respostas). Em `public`, `strip_private` retira registros após a aula, mídias e anexos privados e o usuário que editou por último; a Oficina e as disciplinas ocultas (`info.priv`) ficam de fora. **Blocos Margem continuam no dado** e são escondidos só na tela (rede) para quem não entrou.
+
+### refproxy (4.43)
+
+`POST api.php?a=refproxy` com `{url, accept?}`. Exige login. Só https nos hosts api.crossref.org, doi.org, brasilapi.com.br, openlibrary.org e www.googleapis.com. Resposta: `{ok, data}` (JSON do serviço) ou erro `host` (400), `login` (401), `too_many` (429).

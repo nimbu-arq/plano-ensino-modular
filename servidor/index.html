@@ -1244,7 +1244,7 @@ header nav{gap:4px}
   <dialog id="udlg">  minha conta e administração (só na versão do servidor)
   Para achar o código de uma janela ou aba, pesquise o id (ex.: "p-aulas") no 1º script. -->
 <header>
-  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.42 · atualizada em 26/12/2026</span></span><b id="ht">Plano de ensino modular</b>
+  <span id="lg" tabindex="0" role="button" aria-label="Sobre a ferramenta" aria-describedby="sobre"><span id="sobre" role="tooltip"><b>plano de ensino modular</b><br>desenvolvido por Erica Mattos e Diego Fagundes<br>código AGPL-3.0 · guia CC BY-SA 4.0<br><button type="button" class="lnk sblk" data-pv>privacidade e licença</button> · <a class="lnk sblk" href="https://github.com/nimbu-arq/plano-ensino-modular" target="_blank" rel="noopener">código-fonte</a><br>versão 4.43 · atualizada em 29/12/2026</span></span><b id="ht">Plano de ensino modular</b>
   <button class="hi" id="planos" title="Planos e semestres" aria-label="Planos e semestres"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.2h4.3l1.5 1.7h6.6v8.9H1.8z"/><path d="M1.8 7h12.4"/></svg><span class="tl">planos</span></button>
   <nav role="tablist"><span class="ng" aria-hidden="true">montar</span>
     <button class="hi" data-tab="disc" aria-selected="false" title="Disciplina" aria-label="Disciplina"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.5 3 4.3 2.6 1.8 2.8v9.6c2.5-.2 4.7.2 6.2 1.4 1.5-1.2 3.7-1.6 6.2-1.4V2.8C11.7 2.6 9.5 3 8 4.2zM8 4.2v9.6"/></svg><span class="tl">disciplina</span></button>
@@ -1309,7 +1309,7 @@ header nav{gap:4px}
   <div class="row"><input id="i-mod" placeholder="Nome do módulo"><input id="i-mord" type="number" min="1" placeholder="Ordem" aria-label="Ordem do módulo" style="flex:0 0 110px;min-width:90px"><button class="pri" id="add-mod" style="flex:0 0 auto">Adicionar módulo</button></div>
   <div id="chips"></div><p class="mute" id="mod-msg"></p>
   <h2>Referências da disciplina</h2><p class="tot">Blocos de referência inseridos na rede entram aqui automaticamente, e cada referência daqui pode virar um bloco.</p>
-  <p><button class="pri" id="add-ref">Adicionar referência</button> <button id="base-ref">Buscar na base comum</button></p><div id="refs"></div>
+  <p><button class="pri" id="add-ref">Adicionar referência</button> <button id="base-ref">Buscar na base comum</button> <button id="bib-tex" title="Para Zotero, Mendeley, LaTeX">Baixar BibTeX</button> <button id="bib-ris" title="Para Zotero, Mendeley, EndNote">Baixar RIS</button></p><div id="refs"></div>
   <h2>Bibliografia</h2><p class="tot">Em ordem alfabética, em formato semelhante à ABNT.</p>
   <div id="bib"></div><p><button id="bib-copy">Copiar bibliografia</button> <span class="mute" id="bib-m"></span></p>
   <h2>Cor por tipo de bloco</h2><div id="cores"></div>
@@ -1322,7 +1322,7 @@ header nav{gap:4px}
   <div class="flt"><input id="lq" type="search" placeholder="Buscar por título, descrição ou módulo" aria-label="Buscar blocos"><select id="ls" aria-label="Situação"><option value="all">Todos</option><option value="on">Na rede</option><option value="off">Fora da rede</option></select></div>
   <div id="lt" role="group" aria-label="Categorias"></div><div id="blk"></div><div id="brefs"></div></div></div>
 <div class="pg pad" id="p-res" hidden><div class="wrap" id="res"></div></div>
-<div class="pg pad" id="p-plano" hidden><div class="wrap"><p class="noprint"><button id="print">Imprimir ou salvar em PDF</button></p><div id="plano"></div></div></div>
+<div class="pg pad" id="p-plano" hidden><div class="wrap"><p class="noprint"><button id="print">Imprimir ou salvar em PDF</button> <button id="odt" title="Abre no LibreOffice, no Word e no Google Docs">Baixar em ODT</button></p><div id="plano"></div></div></div>
 
 <div id="auth" hidden><form id="af">
   <h1>plano de ensino modular</h1>
@@ -1633,7 +1633,7 @@ header nav{gap:4px}
 <dialog id="cdlg"><div class="cc-h"><span id="c-kind"></span><span class="nb"><button class="ib" id="c-net" title="Ver na rede" aria-label="Ver este bloco na rede"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"/></svg></button><button class="ib" id="c-edit" title="Editar" aria-label="Editar bloco"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.8 2.7l2.5 2.5L5.2 13.3l-3.2.7.7-3.2z"/></svg></button><button class="ib" id="c-pdf" title="Gerar PDF para impressão" aria-label="Gerar PDF para impressão"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6V2h7v4M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4.5h-7z"/></svg></button><button class="ib" id="c-x" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div><div id="c-body"></div></dialog>
 <dialog id="rdlg"><form method="dialog" id="rfrm" style="margin:0"><h2 id="rtit">Referência</h2>
   <label>Tipo de referência <button type="button" class="hlp" data-h="Os dados bibliográficos valem para todos os planos que usam esta referência. A classificação e as observações são só deste plano." aria-label="Ajuda: Os dados bibliográficos valem para todos os planos que usam esta referência. A classificação e as observações são só deste plano.">?</button><select id="r-tipo"></select></label>
-  <div id="r-busca" class="rbusca"><label>Buscar por ISBN ou DOI<span class="rbr"><input id="r-ib" placeholder="ISBN (978-85-…) ou DOI (10.xxxx/…)" autocomplete="off" inputmode="text"><button type="button" id="r-ibb">buscar e preencher</button></span></label><small class="mute" id="r-ibm">ISBN: consulta BrasilAPI (CBL), Open Library e Google Books. DOI: consulta Crossref e DataCite (artigos, capítulos, anais, livros, teses). Preenche só os campos vazios; confira antes de salvar.</small></div>
+  <div id="r-busca" class="rbusca"><label>Buscar por ISBN ou DOI<span class="rbr"><input id="r-ib" placeholder="ISBN (978-85-…) ou DOI (10.xxxx/…)" autocomplete="off" inputmode="text"><button type="button" id="r-ibb">buscar e preencher</button></span></label><small class="mute" id="r-ibm">ISBN: consulta BrasilAPI (CBL), Open Library e Google Books. DOI: consulta Crossref e DataCite (artigos, capítulos, anais, livros, teses). Com login, a consulta passa pelo servidor desta instalação e o seu navegador não fala com esses serviços. Preenche só os campos vazios; confira antes de salvar.</small></div>
   <div class="rg" id="rf"></div>
   <div class="acts"><button type="button" class="del" id="r-del" hidden>Excluir referência</button><button type="button" id="r-can">Cancelar</button><button type="submit" class="pri">Salvar referência</button></div></form></dialog>
 <dialog id="qdlg" aria-labelledby="qd-t"><div class="qst"></div><div class="qh"><h2 id="qd-t"></h2><p id="qd-s"></p></div><div class="qbox"><div id="qd-q"></div><div id="qd-u"></div></div><p class="qtip">Aponte a câmera do celular para abrir o plano. Estudantes veem o plano só para leitura, sem precisar de conta.</p><p id="qd-msg" class="mute" role="status"></p><div class="acts"><button type="button" id="qd-cp">Copiar link</button><button type="button" id="qd-sh" hidden>Compartilhar</button><button type="button" id="qd-fs">Tela cheia</button><button type="button" class="pri" id="qd-dl">Baixar cartão (JPG)</button><button type="button" id="qd-x">Fechar</button></div></dialog>
@@ -3064,7 +3064,8 @@ $("#r-tipo").onchange=()=>{const v=rVals();$("#rf").innerHTML=rfHTML($("#r-tipo"
 function doiNorm(v){let t=String(v||"").trim();try{t=decodeURIComponent(t)}catch(e){}const m=/(10\.\d{4,9}\/\S+)/.exec(t);return m?m[1].replace(/[.,;)\]]+$/,""):""}
 function doiTxt(v){if(Array.isArray(v))v=v[0];if(!v)return"";const t=document.createElement("textarea");t.innerHTML=String(v).replace(/<[^>]+>/g,"");return t.value.replace(/\s+/g," ").trim()}
 function doiPes(L){return(L||[]).map(a=>a.family?(a.family+(a.given?", "+a.given:"")):a.literal||a.name?String(a.literal||a.name):"").filter(Boolean).join("; ")}
-async function rbJSON(u,h){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(u,{signal:c.signal,headers:h||{}});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(t)}}
+async function rbJSON(u,h){if(window.__api&&window.__uid){try{const j=await window.__api("refproxy",{url:u,accept:h&&h.Accept||""});return j&&j.ok?j.data:null}catch(e){return null}}
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(u,{signal:c.signal,headers:h||{}});if(!r.ok)return null;return await r.json()}catch(e){return null}finally{clearTimeout(t)}}
 async function doiBusca(doi){let c=null,fonte="";
   const cr=await rbJSON("https://api.crossref.org/works/"+encodeURIComponent(doi));
   if(cr&&cr.message&&cr.message.title){const m=cr.message,TY={"journal-article":"article-journal","proceedings-article":"paper-conference","book-chapter":"chapter","book-section":"chapter","book":"book","monograph":"book","edited-book":"book","reference-book":"book","dissertation":"thesis","report":"report","posted-content":"article"};
@@ -3128,7 +3129,7 @@ function openRef(id,ins){
   rEdit=id||null;rIns=ins||null;rArm=false;
   const r=id?(S.refs.find(x=>x.id===id)||{tipo:"texto"}):{tipo:"texto"};
   $("#rtit").textContent=id?"Editar referência":"Nova referência";
-  $("#r-tipo").value=r.tipo;$("#rf").innerHTML=rfHTML(r.tipo,r);$("#r-ib").value=r.doi||r.isbn||"";$("#r-ibm").textContent="ISBN: consulta BrasilAPI (CBL), Open Library e Google Books. DOI: consulta Crossref e DataCite (artigos, capítulos, anais, livros, teses). Preenche só os campos vazios; confira antes de salvar.";rbVis();
+  $("#r-tipo").value=r.tipo;$("#rf").innerHTML=rfHTML(r.tipo,r);$("#r-ib").value=r.doi||r.isbn||"";$("#r-ibm").textContent="ISBN: consulta BrasilAPI (CBL), Open Library e Google Books. DOI: consulta Crossref e DataCite (artigos, capítulos, anais, livros, teses). Com login, a consulta passa pelo servidor desta instalação e o seu navegador não fala com esses serviços. Preenche só os campos vazios; confira antes de salvar.";rbVis();
   const b=$("#r-del");b.hidden=!id;b.textContent="Excluir referência";
   rdlg.showModal();const f=$("#rf [data-k=titulo]");if(f)f.focus();
 }
@@ -3399,6 +3400,54 @@ function planoDoc(){
   $("#plano").innerHTML=psFilter(h);
 }
 $("#print").onclick=()=>window.print();
+/* 4.43 formatos abertos: referências em BibTeX/RIS e o plano de ensino em ODT */
+function fmtDl(name,type,data){const a=document.createElement("a");a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function bibAut(s){return String(s||"").split(/\s*;\s*/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.split(/\s*,\s*/);if(m.length<2)return {org:x};const sn=m[0].toLowerCase().replace(/(^|\s|-)(\S)/g,(q,a,b)=>a+b.toUpperCase()).replace(/\b(Da|De|Do|Das|Dos|Del|Van|Von|Der|La|Le)\b/g,w=>w.toLowerCase());return {sn:sn.charAt(0).toUpperCase()+sn.slice(1),pn:m.slice(1).join(", ")}})}
+const BIBT={livro:["book","BOOK"],artigo:["article","JOUR"],tese:["phdthesis","THES"],texto:["incollection","CHAP"],web:["misc","ELEC"],video:["misc","VIDEO"],filme:["misc","MPCT"],entrevista:["misc","GEN"],projeto:["misc","GEN"],jogo:["misc","GEN"],arte:["misc","ART"],podcast:["misc","SOUND"],serie:["misc","GEN"],revista:["misc","JFULL"]};
+function bibList(){return(S.refs||[]).filter(r=>r&&r.tipo&&!r.fp).slice().sort((a,b)=>String(a.autor||a.direcao||a.titulo||"").localeCompare(String(b.autor||b.direcao||b.titulo||""),"pt"))}
+function bibTeX(){const used={};
+  const esc1=v=>String(v).replace(/([&%$#_])/g,"\\$1").replace(/\s+/g," ").trim();
+  return bibList().map(r=>{const t=BIBT[r.tipo]||["misc","GEN"],au=bibAut(r.autor||r.direcao||r.entrevistado||""),ano=(String(r.ano||r.data||"").match(/\d{4}/)||[""])[0];
+    let tp=t[0];if(r.tipo==="tese"&&/mestrado/i.test(r.grau||""))tp="mastersthesis";else if(r.tipo==="tese"&&/conclus/i.test(r.grau||""))tp="misc";
+    let key=MDX.slug((au[0]&&(au[0].sn||au[0].org)||r.titulo||"ref").split(" ")[0]).replace(/-/g,"")+ano;if(used[key]){let n=2;while(used[key+String.fromCharCode(96+n)])n++;key+=String.fromCharCode(96+n)}used[key]=1;
+    const F=[];const f=(k,v)=>{if(v!=null&&String(v).trim()!=="")F.push("  "+k+" = {"+esc1(v)+"}")};
+    f("author",au.map(a=>a.org?"{"+esc1(a.org)+"}":esc1(a.sn)+", "+esc1(a.pn)).join(" and "));f("title",r.titulo);
+    if(r.tipo==="artigo"){f("journal",r.periodico);f("volume",r.volume);f("number",r.numero)}
+    else if(r.tipo==="texto"){f("booktitle",r.fonte)}else if(r.tipo==="web"||r.tipo==="video"||r.tipo==="podcast"){f("howpublished",r.site||r.plataforma)}
+    f("edition",r.edicao);f("address",r.local);f("publisher",r.editora||r.produtora);f("school",r.instituicao);f("type",r.grau);f("year",ano);
+    f("pages",[r.pagde,r.pagate].filter(Boolean).join("--"));f("isbn",r.isbn);f("doi",r.doi);f("url",r.url);f("urldate",r.acesso);f("note",[r.classe?"bibliografia "+r.classe.toLowerCase():"",r.orientador?"orientador: "+r.orientador:""].filter(Boolean).join("; "));
+    return"@"+tp+"{"+key+",\n"+F.join(",\n")+"\n}"}).join("\n\n")+"\n"}
+function bibRIS(){return bibList().map(r=>{const t=BIBT[r.tipo]||["misc","GEN"],L=[];const f=(k,v)=>{if(v!=null&&String(v).trim()!=="")L.push(k+"  - "+String(v).replace(/\s+/g," ").trim())};
+    const au=bibAut(r.autor||r.direcao||r.entrevistado||""),ano=(String(r.ano||r.data||"").match(/\d{4}/)||[""])[0];
+    L.push("TY  - "+t[1]);au.forEach(a=>f("AU",a.org||a.sn+", "+a.pn));f("TI",r.titulo);f("T2",r.periodico||r.fonte||r.site||r.plataforma);f("PY",ano);f("PB",r.editora||r.produtora||r.instituicao);f("CY",r.local);f("ET",r.edicao);f("VL",r.volume);f("IS",r.numero);f("SP",r.pagde);f("EP",r.pagate);f("SN",r.isbn);f("DO",r.doi);f("UR",r.url);f("Y2",r.acesso);f("M3",r.grau);f("KW",r.classe?"bibliografia "+r.classe.toLowerCase():"");
+    L.push("ER  - ");return L.join("\r\n")}).join("\r\n\r\n")+"\r\n"}
+function odtBuild(root){const X=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const BL=new Set(["P","DIV","H1","H2","H3","H4","H5","H6","UL","OL","TABLE","SECTION","ARTICLE","HEADER","FOOTER","DETAILS","BLOCKQUOTE","FIGURE"]);
+  const skip=e=>e.hidden||e.classList&&(e.classList.contains("noprint")||e.classList.contains("dlogo"))||["SCRIPT","STYLE","IMG","BUTTON","SVG","SUMMARY"].includes(e.tagName);
+  function inl(n,b,i){let o="";n.childNodes.forEach(c=>{if(c.nodeType===3){const t=c.nodeValue.replace(/\s+/g," ");if(t)o+=(b||i)?'<text:span text:style-name="'+(b&&i?"BI":b?"B":"I")+'">'+X(t)+"</text:span>":X(t)}
+      else if(c.nodeType===1&&!skip(c)){const g=c.tagName;if(g==="BR")o+="<text:line-break/>";else if(g==="B"||g==="STRONG")o+=inl(c,true,i);else if(g==="I"||g==="EM")o+=inl(c,b,true);else if(g==="A"&&c.getAttribute("href")&&/^https?:/.test(c.getAttribute("href")))o+='<text:a xlink:type="simple" xlink:href="'+X(c.getAttribute("href"))+'">'+inl(c,b,i)+"</text:a>";else o+=inl(c,b,i)}});return o}
+  function lst(e){return"<text:list>"+[...e.children].filter(l=>l.tagName==="LI").map(l=>"<text:list-item>"+blk(l,true)+"</text:list-item>").join("")+"</text:list>"}
+  function tbl(e){const rows=[...e.querySelectorAll("tr")].filter(r=>r.closest("table")===e),nc=Math.max(1,...rows.map(r=>r.children.length));
+    return'<table:table table:style-name="Tb"><table:table-column table:number-columns-repeated="'+nc+'"/>'+rows.map(r=>"<table:table-row>"+[...r.children].map(c=>{const h=c.tagName==="TH",sp=+c.getAttribute("colspan")||1;return'<table:table-cell table:style-name="'+(h?"Th":"Tc")+'" office:value-type="string"'+(sp>1?' table:number-columns-spanned="'+sp+'"':"")+">"+(blk(c,true)||"<text:p/>")+"</table:table-cell>"+(sp>1?'<table:covered-table-cell table:number-columns-repeated="'+(sp-1)+'"/>':"")}).join("")+"</table:table-row>").join("")+"</table:table>"}
+  function blk(el,cell){let o="",buf=document.createElement("span");const flush=()=>{const t=inl(buf,false,false);if(t.replace(/<[^>]+>/g,"").trim())o+="<text:p"+(cell?"":' text:style-name="P"')+">"+t.trim()+"</text:p>";buf=document.createElement("span")};
+    el.childNodes.forEach(c=>{if(c.nodeType===3){buf.appendChild(c.cloneNode())}else if(c.nodeType===1&&!skip(c)){const g=c.tagName;if(!BL.has(g)){buf.appendChild(c.cloneNode(true))}else{flush();
+        if(/^H[1-6]$/.test(g)){const t=inl(c,false,false).trim();if(t)o+='<text:h text:style-name="H'+Math.min(3,+g[1])+'" text:outline-level="'+Math.min(3,+g[1])+'">'+t+"</text:h>"}
+        else if(g==="P"){const t=inl(c,false,false).trim();if(t)o+="<text:p"+(cell?"":' text:style-name="P"')+">"+t+"</text:p>"}
+        else if(g==="UL"||g==="OL")o+=lst(c);else if(g==="TABLE")o+=tbl(c);else o+=blk(c,cell)}}});flush();return o}
+  const body=blk(root,false),NS='xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0"';
+  const st='<style:style style:name="B" style:family="text"><style:text-properties fo:font-weight="bold"/></style:style><style:style style:name="I" style:family="text"><style:text-properties fo:font-style="italic"/></style:style><style:style style:name="BI" style:family="text"><style:text-properties fo:font-weight="bold" fo:font-style="italic"/></style:style>'
+   +'<style:style style:name="P" style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.15cm"/></style:style>'
+   +[1,2,3].map(k=>'<style:style style:name="H'+k+'" style:family="paragraph"><style:paragraph-properties fo:margin-top="'+(k===1?0.4:0.35)+'cm" fo:margin-bottom="0.15cm" fo:keep-with-next="always"/><style:text-properties fo:font-weight="bold" fo:font-size="'+[16,13,11.5][k-1]+'pt"/></style:style>').join("")
+   +'<style:style style:name="Tb" style:family="table"><style:table-properties style:width="17cm" table:align="margins" fo:margin-bottom="0.3cm"/></style:style><style:style style:name="Tc" style:family="table-cell"><style:table-cell-properties fo:border="0.5pt solid #000000" fo:padding="0.08cm"/></style:style><style:style style:name="Th" style:family="table-cell"><style:table-cell-properties fo:border="0.5pt solid #000000" fo:padding="0.08cm" fo:background-color="#eeeeee"/><style:text-properties fo:font-weight="bold"/></style:style>';
+  const content='<?xml version="1.0" encoding="UTF-8"?><office:document-content '+NS+' office:version="1.2"><office:automatic-styles>'+st+"</office:automatic-styles><office:body><office:text>"+body+"</office:text></office:body></office:document-content>";
+  const i=S.info||{},styles='<?xml version="1.0" encoding="UTF-8"?><office:document-styles '+NS+' office:version="1.2"><office:styles><style:default-style style:family="paragraph"><style:text-properties fo:font-size="11pt" style:font-name="Arial" fo:language="pt" fo:country="BR"/></style:default-style></office:styles><office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="1.8cm" fo:margin-bottom="1.8cm" fo:margin-left="2cm" fo:margin-right="2cm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles></office:document-styles>';
+  const meta='<?xml version="1.0" encoding="UTF-8"?><office:document-meta '+NS+' office:version="1.2"><office:meta><dc:title>'+X(i.nome||"Plano de ensino")+'</dc:title><meta:generator>Plano de ensino modular</meta:generator></office:meta></office:document-meta>';
+  const man='<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:version="1.2" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/></manifest:manifest>';
+  return zipStore([["mimetype","application/vnd.oasis.opendocument.text"],["META-INF/manifest.xml",man],["content.xml",content],["styles.xml",styles],["meta.xml",meta]])}
+$("#bib-tex").onclick=()=>fmtDl("referencias.bib","text/plain;charset=utf-8","\ufeff"+bibTeX());
+$("#bib-ris").onclick=()=>fmtDl("referencias.ris","application/x-research-info-systems;charset=utf-8","\ufeff"+bibRIS());
+$("#odt").onclick=()=>{const d=$("#plano .doc");if(!d){alert("Abra o plano de ensino antes.");return}fmtDl(MDX.slug(S.info.apel||S.info.nome||"plano-de-ensino")+".odt","application/vnd.oasis.opendocument.text",odtBuild(d))};
+
 
 /* abas Biblioteca e Resumo */
 function statsHTML(acts,names){
@@ -5888,7 +5937,7 @@ const SOB=[
  ["dependências externas",[
   ["Fonte local","A fonte Archivo vem embutida na própria página; o Google Fonts não é mais consultado.",100],
   ["Ícones de link sem Google","Cada link mostra a inicial do site, desenhada na página, sem consultar o Google.",100],
-  ["Busca de referências protegida","ISBN e DOI são consultados direto do navegador; o ideal é passar pelo servidor.",0],
+  ["Busca de referências protegida","ISBN e DOI são consultados pelo servidor da instalação (só quem está logado, só 5 serviços permitidos, com limite de uso); o navegador não fala com serviços externos.",100],
   ["Vídeos só ao clicar","YouTube já usa o domínio sem cookies; falta carregar capas e players só quando pedidos.",30]]],
  ["dados e privacidade",[
   ["Segurança básica","Senhas com hash, cookie de sessão protegido, banco bloqueado para acesso direto.",80],
@@ -5898,7 +5947,7 @@ const SOB=[
   ["Levar os próprios dados","Cada pessoa baixa, de uma vez, o perfil e todos os planos de que participa (JSON completo e pasta markdown), com os arquivos anexados.",100]]],
  ["continuidade e saída",[
   ["Backup e restauração","Cópia completa para baixar, cópias diárias automáticas dos últimos 7 dias e restauração pela administração, que guarda antes o estado atual. Pacote completo (banco e arquivos enviados) para migrar de servidor, com restauração que ajusta os links. Falta enviar as cópias sozinhas para fora do servidor.",90],
-  ["Formatos de outros sistemas","Plano em PDF pela impressão e agenda em .ics (baixar ou assinar no calendário); faltam ODT e referências em BibTeX/RIS.",55],
+  ["Formatos de outros sistemas","Plano em PDF pela impressão e agenda em .ics (baixar ou assinar no calendário); plano em ODT e referências em BibTeX e RIS; falta importar BibTeX/RIS.",85],
   ["Funcionamento offline","Instalar como aplicativo e ler os planos sem internet.",0],
   ["Documentação técnica","README com instalação e histórico de cada versão, guia de contribuição, guias de arquitetura, receitas e testes, e referência dos dados (plano em JSON, banco) e das ações da API; falta detalhar a rede de instalações e dar exemplos de integração.",80]]],
  ["licença e governança",[

@@ -916,3 +916,11 @@ Ajuste da 4.38 na vista **linha do tempo**:
 - O menu superior estourava e o botão "+" caía para a segunda linha, ficando sobre a paleta de ferramentas da rede. Agora o texto do menu é menor (13,5 px), com menos espaço entre os botões, e o título da disciplina fica numa linha só, com reticências quando não cabe.
 - Os rótulos "montar", "ver" e "entregar" só aparecem em telas bem largas (a partir de 1820 px de largura); entre 1480 e 1819 px somem para dar lugar ao título.
 - Em larguras de 1280 px ou mais o menu cabe em uma linha. Abaixo disso os botões passam para uma segunda linha, sem sobrepor a rede. Só CSS, `api.php` não muda.
+
+## 4.43 · 29/12/2026 · Soberania digital: busca protegida e formatos abertos
+
+- **Busca de referências pelo servidor.** Nova ação `refproxy` no `api.php`: o ISBN/DOI deixa de ser consultado direto do navegador. Exige login, aceita só https e só 5 serviços (api.crossref.org, doi.org, brasilapi.com.br, openlibrary.org, www.googleapis.com), tem tempo limite de 8 s, tamanho máximo da resposta e limite de 120 consultas por 10 minutos por sessão. Sem servidor (versão sem login) a busca continua direta.
+- **Referências em BibTeX e RIS**: botões "Baixar BibTeX" e "Baixar RIS" na aba de referências (Zotero, Mendeley, EndNote, LaTeX).
+- **Plano de ensino em ODT**: botão "Baixar em ODT" ao lado de imprimir (abre no LibreOffice, Word e Google Docs). Gerado no navegador, sem biblioteca externa.
+- Painel de soberania: busca protegida 0% → 100%; formatos 55% → 85% (falta importar BibTeX/RIS).
+- Atualizar: enviar `index.html` **e** `api.php`.

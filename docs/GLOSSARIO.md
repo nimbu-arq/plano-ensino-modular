@@ -129,3 +129,7 @@ Um bloco composto é uma **pilha**: o bloco principal e, abaixo dele, uma corren
 - **Data de entrega** (4.39): campo `ent` do bloco (texto AAAA-MM-DD, vazio = sem entrega), editado em `#f-ent` na janela do bloco. Aparece em negrito no cronograma do plano (`entRow`, `entTx`), na agenda (`ENT`, `entChip`), no `.ics` (`Entrega ·`) e nos cartões. Independe de `aulas` e das horas do bloco; o bloco Margem não usa.
 
 - **Ver como estudante** (4.41): botão `#estbtn` abre `?p=ID&est=1`. Com `EST` verdadeiro o cliente não usa a sessão: chama `public&est=1` (o servidor devolve a versão pública via `strip_private`), mostra a faixa `#estbar` e esconde entrar/conta.
+
+- **refproxy**: ação do servidor que consulta ISBN/DOI em nome de quem está logado, só em 5 serviços permitidos.
+- **BibTeX / RIS**: formatos abertos de referências bibliográficas, lidos por Zotero, Mendeley, EndNote e LaTeX.
+- **ODT**: formato aberto de documento de texto (LibreOffice).

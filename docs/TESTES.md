@@ -84,6 +84,12 @@ Marque o que a sua mudança pode ter afetado. Para mudanças em horas, faça sem
 - [ ] Em telas de 1280 px ou mais o menu cabe em uma linha, sem o "+" cair para baixo; o título aparece com reticências se for longo.
 - [ ] Em telas menores o menu passa para duas linhas sem cobrir a rede nem a paleta de ferramentas.
 
+**C6. Formatos e busca (4.43)**
+- Logado, buscar um ISBN e um DOI na referência: os campos são preenchidos (a consulta passa pelo servidor).
+- Na aba de referências, "Baixar BibTeX" e "Baixar RIS" geram arquivos que o Zotero importa.
+- Na aba do plano de ensino, "Baixar em ODT" gera arquivo que abre no LibreOffice com títulos, tabelas e bibliografia.
+- `refproxy` com host fora da lista devolve erro 400; sem login, 403/401.
+
 **D. Servidor (quando mexer no `api.php`)**
 - [ ] `php -l api.php` sem erros.
 - [ ] Entrar, criar plano, salvar, recarregar.
