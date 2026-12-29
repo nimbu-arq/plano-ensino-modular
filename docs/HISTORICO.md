@@ -924,3 +924,8 @@ Ajuste da 4.38 na vista **linha do tempo**:
 - **Plano de ensino em ODT**: botão "Baixar em ODT" ao lado de imprimir (abre no LibreOffice, Word e Google Docs). Gerado no navegador, sem biblioteca externa.
 - Painel de soberania: busca protegida 0% → 100%; formatos 55% → 85% (falta importar BibTeX/RIS).
 - Atualizar: enviar `index.html` **e** `api.php`.
+
+## 4.44 · 29/12/2026 · Plano de ensino em folha branca no modo escuro
+
+- A aba **Plano de ensino** passa a aparecer sempre como folha branca (texto escuro, tabelas claras), também com o modo escuro do celular ou do navegador. Resolve logos com fundo branco ou transparente escuro, que ficavam ruins sobre o fundo preto.
+- Só CSS; nenhuma mudança no `api.php` (enviar apenas o `index.html`).
