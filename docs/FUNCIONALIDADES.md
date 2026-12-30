@@ -4,7 +4,7 @@ Plano de ensino modular, por Erica Mattos e Diego Fagundes. Este quadro resume o
 
 Como ler: **base** quer dizer que o recurso já existia quando o histórico por versão começou (antes da 2.44). O histórico traz cada mudança com número a partir da 2.44; o que veio antes está descrito nele sem número próprio.
 
-Versão atual: **4.44** (29/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
+Versão atual: **4.45** (29/12/2026). "S" marca recursos que só existem na versão com servidor (PHP/SQLite). A versão sem servidor (um arquivo HTML) tem o resto.
 
 ## 1. Montar a disciplina
 
@@ -140,6 +140,7 @@ Versão atual: **4.44** (29/12/2026). "S" marca recursos que só existem na vers
 
 | Busca de referências pelo servidor; exportar referências em BibTeX/RIS; baixar plano em ODT | 4.43 |
 | Plano de ensino em folha branca também no modo escuro | 4.44 |
+| Barra da visão do estudante legível no modo escuro e em telas pequenas | 4.45 |
 ## 7. Rede de colaboração entre instalações (S)
 
 | Recurso | Versão |

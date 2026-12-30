@@ -929,3 +929,9 @@ Ajuste da 4.38 na vista **linha do tempo**:
 
 - A aba **Plano de ensino** passa a aparecer sempre como folha branca (texto escuro, tabelas claras), também com o modo escuro do celular ou do navegador. Resolve logos com fundo branco ou transparente escuro, que ficavam ruins sobre o fundo preto.
 - Só CSS; nenhuma mudança no `api.php` (enviar apenas o `index.html`).
+
+## 4.45 · 29/12/2026 · Barra "Visão do estudante" legível no modo escuro
+
+- A barra inferior da visão do estudante usava uma cor que ficava clara no modo escuro, com texto branco invisível. Agora tem fundo preto fixo e texto branco, nos dois modos.
+- Em telas pequenas, o texto quebra em linhas, o título fica em destaque e o botão "fechar esta aba" fica compacto, ao lado do texto, respeitando a área segura do celular.
+- Só CSS; enviar apenas o `index.html`. A versão sem servidor não tem essa barra (só mudou o número da versão).
